@@ -1,0 +1,2585 @@
+{
+  "reviewed": "2026-12-17",
+  "nodes": {
+    "cooldown": {
+      "intent": "Limit repeat use without changing the length of the first action.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "recovery",
+          "why": "Extend the current action instead if the player should be vulnerable before moving again."
+        },
+        {
+          "type": "alternative",
+          "target": "stamina",
+          "why": "Share a budget across several actions instead of locking one ability."
+        },
+        {
+          "type": "interacts",
+          "target": "action-points",
+          "why": "Decide whether recharge advances with turns or elapsed time."
+        }
+      ],
+      "techniques": [
+        "timer"
+      ],
+      "tests": [
+        "Try again immediately after recovery and just before recharge ends. Only a ready move may fire."
+      ]
+    },
+    "stamina": {
+      "intent": "Make attacks and dodges compete for one reserve.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "cooldown",
+          "why": "Use independent recharge times if moves should not compete."
+        },
+        {
+          "type": "interacts",
+          "target": "dodge-roll",
+          "why": "Charge the roll once after accepting it."
+        },
+        {
+          "type": "interacts",
+          "target": "animation-cancel",
+          "why": "Reserve the cost before replacing an attack with a dodge."
+        }
+      ],
+      "techniques": [
+        "data",
+        "state"
+      ],
+      "tests": [
+        "Spend the last point on two actions in one step. Only one should succeed."
+      ]
+    },
+    "action-points": {
+      "intent": "Make movement and attacks compete within one turn.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "stamina",
+          "why": "For real-time play, regenerate a shared reserve continuously."
+        },
+        {
+          "type": "interacts",
+          "target": "cooldown",
+          "why": "A move may require both points and a ready turn."
+        }
+      ],
+      "techniques": [
+        "state",
+        "data"
+      ],
+      "tests": [
+        "Cancel a target preview and verify its cost was never spent."
+      ]
+    },
+    "dodge-roll": {
+      "intent": "Commit to an evasion with a readable return to control.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "invulnerability-frames",
+          "why": "Choose the protected portion separately from the travel time."
+        },
+        {
+          "type": "interacts",
+          "target": "recovery",
+          "why": "Define when control returns after the roll."
+        },
+        {
+          "type": "exception",
+          "target": "stamina",
+          "why": "Reject the roll before displacement if the cost cannot be paid."
+        },
+        {
+          "type": "alternative",
+          "target": "dash",
+          "why": "Choose a directional burst if the key goal is positioning."
+        }
+      ],
+      "techniques": [
+        "movement",
+        "animation"
+      ],
+      "tests": [
+        "Roll through a strike, then into a wall. Contact should never extend immunity."
+      ]
+    },
+    "dash": {
+      "intent": "Burst forward without tunneling through barriers.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "cooldown",
+          "why": "Determine when the next burst becomes available."
+        },
+        {
+          "type": "alternative",
+          "target": "dodge-roll",
+          "why": "Use a committed evasion when surviving contact matters more than distance."
+        },
+        {
+          "type": "exception",
+          "target": "landing-recovery",
+          "why": "For an exempt air dash, mark the jump as replaced and skip ordinary landing brakes even if the dash ends before contact."
+        }
+      ],
+      "techniques": [
+        "movement",
+        "timer"
+      ],
+      "tests": [
+        "Aim at a thin wall from close range and confirm the stopping point."
+      ]
+    },
+    "permadeath": {
+      "intent": "End an attempt while keeping the agreed profile rewards.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "checkpoint",
+          "why": "Use a local retry if only the last encounter should be lost."
+        },
+        {
+          "type": "interacts",
+          "target": "metaprogression",
+          "why": "Settle earned unlocks before closing the attempt."
+        }
+      ],
+      "techniques": [
+        "save"
+      ],
+      "tests": [
+        "Resume a suspended run, then die. Only the suspended run should be resumable."
+      ]
+    },
+    "checkpoint": {
+      "intent": "Restart near failure in a playable state.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "permadeath",
+          "why": "End the attempt instead of allowing retries."
+        },
+        {
+          "type": "interacts",
+          "target": "ground-detection",
+          "why": "Check support and clearance before accepting a spawn."
+        },
+        {
+          "type": "exception",
+          "target": "time-loop",
+          "why": "Discard ordinary retry state when a loop resets the world."
+        }
+      ],
+      "techniques": [
+        "save",
+        "query"
+      ],
+      "tests": [
+        "Save beside a hazard. Restore twice and verify safe placement and consistent doors."
+      ]
+    },
+    "cooperative-play": {
+      "intent": "Let players contribute to a shared goal.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "ping-system",
+          "why": "A shared marker can name a destination without voice."
+        },
+        {
+          "type": "interacts",
+          "target": "quick-chat",
+          "why": "Communicate timing when a location alone is insufficient."
+        },
+        {
+          "type": "interacts",
+          "target": "checkpoint",
+          "why": "Choose whether a retry resets the group or one participant."
+        }
+      ],
+      "techniques": [
+        "network"
+      ],
+      "tests": [
+        "Disconnect one partner while a switch is held. Verify the puzzle can still reset."
+      ]
+    },
+    "destructible-terrain": {
+      "intent": "Allow edits to create actual traversable openings.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "procedural-generation",
+          "why": "Save terrain edits against a reproducible base layout."
+        },
+        {
+          "type": "interacts",
+          "target": "ability-gating",
+          "why": "Destruction can open an unintended route around a required upgrade."
+        },
+        {
+          "type": "interacts",
+          "target": "emergent-gameplay",
+          "why": "Let material rules apply to player-made surfaces."
+        }
+      ],
+      "techniques": [
+        "query",
+        "data"
+      ],
+      "tests": [
+        "Blast a passage. Check collision and navigation on both sides, then reload."
+      ]
+    },
+    "camera-dead-zone": {
+      "intent": "Hold the framing stable during small movements.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "camera-damping",
+          "why": "Ease toward every movement instead if the subject must remain centered."
+        },
+        {
+          "type": "interacts",
+          "target": "camera-lookahead",
+          "why": "Shift the region toward travel before testing its bounds."
+        },
+        {
+          "type": "interacts",
+          "target": "input-dead-zone",
+          "why": "Stick filtering removes input noise while framing uses screen position."
+        },
+        {
+          "type": "interacts",
+          "target": "target-lock",
+          "why": "Override free framing if the locked opponent would otherwise leave the screen."
+        }
+      ],
+      "techniques": [
+        "camera"
+      ],
+      "tests": [
+        "Pace inside the zone, then cross its edge and reverse. Check for a single smooth response."
+      ]
+    },
+    "camera-damping": {
+      "intent": "Smooth camera corrections without losing sight of the player.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "camera-dead-zone",
+          "why": "Keep the view fixed until a boundary is crossed."
+        },
+        {
+          "type": "exception",
+          "target": "camera-collision",
+          "why": "Retract immediately when smoothing would cross a wall."
+        },
+        {
+          "type": "interacts",
+          "target": "target-lock",
+          "why": "Use separate response speeds for changing targets and following one."
+        }
+      ],
+      "techniques": [
+        "camera"
+      ],
+      "tests": [
+        "Turn sharply, then teleport. The camera should follow the turn and snap on teleport."
+      ]
+    },
+    "camera-lookahead": {
+      "intent": "Show hazards earlier along the current path.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "camera-dead-zone",
+          "why": "Bias the resting frame toward intended travel."
+        },
+        {
+          "type": "interacts",
+          "target": "camera-damping",
+          "why": "Smooth changes in the lead offset separately from following the body."
+        },
+        {
+          "type": "exception",
+          "target": "target-lock",
+          "why": "Reframe around the opponent when aiming takes priority."
+        },
+        {
+          "type": "interacts",
+          "target": "parallax-scrolling",
+          "why": "Use the final camera offset for distant layers so a lead change does not detach the background."
+        }
+      ],
+      "techniques": [
+        "camera"
+      ],
+      "tests": [
+        "Reverse briefly and then sustain the reversal. Only sustained travel should flip the lead."
+      ]
+    },
+    "camera-shake": {
+      "intent": "Give impacts force without disturbing aim.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "hit-flash",
+          "why": "Show contact on the target when camera motion is undesirable."
+        },
+        {
+          "type": "alternative",
+          "target": "hitstop",
+          "why": "Emphasize contact with a local pause instead of moving the frame."
+        },
+        {
+          "type": "interacts",
+          "target": "aim-assist",
+          "why": "Apply cosmetic offsets after the aiming solution is computed."
+        }
+      ],
+      "techniques": [
+        "camera",
+        "timer"
+      ],
+      "tests": [
+        "Disable shake and trigger several impacts. Aim and hit results should stay identical."
+      ]
+    },
+    "parallax-scrolling": {
+      "intent": "Suggest depth through relative motion.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "camera-lookahead",
+          "why": "Calculate layer offsets from final camera travel, including lead."
+        },
+        {
+          "type": "interacts",
+          "target": "camera-shake",
+          "why": "Limit shake on distant layers to preserve readability."
+        }
+      ],
+      "techniques": [
+        "camera"
+      ],
+      "tests": [
+        "Pan both ways and inspect layer seams after a camera cut."
+      ]
+    },
+    "aim-assist": {
+      "intent": "Help small aiming corrections without stealing target choice.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "input-dead-zone",
+          "why": "For analog assistance, filter resting drift before evaluating intentional motion."
+        },
+        {
+          "type": "alternative",
+          "target": "target-lock",
+          "why": "Track a specific enemy when the player wants a persistent focus."
+        },
+        {
+          "type": "exception",
+          "target": "camera-collision",
+          "why": "Do not acquire through an obstacle just because the camera sees the target."
+        }
+      ],
+      "techniques": [
+        "input",
+        "query"
+      ],
+      "tests": [
+        "Sweep between two nearby targets and verify manual input can pull away."
+      ]
+    },
+    "target-lock": {
+      "intent": "Keep one visible opponent in focus while circling.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "aim-assist",
+          "why": "Slow the reticle near targets for less commitment."
+        },
+        {
+          "type": "interacts",
+          "target": "camera-damping",
+          "why": "Ease rotations toward the selected target."
+        },
+        {
+          "type": "exception",
+          "target": "camera-collision",
+          "why": "Prioritize safe camera placement over the ideal framing."
+        },
+        {
+          "type": "interacts",
+          "target": "toggle-controls",
+          "why": "Choose whether releasing aim drops focus or whether a second press is needed."
+        }
+      ],
+      "techniques": [
+        "query",
+        "camera"
+      ],
+      "tests": [
+        "Cross two targets and briefly lose sight. Keep the chosen identity until the release rule fires."
+      ]
+    },
+    "hit-flash": {
+      "intent": "Show that damage registered while keeping the camera stable.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "camera-shake",
+          "why": "Use world motion only when it does not impair comfort."
+        },
+        {
+          "type": "interacts",
+          "target": "hitstop",
+          "why": "Ensure the chosen timer still advances through a local hold."
+        },
+        {
+          "type": "exception",
+          "target": "invulnerability-frames",
+          "why": "Use a distinct blocked cue when the hit dealt no damage."
+        }
+      ],
+      "techniques": [
+        "animation",
+        "timer"
+      ],
+      "tests": [
+        "Hit two identical enemies. Only the struck instance should change and then revert."
+      ]
+    },
+    "audio-ducking": {
+      "intent": "Keep speech audible while action continues.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "adaptive-music",
+          "why": "Apply temporary gain reduction after selecting the current musical layers."
+        },
+        {
+          "type": "interacts",
+          "target": "quick-chat",
+          "why": "Distinguish a spoken callout from a silent text message."
+        },
+        {
+          "type": "interacts",
+          "target": "ping-system",
+          "why": "A spoken squad marker can briefly lower competing audio."
+        }
+      ],
+      "techniques": [
+        "audio"
+      ],
+      "tests": [
+        "Overlap two voices and end one early. Music should recover only after the second finishes."
+      ]
+    },
+    "adaptive-music": {
+      "intent": "Let music reflect danger without restarting on every sighting.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "hysteresis",
+          "why": "Separate entrance and exit thresholds when the danger signal flickers."
+        },
+        {
+          "type": "interacts",
+          "target": "adaptive-pacing",
+          "why": "Read pressure changes from the encounter system rather than counting only enemies."
+        },
+        {
+          "type": "exception",
+          "target": "audio-ducking",
+          "why": "Speech can temporarily lower the whole mix without changing musical state."
+        }
+      ],
+      "techniques": [
+        "audio",
+        "state"
+      ],
+      "tests": [
+        "Lose and regain sight during a spoken line. Check beat alignment and recovery volume."
+      ]
+    },
+    "camera-collision": {
+      "intent": "See the subject when a wall crowds the preferred camera position.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "camera-damping",
+          "why": "Ease outward after clearance but retract immediately when blocked."
+        },
+        {
+          "type": "interacts",
+          "target": "hysteresis",
+          "why": "Require a clear advantage before swapping shoulders again."
+        },
+        {
+          "type": "exception",
+          "target": "target-lock",
+          "why": "Preserve aim intent during a forced camera move."
+        }
+      ],
+      "techniques": [
+        "camera",
+        "query"
+      ],
+      "tests": [
+        "Back around a corner while aiming. The camera should never pass through a wall or oscillate on exit."
+      ]
+    },
+    "hitstop": {
+      "intent": "Give contact weight without increasing damage.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "active-frames",
+          "why": "For a melee swing, start the hold on confirmed contact inside its damaging phase."
+        },
+        {
+          "type": "alternative",
+          "target": "hitstun",
+          "why": "Prevent the victim from acting if the goal is a combo opening."
+        },
+        {
+          "type": "alternative",
+          "target": "knockback",
+          "why": "Move the target if the goal is visible displacement."
+        },
+        {
+          "type": "alternative",
+          "target": "slow-motion",
+          "why": "Stretch a whole moment rather than stopping the participants."
+        },
+        {
+          "type": "interacts",
+          "target": "input-buffering",
+          "why": "Keep accepting commands and define which clock expires them."
+        },
+        {
+          "type": "exception",
+          "target": "invulnerability-frames",
+          "why": "Skip damage feedback if the defender avoided the hit."
+        }
+      ],
+      "techniques": [
+        "timer",
+        "animation"
+      ],
+      "tests": [
+        "Strike two targets on the same frame. The attacker should pause once and the camera should remain usable."
+      ]
+    },
+    "hitstun": {
+      "intent": "Open a short follow-up window against a struck target.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "hitstop",
+          "why": "Pause the impact instead if only weight is missing."
+        },
+        {
+          "type": "interacts",
+          "target": "knockback",
+          "why": "The opponent may travel while unable to act."
+        },
+        {
+          "type": "exception",
+          "target": "invulnerability-frames",
+          "why": "Reject stagger from protected hits unless the move explicitly breaks protection."
+        }
+      ],
+      "techniques": [
+        "state",
+        "timer"
+      ],
+      "tests": [
+        "Chain quick attacks and verify a guaranteed escape point if one is promised."
+      ]
+    },
+    "knockback": {
+      "intent": "Create space through forced displacement.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "hitstun",
+          "why": "Hold the target in place if a follow-up should stay in reach."
+        },
+        {
+          "type": "interacts",
+          "target": "air-control",
+          "why": "Decide how quickly the victim can steer out of the launch."
+        },
+        {
+          "type": "exception",
+          "target": "root-motion",
+          "why": "Suppress competing clip travel during a forced push."
+        },
+        {
+          "type": "interacts",
+          "target": "hitstop",
+          "why": "Start visible travel after the hold so the victim does not drift during the pause."
+        }
+      ],
+      "techniques": [
+        "movement",
+        "query"
+      ],
+      "tests": [
+        "Launch someone into a wall. The victim must stop without going through or snapping back."
+      ]
+    },
+    "telegraphing": {
+      "intent": "Let players understand danger in time to respond.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "active-frames",
+          "why": "End the warning when the threat becomes live."
+        },
+        {
+          "type": "interacts",
+          "target": "hitbox",
+          "why": "Use the same dimensions for the visible warning and attack test."
+        },
+        {
+          "type": "interacts",
+          "target": "parry",
+          "why": "Give the player a stable cue for the defense window."
+        },
+        {
+          "type": "interacts",
+          "target": "timed-hit",
+          "why": "A visible beat can guide a second press for bonus damage."
+        }
+      ],
+      "techniques": [
+        "animation",
+        "audio"
+      ],
+      "tests": [
+        "Dodge the marked zone just before the strike. Compare the warning with the true damage area."
+      ]
+    },
+    "active-frames": {
+      "intent": "Make only the dangerous part of a swing able to hit.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "hitbox",
+          "why": "Enable the attacking region during the chosen portion of the clip."
+        },
+        {
+          "type": "interacts",
+          "target": "telegraphing",
+          "why": "Show a readable warning before damage starts."
+        },
+        {
+          "type": "exception",
+          "target": "animation-cancel",
+          "why": "Close the window immediately on interruption even if the end event never arrives."
+        }
+      ],
+      "techniques": [
+        "animation",
+        "query"
+      ],
+      "tests": [
+        "Overlap a target during windup, contact and follow-through. Check the damage count."
+      ]
+    },
+    "hitbox": {
+      "intent": "Match the attack region to what players can see.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "hurtbox",
+          "why": "Test against damageable regions, which may differ from movement collision."
+        },
+        {
+          "type": "interacts",
+          "target": "active-frames",
+          "why": "Limit checks to the permitted strike interval."
+        },
+        {
+          "type": "interacts",
+          "target": "telegraphing",
+          "why": "Keep the warning shape aligned with the eventual hit region."
+        }
+      ],
+      "techniques": [
+        "query"
+      ],
+      "tests": [
+        "Sweep through a thin target on a slow frame. Verify one contact per permitted strike."
+      ]
+    },
+    "hurtbox": {
+      "intent": "Define which exposed parts of the defender can be struck.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "hitbox",
+          "why": "Compare the incoming attack shape with the current pose."
+        },
+        {
+          "type": "exception",
+          "target": "invulnerability-frames",
+          "why": "A valid geometric overlap can still cause zero damage."
+        }
+      ],
+      "techniques": [
+        "query"
+      ],
+      "tests": [
+        "Graze a sleeve and then hit the torso. Verify the intended vulnerable area."
+      ]
+    },
+    "invulnerability-frames": {
+      "intent": "Protect a character for a precise interval without disabling movement collision.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "parry",
+          "why": "Reward a deliberate counter instead of simply ignoring the threat."
+        },
+        {
+          "type": "interacts",
+          "target": "dodge-roll",
+          "why": "Align the protected interval with the visible dodge."
+        },
+        {
+          "type": "interacts",
+          "target": "hurtbox",
+          "why": "Keep target detection separate from the damage decision."
+        }
+      ],
+      "techniques": [
+        "state",
+        "timer"
+      ],
+      "tests": [
+        "Apply the same damage just before, inside and after protection. Check hazard exceptions separately."
+      ]
+    },
+    "parry": {
+      "intent": "Reward a well-timed response with an opening.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "telegraphing",
+          "why": "For a reaction-based defense, give a cue with usable lead time."
+        },
+        {
+          "type": "alternative",
+          "target": "invulnerability-frames",
+          "why": "Ignore damage without granting a counter opportunity."
+        },
+        {
+          "type": "interacts",
+          "target": "hitstun",
+          "why": "A successful counter can briefly prevent the attacker from acting."
+        }
+      ],
+      "techniques": [
+        "input",
+        "timer"
+      ],
+      "tests": [
+        "Block just inside and outside the timing threshold. Verify one reward per attack."
+      ]
+    },
+    "recovery": {
+      "intent": "Make a missed attack leave a punishable opening.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "cooldown",
+          "why": "Lock only repeat use if other actions should stay available."
+        },
+        {
+          "type": "interacts",
+          "target": "input-buffering",
+          "why": "A fresh queued action can fire as control returns."
+        },
+        {
+          "type": "exception",
+          "target": "animation-cancel",
+          "why": "A legal interrupt may end the restriction early."
+        },
+        {
+          "type": "interacts",
+          "target": "dodge-roll",
+          "why": "Reopening an evasive action early reduces the cost of a missed swing."
+        }
+      ],
+      "techniques": [
+        "state",
+        "animation"
+      ],
+      "tests": [
+        "Try movement, dodge and another strike on the last locked step and first free step."
+      ]
+    },
+    "animation-cancel": {
+      "intent": "Let a player interrupt a move under controlled conditions.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "state-machine",
+          "why": "Resolve the permitted transition before tearing down the current action."
+        },
+        {
+          "type": "interacts",
+          "target": "input-buffering",
+          "why": "Recheck queued input when the cancel window opens."
+        },
+        {
+          "type": "interacts",
+          "target": "hitbox",
+          "why": "Disable the old attack on the same step as the exit."
+        },
+        {
+          "type": "exception",
+          "target": "stamina",
+          "why": "A rejected cost check must leave the existing move intact."
+        },
+        {
+          "type": "exception",
+          "target": "hitstun",
+          "why": "A forced reaction takes precedence over an optional dodge."
+        },
+        {
+          "type": "interacts",
+          "target": "dodge-roll",
+          "why": "A successful cancel transfers motion ownership to the roll."
+        }
+      ],
+      "techniques": [
+        "state",
+        "animation"
+      ],
+      "tests": [
+        "Try dodging after a hit, a miss and a stun. Check cost and lingering damage."
+      ]
+    },
+    "timed-hit": {
+      "intent": "Reward a press aligned to an attack cue.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "telegraphing",
+          "why": "Show when to press independently of the damage frame."
+        },
+        {
+          "type": "alternative",
+          "target": "parry",
+          "why": "Use the same timing challenge on defense instead."
+        },
+        {
+          "type": "interacts",
+          "target": "slow-motion",
+          "why": "Specify whether the bonus window follows real or scaled time."
+        }
+      ],
+      "techniques": [
+        "input",
+        "animation"
+      ],
+      "tests": [
+        "Press early, on cue and late. Confirm that mashing cannot stack the bonus."
+      ]
+    },
+    "nonlethal-resolution": {
+      "intent": "Let an encounter end without a kill while preserving consequences.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "dialogue-flags",
+          "why": "Preserve the survival outcome for later conversations."
+        },
+        {
+          "type": "interacts",
+          "target": "branching-narrative",
+          "why": "Route surviving characters into the right follow-up scenes."
+        },
+        {
+          "type": "exception",
+          "target": "permadeath",
+          "why": "Avoid treating an encounter surrender as the end of the run."
+        }
+      ],
+      "techniques": [
+        "state",
+        "save"
+      ],
+      "tests": [
+        "Spare an enemy, reload and revisit. No kill reward should appear."
+      ]
+    },
+    "slow-motion": {
+      "intent": "Give the player time to read an event while movement continues.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "hitstop",
+          "why": "Hold only the participants for a crisp contact beat."
+        },
+        {
+          "type": "interacts",
+          "target": "input-buffering",
+          "why": "Decide which time scale controls pending actions."
+        },
+        {
+          "type": "exception",
+          "target": "cooperative-play",
+          "why": "Avoid altering a shared clock for one player's local feedback."
+        }
+      ],
+      "techniques": [
+        "timer"
+      ],
+      "tests": [
+        "Trigger a second slowdown and then pause. On resume each request must end exactly once."
+      ]
+    },
+    "landing-recovery": {
+      "intent": "Give touchdown weight while preserving the player's next move.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "ground-detection",
+          "why": "Trigger once on the first walkable contact after a qualifying jump."
+        },
+        {
+          "type": "requires",
+          "target": "planar-speed",
+          "why": "Choose the rate from takeoff speed across the floor, ignoring the vertical launch."
+        },
+        {
+          "type": "requires",
+          "target": "deceleration",
+          "why": "For real speed loss, subtract braking over the recovery window and clamp at zero."
+        },
+        {
+          "type": "alternative",
+          "target": "animation-blending",
+          "why": "If the goal is only a heavier look, blend into bent knees and leave travel intact."
+        },
+        {
+          "type": "exception",
+          "target": "wall-jump",
+          "why": "Skip the penalty if a wall launch replaced the original jump, even after entering a generic falling state."
+        },
+        {
+          "type": "exception",
+          "target": "jump-buffering",
+          "why": "Spend a legal queued jump before applying brakes or a landing pose."
+        },
+        {
+          "type": "interacts",
+          "target": "root-motion",
+          "why": "Let one system own displacement so the clip and controller never brake twice."
+        },
+        {
+          "type": "interacts",
+          "target": "variable-jump-height",
+          "why": "Use the authored height class or measured peak rise to choose duration and pose."
+        },
+        {
+          "type": "interacts",
+          "target": "state-machine",
+          "why": "Snapshot the outgoing jump before committing the grounded state. Resolve simultaneous events once."
+        }
+      ],
+      "techniques": [
+        "movement",
+        "animation"
+      ],
+      "tests": [
+        "Compare slow and fast takeoffs at both jump heights. Check speed and pose separately.",
+        "Switch to a wall jump in flight, then land twice. Only the next ordinary jump should brake."
+      ]
+    },
+    "planar-speed": {
+      "intent": "Separate running speed from rising, falling and platform motion.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "ground-detection",
+          "why": "Use the support velocity and agreed reference plane when measuring a grounded start."
+        },
+        {
+          "type": "interacts",
+          "target": "air-control",
+          "why": "Steering can change contact speed after takeoff. Record which sample drives the effect."
+        },
+        {
+          "type": "interacts",
+          "target": "drifting",
+          "why": "Separate the vehicle's road speed from how far its nose points away from travel."
+        }
+      ],
+      "techniques": [
+        "movement"
+      ],
+      "tests": [
+        "Launch straight up on a moving lift. Relative running speed should stay zero."
+      ]
+    },
+    "ground-detection": {
+      "intent": "Recognize stable support without treating a wall as a floor.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "coyote-time",
+          "why": "Walking off support opens grace only once."
+        },
+        {
+          "type": "interacts",
+          "target": "jump-buffering",
+          "why": "The first legal contact can consume an early press."
+        },
+        {
+          "type": "interacts",
+          "target": "landing-recovery",
+          "why": "Compare the previous support state before issuing a landing event."
+        },
+        {
+          "type": "interacts",
+          "target": "corner-correction",
+          "why": "Check support again after a lateral nudge so a ceiling graze cannot count as a landing."
+        }
+      ],
+      "techniques": [
+        "movement",
+        "query"
+      ],
+      "tests": [
+        "Brush a wall and cross a stair seam. Neither should create a fresh landing."
+      ]
+    },
+    "animation-blending": {
+      "intent": "Hide abrupt pose changes while keeping contact readable.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "root-motion",
+          "why": "Decide how motion from the two clips contributes during their overlap."
+        },
+        {
+          "type": "interacts",
+          "target": "state-machine",
+          "why": "The winning transition chooses the destination pose and duration."
+        },
+        {
+          "type": "exception",
+          "target": "animation-cancel",
+          "why": "An interrupt may end the blend before a scheduled contact event."
+        },
+        {
+          "type": "interacts",
+          "target": "dash",
+          "why": "Blend out of a burst without carrying its pose into normal running."
+        }
+      ],
+      "techniques": [
+        "animation"
+      ],
+      "tests": [
+        "Cancel a landing halfway through. Check that the old pose no longer pulls the feet."
+      ]
+    },
+    "root-motion": {
+      "intent": "Make travel match the distance authored into a stride or lunge.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "acceleration",
+          "why": "Drive travel from input instead when instant steering matters more than an authored stride."
+        },
+        {
+          "type": "interacts",
+          "target": "animation-blending",
+          "why": "Blending two motions can change displacement as well as pose."
+        },
+        {
+          "type": "exception",
+          "target": "knockback",
+          "why": "Suspend authored travel when a forced reaction owns movement."
+        },
+        {
+          "type": "interacts",
+          "target": "dodge-roll",
+          "why": "An authored roll can move the body. Avoid a second displacement from the controller."
+        }
+      ],
+      "techniques": [
+        "animation",
+        "movement"
+      ],
+      "tests": [
+        "Lunge into a wall and compare visual and collision positions after the clip."
+      ]
+    },
+    "state-machine": {
+      "intent": "Make competing actions resolve in a predictable order.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "animation-cancel",
+          "why": "Define which transitions interrupt an active move."
+        },
+        {
+          "type": "interacts",
+          "target": "recovery",
+          "why": "Use a completion condition before reopening normal input."
+        },
+        {
+          "type": "exception",
+          "target": "hitstun",
+          "why": "A forced reaction can preempt normal player transitions."
+        },
+        {
+          "type": "interacts",
+          "target": "dodge-roll",
+          "why": "A dodge needs a defined return to movement, including when another action interrupts it."
+        }
+      ],
+      "techniques": [
+        "state"
+      ],
+      "tests": [
+        "Trigger a dodge and a stun together. Only the winning state should run entry effects."
+      ]
+    },
+    "hysteresis": {
+      "intent": "Keep noisy signals from rapidly reversing a decision.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "adaptive-music",
+          "why": "Use separate intensity thresholds for adding and removing layers."
+        },
+        {
+          "type": "interacts",
+          "target": "camera-collision",
+          "why": "Require extra clearance before switching back to a preferred shoulder."
+        },
+        {
+          "type": "interacts",
+          "target": "target-lock",
+          "why": "Use a larger release radius than the acquisition radius to avoid flickering locks."
+        }
+      ],
+      "techniques": [
+        "state"
+      ],
+      "tests": [
+        "Oscillate between the enter and exit thresholds. The current mode should remain stable."
+      ]
+    },
+    "pivot-turn": {
+      "intent": "Plant a foot on a sharp reversal without slowing small corrections.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "planar-speed",
+          "why": "Compare actual travel speed to the minimum pivot speed."
+        },
+        {
+          "type": "requires",
+          "target": "deceleration",
+          "why": "Brake before pushing off in the opposite direction."
+        },
+        {
+          "type": "interacts",
+          "target": "animation-blending",
+          "why": "Align the contact pose with the lowest speed."
+        },
+        {
+          "type": "exception",
+          "target": "input-dead-zone",
+          "why": "Ignore a centered stick before normalizing the desired direction."
+        },
+        {
+          "type": "alternative",
+          "target": "acceleration",
+          "why": "Direct velocity steering avoids a committed plant."
+        },
+        {
+          "type": "interacts",
+          "target": "dash",
+          "why": "A burst can take priority over a planted reversal. Clear the queued pivot on entry."
+        }
+      ],
+      "techniques": [
+        "movement",
+        "animation"
+      ],
+      "tests": [
+        "Reverse at a walk, then a sprint. Only the sprint should plant."
+      ]
+    },
+    "wall-jump": {
+      "intent": "Let a player spring away from a wall without spending a second jump accidentally.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "ground-detection",
+          "why": "Distinguish a wall contact from a walkable floor at corners."
+        },
+        {
+          "type": "interacts",
+          "target": "air-control",
+          "why": "Delay steering back into the wall if it erases the initial push."
+        },
+        {
+          "type": "exception",
+          "target": "landing-recovery",
+          "why": "Retain the launch source for landings that waive braking."
+        },
+        {
+          "type": "alternative",
+          "target": "double-jump",
+          "why": "Offer a free aerial launch if wall proximity should not matter."
+        }
+      ],
+      "techniques": [
+        "movement",
+        "query"
+      ],
+      "tests": [
+        "Press jump where wall and floor meet. Only one launch should occur."
+      ]
+    },
+    "drifting": {
+      "intent": "Let drivers hold a controlled slide and optionally earn a boost.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "planar-speed",
+          "why": "Measure travel along the road before testing slide angle."
+        },
+        {
+          "type": "interacts",
+          "target": "hysteresis",
+          "why": "Use a lower exit speed so a small drop does not flicker the drift mode."
+        },
+        {
+          "type": "interacts",
+          "target": "state-machine",
+          "why": "Resolve release, crash and boost once in the same step."
+        },
+        {
+          "type": "alternative",
+          "target": "deceleration",
+          "why": "For unwanted sliding on release, tune braking first."
+        }
+      ],
+      "techniques": [
+        "movement",
+        "state"
+      ],
+      "tests": [
+        "Hold the button on a straight, then slide around a bend. Only the bend should charge."
+      ]
+    },
+    "coyote-time": {
+      "intent": "Honor a ground jump pressed just after leaving an edge.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "ground-detection",
+          "why": "Start the grace window on support loss without an intentional jump."
+        },
+        {
+          "type": "alternative",
+          "target": "jump-buffering",
+          "why": "Choose buffering for a press before landing. The timing error is reversed."
+        },
+        {
+          "type": "interacts",
+          "target": "double-jump",
+          "why": "Spend a valid grace jump before consuming the extra air charge."
+        }
+      ],
+      "techniques": [
+        "movement",
+        "timer"
+      ],
+      "tests": [
+        "Try one press just inside grace and another after expiry. Jumping off the platform must not rearm grace."
+      ]
+    },
+    "jump-buffering": {
+      "intent": "Keep an early tap alive until the first legal jump.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "input-buffering",
+          "why": "Store one short-lived command with a consumption rule."
+        },
+        {
+          "type": "requires",
+          "target": "ground-detection",
+          "why": "Resolve the request on the first legal landing."
+        },
+        {
+          "type": "alternative",
+          "target": "coyote-time",
+          "why": "Use ledge grace if the missed input happens after walking off."
+        },
+        {
+          "type": "exception",
+          "target": "landing-recovery",
+          "why": "A valid immediate re-jump should bypass the landing penalty."
+        },
+        {
+          "type": "interacts",
+          "target": "variable-jump-height",
+          "why": "Decide how a released tap affects the next arc."
+        }
+      ],
+      "techniques": [
+        "input",
+        "movement"
+      ],
+      "tests": [
+        "Release the button before contact. Check both a fresh press and an expired one."
+      ]
+    },
+    "input-buffering": {
+      "intent": "Accept a near-miss button press without repeating it.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "recovery",
+          "why": "Decide how long a request may wait for normal control."
+        },
+        {
+          "type": "interacts",
+          "target": "animation-cancel",
+          "why": "A queued command still needs a legal transition."
+        },
+        {
+          "type": "exception",
+          "target": "hitstun",
+          "why": "Clear pending commands if a forced reaction invalidates them."
+        },
+        {
+          "type": "interacts",
+          "target": "jump-buffering",
+          "why": "Landing is one possible event that makes a queued input legal."
+        }
+      ],
+      "techniques": [
+        "input",
+        "timer"
+      ],
+      "tests": [
+        "Press twice during a lockout. Verify the configured queue length and clear on respawn."
+      ]
+    },
+    "variable-jump-height": {
+      "intent": "Give taps and long holds different arcs.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "jump-buffering",
+          "why": "An early released press needs an explicit short-hop rule."
+        },
+        {
+          "type": "alternative",
+          "target": "apex-gravity",
+          "why": "Adjust time near the top instead if maximum height should stay similar."
+        },
+        {
+          "type": "interacts",
+          "target": "landing-recovery",
+          "why": "Use the actual rise when height controls the landing pose."
+        }
+      ],
+      "techniques": [
+        "movement",
+        "input"
+      ],
+      "tests": [
+        "Tap, hold, then release after the peak. Only releases during ascent should shorten the rise."
+      ]
+    },
+    "apex-gravity": {
+      "intent": "Give players extra time to line up the landing near the peak.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "air-control",
+          "why": "Extra hang time increases how far steering can move the character."
+        },
+        {
+          "type": "alternative",
+          "target": "variable-jump-height",
+          "why": "Shorten the rise on release if the issue is overshooting small obstacles."
+        }
+      ],
+      "techniques": [
+        "movement"
+      ],
+      "tests": [
+        "Compare time near the peak and total reach with a held and released button."
+      ]
+    },
+    "double-jump": {
+      "intent": "Give the player a second chance to change trajectory in the air.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "ground-detection",
+          "why": "Reset air charges only on valid support."
+        },
+        {
+          "type": "exception",
+          "target": "coyote-time",
+          "why": "Give a late ground jump precedence over spending a charge."
+        },
+        {
+          "type": "alternative",
+          "target": "wall-jump",
+          "why": "Tie the second launch to a surface instead."
+        }
+      ],
+      "techniques": [
+        "movement",
+        "input"
+      ],
+      "tests": [
+        "Hold jump through takeoff. A second launch should need a fresh press."
+      ]
+    },
+    "corner-correction": {
+      "intent": "Let a near miss slide past a corner without crossing a solid wall.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "air-control",
+          "why": "Preserve steering after the small positional adjustment."
+        },
+        {
+          "type": "interacts",
+          "target": "ground-detection",
+          "why": "Do not grant ground contact during a sideways nudge."
+        }
+      ],
+      "techniques": [
+        "query",
+        "movement"
+      ],
+      "tests": [
+        "Graze an edge with open space, then repeat beside a wall. Only the first should shift."
+      ]
+    },
+    "air-control": {
+      "intent": "Allow midair steering without erasing takeoff momentum.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "acceleration",
+          "why": "Tune aerial response independently from walking."
+        },
+        {
+          "type": "interacts",
+          "target": "apex-gravity",
+          "why": "More time aloft can increase total steering distance."
+        },
+        {
+          "type": "exception",
+          "target": "knockback",
+          "why": "Restrict steering during a forced launch if impacts should carry through."
+        },
+        {
+          "target": "dash",
+          "type": "interacts",
+          "why": "Decide when steering can redirect an airborne burst."
+        }
+      ],
+      "techniques": [
+        "movement",
+        "input"
+      ],
+      "tests": [
+        "Release the stick just after launch. Check that platform momentum survives."
+      ]
+    },
+    "acceleration": {
+      "intent": "Make starts feel deliberate without changing maximum speed.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "deceleration",
+          "why": "Stopping and reversing need their own rates."
+        },
+        {
+          "type": "interacts",
+          "target": "air-control",
+          "why": "Avoid applying the full ground rate in midair."
+        },
+        {
+          "type": "alternative",
+          "target": "pivot-turn",
+          "why": "A sharp reversal can use a planted turn instead of ordinary acceleration."
+        },
+        {
+          "type": "interacts",
+          "target": "dash",
+          "why": "Separate ordinary buildup from a burst that immediately grants speed."
+        }
+      ],
+      "techniques": [
+        "movement"
+      ],
+      "tests": [
+        "Measure time to top speed and time to stop separately."
+      ]
+    },
+    "deceleration": {
+      "intent": "Control how quickly a moving character comes to rest.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "acceleration",
+          "why": "Prevent ordinary drive from canceling a deliberate braking window."
+        },
+        {
+          "type": "interacts",
+          "target": "input-dead-zone",
+          "why": "Tiny input can prevent a neutral braking rule from activating."
+        },
+        {
+          "type": "exception",
+          "target": "root-motion",
+          "why": "Skip controller braking when authored motion already owns the stop."
+        },
+        {
+          "type": "interacts",
+          "target": "landing-recovery",
+          "why": "A landing penalty can apply a temporary rate even with movement input held."
+        }
+      ],
+      "techniques": [
+        "movement"
+      ],
+      "tests": [
+        "Release the stick at different frame rates. Check stopping distance and zero crossing."
+      ]
+    },
+    "input-dead-zone": {
+      "intent": "Ignore stick noise while preserving precision just outside center.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "deceleration",
+          "why": "Neutral input should allow the character to stop."
+        },
+        {
+          "type": "interacts",
+          "target": "aim-assist",
+          "why": "Apply the neutral region before target sensitivity adjustments."
+        }
+      ],
+      "techniques": [
+        "input"
+      ],
+      "tests": [
+        "Leave a controller untouched, then move it slightly beyond the boundary. Check for a smooth start."
+      ]
+    },
+    "toggle-controls": {
+      "intent": "Keep a sustained action accessible without requiring a hold.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "state-machine",
+          "why": "Clear toggles on entering incompatible states."
+        },
+        {
+          "type": "interacts",
+          "target": "target-lock",
+          "why": "Let a second press release an active lock."
+        }
+      ],
+      "techniques": [
+        "input",
+        "state"
+      ],
+      "tests": [
+        "Toggle while sprinting and respawn. The action should return to its intended default."
+      ]
+    },
+    "auto-pickup": {
+      "intent": "Collect eligible items while moving without extra button presses.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "loadout",
+          "why": "Check capacity and equipment rules before removing a world item."
+        },
+        {
+          "type": "exception",
+          "target": "cooperative-play",
+          "why": "Resolve competing claims once when two players reach the same item."
+        }
+      ],
+      "techniques": [
+        "query",
+        "data"
+      ],
+      "tests": [
+        "Cross two items with one free slot. The uncollected item must remain in the world."
+      ]
+    },
+    "metaprogression": {
+      "intent": "Make a failed attempt advance a lasting goal.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "run-upgrades",
+          "why": "Keep growth inside one attempt for a clean reset."
+        },
+        {
+          "type": "interacts",
+          "target": "horizontal-progression",
+          "why": "Unlock new choices when more raw power would damage balance."
+        },
+        {
+          "type": "interacts",
+          "target": "vertical-progression",
+          "why": "Permanent stats change the challenge of early rooms."
+        },
+        {
+          "type": "exception",
+          "target": "checkpoint",
+          "why": "Suspending an attempt must not settle its rewards."
+        }
+      ],
+      "techniques": [
+        "save",
+        "data"
+      ],
+      "tests": [
+        "Earn a reward, die and reload the payout screen twice. Confirm exactly one credit."
+      ]
+    },
+    "run-upgrades": {
+      "intent": "Make each attempt develop its own build.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "metaprogression",
+          "why": "Persist the upgrade if failure should never erase it."
+        },
+        {
+          "type": "interacts",
+          "target": "synergy",
+          "why": "Resolve modifier order when two powers affect the same event."
+        },
+        {
+          "type": "interacts",
+          "target": "deckbuilding",
+          "why": "A changing draw pile can deliver temporary powers."
+        }
+      ],
+      "techniques": [
+        "data",
+        "state"
+      ],
+      "tests": [
+        "Restart after a powerful build and check that only permanent bonuses remain."
+      ]
+    },
+    "horizontal-progression": {
+      "intent": "Give experienced players more choices at similar power.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "vertical-progression",
+          "why": "Raise raw capability instead when the goal is to overpower early encounters."
+        },
+        {
+          "type": "interacts",
+          "target": "loadout",
+          "why": "Slot limits force meaningful sidegrade choices."
+        },
+        {
+          "type": "interacts",
+          "target": "metaprogression",
+          "why": "New options can survive between attempts."
+        }
+      ],
+      "techniques": [
+        "data"
+      ],
+      "tests": [
+        "Compare a starting option with the latest unlock in two different challenges."
+      ]
+    },
+    "vertical-progression": {
+      "intent": "Let old challenges become easier with growth.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "horizontal-progression",
+          "why": "Add options instead of power if earlier content must remain challenging."
+        },
+        {
+          "type": "interacts",
+          "target": "economy-balancing",
+          "why": "Rising power changes how quickly players earn rewards."
+        },
+        {
+          "type": "interacts",
+          "target": "metaprogression",
+          "why": "Decide whether levels survive defeat."
+        }
+      ],
+      "techniques": [
+        "data"
+      ],
+      "tests": [
+        "Measure time to defeat the same enemy before and after a level gain."
+      ]
+    },
+    "loadout": {
+      "intent": "Let players commit to a combination of tools before a challenge.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "horizontal-progression",
+          "why": "New tools can compete for the same slot."
+        },
+        {
+          "type": "interacts",
+          "target": "synergy",
+          "why": "Recompute combined effects from the final selection."
+        },
+        {
+          "type": "exception",
+          "target": "auto-pickup",
+          "why": "Collecting an item must not silently replace a locked selection."
+        }
+      ],
+      "techniques": [
+        "data",
+        "state"
+      ],
+      "tests": [
+        "Swap two items, cancel the edit and verify the original bonuses remain exactly once."
+      ]
+    },
+    "deckbuilding": {
+      "intent": "Let each reward choice shape later draws.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "run-upgrades",
+          "why": "Decide whether newly acquired cards survive the attempt."
+        },
+        {
+          "type": "interacts",
+          "target": "synergy",
+          "why": "Show how a card changes a combo with the current deck."
+        },
+        {
+          "type": "alternative",
+          "target": "loadout",
+          "why": "Equip a fixed set when every tool should always be available."
+        }
+      ],
+      "techniques": [
+        "data"
+      ],
+      "tests": [
+        "Skip an offer and then add one card. Verify the resulting deck after reshuffling."
+      ]
+    },
+    "synergy": {
+      "intent": "Let interacting choices create a payoff larger than either alone.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "deckbuilding",
+          "why": "A combo is useful only if its pieces can meet in a draw."
+        },
+        {
+          "type": "interacts",
+          "target": "loadout",
+          "why": "Validate slot conflicts before advertising a combination."
+        },
+        {
+          "type": "interacts",
+          "target": "emergent-gameplay",
+          "why": "Reusable triggers let players discover unexpected combinations."
+        }
+      ],
+      "techniques": [
+        "data",
+        "state"
+      ],
+      "tests": [
+        "Apply modifiers in both orders and verify the specified result and maximum trigger count."
+      ]
+    },
+    "route-selection": {
+      "intent": "Let players choose risk before committing to a destination.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "procedural-generation",
+          "why": "Generated connections still need viable paths."
+        },
+        {
+          "type": "alternative",
+          "target": "interconnected-world",
+          "why": "Use physical shortcuts when the player should explore freely between destinations."
+        }
+      ],
+      "techniques": [
+        "data"
+      ],
+      "tests": [
+        "Complete each starting branch and verify a reachable goal and meaningful cost difference."
+      ]
+    },
+    "procedural-generation": {
+      "intent": "Create varied layouts that still obey progression rules.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "route-selection",
+          "why": "Keep at least one viable next move at every required choice."
+        },
+        {
+          "type": "interacts",
+          "target": "ability-gating",
+          "why": "Place unlocks before obstacles that require them."
+        },
+        {
+          "type": "interacts",
+          "target": "checkpoint",
+          "why": "Restore generated state as well as the seed after edits."
+        }
+      ],
+      "techniques": [
+        "data",
+        "save"
+      ],
+      "tests": [
+        "Rebuild a saved seed and verify every required destination stays reachable."
+      ]
+    },
+    "crafting": {
+      "intent": "Trade owned ingredients for a predictable result.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "resource-sink",
+          "why": "Consumed ingredients leave circulation."
+        },
+        {
+          "type": "interacts",
+          "target": "throughput",
+          "why": "Processing time sets the output ceiling for repeated jobs."
+        },
+        {
+          "type": "exception",
+          "target": "auto-pickup",
+          "why": "Recheck capacity if a pickup filled the final slot during crafting."
+        }
+      ],
+      "techniques": [
+        "data",
+        "state"
+      ],
+      "tests": [
+        "Try a valid recipe with no output space. Nothing should disappear."
+      ]
+    },
+    "resource-sink": {
+      "intent": "Give surplus currency or materials a useful destination.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "economy-balancing",
+          "why": "Compare long-term removal with income."
+        },
+        {
+          "type": "interacts",
+          "target": "crafting",
+          "why": "Use repeatable recipes to consume excess materials."
+        }
+      ],
+      "techniques": [
+        "data"
+      ],
+      "tests": [
+        "Check a new player and a veteran can both afford essentials after recurring costs."
+      ]
+    },
+    "throughput": {
+      "intent": "Locate the step that limits sustained production.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "crafting",
+          "why": "Recipe batches and processing times determine demand."
+        },
+        {
+          "type": "interacts",
+          "target": "resource-sink",
+          "why": "Downstream consumption can relieve a full output queue."
+        }
+      ],
+      "techniques": [
+        "data",
+        "timer"
+      ],
+      "tests": [
+        "Run a supply line until buffers stop masking shortages. Compare delivered units per second."
+      ]
+    },
+    "ping-system": {
+      "intent": "Let teammates point out a threat without voice chat.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "cooperative-play",
+          "why": "Restrict recipients to the intended team for a squad ping."
+        },
+        {
+          "type": "alternative",
+          "target": "quick-chat",
+          "why": "Send a prepared phrase when the message needs no location."
+        },
+        {
+          "type": "exception",
+          "target": "last-known-position",
+          "why": "Once sight is lost freeze the permitted position instead of tracking through a wall."
+        }
+      ],
+      "techniques": [
+        "network",
+        "query"
+      ],
+      "tests": [
+        "Hide an enemy and resend an old marker update. The hidden position should remain private."
+      ]
+    },
+    "quick-chat": {
+      "intent": "Communicate a short intention without typing.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "ping-system",
+          "why": "Attach a world position when the recipient needs directions."
+        },
+        {
+          "type": "interacts",
+          "target": "audio-ducking",
+          "why": "Spoken announcements may need temporary space in the mix."
+        }
+      ],
+      "techniques": [
+        "network"
+      ],
+      "tests": [
+        "Send one callout between clients using different languages and check both displays."
+      ]
+    },
+    "economy-balancing": {
+      "intent": "Give a purchase a deliberate cost in play time.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "resource-sink",
+          "why": "Measure recurring expenses before setting a purchase price."
+        },
+        {
+          "type": "interacts",
+          "target": "vertical-progression",
+          "why": "Faster clears may inflate income at later levels."
+        },
+        {
+          "type": "interacts",
+          "target": "throughput",
+          "why": "Estimate sustained production instead of a single lucky run."
+        }
+      ],
+      "techniques": [
+        "data"
+      ],
+      "tests": [
+        "Compare the encounters required to buy a basic upgrade across two progression tiers."
+      ]
+    },
+    "adaptive-pacing": {
+      "intent": "Give a struggling group a breather without weakening the next enemy.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "spawn-budget",
+          "why": "In a wave-based design, gate discretionary reinforcements through one allowance."
+        },
+        {
+          "type": "alternative",
+          "target": "dynamic-difficulty",
+          "why": "Change threat strength when the problem is the individual fight."
+        },
+        {
+          "type": "interacts",
+          "target": "hysteresis",
+          "why": "Require sustained calm before resuming waves."
+        },
+        {
+          "type": "interacts",
+          "target": "adaptive-music",
+          "why": "Share a pressure signal while letting the score release more slowly."
+        }
+      ],
+      "techniques": [
+        "state",
+        "timer"
+      ],
+      "tests": [
+        "Compare two waves at different pressure levels. Timing should differ while enemy stats match."
+      ]
+    },
+    "dynamic-difficulty": {
+      "intent": "Keep the challenge approachable after repeated setbacks.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "adaptive-pacing",
+          "why": "Space encounters out when enemy strength is already right."
+        },
+        {
+          "type": "interacts",
+          "target": "spawn-budget",
+          "why": "Limit simultaneous attackers as one adjustable challenge variable."
+        },
+        {
+          "type": "interacts",
+          "target": "checkpoint",
+          "why": "Decide which performance history survives a retry."
+        }
+      ],
+      "techniques": [
+        "state",
+        "data"
+      ],
+      "tests": [
+        "Replay a failure sequence, opt out and verify the baseline challenge returns."
+      ]
+    },
+    "spawn-budget": {
+      "intent": "Bound the combined danger of active enemies.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "adaptive-pacing",
+          "why": "Delay purchases while the team recovers."
+        },
+        {
+          "type": "interacts",
+          "target": "synergy",
+          "why": "Price dangerous enemy combinations separately from individual units."
+        }
+      ],
+      "techniques": [
+        "state",
+        "data"
+      ],
+      "tests": [
+        "Defeat several enemies together. Check that refunded points cannot cause an instant flood."
+      ]
+    },
+    "last-known-position": {
+      "intent": "Let enemies search convincingly without knowing a hidden player's location.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "state-machine",
+          "why": "Distinguish seeing, searching and returning to patrol."
+        },
+        {
+          "type": "interacts",
+          "target": "flanking",
+          "why": "Choose side paths around the last reliable evidence."
+        },
+        {
+          "type": "exception",
+          "target": "npc-schedule",
+          "why": "Interrupt routine tasks while hunting and resume the correct current task."
+        }
+      ],
+      "techniques": [
+        "nav",
+        "query"
+      ],
+      "tests": [
+        "Break sight and take two silent routes. The first search destination should be identical."
+      ]
+    },
+    "flanking": {
+      "intent": "Make enemies approach from different angles around cover.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "last-known-position",
+          "why": "When sight breaks, evaluate positions relative to the last reliable sighting."
+        },
+        {
+          "type": "interacts",
+          "target": "spawn-budget",
+          "why": "Limit simultaneous flankers to preserve an escape route."
+        },
+        {
+          "type": "interacts",
+          "target": "adaptive-pacing",
+          "why": "Limit coordinated pressure while the team is in a recovery interval."
+        }
+      ],
+      "techniques": [
+        "nav",
+        "query"
+      ],
+      "tests": [
+        "Send two guards around one barrier and verify they reserve different reachable positions."
+      ]
+    },
+    "npc-schedule": {
+      "intent": "Make town routines consistent as time advances.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "relationship-system",
+          "why": "Choose appropriate conversations for the current routine."
+        },
+        {
+          "type": "exception",
+          "target": "last-known-position",
+          "why": "An active search can suspend normal travel."
+        },
+        {
+          "type": "interacts",
+          "target": "time-loop",
+          "why": "Rebuild positions and time ranges on a reset."
+        }
+      ],
+      "techniques": [
+        "nav",
+        "state"
+      ],
+      "tests": [
+        "Skip from morning to evening and check that each resident reaches the right activity once."
+      ]
+    },
+    "relationship-system": {
+      "intent": "Let repeated interactions change how characters treat the player.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "npc-schedule",
+          "why": "Restrict encounters to plausible times and places."
+        },
+        {
+          "type": "interacts",
+          "target": "dialogue-flags",
+          "why": "Remember which milestone scenes have already played."
+        }
+      ],
+      "techniques": [
+        "save",
+        "data"
+      ],
+      "tests": [
+        "Cross a friendship threshold, reload and verify its one-time event cannot pay out twice."
+      ]
+    },
+    "dialogue-flags": {
+      "intent": "Have a character acknowledge a past choice without derailing the conversation.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "branching-narrative",
+          "why": "Change the next objective if a line alone is insufficient."
+        },
+        {
+          "type": "interacts",
+          "target": "relationship-system",
+          "why": "Evaluate both history and current affinity before picking a line."
+        },
+        {
+          "type": "exception",
+          "target": "time-loop",
+          "why": "Decide which memories are erased along with the world."
+        }
+      ],
+      "techniques": [
+        "save",
+        "state"
+      ],
+      "tests": [
+        "Interrupt an acknowledgment, talk again and verify it is consumed only on completion."
+      ]
+    },
+    "branching-narrative": {
+      "intent": "Make a choice change later events and outcomes.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "dialogue-flags",
+          "why": "For delayed consequences, persist the outcome that selects the later scene."
+        },
+        {
+          "type": "alternative",
+          "target": "relationship-system",
+          "why": "Adjust social responses instead of producing a separate mission path."
+        },
+        {
+          "type": "interacts",
+          "target": "nonlethal-resolution",
+          "why": "Keep later roles available for spared opponents."
+        }
+      ],
+      "techniques": [
+        "save",
+        "data"
+      ],
+      "tests": [
+        "Follow both branches back to their meeting point and check the resulting quest state."
+      ]
+    },
+    "time-loop": {
+      "intent": "Let a player use new knowledge in a repeating world.",
+      "links": [
+        {
+          "type": "alternative",
+          "target": "checkpoint",
+          "why": "Restore a recent milestone if only failure recovery matters."
+        },
+        {
+          "type": "interacts",
+          "target": "dialogue-flags",
+          "why": "Separate persistent discoveries from temporary conversations."
+        },
+        {
+          "type": "interacts",
+          "target": "npc-schedule",
+          "why": "Restart daily activities from the loop baseline."
+        }
+      ],
+      "techniques": [
+        "save",
+        "state"
+      ],
+      "tests": [
+        "Trigger two resets. Check that a clue survives and timed events fire only once per loop."
+      ]
+    },
+    "ability-gating": {
+      "intent": "Give players a reason to revisit a visible obstacle after learning a move.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "interconnected-world",
+          "why": "Give the player a short path back to a remembered obstacle."
+        },
+        {
+          "type": "interacts",
+          "target": "double-jump",
+          "why": "Tune a vertical gap against actual jump reach."
+        },
+        {
+          "type": "exception",
+          "target": "destructible-terrain",
+          "why": "Protect a required gate from excavation. Permit a bypass only if reaching the far side early leaves the quest playable."
+        }
+      ],
+      "techniques": [
+        "data",
+        "query"
+      ],
+      "tests": [
+        "Approach before and after unlocking the ability. Verify the return route also works."
+      ]
+    },
+    "interconnected-world": {
+      "intent": "Make old places useful through newly opened connections.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "ability-gating",
+          "why": "Some return paths require a newly acquired move."
+        },
+        {
+          "type": "alternative",
+          "target": "route-selection",
+          "why": "Use an explicit branch choice if backtracking is undesirable."
+        },
+        {
+          "type": "interacts",
+          "target": "checkpoint",
+          "why": "Save which shortcuts opened before a retry."
+        }
+      ],
+      "techniques": [
+        "data"
+      ],
+      "tests": [
+        "Open a one-way shortcut and reload from both sides. Check for traps."
+      ]
+    },
+    "emergent-gameplay": {
+      "intent": "Let general rules combine into solutions beyond scripted cases.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "synergy",
+          "why": "A rule can reward combinations without listing every possible pair."
+        },
+        {
+          "type": "interacts",
+          "target": "destructible-terrain",
+          "why": "World changes can expose new routes."
+        },
+        {
+          "type": "exception",
+          "target": "ability-gating",
+          "why": "Guard essential progression against a shortcut that strands the player."
+        }
+      ],
+      "techniques": [
+        "data",
+        "state"
+      ],
+      "tests": [
+        "Apply two effects in opposite orders. Verify predictable resolution and a way to reset."
+      ]
+    }
+  },
+  "techniques": {
+    "movement": {
+      "title": "Sample support and velocity in the movement update",
+      "engines": {
+        "unity": {
+          "advice": "With a CharacterController, compare isGrounded before and after Move. Keep a separate takeoff sample. Change intended velocity once before converting the next step to displacement.",
+          "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/CharacterController-isGrounded.html"
+        },
+        "unreal": {
+          "advice": "In ACharacter::Landed, read the previous action and impact velocity while the mode is still Falling. Keep launch velocity separately and let the movement component own the grounded response.",
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/ACharacter/Landed"
+        },
+        "godot": {
+          "advice": "On CharacterBody3D compare is_on_floor() before and after move_and_slide(). Keep the launch sample separate. Update velocity in physics steps without passing a displacement as velocity.",
+          "url": "https://docs.godotengine.org/en/stable/classes/class_characterbody3d.html"
+        }
+      }
+    },
+    "animation": {
+      "title": "Coordinate pose changes with the action owner",
+      "engines": {
+        "unity": {
+          "advice": "Use Animator.CrossFadeInFixedTime when the blend is specified in seconds. Pass the chosen duration independently of the action timer and keep movement ownership explicit.",
+          "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Animator.CrossFadeInFixedTime.html"
+        },
+        "unreal": {
+          "advice": "Drive transition rules from the accepted action and configure the transition blend separately. Check for a higher-priority interruption before receiving the next pose.",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/transition-rules-in-unreal-engine"
+        },
+        "godot": {
+          "advice": "Set the transition xfade_time on AnimationNodeStateMachineTransition. Let the accepted action choose the route and keep gameplay timing independent of the visual crossfade.",
+          "url": "https://docs.godotengine.org/en/stable/classes/class_animationnodestatemachinetransition.html"
+        }
+      }
+    },
+    "input": {
+      "title": "Separate input sampling from action consumption",
+      "engines": {
+        "unity": {
+          "advice": "With the Input System, capture an InputAction press with WasPressedThisFrame or read its current axis value. Store the sample for the controller and spend each press once.",
+          "url": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.14/api/UnityEngine.InputSystem.InputAction.html"
+        },
+        "unreal": {
+          "advice": "Use Enhanced Input actions and mapping contexts. Choose a single press event for a command or an axis value for steering. Clear queued commands when the context changes.",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine"
+        },
+        "godot": {
+          "advice": "Map actions in Input Map. Use Input.is_action_just_pressed for a press and Input.get_vector for directional input. Keep timestamps in the consuming controller.",
+          "url": "https://docs.godotengine.org/en/stable/classes/class_input.html"
+        }
+      }
+    },
+    "query": {
+      "title": "Check contact and obstruction with explicit filters",
+      "engines": {
+        "unity": {
+          "advice": "Use a layer mask and explicit trigger policy on a Physics.OverlapBox probe. Deduplicate by owning actor for multi-collider characters. Sweep between poses for fast movement.",
+          "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Physics.OverlapBox.html"
+        },
+        "unreal": {
+          "advice": "Use a line or shape trace on a dedicated channel. Ignore the requester and distinguish blocking hits from candidate overlaps.",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/traces-in-unreal-engine---overview"
+        },
+        "godot": {
+          "advice": "Use ShapeCast3D with a collision mask for volume checks. Inspect the hit object and normal before accepting it. Exclude the mover itself.",
+          "url": "https://docs.godotengine.org/en/stable/classes/class_shapecast3d.html"
+        }
+      }
+    },
+    "camera": {
+      "title": "Apply framing after movement and respect obstruction",
+      "engines": {
+        "unity": {
+          "advice": "Use LateUpdate for a camera following a transform moved in Update. Resolve the desired frame first, then constrain the rendered pose and reset its history on cuts.",
+          "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.LateUpdate.html"
+        },
+        "unreal": {
+          "advice": "For a third-person rig, put the desired offset on the spring arm. Test its collision and lag settings separately before adding custom smoothing or view offsets.",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-spring-arm-components-in-unreal-engine"
+        },
+        "godot": {
+          "advice": "For a third-person rig, place the camera under SpringArm3D. Keep the desired distance on the arm, exclude the player and inspect the resulting hit length near walls.",
+          "url": "https://docs.godotengine.org/en/stable/classes/class_springarm3d.html"
+        }
+      }
+    },
+    "audio": {
+      "title": "Separate musical state from temporary volume changes",
+      "engines": {
+        "unity": {
+          "advice": "Expose separate music and speech parameters in the AudioMixer. Use SetFloat for the intended gain and restore the current mix when a temporary override ends.",
+          "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Audio.AudioMixer.SetFloat.html"
+        },
+        "unreal": {
+          "advice": "With Audio Modulation enabled, use separate control buses and mixes for music intensity and temporary gain. Test their combined output when speech ends mid-transition.",
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/audio-modulation-quick-start-guide?lang=en-US"
+        },
+        "godot": {
+          "advice": "Use AudioServer to resolve named buses and apply gain in decibels. Store the desired mix separately from temporary reductions and restore it on release.",
+          "url": "https://docs.godotengine.org/en/stable/classes/class_audioserver.html"
+        }
+      }
+    },
+    "timer": {
+      "title": "Choose which clock advances the effect",
+      "engines": {
+        "unity": {
+          "advice": "Accumulate Time.unscaledDeltaTime for a window that must continue through local slowdown. Gate menu pause explicitly and use simulation time for ordinary gameplay cooldowns.",
+          "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Time-unscaledDeltaTime.html"
+        },
+        "unreal": {
+          "advice": "Use FTimerManager handles for gameplay delays. Cancel the handle on exit and check its time source before using it for an effect that can pause its own clock.",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-timers-in-unreal-engine"
+        },
+        "godot": {
+          "advice": "Use a one-shot Timer with an explicit processing mode. Choose ignore_time_scale deliberately and test scene pause separately. Stop the timer on cancellation.",
+          "url": "https://docs.godotengine.org/en/stable/classes/class_timer.html"
+        }
+      }
+    },
+    "state": {
+      "title": "Give a single owner responsibility for entering and leaving a state",
+      "engines": {
+        "unity": {
+          "advice": "Keep the current mode and pending transition on one MonoBehaviour. Resolve competing requests before publishing state to presentation. Release transient subscriptions on disable.",
+          "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.html"
+        },
+        "unreal": {
+          "advice": "Use Gameplay Tags to describe facts such as a blocked action. Evaluate them at the transition owner and remove temporary tags when the action ends.",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-gameplay-tags-in-unreal-engine"
+        },
+        "godot": {
+          "advice": "Use one controlling Node to decide transitions and notify dependent nodes. Reset temporary state when leaving the tree or changing actors.",
+          "url": "https://docs.godotengine.org/en/stable/classes/class_node.html"
+        }
+      }
+    },
+    "data": {
+      "title": "Separate definitions from mutable play state",
+      "engines": {
+        "unity": {
+          "advice": "Store reusable tuning or item definitions in ScriptableObject assets. Track live counts and cooldowns on the owning instance to avoid sharing changes across players.",
+          "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/ScriptableObject.html"
+        },
+        "unreal": {
+          "advice": "Author reusable definitions in Data Assets. Keep per-player choices and mutable quantities in the active gameplay object, indexed by stable IDs.",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/data-assets-in-unreal-engine"
+        },
+        "godot": {
+          "advice": "Author definitions as Resources. Keep changing values in the current actor or run because loaded resources can be shared across instances.",
+          "url": "https://docs.godotengine.org/en/stable/classes/class_resource.html"
+        }
+      }
+    },
+    "save": {
+      "title": "Define the boundary between a session and persistent progress",
+      "engines": {
+        "unity": {
+          "advice": "Write versioned save data under Application.persistentDataPath where supported. Keep profile and attempt IDs distinct. Test an interrupted write on the target platform.",
+          "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Application-persistentDataPath.html"
+        },
+        "unreal": {
+          "advice": "Use SaveGame objects with distinct profile and run fields or slots. Reconcile pending rewards by attempt ID before resuming play.",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine"
+        },
+        "godot": {
+          "advice": "Write a versioned record under user:// with FileAccess. Restore stable IDs before reconnecting references and allow missing fields from older saves.",
+          "url": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html"
+        }
+      }
+    },
+    "network": {
+      "title": "Confirm shared results with the session authority",
+      "engines": {
+        "unity": {
+          "advice": "For a client-server project using Netcode for GameObjects, submit an intent to the server. Check ownership, recipients and duplicate IDs there before replicating the accepted result.",
+          "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/com.unity.netcode.gameobjects.html"
+        },
+        "unreal": {
+          "advice": "Use a Server RPC on an appropriately owned actor to request the action. Validate the sender and relay the accepted outcome only to eligible clients.",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/remote-procedure-calls-in-unreal-engine"
+        },
+        "godot": {
+          "advice": "Use a multiplayer RPC for the request and check the remote sender at the authority. Address the response only to peers allowed to see it.",
+          "url": "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html"
+        }
+      }
+    },
+    "nav": {
+      "title": "Choose a destination from evidence and check path completion",
+      "engines": {
+        "unity": {
+          "advice": "Submit a reachable point with NavMeshAgent.SetDestination. Allow for pathPending and handle an incomplete path before declaring arrival.",
+          "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AI.NavMeshAgent.SetDestination.html"
+        },
+        "unreal": {
+          "advice": "Ask the Navigation System for a reachable destination before moving. Associate the move with its initiating decision so a stale completion cannot restart pursuit.",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/navigation-system-in-unreal-engine"
+        },
+        "godot": {
+          "advice": "Set a NavigationAgent3D target position and read the next path position in physics updates while traveling. Stop advancing after arrival and handle inaccessible goals.",
+          "url": "https://docs.godotengine.org/en/stable/classes/class_navigationagent3d.html"
+        }
+      }
+    }
+  }
+}

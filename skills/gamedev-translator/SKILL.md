@@ -28,9 +28,20 @@ Lead with what changes for the player, then give the established term in **bold*
 
 Use a familiar game when confident. Name the specific action and outcome someone could check. Separate observed behavior from proposed code, numbers and design. Never infer a game's internals from footage. When uncertain, verify with a credible source if available or use a hypothetical scene. Link the source when drawing on a game record. No prior knowledge of the game should be needed.
 
+## Follow the knowledge graph
+
+For behavioral requests, use `python gamedev.py graph "short description" --json` from the checkout. Add `--engine unity`, `--engine unreal` or `--engine godot` only when it fits the project. Without Python, read the node by term ID in `data/graph.json` and resolve each target in the term files.
+
+- Keep the player's exact constraints separately. A match names a topic. It cannot enforce “don't,” “unless,” “only” or a project-specific exception. For “slow down on landing unless I was running fast or jumped high,” brake only on slow, low landings. For “keep my speed,” remove braking from every row. Confirm the sample time if it changes the result.
+- Resolve exclusions before tuning. If fast landings are exempt, discard the example ramp that increases braking with speed. Keep zero braking at and above the cutoff. Any smoothing must stay inside the eligible range.
+- When `status` is `choices` or `game`, check `suggestions` against the described moment. Ask about the visible difference if it matters. With `none`, split the request into events and look up the nearest terms individually. A missing match is not evidence that a goal is impossible.
+- For a match, compare `root.intent` with the request. Use `root.plan` if present. Follow `requires` only for the chosen approach. Resolve `exception` before applying the ordinary rule. Present `alternative` as a choice. For `interacts`, name the shared value or event and which component owns it. Keep neutral associations optional.
+- Use `--depth 2` only if another step explains a decision. Use `graph landing-recovery --to input-buffering` to explain a particular connection. Read each hop in its stated direction. The jump buffer requires a stored input. That does not make input buffering mandatory for every landing.
+- Check the project before applying engine suggestions. Cite game examples only for their own term, with their source. Finish with the relevant tests, adapted to include the player's exceptions. Never paste the whole graph into the player's reply.
+
 ## Unpack a behavior that spans systems
 
-For a request about how something should feel or work, try `python gamedev.py plan "short description" --json` from the checkout. Read the candidate's definition before using it. A player can land a jump or land a punch. If the plan misses, use the suggested terms and search for the separate actions. A game title alone may produce several possibilities. The example plan is one possible design and may cover just one of its options.
+For a standalone worked example, try `python gamedev.py plan "short description" --json`. Check the definition first. A player can land a jump or land a punch. The example plan is one possible design and may cover just one option.
 
 Apply the following even if no plan exists. Work through it before answering. Show the player only decisions that change their experience, then keep the technical details for the build brief.
 

@@ -4,6 +4,48 @@
 
 Describe one moment in a game. Find the words for it, compare what the player would experience, then work out how the systems fit together.
 
+## Explore the knowledge graph
+
+Run these commands in the project folder with Python 3.10 or newer. The graph works offline.
+
+```sh
+python gamedev.py graph "slow down when I land" --engine unreal
+python gamedev.py graph landing-recovery --to input-buffering
+python gamedev.py graph hitstop --depth 2 --engine godot --json
+python gamedev.py graph "Stardew"
+```
+
+Start with the player's words, a mechanic or a game. A game title gives you its documented mechanics. For a close call, pick the meaning you want and rerun the command with its ID. A match gives you the intended experience, connected mechanics, an implementation idea, tradeoffs, playtests and sources.
+
+For example, a player asks to slow down after a jump. The graph explains why tapping jump again at the right moment can change the result.
+
+```mermaid
+flowchart LR
+    L[Landing recovery] -->|requires| G[Ground detection]
+    L -->|requires| S[Planar speed]
+    L -->|requires| D[Deceleration]
+    L -->|exception| W[Wall jump]
+    L -->|exception| J[Jump buffering]
+    J -->|requires| I[Input buffering]
+    L -->|visual alternative| A[Animation blending]
+    L -->|interacts with| R[Root motion]
+```
+
+If the player pressed jump just before contact, a buffered jump can take priority and skip braking. If the player wants a heavier **look** while keeping speed, choose the pose change alone. Only the braking version needs to remove velocity.
+
+| What you need | How to get it |
+| --- | --- |
+| The name of a mechanic | `search "press jump before I land"` |
+| The reasons behind one design | `graph landing-recovery` |
+| Engine-specific starting points and documentation | Add `--engine unity`, `--engine unreal` or `--engine godot` to a graph query. Check the project version and movement model. |
+| A few more connections | Set `--depth` from 1 to 3. Each relationship applies to its own source. |
+| A route between two mechanics | Use `--to` with a second term. This finds a shortest directed path across all link types. It ignores depth and engine filters. A path can include alternatives or exceptions. |
+| A worked design with tuning and test cases | `plan landing-recovery` |
+
+Prefix each example with `python gamedev.py`. Use `--json` for agent input. For a matched term, look at `root`, `nodes` and `edges`. A game or uncertain description yields `suggestions`. A path query returns `path` and, when applicable, `reverse_path`. The [graph data](data/graph.json) and [contribution guide](CONTRIBUTING.md) describe how to extend this.
+
+**Keep the player's constraints separate.** Search ranks words and cannot reliably interpret “unless” or “don't.” For “only brake on low jumps,” look up landing recovery, then remove braking from both high cases. The agent instructions cover this step. A linked game's observation belongs to the named mechanic only. The proposed code structure and tuning are design suggestions.
+
 ## “Slow the player down when they land from a jump.”
 
 A brief **landing recovery** can change three things independently. A knee bend makes a landing look heavy. Braking actually reduces speed. A delay before the next jump changes when the player can act.
@@ -67,7 +109,7 @@ The timing above is a starting point for your game.
 
 ## Try it
 
-**In a chat**, copy [the prompt](PROMPT.md) and describe a moment in your own words. It works on its own. To use the curated examples in a file-enabled chat, attach [the games file](data/games.json) and a topic file from the list below.
+**In a chat**, copy [the prompt](PROMPT.md) and describe a moment in your own words. It works on its own. For graph-backed advice in a file-enabled chat, attach [the graph](data/graph.json), [the games file](data/games.json) and relevant topic files from the list below.
 
 **With a coding agent**, give it access to this checkout and paste this request.
 

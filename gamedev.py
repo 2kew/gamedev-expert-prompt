@@ -5,6 +5,8 @@ Standard library only, offline, and no cache: every run reads the files on disk.
 
     python gamedev.py search "jump just after walking off a ledge"
     python gamedev.py plan "slow down when I land after jumping"
+    python gamedev.py graph "coyote time" --depth 2 --engine godot
+    python gamedev.py graph "coyote time" --to "state machine"
     python gamedev.py check
     python gamedev.py stale --days 180
 
@@ -18,8 +20,9 @@ import re
 import sys
 import textwrap
 import unicodedata
-from collections import Counter
+from collections import Counter, deque
 from datetime import date, timedelta
+from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -30,6 +33,15 @@ TERM_LISTS = ("aliases", "phrases", "related", "examples")
 PLAN_LISTS = {"options": 2, "steps": 1, "interrupts": 1, "tests": 2}  # Minimum entries.
 PLAN_MIN_CASES = 2
 GAME_TEXT = ("title", "observation", "url", "reviewed")
+ENGINES = {"unity": "Unity", "unreal": "Unreal", "godot": "Godot"}
+# type: (heading for a term's own links, verb for a single link). Only "requires" is a
+# prerequisite. The order here is the order links are shown and followed.
+LINK_TYPES = {
+    "requires": ("Needs first (prerequisites)", "requires"),
+    "exception": ("Exceptions to handle", "has an exception in"),
+    "alternative": ("Or choose instead (optional)", "could be swapped for"),
+    "interacts": ("Also affects (optional)", "interacts with"),
+}
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
@@ -283,6 +295,137 @@ def load(data_dir):
     return [term for _, term in located], games
 
 
+def _check_node(node, where, term_id, term_ids, techniques, problems):
+    """Check one term's entry in the graph."""
+    if not isinstance(node, dict):
+        problems.append(f"{where}: must be a JSON object")
+        return
+    _check_text(node, ("intent",), where, problems)
+    _check_list(node, "tests", 1, where, problems)
+    before = len(problems)
+    _check_list(node, "techniques", 0, where, problems)
+    if len(problems) == before:
+        for technique in node["techniques"]:
+            if technique not in techniques:
+                problems.append(f"{where}: technique {technique!r} does not exist")
+
+    links = node.get("links")
+    if "links" not in node:
+        problems.append(f"{where}: missing 'links'")
+        return
+    if not isinstance(links, list):
+        problems.append(f"{where}: 'links' must be an array of objects")
+        return
+    seen = set()
+    for number, link in enumerate(links, 1):
+        spot = f"{where}: link {number}"
+        if not isinstance(link, dict):
+            problems.append(f"{spot}: must be a JSON object")
+            continue
+        _check_text(link, ("type", "target", "why"), spot, problems)
+        kind, target = link.get("type"), link.get("target")
+        if _is_text(kind) and kind not in LINK_TYPES:
+            problems.append(f"{spot}: 'type' must be one of {', '.join(LINK_TYPES)}, got {kind!r}")
+        if not _is_text(target):
+            continue
+        if target == term_id:
+            problems.append(f"{spot}: points to its own term")
+        elif target not in term_ids:
+            problems.append(f"{spot}: target term {target!r} does not exist")
+        if _is_text(kind):
+            if (kind, target) in seen:
+                problems.append(f"{spot}: repeats the {kind!r} link to {target!r}")
+            seen.add((kind, target))
+    for target in sorted(target for kind, target in seen if kind == "requires"):
+        if ("alternative", target) in seen:
+            problems.append(f"{where}: {target!r} cannot be both 'requires' and 'alternative'")
+
+
+def _check_prerequisites(nodes, problems):
+    """Report a chain of 'requires' links that leads back to its start.
+
+    Other link types may form cycles. Prerequisites may not, or nothing could be built first.
+    """
+    needs = {
+        term_id: [link["target"] for link in node["links"] if link["type"] == "requires"]
+        for term_id, node in nodes.items()
+    }
+    try:
+        TopologicalSorter(needs).prepare()
+    except CycleError as error:
+        # graphlib lists each prerequisite before the term that needs it.
+        chain = " -> ".join(reversed(error.args[1]))
+        problems.append(f"graph.json: nodes: 'requires' links form a cycle: {chain}")
+
+
+def _check_technique(technique_id, technique, where, problems):
+    if not KEBAB.fullmatch(technique_id):
+        problems.append(f"{where}: technique id must be kebab-case")
+    if not isinstance(technique, dict):
+        problems.append(f"{where}: must be a JSON object")
+        return
+    _check_text(technique, ("title",), where, problems)
+    engines = technique.get("engines")
+    if not isinstance(engines, dict):
+        problem = "missing 'engines'" if "engines" not in technique else "'engines' must be a JSON object"
+        problems.append(f"{where}: {problem}")
+        return
+    for engine in engines:
+        if engine not in ENGINES:
+            problems.append(f"{where}: unknown engine {engine!r}, expected {', '.join(ENGINES)}")
+    for engine in ENGINES:
+        spot = f"{where}: {engine}"
+        if engine not in engines:
+            problems.append(f"{where}: missing engine {engine!r}")
+        elif not isinstance(engines[engine], dict):
+            problems.append(f"{spot}: must be a JSON object")
+        else:
+            _check_text(engines[engine], ("advice", "url"), spot, problems)
+            url = engines[engine].get("url")
+            if _is_text(url) and not _is_https(url):
+                problems.append(f"{spot}: 'url' must be a valid https:// address")
+
+
+def load_graph(data_dir, terms):
+    """Return the graph, None if this copy has no graph.json, or raise DataError.
+
+    Takes terms that already passed load(), so an unknown id is a real mistake here.
+    """
+    path = data_dir / "graph.json"
+    if not path.exists():
+        return None
+    problems = []
+    graph = _read_json(path, "graph.json", dict, problems)
+    if problems:
+        raise DataError(problems)
+
+    _check_text(graph, ("reviewed",), "graph.json", problems)
+    _check_date(graph, "graph.json", problems)
+    sections = {}
+    for field in ("nodes", "techniques"):
+        sections[field] = graph.get(field)
+        if not isinstance(sections[field], dict):
+            problem = f"missing '{field}'" if field not in graph else f"'{field}' must be a JSON object"
+            problems.append(f"graph.json: {problem}")
+    if not all(isinstance(section, dict) for section in sections.values()):
+        raise DataError(problems)
+
+    term_ids = {term["id"] for term in terms}
+    for term_id, node in sections["nodes"].items():
+        where = f"graph.json: nodes: {term_id}"
+        if term_id not in term_ids:
+            problems.append(f"{where}: term does not exist")
+        _check_node(node, where, term_id, term_ids, sections["techniques"], problems)
+    for technique_id, technique in sections["techniques"].items():
+        where = f"graph.json: techniques: {technique_id}"
+        _check_technique(technique_id, technique, where, problems)
+    if not problems:  # Following links needs every node to be well formed.
+        _check_prerequisites(sections["nodes"], problems)
+    if problems:
+        raise DataError(problems)
+    return graph
+
+
 # --- Search -----------------------------------------------------------------
 
 # Words that say nothing about which mechanic is meant.
@@ -319,6 +462,8 @@ MIN_RELEVANCE = 0.3  # Share of the query a result must account for.
 MIN_SHARE_OF_BEST = 0.5  # Results far below the best match are filler.
 PLAN_SHARE_OF_BEST = 0.75  # A plan is a single answer, so it must rank near the top.
 MIN_PLAN_SCORE = 60  # A weak overlap can win by default when nothing else fits.
+MIN_GRAPH_SCORE = 60
+AMBIGUOUS_SHARE = 0.75  # A runner-up this close to the best match is equally plausible.
 
 
 def _stem(word):
@@ -358,14 +503,17 @@ def _joined(text):
     return "".join(_words(text))
 
 
+def _word_spans(text, longest=10):
+    """Yield joined runs and their original word positions."""
+    words = _words(text)
+    for start in range(len(words)):
+        for end in range(start + 1, min(start + longest, len(words)) + 1):
+            yield "".join(words[start:end]), start, end
+
+
 def _runs(text, longest=10):
     """Every run of consecutive query words, in _joined form."""
-    words = _words(text)
-    return {
-        "".join(words[start:end])
-        for start in range(len(words))
-        for end in range(start + 1, min(start + longest, len(words)) + 1)
-    }
+    return {name for name, _, _ in _word_spans(text, longest)}
 
 
 def _game_words(term, games, query, runs):
@@ -465,27 +613,42 @@ def search(query, terms, games, limit=5):
     return [item for item in ranked if item[0] >= ranked[0][0] * MIN_SHARE_OF_BEST][:limit]
 
 
+def _term_named(query, terms):
+    """Return the term whose complete name, id or alias is the query, or None."""
+    whole = _joined(query)
+    return next((term for term in terms if whole in map(_joined, _names(term))), None)
+
+
+def _game_named(query, games):
+    """Return the id of the game the query names and says nothing else about, or None.
+
+    Conversational filler is ignored, so "like Hades" and "in Celeste" count.
+    """
+    words, runs = _stems(query), _runs(query)
+    for key, game in games.items():
+        if any(_joined(name) in runs and words <= _stems(name)
+               for name in _game_names(key, game)):
+            return key
+    return None
+
+
 def find_plan(query, terms, games):
     """Return the best (score, term) pair that has a plan, or None.
 
     Ranking covers every term, so a plan well below the best match is not
     offered just because it is the only one written.
     """
-    whole = _joined(query)
-    for term in terms:
+    term = _term_named(query, terms)
+    if term:
         # A complete name asks for that term, never for a neighbour's plan.
-        if whole in map(_joined, _names(term)):
-            return (100.0, term) if "plan" in term else None
-    # Strip conversational filler around a reference ("like Hades", "in Celeste").
-    # A game name alone cannot pick between several different mechanics.
-    words, runs = _stems(query), _runs(query)
-    for key, game in games.items():
-        if any(_joined(name) in runs and words <= _stems(name)
-               for name in _game_names(key, game)):
-            matches = [term for term in terms if key in term["examples"]]
-            if len(matches) == 1 and "plan" in matches[0]:
-                return 100.0, matches[0]
-            return None
+        return (100.0, term) if "plan" in term else None
+    key = _game_named(query, games)
+    if key:
+        # A game name alone cannot pick between several different mechanics.
+        matches = [term for term in terms if key in term["examples"]]
+        if len(matches) == 1 and "plan" in matches[0]:
+            return 100.0, matches[0]
+        return None
     ranked = search(query, terms, games, len(terms))
     for score, term in ranked:
         if "plan" in term and score >= max(MIN_PLAN_SCORE, ranked[0][0] * PLAN_SHARE_OF_BEST):
@@ -493,12 +656,148 @@ def find_plan(query, terms, games):
     return None
 
 
+# --- Graph ------------------------------------------------------------------
+
+
+def _mentioned(query, terms):
+    """Ids of terms named in the query, ignoring names inside a longer matched name."""
+    names = {_joined(name): term["id"] for term in terms for name in _names(term)}
+    # Keep the longest match at each start. A later match is nested only
+    # if an earlier one reaches at least as far as its end.
+    matches = {}
+    for name, start, end in _word_spans(query):
+        if name in names:
+            matches[start] = (end, names[name])
+    mentioned = set()
+    furthest = 0
+    for end, term_id in matches.values():
+        if end > furthest:
+            mentioned.add(term_id)
+            furthest = end
+    return mentioned
+
+
+def _phrase_key(text):
+    """Comparable form of a whole player phrase.
+
+    Word order and every meaningful word count. Only articles, word endings and
+    "when I land" against "on landing" are treated as the same.
+    """
+    text = re.sub(r"\bwhen im?\b", "on", " ".join(_words(text)))
+    return tuple(_stem(word) for word in text.split() if word not in ("a", "an", "the"))
+
+
+def _phrase_owners(query, terms):
+    """Return the terms that have the complete query as an authored player phrase."""
+    key = _phrase_key(query)
+    return [term for term in terms if key and key in map(_phrase_key, term["phrases"])]
+
+
+def resolve(query, terms, games):
+    """Decide which single term a query means, without guessing.
+
+    The status is one of
+      exact    the query is a term's complete name, id or alias
+      match    one term clearly fits the description, or alone has it as a player phrase
+      game     the query is a game title; suggestions are all of its linked terms
+      choices  matches are weak or too close together; suggestions are the best few
+      none     nothing matches
+    Only "exact" and "match" set a term.
+    """
+    found = {"status": "none", "score": None, "term": None, "game": None, "suggestions": []}
+    term = _term_named(query, terms)
+    if term:
+        return {**found, "status": "exact", "score": 100.0, "term": term}
+    key = _game_named(query, games)
+    if key:
+        linked = sorted((t for t in terms if key in t["examples"]), key=lambda t: t["id"])
+        return {**found, "status": "game", "game": key, "suggestions": linked}
+    owners = _phrase_owners(query, terms)
+    mentioned = _mentioned(query, terms)
+    several = len(owners) > 1 or len(mentioned) > 1
+    if owners and not several:
+        return {**found, "status": "match", "score": 100.0, "term": owners[0]}
+    ranked = search(query, terms, games, len(terms))
+    if not ranked and not owners:
+        return found
+    if not several:
+        best, term = ranked[0]
+        clear = len(ranked) == 1 or ranked[1][0] < best * AMBIGUOUS_SHARE
+        if best >= MIN_GRAPH_SCORE and clear:
+            return {**found, "status": "match", "score": best, "term": term}
+    suggestions = [term for _, term in ranked]
+    if several:
+        # The terms the query names must all be offered, even where the ranking drops one.
+        named = [term for term in terms if term in owners or term["id"] in mentioned]
+        suggestions.sort(key=lambda term: term not in named)
+        missing = [term for term in named if term not in suggestions]
+        suggestions = missing + suggestions
+        return {**found, "status": "choices", "suggestions": suggestions[:max(5, len(named))]}
+    return {**found, "status": "choices", "suggestions": suggestions[:5]}
+
+
+def links_from(graph, term_id):
+    """Return the term's stated outgoing links, in LINK_TYPES order then file order."""
+    links = graph["nodes"].get(term_id, {}).get("links", [])
+    return [
+        {
+            "source": term_id,
+            "type": kind,
+            "target": link["target"],
+            "why": link["why"],
+            "prerequisite": kind == "requires",
+        }
+        for kind in LINK_TYPES
+        for link in links
+        if link["type"] == kind
+    ]
+
+
+def explore(graph, root_id, depth):
+    """Follow links breadth-first from the root.
+
+    Return ({term id: distance}, edges). Each term is expanded once, so cycles end, but
+    an edge back to a term already seen is still listed.
+    """
+    distance, edges, frontier = {root_id: 0}, [], [root_id]
+    for level in range(1, depth + 1):
+        reached = []
+        for source in frontier:
+            for link in links_from(graph, source):
+                edges.append({**link, "depth": level})
+                if link["target"] not in distance:
+                    distance[link["target"]] = level
+                    reached.append(link["target"])
+        frontier = reached
+    return distance, edges
+
+
+def shortest_path(graph, start, goal):
+    """Return the fewest links leading from start to goal, or None if there is no way."""
+    arrived_by, queue = {start: None}, deque([start])
+    while queue and goal not in arrived_by:
+        for link in links_from(graph, queue.popleft()):
+            if link["target"] not in arrived_by:
+                arrived_by[link["target"]] = link
+                queue.append(link["target"])
+    if goal not in arrived_by:
+        return None
+    path = []
+    while arrived_by[goal]:
+        path.append(arrived_by[goal])
+        goal = path[-1]["source"]
+    return path[::-1]
+
+
 # --- Commands ---------------------------------------------------------------
 
 
+def _examples(term, games):
+    return [{"id": game_id, **games[game_id]} for game_id in term["examples"]]
+
+
 def _expand(score, term, games):
-    examples = [{"id": game_id, **games[game_id]} for game_id in term["examples"]]
-    return {**term, "examples": examples, "score": score}
+    return {**term, "examples": _examples(term, games), "score": score}
 
 
 def _summary(term):
@@ -623,13 +922,272 @@ def _print_no_plan(args, terms, games):
     print(f"For details: python gamedev.py search {matches[0]['id']}")
 
 
-def command_check(args, terms, games):
+def _label(term):
+    return f"{term['term']} [{term['id']}]"
+
+
+def _graph_summary(term, graph):
+    intent = graph["nodes"].get(term["id"], {}).get("intent")
+    return {**_summary(term), "intent": intent, "has_plan": "plan" in term}
+
+
+def _graph_root(found, by_id, games, graph, engine):
+    """Everything known about the root term, with ids expanded into readable records."""
+    term = found["term"]
+    node = graph["nodes"].get(term["id"], {})
+    linked = {link["target"] for link in links_from(graph, term["id"])}
+    techniques = []
+    for technique_id in node.get("techniques", []):
+        technique = graph["techniques"][technique_id]
+        engines = {
+            name: technique["engines"][name] for name in ENGINES if engine in (None, name)
+        }
+        techniques.append(
+            {"id": technique_id, "title": technique["title"], "proposal": True, "engines": engines}
+        )
+    return {
+        **_expand(found["score"], term, games),
+        "intent": node.get("intent"),
+        "techniques": techniques,
+        "tests": node.get("tests", []),
+        # The neutral 'related' list, minus terms whose relationship is stated by a link.
+        "also_related": [_summary(by_id[key]) for key in term["related"] if key not in linked],
+    }
+
+
+def _print_choices(query, found, games):
+    """Explain why no term was picked and how to pick one."""
+    if found["status"] == "none":
+        print(f"No matching terms for {query!r}. "
+              "Try describing the input, the moment or the result.")
+        return
+    if found["status"] == "game":
+        game = games[found["game"]]
+        print(game["title"])
+        _print_field("Observed", game["observation"])
+        print(f"    Source (reviewed {game['reviewed']}): {game['url']}")
+        if not found["suggestions"]:
+            print("No mechanics are linked to this game yet.")
+            return
+        print("Pick a linked term.")
+    else:
+        print(f"No single clear match for {query!r}. Pick the closest meaning:")
+    for term in found["suggestions"]:
+        _print_wrapped(f"- {_label(term)}: {term['definition']}")
+    if found["suggestions"]:
+        print(f"Then use its id, for example: python gamedev.py graph {found['suggestions'][0]['id']}")
+
+
+def command_graph(args, terms, games, graph):
+    by_id = {term["id"]: term for term in terms}
+    found = resolve(args.query, terms, games)
+    if args.to:
+        _graph_path(args, found, resolve(args.to, terms, games), by_id, games, graph)
+        return
+
+    root = distance = None
+    edges = []
+    if found["term"]:
+        root = _graph_root(found, by_id, games, graph, args.engine)
+        distance, edges = explore(graph, root["id"], args.depth)
+    if args.json:
+        _print_json({
+            "query": args.query,
+            "status": found["status"],
+            "depth": args.depth,
+            "engine": args.engine,
+            "graph_reviewed": graph["reviewed"],
+            "root": root,
+            "nodes": [
+                {**_graph_summary(by_id[key], graph), "depth": steps,
+                 "examples": _examples(by_id[key], games)}
+                for key, steps in (distance or {}).items() if steps
+            ],
+            "edges": edges,
+            "game": {"id": found["game"], **games[found["game"]]} if found["game"] else None,
+            "suggestions": [_graph_summary(term, graph) for term in found["suggestions"]],
+        })
+    elif root:
+        _print_graph(args, found, root, edges, by_id, games, graph)
+    else:
+        _print_choices(args.query, found, games)
+
+
+def _neighbour_example(term_id, by_id, graph):
+    """Return (link, neighbour) for the first directly linked term with a game example, or None.
+
+    The term's own links come first, then links from other terms that point to it.
+    """
+    incoming = [
+        link for source in graph["nodes"] for link in links_from(graph, source)
+        if link["target"] == term_id
+    ]
+    for link in links_from(graph, term_id) + incoming:
+        neighbour = by_id[link["target"] if link["source"] == term_id else link["source"]]
+        if neighbour["examples"]:
+            return link, neighbour
+    return None
+
+
+def _print_neighbour_example(root, by_id, games, graph):
+    """Say that the term has no game example, then borrow one that is clearly labelled."""
+    print(f"  No game example is recorded for {root['term']} itself.")
+    found = _neighbour_example(root["id"], by_id, graph)
+    if not found:
+        print("  No directly linked term has one either.")
+        return
+    link, neighbour = found
+    game = games[neighbour["examples"][0]]
+    source, target = by_id[link["source"]]["term"], by_id[link["target"]]["term"]
+    _print_wrapped(f"Context from a linked term, {_label(neighbour)} "
+                   f"({source} {LINK_TYPES[link['type']][1]} {target}):")
+    _print_wrapped(f"{game['title']} illustrates {neighbour['term']}. "
+                   f"{game['observation']}", "    ")
+    print(f"    Source (reviewed {game['reviewed']}): {game['url']}")
+
+
+def _print_graph(args, found, root, edges, by_id, games, graph):
+    print(_label(root))
+    if found["status"] == "match":
+        print("  Suggested by word match. Check that the definition fits your situation.")
+    if root["id"] not in graph["nodes"]:
+        print("  This term has no graph entry yet, so only its vocabulary record is shown.")
+    if root["intent"]:
+        _print_field("Intent", root["intent"])
+    _print_field("Definition", root["definition"])
+
+    for kind, (heading, _) in LINK_TYPES.items():
+        links = [edge for edge in edges if edge["depth"] == 1 and edge["type"] == kind]
+        if links:
+            _print_list(heading, [f"{_label(by_id[e['target']])}: {e['why']}" for e in links])
+
+    _print_field("Implementation idea", root["implementation"])
+    _print_field("Tradeoff", root["tradeoff"])
+    if root["techniques"]:
+        print("  Proposed techniques (adapt and verify in your project):")
+        for technique in root["techniques"]:
+            _print_wrapped(f"- {technique['title']}", "    ")
+            if args.engine:
+                advice = technique["engines"][args.engine]
+                _print_wrapped(f"{ENGINES[args.engine]}: {advice['advice']}", "      ")
+                print(f"        Docs: {advice['url']}")
+        if not args.engine:
+            print(f"    Add --engine {'|'.join(ENGINES)} for engine steps and docs.")
+    elif args.engine:
+        print("  No engine techniques are recorded for this term yet.")
+    if root["tests"]:
+        _print_list("Test", root["tests"])
+    for game in root["examples"]:
+        _print_field(f"Seen in {game['title']}", game["observation"])
+        print(f"    Source (reviewed {game['reviewed']}): {game['url']}")
+    if not root["examples"]:
+        _print_neighbour_example(root, by_id, games, graph)
+
+    source = None
+    for edge in edges:
+        if edge["depth"] == 1:
+            continue
+        if source is None:
+            print("  Further links (read each from its own starting term):")
+        if edge["source"] != source:
+            source = edge["source"]
+            print(f"    {_label(by_id[source])}")
+        verb = LINK_TYPES[edge["type"]][1]
+        _print_wrapped(f"- {verb} {_label(by_id[edge['target']])}: {edge['why']}", "      ")
+
+    if root["also_related"]:
+        _print_field("Also related, no outgoing graph link",
+                     ", ".join(map(_label, root["also_related"])))
+    if "plan" in root:
+        print(f"  Plan available: python gamedev.py plan {root['id']}")
+
+
+def _graph_path(args, found, target, by_id, games, graph):
+    """Show how the query's term leads to the --to term, link by link."""
+    start, goal = found["term"], target["term"]
+    path = reverse = None
+    if start and goal:
+        path = shortest_path(graph, start["id"], goal["id"])
+        if path is None:
+            reverse = shortest_path(graph, goal["id"], start["id"])
+    if args.json:
+        _print_json({
+            "query": args.query,
+            "to": args.to,
+            "query_status": found["status"],
+            "to_status": target["status"],
+            "graph_reviewed": graph["reviewed"],
+            "root": _graph_summary(start, graph) if start else None,
+            "target": _graph_summary(goal, graph) if goal else None,
+            "path": path,
+            "reverse_path": reverse,
+            "suggestions": [_graph_summary(term, graph) for term in found["suggestions"]],
+            "to_suggestions": [_graph_summary(term, graph) for term in target["suggestions"]],
+        })
+        return
+    if not start or not goal:
+        for query, side in ((args.query, found), (args.to, target)):
+            if not side["term"]:
+                _print_choices(query, side, games)
+        return
+    for query, side in ((args.query, found), (args.to, target)):
+        if side["status"] == "match":
+            print(f"Read {query!r} as {_label(side['term'])}. Check that this is what you meant.")
+    if start is goal:
+        print(f"Both names mean {_label(start)}.")
+        return
+    if path is None:
+        print(f"No path from {_label(start)} to {_label(goal)}. "
+              "The graph states no chain of links in that direction.")
+        if reverse:
+            print("There is a path the other way:")
+            _print_hops(reverse, by_id)
+            return
+        print("They are not linked the other way either.")
+        own = links_from(graph, start["id"])
+        if own:
+            targets = dict.fromkeys(link["target"] for link in own)
+            _print_field(f"{start['term']} links to",
+                         ", ".join(_label(by_id[key]) for key in targets))
+        return
+    print(f"Shortest path from {_label(start)} to {_label(goal)}:")
+    _print_hops(path, by_id)
+
+
+def _print_hops(path, by_id):
+    for number, link in enumerate(path, 1):
+        source, goal = by_id[link["source"]], by_id[link["target"]]
+        verb = LINK_TYPES[link["type"]][1]
+        _print_wrapped(f"{number}. {_label(source)} {verb} {_label(goal)}: {link['why']}",
+                       "  ", "   ")
+    if len(path) > 1:
+        print("  Each reason covers one hop. The ends are not claimed to depend on each other.")
+
+
+def command_check(args, terms, games, graph):
     print(f"OK: {len(terms)} terms and {len(games)} games.")
+    if graph is None:
+        print("No data/graph.json, so the graph command is unavailable.")
+        return
+    nodes = graph["nodes"]
+    links = sum(len(node["links"]) for node in nodes.values())
+    count = len(graph["techniques"])
+    print(f"OK: graph with {len(nodes)} nodes, {links} links "
+          f"and {count} {'technique' if count == 1 else 'techniques'}.")
+    missing = [term["id"] for term in terms if term["id"] not in nodes]
+    if missing:
+        _print_wrapped(f"Note: terms without a graph entry: {', '.join(missing)}", "")
+    used = {technique for node in nodes.values() for technique in node["techniques"]}
+    unused = [technique for technique in graph["techniques"] if technique not in used]
+    if unused:
+        _print_wrapped(f"Note: techniques no term uses: {', '.join(unused)}", "")
 
 
-def command_stale(args, terms, games):
+def command_stale(args, terms, games, graph):
     records = [("term", term["id"], term["term"], term["reviewed"]) for term in terms]
     records += [("game", key, game["title"], game["reviewed"]) for key, game in games.items()]
+    if graph:
+        records.append(("graph", "graph.json", "Knowledge graph", graph["reviewed"]))
     today = date.today()
     due = []
     for kind, key, name, reviewed in records:
@@ -667,6 +1225,8 @@ def build_parser():
     parser = argparse.ArgumentParser(
         prog="gamedev.py", description="Look up and maintain local game development terms."
     )
+    # Search and plan never read the graph, so a broken graph.json cannot stop them.
+    parser.set_defaults(uses_graph=False)
     commands = parser.add_subparsers(dest="command", required=True)
 
     find = commands.add_parser("search", help="find terms from a plain-English description")
@@ -680,19 +1240,39 @@ def build_parser():
     plan.add_argument("--json", action="store_true", help="print JSON")
     plan.set_defaults(run=command_plan)
 
+    explain = commands.add_parser(
+        "graph", help="show what a mechanic needs, affects and could be swapped for"
+    )
+    explain.add_argument("query", type=_query, help="description, term, alias or game title")
+    explain.add_argument(
+        "--depth", type=int, choices=(1, 2, 3), default=1,
+        help="how many links to follow (default: 1; no effect with --to)",
+    )
+    explain.add_argument(
+        "--engine", type=str.lower, choices=tuple(ENGINES),
+        help="show engine steps for one engine (no effect with --to)",
+    )
+    explain.add_argument(
+        "--to", type=_query, metavar="TERM", help="show the shortest chain of links to this term"
+    )
+    explain.add_argument("--json", action="store_true", help="print JSON")
+    explain.set_defaults(run=command_graph, uses_graph=True)
+
     check = commands.add_parser("check", help="validate every record and link")
-    check.set_defaults(run=command_check)
+    check.set_defaults(run=command_check, uses_graph=True)
 
     stale = commands.add_parser("stale", help="list entries due for review")
     stale.add_argument("--days", type=_whole_number(0), default=180, help="default: 180")
-    stale.set_defaults(run=command_stale)
+    stale.set_defaults(run=command_stale, uses_graph=True)
     return parser
 
 
 def main(argv=None, data_dir=DATA_DIR):
     args = build_parser().parse_args(argv)
     try:
-        terms, games = load(Path(data_dir))
+        catalog = load(Path(data_dir))
+        if args.uses_graph:
+            catalog += (load_graph(Path(data_dir), catalog[0]),)
     except DataError as error:
         problems = error.problems
         shown = problems if args.command == "check" else problems[:5]
@@ -703,7 +1283,12 @@ def main(argv=None, data_dir=DATA_DIR):
         if args.command != "check":
             print("Fix the data, then run: python gamedev.py check", file=sys.stderr)
         return 1
-    args.run(args, terms, games)
+    if args.command == "graph" and catalog[-1] is None:
+        print(f"error: graph.json: file not found at {Path(data_dir) / 'graph.json'}\n"
+              "This copy has no graph data. The search and plan commands still work.",
+              file=sys.stderr)
+        return 1
+    args.run(args, *catalog)
     return 0
 
 

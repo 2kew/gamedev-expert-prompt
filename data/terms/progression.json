@@ -13,7 +13,8 @@
       "losing should still feel like progress",
       "keep my stuff when I die",
       "losing everything on death feels bad",
-      "carry upgrades over when I die"
+      "carry upgrades over when I die",
+      "keep some upgrades after I die"
     ],
     "definition": "Part of a player's progress carries from one attempt to the next.",
     "implementation": "Separate profile unlocks from the current run. Bank eligible rewards once at a defined milestone and restore them on a new attempt.",
@@ -29,7 +30,7 @@
       "hades",
       "dead-cells"
     ],
-    "reviewed": "2026-12-16",
+    "reviewed": "2026-12-17",
     "plan": {
       "question": "When a run ends, should you keep stronger stats or unlock new options at the same power level?",
       "options": [

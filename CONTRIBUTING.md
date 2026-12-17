@@ -29,6 +29,31 @@ Keep names, IDs and aliases distinct across games and across terms. Search ignor
 
 Use a specific HTTPS source such as a developer explanation, manual or official gameplay description. Record only the behavior the source supports. Include the version in the observation if relevant. Keep suggested implementation details and tuning in the term or build brief. When a source changes, check every term that references that game.
 
+## Connect a mechanic
+
+In [graph.json](data/graph.json), key a node by the existing term ID. The vocabulary file owns the definition, phrases, implementation, tradeoff and game links. The graph adds a one-sentence player goal in `intent`, a list of `links`, shared `techniques` IDs and at least one observable check in `tests`. Write each link in the direction a designer would ask the question.
+
+```json
+{
+  "type": "exception",
+  "target": "jump-buffering",
+  "why": "A legal jump queued before touchdown takes priority over ordinary landing recovery."
+}
+```
+
+| Type | Use it when |
+| --- | --- |
+| `requires` | The selected implementation depends on this capability. State any conditions in the reason. Keep prerequisites acyclic. |
+| `alternative` | The player can choose another approach. Explain which result changes. |
+| `exception` | Another state or event can bypass, interrupt or override a rule. Say which wins. |
+| `interacts` | The systems share timing, state or an effect and must agree when combined. |
+
+Add a reverse edge only if its direction has its own useful explanation. A neutral `related` ID in a term file does not create an edge. When a game illustrates a neighbor, keep its example on that neighbor. Never transfer a claim about a mechanic just because a path exists.
+
+Reuse a technique when the engine integration is shared. A technique has a `title` and an `engines` object with `unity`, `unreal` and `godot` entries. Each needs practical `advice` and a supporting HTTPS documentation `url`. Keep assumptions about components explicit. Prefer a missing technique to an invented engine feature.
+
+Test `python gamedev.py graph "player phrase" --json`, an exception and a path in both directions. Check an ambiguous phrase too. Run the checks below, open any new sources and update the graph's top-level `reviewed` date after reviewing the graph. The graph has one review date independent of term and game dates. Incomplete catalogs can still use search and plans. The published database should cover every term.
+
 ## Add a worked plan
 
 For a behavior that spans several systems, add an optional `plan` object to its primary term. See [landing recovery](data/terms/locomotion.json) for a movement example and [dialogue flags](data/terms/world.json) for a story example. Keep the player's search wording in the term's `phrases`. The plan body is for reading after a match. Put component IDs in `related` and review the plan with its parent term.

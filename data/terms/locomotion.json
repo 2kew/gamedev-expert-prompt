@@ -10,6 +10,7 @@
     "phrases": [
       "slow down when I land after jumping",
       "slow down when I land",
+      "slow down when landing",
       "lose some speed on landing",
       "slow the player down when they land from a jump",
       "heavy landings after high jumps",
@@ -20,7 +21,12 @@
       "a delay when my feet hit the floor",
       "stop sprinting briefly when I hit the ground",
       "short hops should keep momentum but big jumps should slow me down",
-      "a short hop should not stop me but a big jump should"
+      "a short hop should not stop me but a big jump should",
+      "slow down on landing",
+      "pause when I hit the ground",
+      "freeze when I hit the ground",
+      "I pause when I land",
+      "keep some speed when landing from a jump"
     ],
     "definition": "A brief transition from being airborne to normal ground movement. A landing can affect the pose, movement speed or when another action is allowed.",
     "implementation": "On the first valid touchdown, check where the jump came from. Use jump speed and height to choose braking, pose and blend time together. Restore ordinary control when recovery ends.",
@@ -36,8 +42,10 @@
       "jump-buffering",
       "wall-jump"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16",
+    "examples": [
+      "valorant"
+    ],
+    "reviewed": "2026-12-17",
     "plan": {
       "question": "Should a small running hop keep its speed, or should you feel a little braking even there?",
       "options": [
@@ -291,8 +299,10 @@
       "air-control",
       "landing-recovery"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "celeste"
+    ],
+    "reviewed": "2026-12-17"
   },
   {
     "id": "drifting",
@@ -315,8 +325,10 @@
       "hysteresis",
       "state-machine"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16",
+    "examples": [
+      "mario-kart-world"
+    ],
+    "reviewed": "2026-12-17",
     "plan": {
       "question": "Are you trying to reduce unwanted skidding, or start a controlled slide on purpose?",
       "options": [

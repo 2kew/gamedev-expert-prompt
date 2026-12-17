@@ -9,7 +9,9 @@
     "phrases": [
       "give us breathing room after a hard wave",
       "enemies come in bursts depending on how we are doing",
-      "spawning waves of enemies feels relentless"
+      "spawning waves of enemies feels relentless",
+      "give players a breather after a big fight",
+      "space out attacks when the team is hurt"
     ],
     "definition": "The game adjusts the timing of pressure in response to play.",
     "implementation": "Estimate recent pressure from damage and nearby enemies. Delay reinforcements above a threshold and resume after a cooldown.",
@@ -23,7 +25,7 @@
     "examples": [
       "left-4-dead"
     ],
-    "reviewed": "2026-12-16",
+    "reviewed": "2026-12-17",
     "plan": {
       "question": "Do you want the same threats with more breathing room, or weaker enemies when players struggle?",
       "options": [
@@ -106,7 +108,9 @@
     "phrases": [
       "guards should search where they last saw me",
       "enemies know where I am through walls",
-      "make enemies smarter when I hide"
+      "make enemies smarter when I hide",
+      "guards forget me too quickly",
+      "enemies forget where they saw me"
     ],
     "definition": "An enemy remembers the last observed location after losing sight.",
     "implementation": "Update a stored point only with valid perception. On losing sight, visit it, search nearby and give up after a delay.",
@@ -117,7 +121,7 @@
       "state-machine"
     ],
     "examples": [],
-    "reviewed": "2026-12-16",
+    "reviewed": "2026-12-17",
     "plan": {
       "question": "After you hide, should guards check only where they saw you, or search nearby hiding spots too?",
       "options": [

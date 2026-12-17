@@ -1,9 +1,9 @@
 {
   "celeste": {
     "title": "Celeste",
-    "observation": "A jump can still work just after stepping off an edge. Pressing and holding jump just before landing can also start a jump on contact. Holding jump reduces gravity near the peak, and brushing a ceiling corner can nudge you sideways.",
+    "observation": "A jump can still work just after stepping off an edge. Pressing and holding jump just before landing can also start a jump on contact. Holding jump reduces gravity near the peak, and brushing a ceiling corner can nudge you sideways. Wall jumps can also work slightly away from the wall.",
     "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/",
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-17"
   },
   "tlou-2": {
     "title": "The Last of Us Part II",
@@ -154,5 +154,29 @@
     "observation": "Players explore randomly generated areas and collect items that change their abilities.",
     "url": "https://store.steampowered.com/app/250900/The_Binding_of_Isaac_Rebirth/",
     "reviewed": "2026-12-16"
+  },
+  "mario-kart-world": {
+    "title": "Mario Kart World",
+    "observation": "Holding a drift through a corner builds a Mini-Turbo. A longer hold can produce a stronger boost.",
+    "url": "https://www.nintendo.com/us/whatsnew/get-a-head-start-on-mario-kart-world-with-a-few-tips/",
+    "reviewed": "2026-12-17"
+  },
+  "valorant": {
+    "title": "VALORANT",
+    "observation": "Patch 1.09 lengthened the interval before full weapon accuracy returned after a jump landing. This illustrates a post-landing restriction on aim. The movement braking in the worked example is a separate proposal.",
+    "url": "https://playvalorant.com/en-gb/news/game-updates/valorant-patch-notes-1-09/",
+    "reviewed": "2026-12-17"
+  },
+  "league-of-legends": {
+    "title": "League of Legends",
+    "observation": "In patch 14.10 the Humility item active gained a stronger slow and a longer wait between uses.",
+    "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-14-10-notes/",
+    "reviewed": "2026-12-17"
+  },
+  "menace": {
+    "title": "MENACE",
+    "observation": "The community beginner guide describes squads spending a shared turn allowance on movement, attacks and equipment.",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3659937275",
+    "reviewed": "2026-12-17"
   }
 }

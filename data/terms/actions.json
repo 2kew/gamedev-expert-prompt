@@ -9,7 +9,9 @@
     "phrases": [
       "make players wait before using the power again",
       "stop spamming an ability",
-      "make me save my dodge until I need it"
+      "make me save my dodge until I need it",
+      "stop players attacking again right away",
+      "make players wait between swings"
     ],
     "definition": "A delay limits how often an action can be repeated.",
     "implementation": "Set a ready time on successful use. Reject early repeats, show remaining time and decide whether pausing stops the clock.",
@@ -18,8 +20,10 @@
       "stamina",
       "action-points"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "league-of-legends"
+    ],
+    "reviewed": "2026-12-17"
   },
   {
     "id": "stamina",
@@ -59,8 +63,10 @@
       "cooldown",
       "stamina"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "menace"
+    ],
+    "reviewed": "2026-12-17"
   },
   {
     "id": "dodge-roll",

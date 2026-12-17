@@ -430,6 +430,55 @@ class VocabularyTests(unittest.TestCase):
                                  self.terms, self.games, limit=2)
         self.assertEqual({t["id"] for _, t in matches}, {"coyote-time", "jump-buffering"})
 
+    def test_catalog_graph_covers_each_term(self):
+        graph = gamedev.load_graph(ROOT / "data", self.terms)
+        terms = {term["id"]: term for term in self.terms}
+        self.assertEqual(set(graph["nodes"]), set(terms))
+        for key, node in graph["nodes"].items():
+            with self.subTest(term=key):
+                self.assertTrue(node["techniques"])
+                self.assertTrue(node["links"])
+                references = [key] + [link["target"] for link in node["links"]]
+                self.assertTrue(any(terms[ref]["examples"] for ref in references))
+
+    def test_graph_keeps_terms_named_separately_in_comparisons(self):
+        for query, expected in [
+            ("landing recovery vs recovery", {"landing-recovery", "recovery"}),
+            ("adaptive music vs AP", {"adaptive-music", "action-points"}),
+        ]:
+            with self.subTest(query=query):
+                match = gamedev.resolve(query, self.terms, self.games)
+                self.assertEqual(match["status"], "choices")
+                self.assertTrue(expected <= {term["id"] for term in match["suggestions"]})
+        self.assertEqual(gamedev._mentioned("add landing recovery", self.terms), {"landing-recovery"})
+
+    def test_graph_preserves_the_reason_for_each_connection(self):
+        graph = gamedev.load_graph(ROOT / "data", self.terms)
+        cases = [
+            ("slow down when I land", "landing-recovery", "requires", "planar-speed"),
+            ("slow down on landing", "landing-recovery", "exception", "wall-jump"),
+            ("slow down when landing", "landing-recovery", "requires", "deceleration"),
+            ("pause when I hit the ground", "landing-recovery", "exception", "jump-buffering"),
+            ("freeze when I hit the ground", "landing-recovery", "requires", "ground-detection"),
+            ("I pause when I land", "landing-recovery", "requires", "ground-detection"),
+            ("slow down when I land a hit", "slow-motion", "alternative", "hitstop"),
+            ("stop players attacking again right away", "cooldown", "alternative", "recovery"),
+            ("give players a breather after a big fight", "adaptive-pacing",
+             "alternative", "dynamic-difficulty"),
+            ("guards forget me too quickly", "last-known-position", "interacts", "state-machine"),
+            ("keep some upgrades after I die", "metaprogression", "alternative", "run-upgrades"),
+        ]
+        for query, key, kind, target in cases:
+            with self.subTest(query=query):
+                match = gamedev.resolve(query, self.terms, self.games)
+                self.assertEqual(match["status"], "match")
+                self.assertEqual(match["term"]["id"], key)
+                edges = gamedev.links_from(graph, key)
+                self.assertIn((kind, target), {(e["type"], e["target"]) for e in edges})
+        path = gamedev.shortest_path(graph, "landing-recovery", "input-buffering")
+        self.assertEqual([(e["target"], e["prerequisite"]) for e in path],
+                         [("jump-buffering", False), ("input-buffering", True)])
+
     def test_plan_selection_in_context(self):
         cases = {
             "I want the player to slow down when they land when jumping": "landing-recovery",
