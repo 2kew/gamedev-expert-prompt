@@ -38,19 +38,56 @@
       "remember the tap until my feet touch down",
       "tap jump too soon before I touch the ground",
       "I press jump before my character lands",
-      "my jump doesn’t count when I land"
+      "my jump doesn’t count when I land",
+      "I pressed jump a moment before hitting the ground",
+      "my jump input gets lost right before landing"
     ],
     "definition": "An early jump press waits briefly for the next legal jump.",
     "implementation": "Record the press time. Consume it once on landing if still fresh. Decide whether release cancels it and clear it on respawn.",
     "tradeoff": "A long buffer can trigger an unwanted second hop.",
     "related": [
       "coyote-time",
-      "input-buffering"
+      "input-buffering",
+      "landing-recovery",
+      "variable-jump-height"
     ],
     "examples": [
       "celeste"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Should a quick tap still count if you let go before touching down?",
+      "options": [
+        "Remember a tap until landing. Forgiving for quick inputs, but an old press may launch an unwanted hop.",
+        "Require the button to stay down. Releasing cancels the request, but short taps can be lost."
+      ],
+      "steps": [
+        "For the tap version, timestamp a fresh jump press once using gameplay time. Try a 100 ms lifetime. Keep the normal immediate jump path unchanged.",
+        "If ground grace or an air jump legally consumes this press first, remove it. Otherwise keep just the latest pending press through release.",
+        "At the first legal landing, discard expired input. Spend a live request before starting the jump. Resolve it ahead of ordinary landing recovery so the player never receives both effects."
+      ],
+      "cases": [
+        {
+          "when": "Released tap 60 ms before landing",
+          "then": "Start one jump on contact. Use the project’s short-jump rule for an already released button."
+        },
+        {
+          "when": "Tap 150 ms before landing",
+          "then": "Discard it. Allow normal landing behavior."
+        },
+        {
+          "when": "Press just after leaving a ledge",
+          "then": "Check coyote time first. A successful jump spends the press immediately."
+        }
+      ],
+      "interrupts": [
+        "Clear the request on respawn, loss of control or a jump that already consumed it. Holding the button cannot generate a second press."
+      ],
+      "tests": [
+        "Repeat with a held press and a released tap. Check for exactly one jump in each case.",
+        "Land during a stun or after respawning. There should be no delayed surprise jump."
+      ]
+    }
   },
   {
     "id": "input-buffering",

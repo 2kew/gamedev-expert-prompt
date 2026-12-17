@@ -4,10 +4,11 @@
 Standard library only, offline, and no cache: every run reads the files on disk.
 
     python gamedev.py search "jump just after walking off a ledge"
+    python gamedev.py plan "slow down when I land after jumping"
     python gamedev.py check
     python gamedev.py stale --days 180
 
-Exit codes: 0 success (including no search results), 1 data problem, 2 bad usage.
+Exit codes: 0 success (including no match), 1 data problem, 2 bad usage.
 """
 
 import argparse
@@ -26,6 +27,8 @@ DATA_DIR = Path(__file__).resolve().parent / "data"
 
 TERM_TEXT = ("id", "term", "definition", "implementation", "tradeoff", "reviewed")
 TERM_LISTS = ("aliases", "phrases", "related", "examples")
+PLAN_LISTS = {"options": 2, "steps": 1, "interrupts": 1, "tests": 2}  # Minimum entries.
+PLAN_MIN_CASES = 2
 GAME_TEXT = ("title", "observation", "url", "reviewed")
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
@@ -92,6 +95,43 @@ def _check_text(record, fields, where, problems):
             problems.append(f"{where}: '{field}' must be a non-empty string")
 
 
+def _check_list(record, field, minimum, where, problems):
+    values = record.get(field)
+    if field not in record:
+        problems.append(f"{where}: missing '{field}'")
+    elif not isinstance(values, list) or not all(map(_is_text, values)):
+        problems.append(f"{where}: '{field}' must be an array of non-empty strings")
+    elif len(values) < minimum:
+        needed = "one entry" if minimum == 1 else f"{minimum} entries"
+        problems.append(f"{where}: '{field}' needs at least {needed}")
+    else:
+        for value in _repeated(values):
+            problems.append(f"{where}: '{field}' repeats {value!r}")
+
+
+def _check_plan(plan, where, problems):
+    """Check the optional plan that turns a term into questions, steps and tests."""
+    if not isinstance(plan, dict):
+        problems.append(f"{where}: must be a JSON object")
+        return
+    _check_text(plan, ("question",), where, problems)
+    for field, minimum in PLAN_LISTS.items():
+        _check_list(plan, field, minimum, where, problems)
+    cases = plan.get("cases")
+    if "cases" not in plan:
+        problems.append(f"{where}: missing 'cases'")
+    elif not isinstance(cases, list):
+        problems.append(f"{where}: 'cases' must be an array of objects")
+    else:
+        if len(cases) < PLAN_MIN_CASES:
+            problems.append(f"{where}: 'cases' needs at least {PLAN_MIN_CASES} entries")
+        for number, case in enumerate(cases, 1):
+            if isinstance(case, dict):
+                _check_text(case, ("when", "then"), f"{where}: case {number}", problems)
+            else:
+                problems.append(f"{where}: case {number}: must be a JSON object")
+
+
 def _check_date(record, where, problems):
     value = record.get("reviewed")
     if not _is_text(value):
@@ -150,16 +190,9 @@ def _check_term(term, where, problems):
     if _is_text(term.get("id")) and not KEBAB.fullmatch(term["id"]):
         problems.append(f"{where}: 'id' must be kebab-case")
     for field in TERM_LISTS:
-        values = term.get(field)
-        if field not in term:
-            problems.append(f"{where}: missing '{field}'")
-        elif not isinstance(values, list) or not all(map(_is_text, values)):
-            problems.append(f"{where}: '{field}' must be an array of non-empty strings")
-        elif field == "phrases" and not values:
-            problems.append(f"{where}: 'phrases' needs at least one entry")
-        else:
-            for value in _repeated(values):
-                problems.append(f"{where}: '{field}' repeats {value!r}")
+        _check_list(term, field, 1 if field == "phrases" else 0, where, problems)
+    if "plan" in term:
+        _check_plan(term["plan"], f"{where}: plan", problems)
     return len(problems) == before
 
 
@@ -284,6 +317,8 @@ FIELDS = {
 UNKNOWN_WORD_WEIGHT = 2.0  # Query words that appear nowhere in the vocabulary.
 MIN_RELEVANCE = 0.3  # Share of the query a result must account for.
 MIN_SHARE_OF_BEST = 0.5  # Results far below the best match are filler.
+PLAN_SHARE_OF_BEST = 0.75  # A plan is a single answer, so it must rank near the top.
+MIN_PLAN_SCORE = 60  # A weak overlap can win by default when nothing else fits.
 
 
 def _stem(word):
@@ -348,6 +383,10 @@ def _game_words(term, games, query, runs):
     return found
 
 
+def _names(term):
+    return [term["term"], term["id"], *term["aliases"]]
+
+
 def search(query, terms, games, limit=5):
     """Return up to `limit` (score, term) pairs, best first."""
     runs, whole = _runs(query), _joined(query)
@@ -365,7 +404,7 @@ def search(query, terms, games, limit=5):
 
     indexed = []
     for term in terms:
-        names = [term["term"], term["id"], *term["aliases"]]
+        names = _names(term)
         fields = {
             "names": _stems(" ".join(names)),
             "game": _game_words(term, games, content, runs),
@@ -426,6 +465,34 @@ def search(query, terms, games, limit=5):
     return [item for item in ranked if item[0] >= ranked[0][0] * MIN_SHARE_OF_BEST][:limit]
 
 
+def find_plan(query, terms, games):
+    """Return the best (score, term) pair that has a plan, or None.
+
+    Ranking covers every term, so a plan well below the best match is not
+    offered just because it is the only one written.
+    """
+    whole = _joined(query)
+    for term in terms:
+        # A complete name asks for that term, never for a neighbour's plan.
+        if whole in map(_joined, _names(term)):
+            return (100.0, term) if "plan" in term else None
+    # Strip conversational filler around a reference ("like Hades", "in Celeste").
+    # A game name alone cannot pick between several different mechanics.
+    words, runs = _stems(query), _runs(query)
+    for key, game in games.items():
+        if any(_joined(name) in runs and words <= _stems(name)
+               for name in _game_names(key, game)):
+            matches = [term for term in terms if key in term["examples"]]
+            if len(matches) == 1 and "plan" in matches[0]:
+                return 100.0, matches[0]
+            return None
+    ranked = search(query, terms, games, len(terms))
+    for score, term in ranked:
+        if "plan" in term and score >= max(MIN_PLAN_SCORE, ranked[0][0] * PLAN_SHARE_OF_BEST):
+            return score, term
+    return None
+
+
 # --- Commands ---------------------------------------------------------------
 
 
@@ -434,17 +501,36 @@ def _expand(score, term, games):
     return {**term, "examples": examples, "score": score}
 
 
-def _print_field(label, text):
+def _summary(term):
+    return {field: term[field] for field in ("id", "term", "definition")}
+
+
+def _print_json(value):
+    print(json.dumps(value, ensure_ascii=False, indent=2))
+
+
+def _print_wrapped(text, indent="  ", hanging="  "):
     print(
         textwrap.fill(
-            f"{label}: {text}",
+            text,
             width=88,
-            initial_indent="  ",
-            subsequent_indent="    ",
+            initial_indent=indent,
+            subsequent_indent=indent + hanging,
             break_long_words=False,
             break_on_hyphens=False,
         )
     )
+
+
+def _print_field(label, text):
+    _print_wrapped(f"{label}: {text}")
+
+
+def _print_list(label, items, numbered=False):
+    print(f"  {label}:")
+    for number, item in enumerate(items, 1):
+        marker = f"{number}. " if numbered else "- "
+        _print_wrapped(marker + item, "    ", " " * len(marker))
 
 
 def command_search(args, terms, games):
@@ -453,8 +539,7 @@ def command_search(args, terms, games):
         for score, term in search(args.query, terms, games, args.limit)
     ]
     if args.json:
-        output = {"query": args.query, "results": results}
-        print(json.dumps(output, ensure_ascii=False, indent=2))
+        _print_json({"query": args.query, "results": results})
         return
     if not results:
         print("No matching terms. Try describing the input, the moment or the result.")
@@ -474,6 +559,68 @@ def command_search(args, terms, games):
             _print_field(f"Example, {game['title']}", game["observation"])
             print(f"    Source (reviewed {game['reviewed']}): {game['url']}")
         _print_field("Reviewed", result["reviewed"])
+        if "plan" in result:
+            print(f"  Plan available: python gamedev.py plan {result['id']}")
+
+
+def command_plan(args, terms, games):
+    found = find_plan(args.query, terms, games)
+    if not found:
+        _print_no_plan(args, terms, games)
+        return
+    score, term = found
+    by_id = {other["id"]: other for other in terms}
+    components = [_summary(by_id[related]) for related in term["related"]]
+    exact = _joined(args.query) in map(_joined, _names(term))
+    alternatives = [] if exact else [
+        {**_summary(other), "has_plan": "plan" in other}
+        for _, other in search(args.query, terms, games, limit=4)
+        if other["id"] != term["id"]
+    ][:3]
+    if args.json:
+        result = {**_expand(score, term, games), "components": components}
+        output = {"query": args.query, "results": [result]}
+        if not exact:
+            output["suggestions"] = alternatives
+        _print_json(output)
+        return
+    plan = term["plan"]
+    print(f"Plan: {term['term']} [{term['id']}]")
+    print("  One possible build. Treat the numbers as starting points for playtesting.")
+    _print_field("Definition", term["definition"])
+    if not exact:
+        print("  Suggested by word match. Check that the definition fits your situation.")
+        if alternatives:
+            _print_field("Also consider", ", ".join(t["term"] for t in alternatives))
+    _print_field("Decide first", plan["question"])
+    _print_list("Options", plan["options"])
+    _print_list("Steps", plan["steps"], numbered=True)
+    print("  Cases:")
+    for case in plan["cases"]:
+        _print_wrapped(f"- When: {case['when']}", "    ")
+        _print_wrapped(f"Then: {case['then']}", "      ")
+    _print_list("Exceptions and interrupts", plan["interrupts"])
+    _print_list("Tests", plan["tests"])
+    if components:
+        _print_list("Components", [f"{part['term']} [{part['id']}]" for part in components])
+
+
+def _print_no_plan(args, terms, games):
+    """Offer ordinary terms, so a missing plan is not a dead end."""
+    matches = [term for _, term in search(args.query, terms, games)]
+    if args.json:
+        suggestions = [{**_summary(term), "has_plan": "plan" in term} for term in matches]
+        _print_json({"query": args.query, "results": [], "suggestions": suggestions})
+        return
+    print("No matching plan.")
+    if not matches:
+        print("No matching terms either. Try describing the input, the moment or the result.")
+        return
+    print("Closest terms instead:")
+    for term in matches:
+        label = "has its own plan" if "plan" in term else "no plan"
+        _print_wrapped(f"- {term['term']} [{term['id']}] ({label}): {term['definition']}")
+    print(f"For details: python gamedev.py search {matches[0]['id']}")
 
 
 def command_check(args, terms, games):
@@ -527,6 +674,11 @@ def build_parser():
     find.add_argument("--limit", type=_whole_number(1), default=5, help="default: 5")
     find.add_argument("--json", action="store_true", help="print JSON")
     find.set_defaults(run=command_search)
+
+    plan = commands.add_parser("plan", help="turn a described mechanic into a build plan")
+    plan.add_argument("query", type=_query, help="description, term or alias")
+    plan.add_argument("--json", action="store_true", help="print JSON")
+    plan.set_defaults(run=command_plan)
 
     check = commands.add_parser("check", help="validate every record and link")
     check.set_defaults(run=command_check)

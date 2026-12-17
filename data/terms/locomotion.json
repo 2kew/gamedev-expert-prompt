@@ -1,0 +1,354 @@
+[
+  {
+    "id": "landing-recovery",
+    "term": "Landing recovery",
+    "aliases": [
+      "landing lag",
+      "landing slowdown",
+      "landing penalty"
+    ],
+    "phrases": [
+      "slow down when I land after jumping",
+      "slow down when I land",
+      "lose some speed on landing",
+      "slow the player down when they land from a jump",
+      "heavy landings after high jumps",
+      "my character should take a step to recover when touching down",
+      "briefly brake on touchdown",
+      "slowdown based on planar jump speed and jump height",
+      "landings feel weightless",
+      "a delay when my feet hit the floor",
+      "stop sprinting briefly when I hit the ground",
+      "short hops should keep momentum but big jumps should slow me down",
+      "a short hop should not stop me but a big jump should"
+    ],
+    "definition": "A brief transition from being airborne to normal ground movement. A landing can affect the pose, movement speed or when another action is allowed.",
+    "implementation": "On the first valid touchdown, check where the jump came from. Use jump speed and height to choose braking, pose and blend time together. Restore ordinary control when recovery ends.",
+    "tradeoff": "Braking every ground contact can punish stairs, break chained jumps or make controls feel sticky.",
+    "related": [
+      "ground-detection",
+      "planar-speed",
+      "deceleration",
+      "variable-jump-height",
+      "animation-blending",
+      "root-motion",
+      "state-machine",
+      "jump-buffering",
+      "wall-jump"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Should a small running hop keep its speed, or should you feel a little braking even there?",
+      "options": [
+        "Visual weight only. Bend the knees and blend back to running. Speed stays intact, so the feet may slide unless the stride matches travel.",
+        "Brief braking. Keep steering and jumping available, but shed some forward speed. Use this first for an actual slowdown.",
+        "Committed landing. A high jump also delays the next action. This changes timing and needs a separate decision about buffered inputs."
+      ],
+      "steps": [
+        "Worked example for brief braking. Values below are starting points in meters and seconds. Assume ordinary jumps only, including short hops. Confirm the actual special moves to exclude.",
+        "At takeoff, save the jump source, elevation and planar speed relative to support. Ignore vertical speed. Track peak rise above takeoff. If the game already tags short and high jumps, use those tags instead of measuring rise.",
+        "On the first airborne to walkable-ground transition, read the outgoing state before switching. Consume this jump once. Skip unqualified falls, excluded states and contacts with no jump. Give a legal buffered jump priority over braking.",
+        "Pick one case. Fast means takeoff speed at least 5 m/s. High means rise at least 1.5 m. Speed selects a braking rate. Height selects the duration, landing pose and blend time. Keep the selection fixed through recovery.",
+        "In the controller, replace ordinary drive acceleration and braking during the window. Reduce current support-relative planar speed by rate times elapsed seconds, clamped at zero. Limit each step to the remaining time. Keep steering, collision response and platform motion intact.",
+        "Blend into the selected in-place pose on contact. Match stride to actual travel. If root motion already drives displacement, adjust that motion instead of adding a second brake. Blend back to the current locomotion pose on exit and resume normal movement from the resulting speed."
+      ],
+      "cases": [
+        {
+          "when": "Slow + low",
+          "then": "Brake at 4 m/s² for 80 ms. Use a soft step with a 40 ms blend."
+        },
+        {
+          "when": "Fast + low",
+          "then": "Brake at 10 m/s² for 80 ms. Blend to a running step over 40 ms."
+        },
+        {
+          "when": "Slow + high",
+          "then": "Brake at 4 m/s² for 160 ms. Blend to a deep knee bend over 70 ms."
+        },
+        {
+          "when": "Fast + high",
+          "then": "Brake at 10 m/s² for 160 ms. Blend to a braced running landing over 70 ms."
+        }
+      ],
+      "interrupts": [
+        "Example exclusions to confirm include wall jumps, dash landings and scripted launches. Mark a jump ineligible if a special move takes over in flight, even if it returns to a generic falling state.",
+        "Cancel the timer and pose request on a new jump, loss of support, forced movement, death or respawn. Never restore the old velocity. Invalidate stale animation callbacks.",
+        "For an elevator or moving platform, measure rise in a consistent reference frame or use authored jump tags. A stair seam must not create a fresh jump."
+      ],
+      "tests": [
+        "On flat ground with no other forces, try takeoff and contact speeds of 3 and 7 m/s at heights of 1 and 2 m. Expected exit speeds are 2.68, 6.20, 2.36 and 5.40 m/s in the case order above. Verify each pose and blend separately.",
+        "At exactly 5 m/s and 1.5 m select fast + high. Change speed in midair and verify the agreed sampling point. A stationary jump must never reverse or launch the player.",
+        "Hold run through touchdown at 30 and 120 updates per second. The total speed loss should agree. A wall jump and a buffered re-jump should show no recovery. Interrupt halfway and check for a lingering speed cap.",
+        "Compare high jumps at 4.99 and 5.00 m/s. A hard switch reverses their exit order (4.35 versus 3.40 m/s). If that feels unfair, interpolate the braking rate from 4 to 10 m/s² across takeoff speeds of 3 to 7 m/s, clamping outside that band. Retest just below and above 5 m/s."
+      ]
+    }
+  },
+  {
+    "id": "planar-speed",
+    "term": "Planar speed",
+    "aliases": [
+      "horizontal speed",
+      "horizontal velocity magnitude"
+    ],
+    "phrases": [
+      "how fast I move across the ground",
+      "ignore falling speed when deciding how fast I am running"
+    ],
+    "definition": "The size of the part of velocity parallel to a chosen plane. For a horizontal plane, falling alone contributes zero.",
+    "implementation": "Subtract the component along the up direction and measure the remaining length. Label when you sample it and whether you subtract platform motion.",
+    "tradeoff": "A world-horizontal plane and a slope surface give different answers on hills.",
+    "related": [
+      "landing-recovery",
+      "air-control"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "ground-detection",
+    "term": "Ground detection",
+    "aliases": [
+      "ground check",
+      "grounded state"
+    ],
+    "phrases": [
+      "tell when my feet actually touch down",
+      "stairs keep triggering a landing"
+    ],
+    "definition": "A rule that determines whether a surface is supporting the character.",
+    "implementation": "Use walkable contacts and an up direction, then compare previous and current support. Distinguish a qualifying airborne action from momentary loss of support.",
+    "tradeoff": "An overly generous probe can count walls or hovering as grounded.",
+    "related": [
+      "landing-recovery",
+      "coyote-time"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "animation-blending",
+    "term": "Animation blending",
+    "aliases": [
+      "blend time",
+      "animation crossfade"
+    ],
+    "phrases": [
+      "the pose pops when I land",
+      "smooth the change from a jump to a run",
+      "blend between animations"
+    ],
+    "definition": "Animation weights shift over time so a character moves smoothly between poses.",
+    "implementation": "Choose a target pose and a transition duration. Match contact timing and test what happens if another state takes over mid-blend.",
+    "tradeoff": "A long crossfade can hide the impact or make planted feet slide.",
+    "related": [
+      "root-motion",
+      "state-machine",
+      "landing-recovery"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "root-motion",
+    "term": "Root motion",
+    "aliases": [
+      "animation-driven movement"
+    ],
+    "phrases": [
+      "the animation moves my character",
+      "my feet slide when the controller slows down"
+    ],
+    "definition": "Translation or rotation authored on the animation root can drive movement through the world.",
+    "implementation": "Choose who supplies displacement during each action. Route animation motion through collision handling when it drives movement. Otherwise use an in-place pose matched to controller speed.",
+    "tradeoff": "Adding animation displacement on top of controller displacement can move a character twice.",
+    "related": [
+      "animation-blending",
+      "landing-recovery"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "state-machine",
+    "term": "State machine",
+    "aliases": [
+      "finite state machine",
+      "FSM"
+    ],
+    "phrases": [
+      "only allow this from certain states",
+      "don't trigger after a special jump"
+    ],
+    "definition": "A model of the current behavior and the conditions that allow it to change.",
+    "implementation": "Record the outgoing state before switching. Resolve competing transitions in a defined order, run exit cleanup once, then enter the winner.",
+    "tradeoff": "Combining unrelated facts in one state can multiply the number of cases. Track independent facts separately.",
+    "related": [
+      "animation-cancel",
+      "landing-recovery"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "hysteresis",
+    "term": "Hysteresis",
+    "aliases": [
+      "separate enter and exit thresholds"
+    ],
+    "phrases": [
+      "it flickers back and forth near the cutoff",
+      "stop switching modes every frame"
+    ],
+    "definition": "A mode uses different conditions to enter and leave, so small oscillations do not keep switching it.",
+    "implementation": "Enter high intensity at 0.7 and stay there until the signal drops below 0.4. Tune the gap against a noisy recording.",
+    "tradeoff": "A wide gap makes a mode linger longer than expected.",
+    "related": [
+      "adaptive-music",
+      "camera-collision"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "pivot-turn",
+    "term": "Pivot turn",
+    "aliases": [
+      "turnaround",
+      "quick turn"
+    ],
+    "phrases": [
+      "plant a foot when reversing direction",
+      "make sharp turns feel weighty",
+      "turn around without sliding",
+      "running feels like skating on turns",
+      "rapidly change directions while sprinting",
+      "turn sharply when running at full speed"
+    ],
+    "definition": "A sharp reversal has a distinct braking and turning phase before the character accelerates the other way.",
+    "implementation": "Compare current travel with intended movement. At speed, brake on a strong reversal and align a foot plant with the change of facing.",
+    "tradeoff": "Turning on every small stick correction makes weaving through obstacles difficult.",
+    "related": [
+      "input-dead-zone",
+      "acceleration",
+      "deceleration",
+      "planar-speed",
+      "animation-blending",
+      "root-motion"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "When you reverse at a sprint, should you change direction immediately or take a short braking step?",
+      "options": [
+        "Instant steering keeps tight obstacles easy. A quick pose change can make the feet slide.",
+        "A planted pivot briefly slows a sprint reversal. It sells momentum but adds response time."
+      ],
+      "steps": [
+        "For the pivot, compare movement input and ground velocity in the same coordinate frame after filtering stick drift. Only test directions when both have a usable magnitude.",
+        "Try a sprint threshold of 4 m/s and a direction change over 135 degrees. Capture the intended turn once. Brake to a stop over 100 ms and time the foot plant to the stop.",
+        "Accelerate toward the latest input after the plant. Give either the controller or the clip responsibility for displacement. Blend to idle on release."
+      ],
+      "cases": [
+        {
+          "when": "Slow reversal or a small correction",
+          "then": "Steer normally without a plant."
+        },
+        {
+          "when": "Fast reversal with sustained input",
+          "then": "Brake once, plant, then accelerate away."
+        },
+        {
+          "when": "Stick released during the plant",
+          "then": "Finish stopping and skip the launch."
+        }
+      ],
+      "interrupts": [
+        "A jump or knockback cancels the plant. Clear pending rotation and pass current velocity to the new action.",
+        "Require normal travel to resume before arming a second pivot."
+      ],
+      "tests": [
+        "Reverse at a walk and at a sprint. Only the sprint should have a distinct stop.",
+        "Wiggle across the angle threshold and release. Check for one plant, no forced launch and no foot sliding."
+      ]
+    }
+  },
+  {
+    "id": "wall-jump",
+    "term": "Wall jump",
+    "aliases": [
+      "wall kick"
+    ],
+    "phrases": [
+      "push off the wall in midair",
+      "jump back and forth between walls"
+    ],
+    "definition": "A jump launched from contact with a wall redirects the character upward and away.",
+    "implementation": "Check wall proximity and direction, consume the jump input once and store the launch source until the next landing.",
+    "tradeoff": "Allowing repeated launches from the same wall can bypass climbing challenges.",
+    "related": [
+      "ground-detection",
+      "air-control",
+      "landing-recovery"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "drifting",
+    "term": "Drifting",
+    "aliases": [
+      "power slide",
+      "powerslide"
+    ],
+    "phrases": [
+      "hold a button to slide around corners then boost when I let go",
+      "car slides too much when turning",
+      "drift around bends to charge a speed boost",
+      "my kart skids sideways"
+    ],
+    "definition": "A driver sustains a controlled slide through a turn. A release boost is a separate optional reward.",
+    "implementation": "Tune lateral grip and steering response separately from forward speed. Track time spent in a controlled slide only if a boost is wanted.",
+    "tradeoff": "Excess grip loss can turn a purposeful drift into a spin. Restore grip progressively.",
+    "related": [
+      "planar-speed",
+      "hysteresis",
+      "state-machine"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Are you trying to reduce unwanted skidding, or start a controlled slide on purpose?",
+      "options": [
+        "Increase normal lateral grip and limit high-speed steering. The car tracks more reliably but may resist tight corners.",
+        "Offer a drift button. Deliberate slides feel expressive, but require a clear exit. Add a release boost only if requested."
+      ],
+      "steps": [
+        "Example for a button drift with an optional boost. On a grounded turn above 8 m/s, ease rear grip down while drift is held. Keep longitudinal drive separate.",
+        "If a reward is wanted, measure the angle between travel and facing. Charge only during a controlled slide, for example between 10 and 40 degrees. Signal readiness after 0.8 s of continuous valid turning.",
+        "On release restore grip gradually. Spend a ready charge once on a short forward acceleration effect, ending after 0.6 s. Clear the timer and cue together."
+      ],
+      "cases": [
+        {
+          "when": "Hold on a straight road",
+          "then": "Keep normal grip and gain no charge."
+        },
+        {
+          "when": "Release after half a second of sliding",
+          "then": "Recover grip without a boost."
+        },
+        {
+          "when": "Release after one second of valid turning",
+          "then": "Play one boost cue and apply one burst if enabled."
+        }
+      ],
+      "interrupts": [
+        "Cancel the charge immediately on a crash, spin, lost ground or speed below 6 m/s. Restore ordinary handling and suppress a release reward."
+      ],
+      "tests": [
+        "Compare the same bend with and without the button. Regular steering should be unchanged.",
+        "Hold on a straight, then try a real turn. Only the turn charges. Hit a barrier on the release step and verify that cancellation wins."
+      ]
+    }
+  }
+]

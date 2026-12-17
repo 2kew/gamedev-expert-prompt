@@ -430,6 +430,57 @@ class VocabularyTests(unittest.TestCase):
                                  self.terms, self.games, limit=2)
         self.assertEqual({t["id"] for _, t in matches}, {"coyote-time", "jump-buffering"})
 
+    def test_plan_selection_in_context(self):
+        cases = {
+            "I want the player to slow down when they land when jumping": "landing-recovery",
+            "slow down when I land": "landing-recovery",
+            "slow down on landing": "landing-recovery",
+            "slow down when I land a hit": "slow-motion",
+            "stop sprinting for a moment when I hit the ground": "landing-recovery",
+            "tap jump a bit before landing": "jump-buffering",
+            "slow motion when I land a hit": "slow-motion",
+            "slow down when I land a punch": "slow-motion",
+            "car slides too much when turning": "drifting",
+            "freeze briefly on a sword hit": "hitstop",
+            "let me dodge out of an attack": "animation-cancel",
+            "rapidly change directions while sprinting": "pivot-turn",
+            "camera zooms in around walls": "camera-collision",
+            "bring in drums during combat": "adaptive-music",
+            "guards search where they last saw me": "last-known-position",
+            "give us breathing room between waves": "adaptive-pacing",
+            "tell me later that I helped her": "dialogue-flags",
+            "get stronger between attempts": "metaprogression",
+            "point at loot for the squad": "ping-system",
+        }
+        for query, expected in cases.items():
+            with self.subTest(query=query):
+                match = gamedev.find_plan(query, self.terms, self.games)
+                self.assertIsNotNone(match)
+                self.assertEqual(match[1]["id"], expected)
+
+    def test_plan_avoids_guessing_from_a_game_with_several_mechanics(self):
+        for title in ("Celeste", "Hades", "Last of Us", "in Celeste", "like Hades",
+                      "like Dead Cells", "like Stardew Valley"):
+            with self.subTest(title=title):
+                self.assertIsNone(gamedev.find_plan(title, self.terms, self.games))
+
+    def test_weak_overlap_does_not_promote_unrelated_plan(self):
+        for query in ("slow down in mud", "slow down when swimming", "slide under things",
+                      "lag when I shoot online", "land a plane", "save my progress",
+                      "grapple hook swing", "play a sound when I land", "wall jump"):
+            with self.subTest(query=query):
+                self.assertIsNone(gamedev.find_plan(query, self.terms, self.games))
+
+    def test_landing_plan_covers_independent_speed_and_height_choices(self):
+        _, term = gamedev.find_plan("landing recovery", self.terms, self.games)
+        cases = term["plan"]["cases"]
+        self.assertEqual(len(cases), 4)
+        self.assertEqual({row["when"] for row in cases}, {
+            f"{speed} + {height}" for speed in ("Slow", "Fast") for height in ("low", "high")
+        })
+        self.assertTrue({"planar-speed", "animation-blending", "state-machine",
+                         "jump-buffering", "deceleration"}.issubset(term["related"]))
+
     def test_game_lookup_returns_linked_terms(self):
         for key, game in self.games.items():
             with self.subTest(title=game["title"]):

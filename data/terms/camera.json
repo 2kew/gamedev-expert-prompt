@@ -212,10 +212,44 @@
     "tradeoff": "Layers need compatible timing and frequent state changes can cause distracting transitions.",
     "related": [
       "audio-ducking",
-      "adaptive-pacing"
+      "adaptive-pacing",
+      "hysteresis"
     ],
     "examples": [],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Should combat add intensity to the current tune, or should a new piece begin?",
+      "options": [
+        "Fade in synchronized drums. The pulse stays continuous, but every layer must line up.",
+        "Switch sections at the next musical boundary. The change is more distinct but can sound late."
+      ],
+      "steps": [
+        "For layered music, start the stems on one clock. Read a threat signal from actual enemy awareness rather than distance alone.",
+        "Enter combat on confirmed danger. Bring drums up on the next beat. After danger drops, hold for two quiet seconds before fading them out.",
+        "Apply dialogue ducking to the resulting music mix. Keep the current combat target separate from temporary speech volume changes."
+      ],
+      "cases": [
+        {
+          "when": "Enemy behind a closed door and unaware",
+          "then": "Keep exploration music."
+        },
+        {
+          "when": "Enemy spots the player during dialogue",
+          "then": "Start the combat layer on beat under the quieter speech mix."
+        },
+        {
+          "when": "Enemy briefly loses sight",
+          "then": "Keep both layers synchronized during the grace period."
+        }
+      ],
+      "interrupts": [
+        "Cancel a pending fade-out on renewed danger. When a scene takes ownership of the score, release old listeners and pending beat events."
+      ],
+      "tests": [
+        "Cross the detection edge repeatedly. Listen for a single musical entrance with no restarting beat.",
+        "Finish a conversation after combat ends. Volume should return to exploration level without resurrecting drums."
+      ]
+    }
   },
   {
     "id": "camera-collision",
@@ -231,9 +265,43 @@
     "tradeoff": "Pulling in too far hides the character or makes the view pulse in corridors.",
     "related": [
       "camera-damping",
-      "target-lock"
+      "target-lock",
+      "hysteresis"
     ],
     "examples": [],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "When a wall crowds the camera, should it move closer or slide toward the open shoulder?",
+      "options": [
+        "Pull straight in. Simple and predictable, but the character can fill the frame.",
+        "Try a clear shoulder offset first. Keeps more distance, but side switching can be distracting."
+      ],
+      "steps": [
+        "For the shoulder option, start from the desired orbit pose each frame. Sweep a small volume from the character pivot to the camera, accounting for the near plane.",
+        "Test a second shoulder only when the normal side is cramped. Check the path to the new pose as well as the sightline. Retract immediately if a surface blocks either.",
+        "Ease outward over roughly 200 ms when clear. Require a sustained advantage before switching back. Keep aim direction and intended follow distance separate from the temporary offset."
+      ],
+      "cases": [
+        {
+          "when": "One shoulder blocked",
+          "then": "Use the other side only if the move and sightline are clear."
+        },
+        {
+          "when": "Both sides blocked",
+          "then": "Shorten distance to the nearest safe point."
+        },
+        {
+          "when": "Obstruction clears",
+          "then": "Ease back toward the preferred orbit."
+        }
+      ],
+      "interrupts": [
+        "On teleport or a camera cut, clear smoothing history and recompute a safe pose. Avoid automatic shoulder changes during precision aiming unless requested."
+      ],
+      "tests": [
+        "Back through a doorway while orbiting. The lens should stay outside the walls without flipping shoulders repeatedly.",
+        "Aim at a fixed mark while the wall clears. Check the reticle and return distance."
+      ]
+    }
   }
 ]

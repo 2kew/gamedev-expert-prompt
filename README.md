@@ -2,6 +2,52 @@
 
 # Game Dev Translator
 
+Describe one moment in a game. Find the words for it, compare what the player would experience, then work out how the systems fit together.
+
+## “Slow the player down when they land from a jump.”
+
+A brief **landing recovery** can change three things independently. A knee bend makes a landing look heavy. Braking actually reduces speed. A delay before the next jump changes when the player can act.
+
+> **Agent** — I'd start with a short braking step and keep steering and jumping available. Should a small running hop keep all its speed, or should even that cost a little momentum?
+>
+> **Player** — Let both slow me down. Use my speed at takeoff. Skip wall jumps.
+
+One possible build uses two braking rates and two jump heights. Speed across the ground selects the rate. Height selects how long it lasts and how quickly the animation blends in. These are suggested tuning values for a prototype.
+
+| Takeoff speed | Rise above takeoff | Braking | Landing pose | Blend in |
+| --- | --- | --- | --- | --- |
+| Below 5 m/s | Below 1.5 m | 4 m/s² for 80 ms | Soft step | 40 ms |
+| At least 5 m/s | Below 1.5 m | 10 m/s² for 80 ms | Running step | 40 ms |
+| Below 5 m/s | At least 1.5 m | 4 m/s² for 160 ms | Deep knee bend | 70 ms |
+| At least 5 m/s | At least 1.5 m | 10 m/s² for 160 ms | Braced running landing | 70 ms |
+
+For example, land a high jump at 7 m/s after a fast takeoff. With no other forces, 160 ms of braking takes you to **5.4 m/s**. A wall jump should leave you at **7 m/s**. Check the source of the jump before switching to the grounded state. If a legal buffered jump fires on contact, skip recovery entirely.
+
+Check both sides of the cutoff. At 4.99 m/s a high jump ends at 4.35 m/s, while at 5.00 m/s it ends at 3.40 m/s. To avoid that abrupt drop, blend the rate smoothly from 4 to 10 m/s² between 3 and 7 m/s of takeoff speed.
+
+If the player later says “leave small hops alone,” remove braking from the first two rows. Keep the poses, the high jumps and the wall-jump exception.
+
+```sh
+python gamedev.py plan "slow down when I land after jumping"
+python gamedev.py plan landing-recovery --json
+```
+
+The offline command retrieves a worked example. The [chat prompt](PROMPT.md) and [agent skill](skills/gamedev-translator/SKILL.md) explain how to adapt it to the player and project. They also cover requests with no matching plan. The command uses the term's search fields, so a short description works best. It doesn't interpret every constraint or simulate a game.
+
+### Other worked examples
+
+| Player request | Try `python gamedev.py plan` with one of these IDs |
+| --- | --- |
+| “Let me change direction quickly, but plant a foot at sprint speed.” | [pivot-turn](data/terms/locomotion.json) |
+| “Let me slide around corners and boost when I let go.” | [drifting](data/terms/locomotion.json) |
+| “Remember a jump even if I let go before I land.” | [jump-buffering](data/terms/movement.json) |
+| “Let me dodge out of a swing, and make the last hit feel heavy.” | [animation-cancel, hitstop, slow-motion](data/terms/combat.json) |
+| “Keep walls out of the camera. Bring in drums when I'm spotted.” | [camera-collision, adaptive-music](data/terms/camera.json) |
+| “Search where I was, ease up after a wave, remember who I helped.” | [last-known-position, adaptive-pacing, dialogue-flags](data/terms/world.json) |
+| “Keep some progress after death. Mark a threat for the squad.” | [metaprogression, ping-system](data/terms/progression.json) |
+
+## When you only need the vocabulary
+
 **“I swear I pressed jump. Why did I fall?”**
 
 Two fixes sound almost identical until you put the button press on a timeline.
@@ -52,6 +98,7 @@ The JSON files are the shared vocabulary. A tool can read them directly or call 
 
 | If you say… | Start here |
 | --- | --- |
+| “Slow the player down when they land.” | [Landing, animation and turns](data/terms/locomotion.json) |
 | “My jump doesn't count.” | [Movement and controls](data/terms/movement.json) |
 | “I can't see where I'm going.” | [Camera, aiming and feedback](data/terms/camera.json) |
 | “That attack came out of nowhere.” | [Combat and timing](data/terms/combat.json) |

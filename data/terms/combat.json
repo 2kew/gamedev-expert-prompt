@@ -15,7 +15,11 @@
       "make attacks feel punchy",
       "my hits have no weight",
       "make the hammer feel heavy",
-      "my fists feel like wet noodles"
+      "my fists feel like wet noodles",
+      "freeze for an instant when I land a hit",
+      "brief freeze when the hammer hits",
+      "weighty strikes",
+      "my attacks should have more impact"
     ],
     "definition": "A very brief pause at contact gives an impact weight.",
     "implementation": "Hold the attacker's and victim's combat motion on a confirmed hit. Use a timer that still advances, ignore duplicate contacts and keep accepting input.",
@@ -24,12 +28,48 @@
       "hitstun",
       "knockback",
       "hit-flash",
-      "camera-shake"
+      "camera-shake",
+      "input-buffering",
+      "active-frames"
     ],
     "examples": [
       "smash-ultimate"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Should only the finishing blow pause, or should each successful strike have weight?",
+      "options": [
+        "Pause the fighters locally. Contact reads clearly but long pauses interrupt rhythm.",
+        "Push the target back instead. Distance sells power but may break a combo.",
+        "Use a brief pose accent and impact sound only. Timing stays intact but the effect is subtler."
+      ],
+      "steps": [
+        "For finisher-only hitstop, confirm whether finisher means the final combo swing or a killing blow. Here it means the last swing, even against a surviving enemy.",
+        "Group confirmed contacts by swing and simulation step. Apply the normal damage rule per target, then start a single local hold on the first qualifying group.",
+        "Try 60 ms on the attacker and struck targets. Advance the hold with a clock that runs while their combat motion is paused. Keep sampling input. Leave damage, push distance, camera and unrelated actors unchanged."
+      ],
+      "cases": [
+        {
+          "when": "Earlier swing, miss or blocked attack",
+          "then": "No hold."
+        },
+        {
+          "when": "Last swing hits two targets at once",
+          "then": "Hold the attacker once and both victims together. Do not stack time."
+        },
+        {
+          "when": "Same overlap reported twice",
+          "then": "Ignore the duplicate event for that swing and victim."
+        }
+      ],
+      "interrupts": [
+        "Clear the hold on despawn, death or scene change. On normal release resume the interrupted motion and honor one still-valid buffered command."
+      ],
+      "tests": [
+        "Compare a miss and a hit side by side. Check the damage total and confirm another moving actor never pauses.",
+        "Strike two enemies at once and press dodge during the pause. Verify one pause and at most one legal dodge."
+      ]
+    }
   },
   {
     "id": "hitstun",
@@ -240,10 +280,48 @@
     "tradeoff": "An unrestricted cancel can erase every risk of heavy attacks.",
     "related": [
       "recovery",
-      "input-buffering"
+      "input-buffering",
+      "hitbox",
+      "stamina",
+      "dodge-roll",
+      "invulnerability-frames",
+      "animation-blending"
     ],
     "examples": [],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Can the player escape a missed swing, or do they have to land it first?",
+      "options": [
+        "Allow a dodge late in any swing. It feels forgiving but lowers the cost of missing.",
+        "Allow a dodge only after a confirmed hit. It rewards accuracy but can make misses feel unresponsive."
+      ],
+      "steps": [
+        "For the hit-only option, record hit confirmation for this swing. Mark the part of recovery where a dodge is permitted independently of the visible crossfade.",
+        "Buffer one fresh dodge press for up to 90 ms. When the window opens, check confirmation and stamina together, then spend both the input and cost once.",
+        "Close the weapon hitbox, invalidate remaining attack events and transfer motion to the dodge. Start damage immunity according to the dodge rules, independently of the animation blend."
+      ],
+      "cases": [
+        {
+          "when": "Confirmed hit, valid input, enough stamina",
+          "then": "Dodge on the first legal step."
+        },
+        {
+          "when": "Miss or insufficient stamina",
+          "then": "Keep recovery and spend nothing."
+        },
+        {
+          "when": "Press expires before the window",
+          "then": "Require a new press."
+        }
+      ],
+      "interrupts": [
+        "A stun or death takes priority and clears the pending command. Starting a new swing clears the previous hit confirmation."
+      ],
+      "tests": [
+        "Test a hit and a miss with the same press time. Only the hit allows the early dodge.",
+        "Interrupt the transition with a stun. Ensure no late weapon damage, free immunity or second stamina charge."
+      ]
+    }
   },
   {
     "id": "timed-hit",
@@ -288,5 +366,65 @@
       "undertale"
     ],
     "reviewed": "2026-12-16"
+  },
+  {
+    "id": "slow-motion",
+    "term": "Slow motion",
+    "aliases": [
+      "time dilation",
+      "slow mo"
+    ],
+    "phrases": [
+      "slow motion when I land a hit",
+      "slow time for a finishing blow",
+      "everything moves slowly while I aim",
+      "slow down the world on a critical strike",
+      "slow down when I land a punch",
+      "slow down when I land a hit",
+      "slow everything down on impact"
+    ],
+    "definition": "Selected parts of the game continue moving at a slower rate for a short interval.",
+    "implementation": "Give the effect an owner, a time scale, a duration on an unaffected clock and a release rule.",
+    "tradeoff": "A world-wide change also affects unrelated actors. Decide how input, audio and shared play should behave.",
+    "related": [
+      "hitstop",
+      "timed-hit",
+      "input-buffering"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Should everything move slowly, or should just the two fighters hang for an instant?",
+      "options": [
+        "Brief global slow motion in solo play. It emphasizes a big moment but affects every actor.",
+        "Local hitstop. It keeps the surrounding action moving but briefly freezes the participants."
+      ],
+      "steps": [
+        "For the solo slowdown, choose the event explicitly. Try the first confirmed critical hit per swing. Give the effect a unique handle.",
+        "Request 0.35 times normal simulation speed for 120 ms on a real-time clock that respects pause. Keep interface input responsive. Decide independently whether audio follows the slowdown.",
+        "Release just this request and recompute the rate from remaining effects. Keep hit detection and animation on matching simulation clocks."
+      ],
+      "cases": [
+        {
+          "when": "One normal hit",
+          "then": "Apply ordinary damage at normal speed."
+        },
+        {
+          "when": "Critical hit on several victims",
+          "then": "Start one slowdown without multiplying the time scales."
+        },
+        {
+          "when": "Other slow effect is already active",
+          "then": "Use the slower active request and resume the other on release."
+        }
+      ],
+      "interrupts": [
+        "Suspend the duration during a game pause. Release on a scene change. In shared online play avoid changing the match clock for one player's local feedback."
+      ],
+      "tests": [
+        "Compare critical and normal hits. Only the critical one should stretch time while motion continues.",
+        "Pause halfway and resume. Check that the original rate returns without unpausing a menu or canceling another effect."
+      ]
+    }
   }
 ]

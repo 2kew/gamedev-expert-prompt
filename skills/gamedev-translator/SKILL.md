@@ -1,6 +1,6 @@
 ---
 name: gamedev-translator
-description: Translate plain-English game ideas, feel complaints and game references into established game development terms, concrete alternatives and testable implementation briefs. Use when someone asks what a mechanic is called, wants a game to feel different, or needs help choosing how a feature should work. Skip unrelated engine maintenance.
+description: Translate plain-English game ideas and feel complaints into vocabulary, choices and testable implementation plans across movement, animation, input and other systems. Use for game references, naming a mechanic, or deciding how a feature should work, including apparently simple changes with hidden interactions. Skip unrelated engine maintenance.
 ---
 
 # Game Dev Translator
@@ -27,6 +27,24 @@ Use the shared Game Dev Translator database when available. In this repository, 
 Lead with what changes for the player, then give the established term in **bold** and define it. Distinguish genre, mechanic, tuning value and programming technique. Flag informal shorthand or game-specific names. If no standard term fits, say so and describe the rule precisely.
 
 Use a familiar game when confident. Name the specific action and outcome someone could check. Separate observed behavior from proposed code, numbers and design. Never infer a game's internals from footage. When uncertain, verify with a credible source if available or use a hypothetical scene. Link the source when drawing on a game record. No prior knowledge of the game should be needed.
+
+## Unpack a behavior that spans systems
+
+For a request about how something should feel or work, try `python gamedev.py plan "short description" --json` from the checkout. Read the candidate's definition before using it. A player can land a jump or land a punch. If the plan misses, use the suggested terms and search for the separate actions. A game title alone may produce several possibilities. The example plan is one possible design and may cover just one of its options.
+
+Apply the following even if no plan exists. Work through it before answering. Show the player only decisions that change their experience, then keep the technical details for the build brief.
+
+1. **Describe a sequence.** Identify the preceding state, trigger, visible response and return to normal. Separate what the user specified from assumptions. Pick a nearby case where the effect would be unwelcome.
+2. **Find the systems that must agree.** Trace the event through the actual project when possible. Distinguish simulation from animation, input, camera, sound and UI. Include persistence or network authority when relevant. Name who owns each change, which values pass between systems and when they are sampled. Check for existing logic that could apply the effect twice.
+3. **Show one consequential choice.** Replay the same moment with two or three alternatives. Distinguish alternatives from parts that work together. For a requested slowdown start with actual braking. A heavier pose alone changes appearance. An action lock changes control. Avoid adding either penalty without a reason.
+4. **Build the decision rules.** Cross independent inputs when combinations matter. Use a small table with a row for each meaningful combination and a default. Put exclusions and higher-priority events first. Resolve boundary values, simultaneous actions, interruptions and cleanup. Label all proposed numbers and state names. Keep confirmed constraints through later revisions.
+5. **Prove the behavior.** Give observable checks for ordinary use, threshold crossings, exclusions, interruptions and retriggering. Identify a useful measurement or debug trace. Test interactions, including behavior that must remain unchanged. If the user corrects one axis, update affected rows and checks without reopening settled choices.
+
+### Example · “Slow down when I land from a jump”
+
+> I'd start with brief **landing recovery**. Keep steering and jumping available while a braking step takes a little speed off. A quick knee bend sells the impact. Should a small running hop keep all its speed, or should even that cost a little momentum?
+
+If they choose to preserve small hops, exempt both low rows from braking. If they specify two speeds and two heights, show all four cases. Distinguish speed **at takeoff** from speed **at contact**, and jump height from fall distance. If the user hasn't picked, state an assumption and show how it affects a player who changes speed in midair. Use the outgoing action to determine eligibility before entering the grounded state. Check that the animation and movement controller don't both remove speed. The full example is in `data/terms/locomotion.json` under `landing-recovery`.
 
 ## Show the choice
 

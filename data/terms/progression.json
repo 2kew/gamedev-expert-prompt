@@ -21,13 +21,48 @@
     "related": [
       "run-upgrades",
       "horizontal-progression",
-      "time-loop"
+      "time-loop",
+      "checkpoint",
+      "vertical-progression"
     ],
     "examples": [
       "hades",
       "dead-cells"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "When a run ends, should you keep stronger stats or unlock new options at the same power level?",
+      "options": [
+        "Bank upgrades automatically. Every attempt moves you forward but repeated play can flatten difficulty.",
+        "Unlock equipment choices. Players gain variety, though progress may feel less immediate."
+      ],
+      "steps": [
+        "For automatic banking, keep permanent unlocks on the profile. Store temporary buffs and pending currency with a unique attempt ID.",
+        "At the agreed outcome, record the banked amount and mark that attempt settled in one durable update. Show the reward only after the update succeeds.",
+        "Create the next attempt from permanent stats once. Rebuild temporary effects from an empty set."
+      ],
+      "cases": [
+        {
+          "when": "Die with earned currency and a temporary buff",
+          "then": "Bank eligible currency once and clear the buff."
+        },
+        {
+          "when": "Resume a suspended run",
+          "then": "Restore both pending values and temporary effects without banking."
+        },
+        {
+          "when": "Receive a repeated end event",
+          "then": "Return the existing outcome without a second payout."
+        }
+      ],
+      "interrupts": [
+        "If saving fails, keep a retryable result. A retry must use the same attempt ID. Decide separately whether abandoning a run pays out."
+      ],
+      "tests": [
+        "Earn ten coins and a speed buff, then die. The next run starts with ten extra coins and base speed.",
+        "Close the game during the reward screen, reopen and retry. Check for exactly one payout and one new attempt."
+      ]
+    }
   },
   {
     "id": "run-upgrades",
@@ -294,12 +329,47 @@
     "implementation": "Choose the aimed-at object or position, share a marker type and location with the team and expire it after a few seconds.",
     "tradeoff": "Repeated markers cause clutter. Limit frequency and avoid tracking hidden enemies.",
     "related": [
-      "quick-chat"
+      "quick-chat",
+      "last-known-position",
+      "cooperative-play"
     ],
     "examples": [
       "apex-legends"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Should the marker show the last spot you saw or follow a moving target?",
+      "options": [
+        "Share a fixed spot. Easy to understand, but it goes stale quickly.",
+        "Track a visible target while permitted, then leave a last-seen marker. More useful, but it can reveal hidden movement if visibility is wrong."
+      ],
+      "steps": [
+        "For a tracking ping, select a visible target or surface under the reticle. Predict a local pending marker and request a team ping with a unique ID.",
+        "Have the match authority verify team, target visibility, range and rate limit. Replace the pending marker by ID and deliver only information each recipient may see.",
+        "On loss of visibility freeze the last permitted point. Use distinct icons and a short label for live and stale markers. Expire from the original issue time, for example after four seconds."
+      ],
+      "cases": [
+        {
+          "when": "Valid visible enemy",
+          "then": "Track permitted positions."
+        },
+        {
+          "when": "Enemy breaks line of sight",
+          "then": "Show the last permitted point without sending new hidden coordinates."
+        },
+        {
+          "when": "No valid target",
+          "then": "Mark the aimed-at surface if allowed."
+        }
+      ],
+      "interrupts": [
+        "Remove rejected predictions. Ignore duplicate deliveries, old updates after expiry and markers from a previous team or round."
+      ],
+      "tests": [
+        "With two teammates and an opponent, hide the opponent behind a wall. No hidden movement should reach the team.",
+        "Delay a confirmation until after expiry and replay it. No duplicate or revived marker should appear."
+      ]
+    }
   },
   {
     "id": "quick-chat",

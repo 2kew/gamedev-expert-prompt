@@ -16,12 +16,47 @@
     "tradeoff": "A predictable lull can be exploited. Keep encounter strength separately adjustable.",
     "related": [
       "dynamic-difficulty",
-      "spawn-budget"
+      "spawn-budget",
+      "hysteresis",
+      "adaptive-music"
     ],
     "examples": [
       "left-4-dead"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Do you want the same threats with more breathing room, or weaker enemies when players struggle?",
+      "options": [
+        "Space out reinforcements. Each enemy keeps familiar behavior and strength.",
+        "Adjust enemy power. Directly lowers challenge but changes what players learn about each enemy."
+      ],
+      "steps": [
+        "For spacing, measure recent damage and nearby threats across the team on a rolling window. Start with a bounded pressure score and expose it in a debug view.",
+        "At high pressure block new discretionary waves, finish existing encounters and give a recovery cue. Resume only after pressure stays low for a few seconds.",
+        "Check the current spawn budget on release. Schedule one fresh wave from now and discard missed spawn ticks."
+      ],
+      "cases": [
+        {
+          "when": "Team struggling under active threats",
+          "then": "Delay new discretionary arrivals."
+        },
+        {
+          "when": "One calm frame during a fight",
+          "then": "Keep the hold."
+        },
+        {
+          "when": "Sustained recovery",
+          "then": "Restart a normal wave interval without changing enemy health."
+        }
+      ],
+      "interrupts": [
+        "Reserve scripted boss encounters for their own controller. Reset pressure history on a level restart. Do not suppress spawns required to advance an objective."
+      ],
+      "tests": [
+        "Replay one room with high and low damage taken. Timing should change while individual enemy stats match.",
+        "Hold the wave timer for a full minute, then recover. Verify no backlog arrives together."
+      ]
+    }
   },
   {
     "id": "dynamic-difficulty",
@@ -78,10 +113,44 @@
     "tradeoff": "A fixed search every time is easy to bait.",
     "related": [
       "flanking",
-      "npc-schedule"
+      "npc-schedule",
+      "state-machine"
     ],
     "examples": [],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "After you hide, should guards check only where they saw you, or search nearby hiding spots too?",
+      "options": [
+        "Visit the last sighting and return to patrol. Cheap and easy to predict.",
+        "Search nearby reachable spots under a time limit. Feels more persistent but needs fair clues and a search budget."
+      ],
+      "steps": [
+        "For the search option, update a remembered point and timestamp only on confirmed perception. Keep separate evidence for sound and sight.",
+        "On losing sight, navigate to the stored point, not the hidden player's live location. Check up to three reachable spots around it for six seconds total.",
+        "Play a search cue on entry and a returning-to-patrol cue when the timer expires. Resume the current schedule rather than replaying missed tasks."
+      ],
+      "cases": [
+        {
+          "when": "Player slips away silently",
+          "then": "Check the last visible corner."
+        },
+        {
+          "when": "New sound while hidden",
+          "then": "Investigate the sound location without granting visual contact."
+        },
+        {
+          "when": "Player seen again",
+          "then": "Abandon search and resume pursuit immediately."
+        }
+      ],
+      "interrupts": [
+        "Skip blocked destinations without restarting the budget. Clear path requests and stale evidence when the guard despawns."
+      ],
+      "tests": [
+        "Run the same disappearance twice, hiding in different places without new clues. The initial destination should match.",
+        "Block the first search point. The guard should still give up on time and reacquire a visible player."
+      ]
+    }
   },
   {
     "id": "flanking",
@@ -158,17 +227,52 @@
       "change one line later",
       "different dialogue if I spared the guard",
       "remember a past choice in conversation",
-      "the town should remember my actions"
+      "the town should remember my actions",
+      "have villagers remember that I saved their town"
     ],
     "definition": "Saved facts let dialogue react to prior events.",
     "implementation": "Record a stable fact when the event completes. Select the most specific matching line with a fallback on later visits.",
     "tradeoff": "Conflicting facts can make the same character contradict themselves.",
     "related": [
       "branching-narrative",
-      "relationship-system"
+      "relationship-system",
+      "npc-schedule"
     ],
     "examples": [],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Should helping someone change what they say later or actually open a different quest?",
+      "options": [
+        "Remember the event in one line. Low writing cost but little mechanical consequence.",
+        "Unlock a different objective. More meaningful but every branch needs a valid return path."
+      ],
+      "steps": [
+        "For a remembered line, write a stable fact on quest completion, scoped to the current save. Decide who witnessed it and who heard about it later.",
+        "On conversation start, resolve urgent quest dialogue first, then an eligible acknowledgment, then the default greeting. Snapshot the line so it cannot change mid-sentence.",
+        "Mark acknowledgment consumed for this speaker only after the line finishes. Persist both the event and the per-speaker record."
+      ],
+      "cases": [
+        {
+          "when": "Witness speaks after the event",
+          "then": "Play the acknowledgment once."
+        },
+        {
+          "when": "Uninformed stranger speaks",
+          "then": "Use the normal greeting."
+        },
+        {
+          "when": "Critical quest line takes priority",
+          "then": "Keep the acknowledgment pending."
+        }
+      ],
+      "interrupts": [
+        "An interrupted line stays pending. Loading an earlier save restores its own facts. Never read the last session's conversation cache."
+      ],
+      "tests": [
+        "Help a merchant, talk twice and reload. Verify one acknowledgment and no duplicate reward.",
+        "Walk away halfway through the first line, then return. Check that the line remains available."
+      ]
+    }
   },
   {
     "id": "branching-narrative",

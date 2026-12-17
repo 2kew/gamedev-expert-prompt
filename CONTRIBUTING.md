@@ -29,6 +29,23 @@ Keep names, IDs and aliases distinct across games and across terms. Search ignor
 
 Use a specific HTTPS source such as a developer explanation, manual or official gameplay description. Record only the behavior the source supports. Include the version in the observation if relevant. Keep suggested implementation details and tuning in the term or build brief. When a source changes, check every term that references that game.
 
+## Add a worked plan
+
+For a behavior that spans several systems, add an optional `plan` object to its primary term. See [landing recovery](data/terms/locomotion.json) for a movement example and [dialogue flags](data/terms/world.json) for a story example. Keep the player's search wording in the term's `phrases`. The plan body is for reading after a match. Put component IDs in `related` and review the plan with its parent term.
+
+| Plan field | Content |
+| --- | --- |
+| `question` | One player-facing question that changes the implementation. |
+| `options` | At least two strings describing different outcomes and costs. |
+| `steps` | One or more strings describing how to build one option in order. Name the option, assumptions, responsible systems, timing and handoffs. |
+| `cases` | At least two objects with nonempty `when` and `then` strings. Cover meaningful combinations and define which side owns a threshold. |
+| `interrupts` | One or more strings covering exclusions, priority, cancellation or cleanup. |
+| `tests` | At least two strings with observable outcomes. Include a nearby case where the effect must stay off. |
+
+Use arrays for all fields except `question`. Treat example numbers as starting points. Keep game observations distinct from proposed implementation choices.
+
+Run `python gamedev.py plan "player wording" --json` and check the first result's `plan` and `components`. For a word match, `suggestions` lists other plausible terms. An exact term lookup skips alternatives. A miss has an empty `results` array and a `suggestions` array. Try a similar request that should select a different term. For instance, landing a jump, pressing jump before landing and landing a hit are different events.
+
 ## Check the change
 
 1. Run `python gamedev.py check` and `python -m unittest discover -s tests`. Resolve malformed data, duplicate IDs or names and unknown references before sharing.
