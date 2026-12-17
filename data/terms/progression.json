@@ -1,0 +1,342 @@
+[
+  {
+    "id": "metaprogression",
+    "term": "Metaprogression",
+    "aliases": [
+      "meta-progression",
+      "meta progression",
+      "permanent progression"
+    ],
+    "phrases": [
+      "keep some upgrades after dying",
+      "get stronger between runs",
+      "losing should still feel like progress",
+      "keep my stuff when I die",
+      "losing everything on death feels bad",
+      "carry upgrades over when I die"
+    ],
+    "definition": "Part of a player's progress carries from one attempt to the next.",
+    "implementation": "Separate profile unlocks from the current run. Bank eligible rewards once at a defined milestone and restore them on a new attempt.",
+    "tradeoff": "Permanent stat gains can make the first attempts feel grindy.",
+    "related": [
+      "run-upgrades",
+      "horizontal-progression",
+      "time-loop"
+    ],
+    "examples": [
+      "hades",
+      "dead-cells"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "run-upgrades",
+    "term": "Run upgrades",
+    "aliases": [
+      "in-run upgrades",
+      "temporary build"
+    ],
+    "phrases": [
+      "start fresh every run",
+      "pick a power that lasts until I die",
+      "build changes each attempt"
+    ],
+    "definition": "A descriptive label for choices that change abilities for the current attempt only.",
+    "implementation": "Store selected modifiers on the run. Apply them to base abilities and discard them when starting the next attempt.",
+    "tradeoff": "Random offers can starve a build of useful options.",
+    "related": [
+      "metaprogression",
+      "synergy",
+      "deckbuilding"
+    ],
+    "examples": [
+      "hades"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "horizontal-progression",
+    "term": "Horizontal progression",
+    "aliases": [
+      "sidegrades"
+    ],
+    "phrases": [
+      "unlock options without getting stronger",
+      "give me different ways to play"
+    ],
+    "definition": "Progress expands the set of viable choices at a similar power level.",
+    "implementation": "Unlock alternatives with explicit strengths and costs in the same slot. Compare outcomes across different challenges.",
+    "tradeoff": "One universally useful option can make every other choice irrelevant.",
+    "related": [
+      "vertical-progression",
+      "loadout",
+      "metaprogression"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "vertical-progression",
+    "term": "Vertical progression",
+    "aliases": [
+      "power progression"
+    ],
+    "phrases": [
+      "numbers go up as I level",
+      "more health and stronger hits"
+    ],
+    "definition": "Advancement directly increases capability or power.",
+    "implementation": "Apply a stat curve at level thresholds and check time to defeat a reference enemy at each tier.",
+    "tradeoff": "Old content can become trivial or require compensating scaling.",
+    "related": [
+      "horizontal-progression",
+      "metaprogression"
+    ],
+    "examples": [
+      "hades"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "loadout",
+    "term": "Loadout",
+    "aliases": [
+      "equipment setup"
+    ],
+    "phrases": [
+      "choose perks to equip before a fight",
+      "swap my build at camp"
+    ],
+    "definition": "The player selects a set of equipment or abilities to bring into play.",
+    "implementation": "Assign slots or a point limit and validate the complete selection before applying its effects.",
+    "tradeoff": "Strict limits can crowd out situational tools.",
+    "related": [
+      "horizontal-progression",
+      "synergy"
+    ],
+    "examples": [
+      "hollow-knight"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "deckbuilding",
+    "term": "Deckbuilding",
+    "aliases": [
+      "deck building",
+      "deckbuilder"
+    ],
+    "phrases": [
+      "add a card after each fight",
+      "the pile I draw from changes during a run"
+    ],
+    "definition": "Players shape future draws by modifying their deck during play.",
+    "implementation": "Offer cards after encounters. Add chosen cards to the deck, allow skipping and keep the draw and discard piles distinct.",
+    "tradeoff": "Adding too many cards dilutes reliable combinations.",
+    "related": [
+      "run-upgrades",
+      "synergy"
+    ],
+    "examples": [
+      "slay-the-spire",
+      "balatro"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "synergy",
+    "term": "Synergy",
+    "aliases": [
+      "combo effects"
+    ],
+    "phrases": [
+      "two perks make each other better",
+      "combine cards for huge scores",
+      "perks that work well together"
+    ],
+    "definition": "Two or more effects interact to produce a stronger or new result.",
+    "implementation": "Let one effect mark an event and another reward that mark. Define order and block repeated triggers from the same event.",
+    "tradeoff": "Multipliers can grow out of control and overshadow other builds.",
+    "related": [
+      "deckbuilding",
+      "loadout",
+      "emergent-gameplay"
+    ],
+    "examples": [
+      "balatro",
+      "slay-the-spire"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "route-selection",
+    "term": "Route selection",
+    "aliases": [
+      "branching paths",
+      "route choice"
+    ],
+    "phrases": [
+      "pick the risky room or the safe path",
+      "choose my next node on a map"
+    ],
+    "definition": "The player selects between connected destinations with different opportunities.",
+    "implementation": "Show upcoming nodes and their connections. Offer a safer path and a riskier one with a visible reward.",
+    "tradeoff": "If one route always pays better, the decision becomes automatic.",
+    "related": [
+      "procedural-generation",
+      "interconnected-world"
+    ],
+    "examples": [
+      "slay-the-spire"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "procedural-generation",
+    "term": "Procedural generation",
+    "aliases": [
+      "procgen",
+      "PCG"
+    ],
+    "phrases": [
+      "different layout every run",
+      "generate levels from rules"
+    ],
+    "definition": "Rules produce content such as maps or encounters.",
+    "implementation": "Connect authored rooms using a seeded random generator. Verify that required goals are reachable and provide a safe fallback.",
+    "tradeoff": "Variation can produce repetitive or impossible layouts without constraints.",
+    "related": [
+      "route-selection"
+    ],
+    "examples": [
+      "gungeon",
+      "noita",
+      "isaac-rebirth"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "crafting",
+    "term": "Crafting",
+    "aliases": [],
+    "phrases": [
+      "combine materials into tools",
+      "unlock recipes as I level"
+    ],
+    "definition": "The player turns ingredients into a new item using a recipe.",
+    "implementation": "Check unlocks, quantities and output capacity together before consuming ingredients and granting the result.",
+    "tradeoff": "Too many intermediate steps make common tasks tedious.",
+    "related": [
+      "resource-sink",
+      "throughput"
+    ],
+    "examples": [
+      "stardew-valley"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "resource-sink",
+    "term": "Resource sink",
+    "aliases": [
+      "currency sink",
+      "gold sink"
+    ],
+    "phrases": [
+      "too much money late game",
+      "give players something to spend coins on"
+    ],
+    "definition": "A rule removes resources from circulation.",
+    "implementation": "Offer optional recurring purchases and measure typical spending against income over a play session.",
+    "tradeoff": "Mandatory costs can punish players with low income.",
+    "related": [
+      "crafting",
+      "throughput"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "throughput",
+    "term": "Throughput",
+    "aliases": [
+      "production rate",
+      "flow rate"
+    ],
+    "phrases": [
+      "how many items move per second",
+      "my factory backs up"
+    ],
+    "definition": "The quantity actually delivered per unit of time.",
+    "implementation": "Count completed transfers over a time window. Compare each stage against its capacity to find the bottleneck.",
+    "tradeoff": "Short measurements can mistake a temporary burst for sustainable output.",
+    "related": [
+      "crafting",
+      "resource-sink"
+    ],
+    "examples": [
+      "factorio"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "ping-system",
+    "term": "Ping system",
+    "aliases": [
+      "contextual ping",
+      "ping wheel"
+    ],
+    "phrases": [
+      "mark enemies for teammates without voice chat",
+      "point at loot for my squad"
+    ],
+    "definition": "A quick input sends a shared marker to teammates.",
+    "implementation": "Choose the aimed-at object or position, share a marker type and location with the team and expire it after a few seconds.",
+    "tradeoff": "Repeated markers cause clutter. Limit frequency and avoid tracking hidden enemies.",
+    "related": [
+      "quick-chat"
+    ],
+    "examples": [
+      "apex-legends"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "quick-chat",
+    "term": "Quick chat",
+    "aliases": [
+      "preset messages"
+    ],
+    "phrases": [
+      "send a canned team message",
+      "ask for help without typing"
+    ],
+    "definition": "A short menu sends prepared messages to other players.",
+    "implementation": "Map a few intents to localized phrases and send the selected intent to teammates with a cooldown.",
+    "tradeoff": "A large list is slow to navigate during combat.",
+    "related": [
+      "ping-system"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "economy-balancing",
+    "term": "Economy balancing",
+    "aliases": [],
+    "phrases": [
+      "shops are too expensive",
+      "I have to grind for hours to afford gear",
+      "prices feel unfair"
+    ],
+    "definition": "Prices, rewards and spending opportunities determine how much play it takes to afford a purchase.",
+    "implementation": "Choose a target number of encounters per purchase. Estimate typical net earnings per encounter and use that to set the initial price. Compare slow and fast earners in playtests.",
+    "tradeoff": "Reducing all prices can make later rewards feel worthless. Check income at each stage of the game.",
+    "related": [
+      "resource-sink",
+      "vertical-progression"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  }
+]

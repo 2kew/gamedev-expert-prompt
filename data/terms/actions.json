@@ -1,0 +1,201 @@
+[
+  {
+    "id": "cooldown",
+    "term": "Cooldown",
+    "aliases": [
+      "recharge time",
+      "cooldowns"
+    ],
+    "phrases": [
+      "make players wait before using the power again",
+      "stop spamming an ability",
+      "make me save my dodge until I need it"
+    ],
+    "definition": "A delay limits how often an action can be repeated.",
+    "implementation": "Set a ready time on successful use. Reject early repeats, show remaining time and decide whether pausing stops the clock.",
+    "tradeoff": "Long delays can leave players waiting without interesting alternatives.",
+    "related": [
+      "stamina",
+      "action-points"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "stamina",
+    "term": "Stamina",
+    "aliases": [
+      "energy meter"
+    ],
+    "phrases": [
+      "running and dodging drain the same bar",
+      "get tired while sprinting",
+      "give me a reason to save my dodge for later"
+    ],
+    "definition": "A shared resource limits how many strenuous actions can be chained.",
+    "implementation": "Charge per dodge and drain per second while sprinting. Start regeneration after a short rest and prevent negative balances.",
+    "tradeoff": "Exhaustion can leave players unable to defend themselves.",
+    "related": [
+      "cooldown",
+      "dodge-roll"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "action-points",
+    "term": "Action points",
+    "aliases": [
+      "AP"
+    ],
+    "phrases": [
+      "let me spend a turn on moving or attacking",
+      "only so many actions per turn"
+    ],
+    "definition": "An allowance limits activity within a turn.",
+    "implementation": "Refill at turn start and display action costs. Spend only after validating the target and movement path.",
+    "tradeoff": "Cheap moves can dominate unless positioning and opportunity costs matter.",
+    "related": [
+      "cooldown",
+      "stamina"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "dodge-roll",
+    "term": "Dodge roll",
+    "aliases": [
+      "evasive roll"
+    ],
+    "phrases": [
+      "roll away from a swing",
+      "tumble through bullets"
+    ],
+    "definition": "A short rolling movement evades danger and may include temporary immunity.",
+    "implementation": "Capture a direction at the start, sweep a limited distance against walls and end with recovery. Decide separately when damage can be ignored.",
+    "tradeoff": "A long roll can overshoot safe ground. Invulnerability changes the timing challenge.",
+    "related": [
+      "invulnerability-frames",
+      "recovery",
+      "stamina"
+    ],
+    "examples": [
+      "gungeon",
+      "dead-cells"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "dash",
+    "term": "Dash",
+    "aliases": [
+      "burst movement"
+    ],
+    "phrases": [
+      "quick burst in the direction I press",
+      "zip forward a short distance"
+    ],
+    "definition": "A short burst moves the character rapidly in a chosen direction.",
+    "implementation": "Lock a direction, move at high speed for a short duration and stop at solid obstacles. Define when the next charge returns.",
+    "tradeoff": "Without continuous collision checks a fast dash can cross thin walls.",
+    "related": [
+      "dodge-roll",
+      "cooldown"
+    ],
+    "examples": [
+      "hollow-knight"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "permadeath",
+    "term": "Permadeath",
+    "aliases": [
+      "permanent death"
+    ],
+    "phrases": [
+      "one life per run",
+      "start over when I die",
+      "no reloading the previous room"
+    ],
+    "definition": "Death permanently ends the current character or attempt. Separate profile progress can still survive.",
+    "implementation": "Mark the attempt as ended and begin a fresh run with only allowed profile unlocks. Keep suspend and resume distinct from retry.",
+    "tradeoff": "Losing a long session to an unclear hazard can feel punishing.",
+    "related": [
+      "metaprogression",
+      "checkpoint"
+    ],
+    "examples": [
+      "dead-cells"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "checkpoint",
+    "term": "Checkpoint",
+    "aliases": [
+      "respawn point"
+    ],
+    "phrases": [
+      "restart close to where I died",
+      "save my place halfway through a level"
+    ],
+    "definition": "A reached milestone determines where play resumes after failure.",
+    "implementation": "Capture a safe spawn location and necessary world flags when activated. Restore consistent doors, hazards and player state on retry.",
+    "tradeoff": "A bad spawn can trap the player in repeated deaths.",
+    "related": [
+      "permadeath",
+      "time-loop"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "cooperative-play",
+    "term": "Cooperative play",
+    "aliases": [
+      "co-op",
+      "coop",
+      "cooperative multiplayer"
+    ],
+    "phrases": [
+      "solve puzzles together",
+      "both players have to work together"
+    ],
+    "definition": "Players coordinate toward a shared goal.",
+    "implementation": "For a two-person puzzle, assign each player a switch and open a shared door while both are active. Reset safely if a player leaves.",
+    "tradeoff": "Tasks can strand a lone player or leave one partner with little to do.",
+    "related": [
+      "ping-system",
+      "quick-chat"
+    ],
+    "examples": [
+      "portal-2"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "destructible-terrain",
+    "term": "Destructible terrain",
+    "aliases": [
+      "terrain destruction"
+    ],
+    "phrases": [
+      "dig a tunnel anywhere",
+      "burn through walls",
+      "blast holes in the ground"
+    ],
+    "definition": "Player actions change the shape of the traversable environment.",
+    "implementation": "Store solidity per tile. On impact remove affected tiles and rebuild nearby collision and navigation. Save only the changed regions.",
+    "tradeoff": "Large edits can stall play or bypass intended obstacles.",
+    "related": [
+      "emergent-gameplay",
+      "procedural-generation"
+    ],
+    "examples": [
+      "noita"
+    ],
+    "reviewed": "2026-12-16"
+  }
+]

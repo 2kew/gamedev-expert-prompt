@@ -1,0 +1,239 @@
+[
+  {
+    "id": "camera-dead-zone",
+    "term": "Camera dead zone",
+    "aliases": [
+      "dead zone camera",
+      "camera deadzone"
+    ],
+    "phrases": [
+      "stop following every little movement",
+      "let me move inside the screen before scrolling",
+      "camera moves every time I take a step"
+    ],
+    "definition": "The camera stays still while the subject remains inside a region of the frame.",
+    "implementation": "Define an inner rectangle. Only shift enough to bring the subject back to its nearest boundary.",
+    "tradeoff": "A wide region can hide obstacles ahead.",
+    "related": [
+      "camera-damping",
+      "camera-lookahead",
+      "input-dead-zone"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "camera-damping",
+    "term": "Camera damping",
+    "aliases": [
+      "camera smoothing",
+      "follow lag"
+    ],
+    "phrases": [
+      "camera catches up gently",
+      "stop the camera snapping to my character"
+    ],
+    "definition": "The view eases toward its target over time.",
+    "implementation": "Smooth the offset with a time-based response. Snap to the new target after teleports.",
+    "tradeoff": "Too much lag obscures the path during reversals.",
+    "related": [
+      "camera-dead-zone",
+      "camera-lookahead"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "camera-lookahead",
+    "term": "Camera lookahead",
+    "aliases": [
+      "look ahead",
+      "camera lead"
+    ],
+    "phrases": [
+      "see farther in the direction I run",
+      "show more of what is ahead",
+      "I can't see where I'm going"
+    ],
+    "definition": "The frame gives more space to the direction of travel.",
+    "implementation": "Bias the target along sustained movement. Limit the offset and delay flipping it on direction changes.",
+    "tradeoff": "Fast alternating inputs can swing the view back and forth.",
+    "related": [
+      "camera-dead-zone",
+      "camera-damping"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "camera-shake",
+    "term": "Camera shake",
+    "aliases": [
+      "screen shake"
+    ],
+    "phrases": [
+      "make the screen rumble on impact",
+      "the view shakes too much"
+    ],
+    "definition": "A short, temporary offset makes the view vibrate.",
+    "implementation": "Add a decaying offset to the rendered view. Keep aiming stable and scale intensity down to zero with a setting.",
+    "tradeoff": "Repeated shakes can obscure targets or cause discomfort.",
+    "related": [
+      "hitstop",
+      "hit-flash"
+    ],
+    "examples": [
+      "tlou-2"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "parallax-scrolling",
+    "term": "Parallax scrolling",
+    "aliases": [
+      "parallax"
+    ],
+    "phrases": [
+      "distant mountains move slower than the foreground",
+      "give my flat background depth",
+      "far away scenery scrolls slowly"
+    ],
+    "definition": "Layers move by different amounts as the camera travels, suggesting depth.",
+    "implementation": "Move distant scenery by a smaller fraction of camera travel than nearby scenery. Test both ends of the level.",
+    "tradeoff": "Too much relative movement competes with playable objects.",
+    "related": [
+      "camera-lookahead"
+    ],
+    "examples": [
+      "hollow-knight"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "aim-assist",
+    "term": "Aim assist",
+    "aliases": [
+      "aim assistance"
+    ],
+    "phrases": [
+      "a little help aiming with a controller",
+      "slow the crosshair near enemies"
+    ],
+    "definition": "A family of techniques that help players acquire or track targets.",
+    "implementation": "For a light touch, reduce stick sensitivity only near a visible target. Tune the angle and slowdown strength.",
+    "tradeoff": "Strong slowdown makes it hard to lead a moving target.",
+    "related": [
+      "target-lock",
+      "input-dead-zone"
+    ],
+    "examples": [
+      "tlou-2"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "target-lock",
+    "term": "Target lock",
+    "aliases": [
+      "lock-on",
+      "lock on aim",
+      "target lock-on"
+    ],
+    "phrases": [
+      "keep looking at one enemy",
+      "stick to the target until I switch",
+      "keep a bad guy in view while I circle",
+      "always face the boss"
+    ],
+    "definition": "A selected target stays the focus as either character moves.",
+    "implementation": "On request choose a visible candidate near screen center. Track its identity until release, defeat or prolonged obstruction.",
+    "tradeoff": "Automatic switches can point the player at the wrong threat.",
+    "related": [
+      "aim-assist",
+      "camera-damping"
+    ],
+    "examples": [
+      "tlou-2"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "hit-flash",
+    "term": "Hit flash",
+    "aliases": [
+      "damage flash"
+    ],
+    "phrases": [
+      "enemy flashes white when I hit it",
+      "show a hit without moving the camera"
+    ],
+    "definition": "A brief change in appearance signals that damage landed.",
+    "implementation": "Pulse a material parameter on confirmed damage, then restore it. Limit repeated flashes and offer a gentler cue.",
+    "tradeoff": "Rapid flashes can be uncomfortable and hide other status colors.",
+    "related": [
+      "hitstop",
+      "camera-shake"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "audio-ducking",
+    "term": "Audio ducking",
+    "aliases": [
+      "ducking"
+    ],
+    "phrases": [
+      "turn down music when someone talks",
+      "can't hear dialogue over combat"
+    ],
+    "definition": "One sound group gets quieter while another needs attention.",
+    "implementation": "Lower music gain when speech starts. Restore smoothly once all lines finish. Tune fade times and depth.",
+    "tradeoff": "Fast changes in loudness can sound distracting.",
+    "related": [
+      "adaptive-music"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "adaptive-music",
+    "term": "Adaptive music",
+    "aliases": [
+      "dynamic music",
+      "interactive music"
+    ],
+    "phrases": [
+      "music gets intense when enemies notice me",
+      "bring in drums during combat"
+    ],
+    "definition": "Music responds to play through changes in layers, sections or other parameters.",
+    "implementation": "Start synchronized layers together and fade percussion in as danger rises. Wait for sustained calm before fading it out.",
+    "tradeoff": "Layers need compatible timing and frequent state changes can cause distracting transitions.",
+    "related": [
+      "audio-ducking",
+      "adaptive-pacing"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "camera-collision",
+    "term": "Camera collision",
+    "aliases": [],
+    "phrases": [
+      "camera too close to a wall",
+      "the view clips through scenery",
+      "camera zooms into my back in narrow spaces"
+    ],
+    "definition": "The camera changes position to keep solid scenery out of the line of sight to the player.",
+    "implementation": "Sweep a small sphere from the subject toward the desired camera position. Pull in before contact, ease back out when clear and try a shoulder offset when space gets tight.",
+    "tradeoff": "Pulling in too far hides the character or makes the view pulse in corridors.",
+    "related": [
+      "camera-damping",
+      "target-lock"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  }
+]

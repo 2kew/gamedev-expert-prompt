@@ -1,0 +1,158 @@
+{
+  "celeste": {
+    "title": "Celeste",
+    "observation": "A jump can still work just after stepping off an edge. Pressing and holding jump just before landing can also start a jump on contact. Holding jump reduces gravity near the peak, and brushing a ceiling corner can nudge you sideways.",
+    "url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/",
+    "reviewed": "2026-12-16"
+  },
+  "tlou-2": {
+    "title": "The Last of Us Part II",
+    "aliases": [
+      "The Last of Us",
+      "Last of Us",
+      "TLOU",
+      "The Last of Us 2",
+      "The Last of Us Part 2"
+    ],
+    "observation": "Players can adjust camera shake and lock-on strength, switch holds to toggles and enable automatic collection of nearby supplies.",
+    "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/",
+    "reviewed": "2026-12-16"
+  },
+  "smash-ultimate": {
+    "title": "Super Smash Bros. Ultimate",
+    "aliases": [
+      "Smash",
+      "Super Smash Bros",
+      "Smash Bros",
+      "SSBU"
+    ],
+    "observation": "An impact can briefly hold the fighters in their contact poses, making the strike easy to see.",
+    "url": "https://www.youtube.com/watch?v=tycbMSjDDLg",
+    "reviewed": "2026-12-16"
+  },
+  "into-the-breach": {
+    "title": "Into the Breach",
+    "observation": "Players see enemy attacks in advance and spend their turn working out how to counter them.",
+    "url": "https://store.steampowered.com/app/590380/Into_the_Breach/",
+    "reviewed": "2026-12-16"
+  },
+  "left-4-dead": {
+    "title": "Left 4 Dead",
+    "aliases": [
+      "L4D"
+    ],
+    "observation": "The Director responds to team intensity by varying when pressure builds and eases. Valve distinguishes this from changing the strength of the threats.",
+    "url": "https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf",
+    "reviewed": "2026-12-16"
+  },
+  "undertale": {
+    "title": "Undertale",
+    "observation": "Players can negotiate their way out of a fight. When attacking, good timing can increase damage.",
+    "url": "https://store.steampowered.com/app/391540/Undertale/",
+    "reviewed": "2026-12-16"
+  },
+  "hollow-knight": {
+    "title": "Hollow Knight",
+    "observation": "Players explore connected areas, gain a forward dash and choose Charms to equip. Background layers shift at different rates during traversal.",
+    "url": "https://store.steampowered.com/app/367520/Hollow_Knight/",
+    "reviewed": "2026-12-16"
+  },
+  "hades": {
+    "title": "Hades",
+    "observation": "Boons alter abilities during an escape attempt. Upgrades at the Mirror of Night can make later attempts easier.",
+    "url": "https://store.steampowered.com/app/1145360/Hades/",
+    "reviewed": "2026-12-16"
+  },
+  "slay-the-spire": {
+    "title": "Slay the Spire",
+    "aliases": [
+      "StS"
+    ],
+    "observation": "Players build a deck by selecting cards that work together against enemies. As they climb, they choose between routes with different risks on a changing map.",
+    "url": "https://store.steampowered.com/app/646570/Slay_the_Spire/",
+    "reviewed": "2026-12-16"
+  },
+  "factorio": {
+    "title": "Factorio",
+    "observation": "Conveyor belts carry items between parts of a factory. The amount a belt can move per second is limited.",
+    "url": "https://wiki.factorio.com/Transport_belt",
+    "reviewed": "2026-12-16"
+  },
+  "apex-legends": {
+    "title": "Apex Legends",
+    "aliases": [
+      "Apex"
+    ],
+    "observation": "Squadmates can mark enemy positions and communicate plans without a microphone using the ping system.",
+    "url": "https://help.ea.com/en/articles/apex-legends/how-to-play/",
+    "reviewed": "2026-12-16"
+  },
+  "outer-wilds": {
+    "title": "Outer Wilds",
+    "observation": "A repeating time loop lets players revisit a changing solar system and investigate clues.",
+    "url": "https://store.steampowered.com/app/753640/Outer_Wilds/",
+    "reviewed": "2026-12-16"
+  },
+  "stardew-valley": {
+    "title": "Stardew Valley",
+    "aliases": [
+      "Stardew"
+    ],
+    "observation": "Villagers follow daily schedules and open up as friendships grow. Raising skills unlocks more crafting options.",
+    "url": "https://store.steampowered.com/app/413150/Stardew_Valley/",
+    "reviewed": "2026-12-16"
+  },
+  "balatro": {
+    "title": "Balatro",
+    "observation": "Players combine Joker effects and poker hands to produce scoring combos.",
+    "url": "https://store.steampowered.com/app/2379780/Balatro/",
+    "reviewed": "2026-12-16"
+  },
+  "baba-is-you": {
+    "title": "Baba Is You",
+    "aliases": [
+      "Baba"
+    ],
+    "observation": "Pushing blocks that form rules changes what the player controls and how objects behave.",
+    "url": "https://store.steampowered.com/app/736260/Baba_Is_You/",
+    "reviewed": "2026-12-16"
+  },
+  "gungeon": {
+    "title": "Enter the Gungeon",
+    "observation": "Players can roll through bullet patterns. Handmade rooms are assembled into a changing dungeon.",
+    "url": "https://store.steampowered.com/app/311690/Enter_the_Gungeon/",
+    "reviewed": "2026-12-16"
+  },
+  "dead-cells": {
+    "title": "Dead Cells",
+    "observation": "Players explore interconnected areas along branching paths and roll away from danger. Dying ends the attempt, but some unlocked abilities and paths remain available on later runs.",
+    "url": "https://store.steampowered.com/app/588650/Dead_Cells/",
+    "reviewed": "2026-12-16"
+  },
+  "noita": {
+    "title": "Noita",
+    "observation": "The generated world contains materials that players can burn, melt or freeze with spells.",
+    "url": "https://store.steampowered.com/app/881100/Noita/",
+    "reviewed": "2026-12-16"
+  },
+  "portal-2": {
+    "title": "Portal 2",
+    "aliases": [
+      "Portal"
+    ],
+    "observation": "The two-player campaign has its own test chambers that require teammates to plan and act together.",
+    "url": "https://store.steampowered.com/app/620/Portal_2/",
+    "reviewed": "2026-12-16"
+  },
+  "isaac-rebirth": {
+    "title": "The Binding of Isaac: Rebirth",
+    "aliases": [
+      "Isaac",
+      "The Binding of Isaac",
+      "Binding of Isaac"
+    ],
+    "observation": "Players explore randomly generated areas and collect items that change their abilities.",
+    "url": "https://store.steampowered.com/app/250900/The_Binding_of_Isaac_Rebirth/",
+    "reviewed": "2026-12-16"
+  }
+}

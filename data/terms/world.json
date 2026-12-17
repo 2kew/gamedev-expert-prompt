@@ -1,0 +1,282 @@
+[
+  {
+    "id": "adaptive-pacing",
+    "term": "Adaptive pacing",
+    "aliases": [
+      "dynamic pacing",
+      "AI director"
+    ],
+    "phrases": [
+      "give us breathing room after a hard wave",
+      "enemies come in bursts depending on how we are doing",
+      "spawning waves of enemies feels relentless"
+    ],
+    "definition": "The game adjusts the timing of pressure in response to play.",
+    "implementation": "Estimate recent pressure from damage and nearby enemies. Delay reinforcements above a threshold and resume after a cooldown.",
+    "tradeoff": "A predictable lull can be exploited. Keep encounter strength separately adjustable.",
+    "related": [
+      "dynamic-difficulty",
+      "spawn-budget"
+    ],
+    "examples": [
+      "left-4-dead"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "dynamic-difficulty",
+    "term": "Dynamic difficulty adjustment",
+    "aliases": [
+      "DDA",
+      "adaptive difficulty"
+    ],
+    "phrases": [
+      "make the fight easier after repeated deaths",
+      "challenge follows player skill"
+    ],
+    "definition": "The challenge itself changes in response to performance.",
+    "implementation": "After repeated failures, offer an assist that reduces incoming damage by a bounded amount. Allow opting out and resetting.",
+    "tradeoff": "Invisible changes can make improvement difficult to judge.",
+    "related": [
+      "adaptive-pacing"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "spawn-budget",
+    "term": "Spawn budget",
+    "aliases": [
+      "encounter budget"
+    ],
+    "phrases": [
+      "too many big enemies at once",
+      "mix cheap and expensive monsters"
+    ],
+    "definition": "The available threats share a limited allowance.",
+    "implementation": "Give enemy types point costs. Deduct on spawn and restore on defeat. Limit how many can enter at once.",
+    "tradeoff": "Equal costs may hide combinations that amplify each other.",
+    "related": [
+      "adaptive-pacing"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "last-known-position",
+    "term": "Last known position",
+    "aliases": [
+      "last seen location"
+    ],
+    "phrases": [
+      "guards should search where they last saw me",
+      "enemies know where I am through walls",
+      "make enemies smarter when I hide"
+    ],
+    "definition": "An enemy remembers the last observed location after losing sight.",
+    "implementation": "Update a stored point only with valid perception. On losing sight, visit it, search nearby and give up after a delay.",
+    "tradeoff": "A fixed search every time is easy to bait.",
+    "related": [
+      "flanking",
+      "npc-schedule"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "flanking",
+    "term": "Flanking",
+    "aliases": [],
+    "phrases": [
+      "go around my cover",
+      "enemies attack me from the side",
+      "smarter enemies should surround me",
+      "guards sneak behind me"
+    ],
+    "definition": "An opponent approaches from another angle to bypass a defense.",
+    "implementation": "Score reachable side positions against the last known player location. Reserve distinct spots and cap travel time.",
+    "tradeoff": "Flanking without cues can feel like enemies appeared from nowhere.",
+    "related": [
+      "last-known-position"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "npc-schedule",
+    "term": "NPC schedule",
+    "aliases": [
+      "daily routine"
+    ],
+    "phrases": [
+      "villagers go to work and then come home",
+      "shops feel alive"
+    ],
+    "definition": "A character changes activity and location according to time or events.",
+    "implementation": "Map time ranges to destinations. Resolve overrides such as festivals first and restore the right activity after a time skip.",
+    "tradeoff": "Players can struggle to find a moving quest giver.",
+    "related": [
+      "relationship-system"
+    ],
+    "examples": [
+      "stardew-valley"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "relationship-system",
+    "term": "Relationship system",
+    "aliases": [
+      "affinity system",
+      "friendship meter"
+    ],
+    "phrases": [
+      "villagers open up as we become friends",
+      "remember gifts I gave them"
+    ],
+    "definition": "Past interactions affect future social responses.",
+    "implementation": "Store affinity per character, change it on meaningful interactions and unlock one-time scenes at thresholds.",
+    "tradeoff": "Repeatable gifts can turn a relationship into a grind.",
+    "related": [
+      "npc-schedule",
+      "dialogue-flags"
+    ],
+    "examples": [
+      "stardew-valley"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "dialogue-flags",
+    "term": "Dialogue flags",
+    "aliases": [
+      "story flags",
+      "quest flags"
+    ],
+    "phrases": [
+      "remember that I helped her",
+      "change one line later",
+      "different dialogue if I spared the guard",
+      "remember a past choice in conversation",
+      "the town should remember my actions"
+    ],
+    "definition": "Saved facts let dialogue react to prior events.",
+    "implementation": "Record a stable fact when the event completes. Select the most specific matching line with a fallback on later visits.",
+    "tradeoff": "Conflicting facts can make the same character contradict themselves.",
+    "related": [
+      "branching-narrative",
+      "relationship-system"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "branching-narrative",
+    "term": "Branching narrative",
+    "aliases": [
+      "branching story"
+    ],
+    "phrases": [
+      "my decision should change the next mission",
+      "choices lead to different endings",
+      "I want my choices to matter",
+      "decisions have consequences"
+    ],
+    "definition": "A choice changes the sequence or outcome of story events.",
+    "implementation": "Record the chosen outcome, route to a different scene and define where the paths can rejoin.",
+    "tradeoff": "Each lasting branch adds content and combinations to test.",
+    "related": [
+      "dialogue-flags",
+      "nonlethal-resolution"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "time-loop",
+    "term": "Time loop",
+    "aliases": [
+      "time reset"
+    ],
+    "phrases": [
+      "repeat the same day with what I learned",
+      "the world resets on a timer"
+    ],
+    "definition": "A span of world time repeats while selected knowledge or state may persist.",
+    "implementation": "Restore a baseline at the loop boundary. Preserve only listed discoveries and restart timed events exactly once.",
+    "tradeoff": "Repeated setup becomes tedious without shortcuts or new discoveries.",
+    "related": [
+      "metaprogression",
+      "dialogue-flags"
+    ],
+    "examples": [
+      "outer-wilds"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "ability-gating",
+    "term": "Ability gating",
+    "aliases": [
+      "ability gate",
+      "traversal gating"
+    ],
+    "phrases": [
+      "come back with a new power to reach an old ledge",
+      "use a new move to open paths",
+      "use a double jump to get to places I saw earlier"
+    ],
+    "definition": "Progress depends on acquiring a capability that overcomes an earlier obstacle.",
+    "implementation": "Place a visible obstacle beyond current reach. Give the move elsewhere and provide a short return path. Test both approaches.",
+    "tradeoff": "An unintended shortcut can skip required events. Decide which skips to support.",
+    "related": [
+      "interconnected-world"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "interconnected-world",
+    "term": "Interconnected world",
+    "aliases": [
+      "interconnected map"
+    ],
+    "phrases": [
+      "paths loop back to familiar places",
+      "open shortcuts between old zones"
+    ],
+    "definition": "Areas connect by multiple routes so players can revisit them from new directions.",
+    "implementation": "Model areas and connections, then add a shortcut opened from the far side. Check reachability from each save point.",
+    "tradeoff": "Many similar junctions make it easy to get lost.",
+    "related": [
+      "ability-gating",
+      "route-selection"
+    ],
+    "examples": [
+      "hollow-knight",
+      "dead-cells"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "emergent-gameplay",
+    "term": "Emergent gameplay",
+    "aliases": [
+      "emergence"
+    ],
+    "phrases": [
+      "let players discover solutions I never scripted",
+      "simple rules combine in surprising ways"
+    ],
+    "definition": "Interactions among general rules produce outcomes beyond individually scripted cases.",
+    "implementation": "Define reusable properties such as pushable and conductive. Resolve interactions in a stable order and test unusual combinations.",
+    "tradeoff": "Unplanned loops and unwinnable states may need a reset or undo.",
+    "related": [
+      "synergy"
+    ],
+    "examples": [
+      "baba-is-you"
+    ],
+    "reviewed": "2026-12-16"
+  }
+]

@@ -1,0 +1,38 @@
+# Adding a term or correcting an example
+
+Start with a real sentence that was hard to express. Remove any personal or project details. Search for the sentence, a likely term and a familiar game before adding anything.
+
+- **The concept exists.** Add the wording to `phrases` or an established synonym to `aliases`. “I pressed too early” is player wording. “Jump buffer” is an alias.
+- **The rule is different.** Add a record in the closest topic under [data/terms](data/terms). For a new topic, add a UTF-8 JSON file containing an array of records. The lookup discovers it automatically. Add the topic to the README.
+- **A game illustrates it.** Check the source, add or update the game in [games.json](data/games.json) and reference its ID in the term. Leave `examples` empty when the connection is uncertain.
+
+## Record format
+
+Copy a nearby record such as the first entry in [movement.json](data/terms/movement.json). All fields below are required.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Unique stable identifier in lowercase letters, digits and single hyphens. Preserve it when improving the display name. |
+| `term` | Display name. Indicate in the definition when usage varies or the name is descriptive shorthand. |
+| `aliases` | Array of alternate names or spellings, possibly empty. |
+| `phrases` | Nonempty array of things a player might say. Include the event or timing that distinguishes nearby ideas. |
+| `definition` | Plain explanation of what happens. |
+| `implementation` | One plausible way to build it. Describe the trigger, rule and reset where applicable. |
+| `tradeoff` | A concrete downside or failure case worth testing. |
+| `related` | Array of other term IDs to compare or combine, possibly empty. |
+| `examples` | Array of game IDs, possibly empty. |
+| `reviewed` | Date of the last content review in YYYY-MM-DD format. |
+
+The games file is an object keyed by stable game ID. Each game has four required strings, `title`, `observation`, `url` and `reviewed`. Add an optional `aliases` array for names people actually use, such as `["Stardew"]` for Stardew Valley. Link each game to at least one term.
+
+Keep names, IDs and aliases distinct across games and across terms. Search ignores case, spacing and punctuation. A single record can include spelling variants. Put ambiguous descriptions in `phrases`.
+
+Use a specific HTTPS source such as a developer explanation, manual or official gameplay description. Record only the behavior the source supports. Include the version in the observation if relevant. Keep suggested implementation details and tuning in the term or build brief. When a source changes, check every term that references that game.
+
+## Check the change
+
+1. Run `python gamedev.py check` and `python -m unittest discover -s tests`. Resolve malformed data, duplicate IDs or names and unknown references before sharing.
+2. Try `python gamedev.py search "your phrase" --limit 3`, then a paraphrase absent from the database. Try a close alternative too. For example, early and late jumps should favor different fixes.
+3. Open any changed source and compare the actual behavior with the claim. The offline validator checks URL structure only. Include the queries, expected results and evidence with the proposed change.
+
+Run `python gamedev.py stale` for entries last reviewed at least 180 days ago, or set another interval with `--days`. Check whether terms still describe the behavior accurately and whether examples and links still hold. Correct or remove unsupported claims. Advance a review date only after checking that record. A new release or reported mistake can warrant an earlier review.

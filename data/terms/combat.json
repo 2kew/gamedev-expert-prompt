@@ -1,0 +1,292 @@
+[
+  {
+    "id": "hitstop",
+    "term": "Hitstop",
+    "aliases": [
+      "hit stop",
+      "hit pause",
+      "hit lag"
+    ],
+    "phrases": [
+      "freeze for a split second when my sword connects",
+      "hits feel weak",
+      "pause on impact",
+      "punches feel like hitting air",
+      "make attacks feel punchy",
+      "my hits have no weight",
+      "make the hammer feel heavy",
+      "my fists feel like wet noodles"
+    ],
+    "definition": "A very brief pause at contact gives an impact weight.",
+    "implementation": "Hold the attacker's and victim's combat motion on a confirmed hit. Use a timer that still advances, ignore duplicate contacts and keep accepting input.",
+    "tradeoff": "Too long makes controls feel stalled. Freezing the entire game can interrupt unrelated action.",
+    "related": [
+      "hitstun",
+      "knockback",
+      "hit-flash",
+      "camera-shake"
+    ],
+    "examples": [
+      "smash-ultimate"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "hitstun",
+    "term": "Hitstun",
+    "aliases": [
+      "hit stun"
+    ],
+    "phrases": [
+      "enemy cannot act after I hit them",
+      "leave them open for a combo"
+    ],
+    "definition": "A struck character temporarily loses the ability to act.",
+    "implementation": "Disable selected actions until a recovery timer ends. Define whether later hits extend it and add an escape rule if needed.",
+    "tradeoff": "Repeated hits can prevent the opponent from ever responding.",
+    "related": [
+      "hitstop",
+      "knockback"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "knockback",
+    "term": "Knockback",
+    "aliases": [
+      "pushback"
+    ],
+    "phrases": [
+      "send enemies flying",
+      "push them away when the hammer lands"
+    ],
+    "definition": "A hit displaces its target.",
+    "implementation": "Apply a directed impulse with a capped speed and restore steering over time. Stop displacement at solid walls.",
+    "tradeoff": "Large impulses can push targets beyond the next attack's reach.",
+    "related": [
+      "hitstop",
+      "hitstun"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "telegraphing",
+    "term": "Telegraphing",
+    "aliases": [
+      "attack tell",
+      "windup cue",
+      "telegraph"
+    ],
+    "phrases": [
+      "give me a warning before they swing",
+      "I never see attacks coming",
+      "show where the enemy will hit next turn",
+      "that attack came out of nowhere"
+    ],
+    "definition": "A cue reveals an upcoming action early enough to respond.",
+    "implementation": "Show a windup, sound or threatened tile before damage. Keep the cue aligned with the final area and timing.",
+    "tradeoff": "A cue that changes at the last instant breaks trust. Too many cues obscure each other.",
+    "related": [
+      "active-frames",
+      "parry"
+    ],
+    "examples": [
+      "into-the-breach"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "active-frames",
+    "term": "Active frames",
+    "aliases": [
+      "active window"
+    ],
+    "phrases": [
+      "only hurt things while the blade passes through them",
+      "the windup hits me"
+    ],
+    "definition": "The part of an attack during which it can connect.",
+    "implementation": "Enable the attack region between two animation events. Track targets already struck for that swing and disable on interruption.",
+    "tradeoff": "A narrow window can miss fast motion between checks. Sweep between positions if needed.",
+    "related": [
+      "hitbox",
+      "telegraphing",
+      "recovery"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "hitbox",
+    "term": "Hitbox",
+    "aliases": [
+      "attack box"
+    ],
+    "phrases": [
+      "the sword reaches too far",
+      "where does my attack actually hit"
+    ],
+    "definition": "In combat terminology, the region that an attack can use to hit an opponent.",
+    "implementation": "Attach a shape to the strike and test it against damageable regions only during the active window.",
+    "tradeoff": "A shape extending past the visible swing produces surprising hits.",
+    "related": [
+      "hurtbox",
+      "active-frames"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "hurtbox",
+    "term": "Hurtbox",
+    "aliases": [
+      "hurt box"
+    ],
+    "phrases": [
+      "I get hurt when an arrow misses my body",
+      "make the vulnerable part smaller"
+    ],
+    "definition": "The region of a character that can receive a hit.",
+    "implementation": "Fit simple shapes to vulnerable body parts independently of movement collision. Inspect overlays during extreme poses.",
+    "tradeoff": "Shrinking too much makes solid-looking hits pass through.",
+    "related": [
+      "hitbox",
+      "invulnerability-frames"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "invulnerability-frames",
+    "term": "Invulnerability frames",
+    "aliases": [
+      "i-frames",
+      "iframes"
+    ],
+    "phrases": [
+      "roll through an attack without taking damage",
+      "brief safety after getting hit"
+    ],
+    "definition": "A short window in which certain damage is ignored.",
+    "implementation": "Filter qualifying hits during a timed dodge phase or after damage. Clear on interruption and define exceptions such as hazards.",
+    "tradeoff": "Overlapping windows can allow permanent immunity.",
+    "related": [
+      "hurtbox",
+      "parry"
+    ],
+    "examples": [
+      "gungeon"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "parry",
+    "term": "Parry",
+    "aliases": [
+      "timed deflection"
+    ],
+    "phrases": [
+      "block at the last moment to turn their attack aside",
+      "reward perfect defense"
+    ],
+    "definition": "A timed defense deflects an incoming attack and may create an opening.",
+    "implementation": "Compare impact time with the start of a defensive action. On success deflect once and open a counter window.",
+    "tradeoff": "Too generous a window removes the reason to use a normal block.",
+    "related": [
+      "invulnerability-frames",
+      "telegraphing"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "recovery",
+    "term": "Recovery",
+    "aliases": [
+      "attack recovery",
+      "end lag"
+    ],
+    "phrases": [
+      "can't move after swinging",
+      "make missing a heavy attack risky"
+    ],
+    "definition": "The time after an action's active phase before normal options return.",
+    "implementation": "After the swing ends, restrict actions until a recovery marker. Tune hit and miss duration separately.",
+    "tradeoff": "Long restrictions feel unresponsive when the pose looks idle.",
+    "related": [
+      "animation-cancel",
+      "input-buffering",
+      "active-frames"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "animation-cancel",
+    "term": "Animation cancel",
+    "aliases": [
+      "cancel window",
+      "animation cancelling"
+    ],
+    "phrases": [
+      "let me dodge out of an attack",
+      "interrupt a swing halfway through",
+      "dodge during my sword swing"
+    ],
+    "definition": "A permitted action cuts the current animation and action short.",
+    "implementation": "Define when a dodge can interrupt the attack. Remove any remaining hitbox and cancel pending effects before switching.",
+    "tradeoff": "An unrestricted cancel can erase every risk of heavy attacks.",
+    "related": [
+      "recovery",
+      "input-buffering"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "timed-hit",
+    "term": "Timed hit",
+    "aliases": [
+      "timed attack",
+      "action command"
+    ],
+    "phrases": [
+      "press again at the right moment for extra damage",
+      "reward good rhythm when striking"
+    ],
+    "definition": "An extra input timed to a cue improves the action's result.",
+    "implementation": "Compare one press with a displayed impact time and award a bonus inside a tolerance window.",
+    "tradeoff": "Input and display latency can make narrow timing frustrating.",
+    "related": [
+      "parry",
+      "telegraphing"
+    ],
+    "examples": [
+      "undertale"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "nonlethal-resolution",
+    "term": "Nonlethal resolution",
+    "aliases": [
+      "nonviolent encounter"
+    ],
+    "phrases": [
+      "talk my way out of a fight",
+      "win without killing anyone"
+    ],
+    "definition": "A broad design label for ending an encounter through a goal other than killing the opponent.",
+    "implementation": "Track a condition such as trust. Allow negotiation once met and complete the encounter with a distinct outcome.",
+    "tradeoff": "Later quests and rewards must handle an opponent who survived.",
+    "related": [
+      "branching-narrative"
+    ],
+    "examples": [
+      "undertale"
+    ],
+    "reviewed": "2026-12-16"
+  }
+]

@@ -1,0 +1,288 @@
+[
+  {
+    "id": "coyote-time",
+    "term": "Coyote time",
+    "aliases": [
+      "ledge grace",
+      "late jump forgiveness"
+    ],
+    "phrases": [
+      "jump just after walking off a ledge",
+      "my jump is a little late",
+      "I already ran off the platform",
+      "I pressed jump but fell off the edge",
+      "my jump doesn’t count after leaving a platform"
+    ],
+    "definition": "A ground jump still works briefly after you walk off an edge.",
+    "implementation": "Start a short grace timer when ground support is lost without jumping. Spend it on the first jump and reset on landing.",
+    "tradeoff": "Too much grace makes gaps easier to cross and can look like jumping on air.",
+    "related": [
+      "jump-buffering",
+      "double-jump"
+    ],
+    "examples": [
+      "celeste"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "jump-buffering",
+    "term": "Jump buffering",
+    "aliases": [
+      "jump buffer",
+      "buffered jump"
+    ],
+    "phrases": [
+      "press jump right before landing",
+      "my early jump gets eaten",
+      "remember the tap until my feet touch down",
+      "tap jump too soon before I touch the ground",
+      "I press jump before my character lands",
+      "my jump doesn’t count when I land"
+    ],
+    "definition": "An early jump press waits briefly for the next legal jump.",
+    "implementation": "Record the press time. Consume it once on landing if still fresh. Decide whether release cancels it and clear it on respawn.",
+    "tradeoff": "A long buffer can trigger an unwanted second hop.",
+    "related": [
+      "coyote-time",
+      "input-buffering"
+    ],
+    "examples": [
+      "celeste"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "input-buffering",
+    "term": "Input buffering",
+    "aliases": [
+      "input buffer"
+    ],
+    "phrases": [
+      "remember my next attack during recovery",
+      "button presses get swallowed while busy",
+      "queue up my next move while attacking",
+      "controls feel unresponsive during actions",
+      "the game ignores my next button press"
+    ],
+    "definition": "A command pressed slightly early waits for a legal action window.",
+    "implementation": "Keep one pending command with an expiry. Consume it once when allowed and clear it when the action context changes.",
+    "tradeoff": "Queued commands can make a change of mind feel ignored.",
+    "related": [
+      "jump-buffering",
+      "animation-cancel"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "variable-jump-height",
+    "term": "Variable jump height",
+    "aliases": [
+      "jump cut"
+    ],
+    "phrases": [
+      "tap to hop hold to jump higher",
+      "let go to stop rising"
+    ],
+    "definition": "Releasing the button early produces a shorter jump.",
+    "implementation": "On release while rising, cap upward speed. Tune the cap against the smallest obstacle.",
+    "tradeoff": "A sharp cutoff makes the arc feel abrupt.",
+    "related": [
+      "apex-gravity",
+      "air-control"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "apex-gravity",
+    "term": "Apex gravity",
+    "aliases": [
+      "jump hang time",
+      "apex hang"
+    ],
+    "phrases": [
+      "hang in the air at the top of a jump",
+      "give me time to line up the landing",
+      "my jump is floaty",
+      "I stay up in the air too long"
+    ],
+    "definition": "A descriptive term for changing gravity near the top of a jump to adjust how long the player hangs there.",
+    "implementation": "Reduce gravity in a narrow vertical speed band while holding jump. Keep a nonzero downward acceleration.",
+    "tradeoff": "Extra time near the peak increases horizontal reach.",
+    "related": [
+      "variable-jump-height",
+      "air-control"
+    ],
+    "examples": [
+      "celeste"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "double-jump",
+    "term": "Double jump",
+    "aliases": [],
+    "phrases": [
+      "jump a second time in midair",
+      "one extra jump before I land"
+    ],
+    "definition": "An airborne player can spend an additional jump.",
+    "implementation": "Give one air charge on landing. Spend it on a fresh airborne press after checking ground grace first.",
+    "tradeoff": "Decide if walking off an edge preserves the extra jump.",
+    "related": [
+      "coyote-time",
+      "air-control"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "corner-correction",
+    "term": "Corner correction",
+    "aliases": [
+      "jump corner correction"
+    ],
+    "phrases": [
+      "my head catches the corner",
+      "let me slide past the edge of the ceiling"
+    ],
+    "definition": "A near miss at a corner is nudged into a clear path.",
+    "implementation": "On upward collision, check tiny lateral offsets for a clear swept path and move the shortest safe distance.",
+    "tradeoff": "Large corrections can slip through intentional barriers.",
+    "related": [
+      "coyote-time"
+    ],
+    "examples": [
+      "celeste"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "air-control",
+    "term": "Air control",
+    "aliases": [
+      "air steering"
+    ],
+    "phrases": [
+      "change direction in midair",
+      "steer while falling"
+    ],
+    "definition": "The player can influence horizontal movement after leaving the ground.",
+    "implementation": "Apply limited horizontal acceleration in the air. Cap the steering contribution without deleting momentum from a launch.",
+    "tradeoff": "High steering can erase the commitment of a running jump.",
+    "related": [
+      "acceleration",
+      "apex-gravity"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "acceleration",
+    "term": "Acceleration",
+    "aliases": [],
+    "phrases": [
+      "take time to reach full speed",
+      "running starts too abruptly"
+    ],
+    "definition": "Speed builds over time as the player pushes in a direction.",
+    "implementation": "Move velocity toward the target by a fixed amount per second. Tune time to top speed independently of the speed limit.",
+    "tradeoff": "Slow starts make tiny corrections harder.",
+    "related": [
+      "deceleration",
+      "air-control"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "deceleration",
+    "term": "Deceleration",
+    "aliases": [
+      "braking"
+    ],
+    "phrases": [
+      "I slide when I let go",
+      "stop on a dime",
+      "movement feels slippery",
+      "stopping takes too long",
+      "I keep moving after releasing the stick",
+      "sliding after I stop pressing forward",
+      "my character feels like it's on ice"
+    ],
+    "definition": "Speed bleeds away after input stops or reverses.",
+    "implementation": "Approach zero velocity at a configurable rate when the stick is neutral. Tune reversal braking separately.",
+    "tradeoff": "Immediate stops can remove the sense of weight.",
+    "related": [
+      "acceleration",
+      "input-dead-zone"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "input-dead-zone",
+    "term": "Input dead zone",
+    "aliases": [
+      "stick deadzone",
+      "analog dead zone"
+    ],
+    "phrases": [
+      "controller drifts when untouched",
+      "ignore tiny stick movements"
+    ],
+    "definition": "Very small stick movements count as neutral.",
+    "implementation": "Ignore the central radius and rescale the remaining range continuously to full strength.",
+    "tradeoff": "A large radius makes small corrections difficult.",
+    "related": [
+      "deceleration",
+      "aim-assist"
+    ],
+    "examples": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "toggle-controls",
+    "term": "Toggle controls",
+    "aliases": [
+      "hold to toggle"
+    ],
+    "phrases": [
+      "stop making me hold the button",
+      "tap once to crouch tap again to stand"
+    ],
+    "definition": "Each press switches a persistent action on or off.",
+    "implementation": "Offer hold and toggle modes. Flip state on a fresh press and clear it on incompatible actions.",
+    "tradeoff": "The player needs a visible state cue when the action is subtle.",
+    "related": [
+      "auto-pickup"
+    ],
+    "examples": [
+      "tlou-2"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "auto-pickup",
+    "term": "Auto pickup",
+    "aliases": [
+      "automatic collection"
+    ],
+    "phrases": [
+      "pick things up just by walking near them",
+      "collect loot for me"
+    ],
+    "definition": "Eligible items are collected automatically within reach.",
+    "implementation": "Check range, capacity and item eligibility. Consume an item only after the inventory accepts it.",
+    "tradeoff": "Unwanted items can fill limited space. Allow exclusions.",
+    "related": [
+      "toggle-controls"
+    ],
+    "examples": [
+      "tlou-2"
+    ],
+    "reviewed": "2026-12-16"
+  }
+]
