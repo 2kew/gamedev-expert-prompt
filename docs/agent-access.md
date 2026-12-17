@@ -1,8 +1,48 @@
 # Connect an agent
 
-Agents can call the vocabulary as MCP tools instead of running `gamedev.py`. This is optional. The ordinary commands still need nothing but Python.
+## Start with a folder in your game
 
-## Set up
+[Download the ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip), extract it into your game's `tools/` directory and rename the extracted folder to `game-dev-translator`. The path from the **game root** to the lookup script should now be `tools/game-dev-translator/gamedev.py`. Keep the folder outside game assets and exported builds.
+
+For Godot projects, place an empty [`.gdignore`](https://docs.godotengine.org/en/stable/tutorials/best_practices/project_organization.html) in `tools/game-dev-translator/` to keep the editor from importing the translator's assets.
+
+For one updatable installation across several games, run this once in a separate tools directory and follow the MCP setup below.
+
+```sh
+git clone https://github.com/2kew/gamedev-expert-prompt.git game-dev-translator
+```
+
+Append this block to your existing project instructions. Keep the rest of that file intact. You can also paste it into an agent conversation.
+
+```text
+For game design and gameplay requests, read
+tools/game-dev-translator/skills/gamedev-translator/SKILL.md.
+Look up the player's words from tools/game-dev-translator/ and check
+the fit against this game's code. Explain choices in player language.
+Keep my exceptions, and change the game only when I ask you to build.
+```
+
+| Agent | Where to put the block in your game |
+| --- | --- |
+| [Codex](https://developers.openai.com/codex/guides/agents-md/) | `AGENTS.md` at the root, or the active `AGENTS.override.md` if present |
+| [Claude Code](https://code.claude.com/docs/en/memory) | `CLAUDE.md` at the root, or `CLAUDE.local.md` for a personal setup |
+| [Cursor](https://cursor.com/docs/context/rules) | `AGENTS.md` at the root |
+| File-enabled chat | Paste [PROMPT.md](../PROMPT.md) and attach a [topic table](../vocabulary/README.md). Include the relevant [reviewed files](../README.md#browse-the-database) for deeper guidance. |
+
+Start a fresh session in the game. Try *“Use Game Dev Translator. My feet float on uneven stairs. What should I ask for? Tell me which record you found and leave the code alone.”* The agent should find **Foot IK** in the action table, explain how the feet could reach the steps and flag it as a candidate. For **landing recovery**, it can also retrieve the reviewed graph.
+
+To check the paths yourself, run these from the game root with Python 3.10+. Use `python3` if that is your interpreter's name. Neither command needs installed packages. A file-only agent can read the Markdown and JSON directly.
+
+```sh
+python tools/game-dev-translator/vocabulary.py search "feet on stairs" --limit 1
+python tools/game-dev-translator/gamedev.py graph "slow down when I land" --engine godot
+```
+
+## Share one installation across projects with MCP
+
+MCP lets an agent ask a local process for matching records. Each teammate sets up their own copy and connects it in the client they use for the game. A server registered in the translator's project alone won't give every other project access.
+
+### Set up the translator
 
 The tested Windows setup used Python 3.12 and 3.14, MCP 1.30.0 and FastEmbed 0.10.0. The model cache used `Qdrant/all-MiniLM-L6-v2-onnx` revision `d13954661f83248295ba75c1ed411eef3b7b936e`. The optional installer allows compatible package releases, and a fresh model download may retrieve a newer revision.
 
@@ -16,7 +56,13 @@ python -m venv .venv-agent
 
 On macOS and Linux the folder is `.venv-agent/bin`. The last command downloads the `sentence-transformers/all-MiniLM-L6-v2` model, about 90 MB, into `.local/models`. Skip it if you don't want search by meaning. The other tools work without it.
 
-Then add the server to your MCP client, using absolute paths:
+On Windows, use a short installation path for the optional model, such as `C:/tools/game-dev-translator`. If a prepared model still appears missing in a deeply nested project, the cache path may be too long.
+
+### Connect it from the game
+
+Use the **absolute** paths to the translator's virtual environment interpreter and server script. Replace both example paths. Keep machine-specific paths local. Merge entries into existing configuration, preserving other servers.
+
+For [Claude Code](https://code.claude.com/docs/en/mcp), the project file is `.mcp.json`. This shape also works for clients that accept an `mcpServers` object.
 
 ```json
 {
@@ -29,6 +75,23 @@ Then add the server to your MCP client, using absolute paths:
 }
 ```
 
+For [Codex](https://developers.openai.com/codex/mcp/), use `.codex/config.toml` in a trusted project or your own `~/.codex/config.toml` for access across projects.
+
+```toml
+[mcp_servers.gamedev-translator]
+command = "C:/path/to/repo/.venv-agent/Scripts/python.exe"
+args = ["C:/path/to/repo/translator_mcp.py"]
+```
+
+For a client with a server form, select **stdio**, name it `gamedev-translator`, use the Python path as the command and supply the script path as one argument. The client launches it. Reconnect and look for the five tools below. When the installation lives outside the game, use this project instruction in place of the folder-specific block.
+
+```text
+For game design requests use gamedev-translator. Start with search,
+then graph or plan for reviewed terms. Try vocabulary for missing
+names and label those suggestions as tentative. Compare the options
+in plain language, keep my exceptions and check this project's code.
+```
+
 ## Tools
 
 | Tool | Use it for | Arguments |
@@ -37,8 +100,9 @@ Then add the server to your MCP client, using absolute paths:
 | `semantic_search` | Wording that shares few words with any term | `query`, `limit` 1 to 20 |
 | `graph` | Prerequisites, exceptions, alternatives, engine advice and tests | `query`, `depth` 1 to 3, `engine`, `to` |
 | `plan` | A worked build plan | `query` |
+| `vocabulary` | Candidate terms and example requests from the broader baseline | `query`, `limit` 1 to 20 |
 
-`graph` and `plan` return the same JSON as the commands with `--json`. Both search tools replace the long plan with `has_plan`. Queries are limited to 500 characters, and unknown or mistyped arguments are refused.
+`graph` and `plan` return the same JSON as the commands with `--json`. The reviewed `search` and `semantic_search` tools replace the long plan with `has_plan`. The separate `vocabulary` tool returns `status: "baseline"` and rows with term, topic, example request and file path. A baseline row has no reviewed ID or game evidence. Queries are limited to 500 characters, and unknown or mistyped arguments are refused.
 
 You can also search by meaning from a terminal:
 
@@ -52,7 +116,7 @@ Each result shows `matched`, the text that fitted best, and `score`, its similar
 
 Every call reads the published files again: `data/games.json`, `data/terms/*.json` and, for `graph`, `data/graph.json`. After a `git pull` or an edit, the next call uses the new records, and search by meaning processes only the text that changed. No restart is needed. Restart only after updating the Python files or installing the packages. A request during a multi-file edit can see a mixture of older and newer records or encounter a validation error. Retry after the update finishes.
 
-Drafts, proposals and other files are never read. The tools cannot write anything.
+Only `vocabulary` reads the [baseline tables](../vocabulary/README.md). Proposals and research queues are excluded from lookup. The tools cannot modify the catalog. Replace ZIP snapshots manually to update them. Keep the project instruction pointing at the same folder.
 
 ## Privacy and hosting
 

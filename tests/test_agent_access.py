@@ -24,6 +24,7 @@ import gamedev
 import semantic
 from test_gamedev import ROOT, DataCase, make_game, make_term
 from test_graph import GraphCase
+from test_vocabulary import write_vocabulary
 
 HAS_MCP = importlib.util.find_spec("mcp") is not None
 HAS_FASTEMBED = importlib.util.find_spec("fastembed") is not None
@@ -38,7 +39,7 @@ if HAS_MCP:
     except ImportError:  # Its name in older 1.x releases.
         from mcp.client.streamable_http import streamablehttp_client as streamable_http_client
 
-TOOLS = {"search", "semantic_search", "graph", "plan"}
+TOOLS = {"search", "semantic_search", "graph", "plan", "vocabulary"}
 
 
 class FakeModel:
@@ -222,7 +223,10 @@ class ToolTests(GraphCase):
     def setUp(self):
         super().setUp()
         index = semantic.SemanticIndex(FakeModel().load)
-        self.server = translator_mcp.build_server(self.data, index)
+        self.vocabulary = write_vocabulary(self.data.parent)
+        self.server = translator_mcp.build_server(
+            self.data, index, vocabulary_dir=self.vocabulary
+        )
 
     def session(self, use):
         async def run():
@@ -289,7 +293,7 @@ class ToolTests(GraphCase):
             {"query": None}, {"query": "jump", "data_dir": "C:/"},
         )]
         cases += [(name, {"query": "jump", "limit": bad})
-                  for name in ("search", "semantic_search") for bad in (0, 21, "3", 2.5, True)]
+                  for name in ("search", "semantic_search", "vocabulary") for bad in (0, 21, "3", 2.5, True)]
         cases += [("graph", {"query": "jump", **bad}) for bad in (
             {"depth": 0}, {"depth": 4}, {"depth": "2"}, {"engine": "Godot"}, {"engine": "source"},
             {"to": ""}, {"to": "?"}, {"to": ["hitstop"]},
@@ -341,6 +345,34 @@ class ToolTests(GraphCase):
                 self.refused("graph", query="hitstop")
                 self.assertTrue(self.call("search", query="hitstop")["results"])
                 self.assertTrue(self.call("plan", query="coyote-time")["results"])
+
+    def test_vocabulary(self):
+        result = self.call("vocabulary", query="feet planted on stairs", limit=1)
+        self.assertEqual(result, {
+            "query": "feet planted on stairs", "status": "baseline", "results": [{
+                "term": "Foot IK", "topic": "Procedural motion",
+                "request": "Keep both feet planted on uneven stairs.",
+                "source": "vocabulary/animation.md",
+            }],
+        })
+        self.assertEqual(self.call("vocabulary", query="xyzzy plugh")["results"], [])
+        # Baseline words stay out of the reviewed tools.
+        self.assertEqual(self.call("search", query="Foot IK")["results"], [])
+
+    def test_broken_or_missing_vocabulary_leaves_the_other_tools_working(self):
+        path = self.vocabulary / "animation.md"
+        for text in ("no title", None):
+            if text is None:
+                path.unlink()
+            else:
+                path.write_text(text, encoding="utf-8")
+            with self.subTest(text), contextlib.redirect_stderr(io.StringIO()) as log:
+                message = self.refused("vocabulary", query="jump")
+                self.assertIn("vocabulary.py check", message)
+                self.assertNotIn(str(self.data.parent), message)
+                self.assertIn("vocabulary", log.getvalue())
+                for name in sorted(TOOLS - {"vocabulary"}):
+                    self.call(name, query="hitstop")
 
     def test_missing_model_is_explained(self):
         def fail():

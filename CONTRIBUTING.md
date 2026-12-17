@@ -1,5 +1,7 @@
 # Adding a term or correcting an example
 
+For a candidate name and a plain-English example, use the [vocabulary baseline](vocabulary/README.md). Search both layers for near duplicates first. Add a single row to a focused topic, then run `python vocabulary.py check` and try the example with `python vocabulary.py search "short phrase"`. Avoid game claims, code, extra table separators and Markdown formatting inside cells. Use the process below for a full catalog entry. After approval, move any useful player wording into the record and remove the redundant baseline row. The baseline lookup hides a name already present in the catalog.
+
 For recurring research, follow the [maintenance routine](docs/research.md) and [proposal format](docs/proposals.md). Keep drafts and review records under `.local/proposals/`. A human approves the specific reviewed file before additions enter the catalog. Direct edits below are for maintainers working on the live files, including corrections that require replacing existing content.
 
 Start with a real sentence that was hard to express. Remove any personal or project details. Search for the sentence, a likely term and a familiar game before adding anything.

@@ -4,7 +4,34 @@
 
 Describe one moment in a game. Find the words for it, compare what the player would experience, then work out how the systems fit together.
 
-**For agents** · [Connect the read-only MCP server and local semantic search](docs/agent-access.md). Try “let me leap for a split second after stepping into empty space” and compare the suggestions with **coyote time**.
+## Use it in your own game
+
+1. [Download the ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip). Extract it into your game's `tools/` directory and rename the extracted folder to `game-dev-translator`. Keep the scripts, data, vocabulary and skill together. You can use it offline.
+2. Append the following to your agent's project instructions, or paste it into the chat for one session.
+
+```text
+For game design and gameplay requests, read
+tools/game-dev-translator/skills/gamedev-translator/SKILL.md.
+Look up the player's words from tools/game-dev-translator/ and check
+the fit against this game's code. Explain choices in player language.
+Keep my exceptions, and change the game only when I ask you to build.
+```
+
+3. Open the **game** project and ask *“My character should land heavily without losing speed. What would you change?”* A good answer separates the landing pose from braking, preserves momentum and checks whether the animation moves the character.
+
+See [setup for Codex, Claude Code, Cursor and chat](docs/agent-access.md) for where to paste this, how to use one installation across games and how to verify a lookup.
+
+## Browse the vocabulary
+
+Start with a moment you can picture. The [baseline list](vocabulary/README.md) pairs everyday requests with candidate terms. Use it to find names and compare ideas. The [reviewed catalog](#browse-the-database) adds implementation choices, tradeoffs, connected mechanics, tests and game sources where available.
+
+| I want to explore… | Start with… |
+| --- | --- |
+| Movement, animation, cameras, weapons or vehicles | [Action and controls](vocabulary/action.md) |
+| Enemy behavior, worlds, story, progression or genre rules | [Game systems](vocabulary/systems.md) |
+| Interfaces, accessibility, graphics, sound, multiplayer or performance | [Presentation and technology](vocabulary/technology.md) |
+
+From the translator folder, try `python vocabulary.py search "feet on stairs"` for names or `python gamedev.py graph "slow down when I land"` for a worked connection between systems. Both run offline with Python 3.10+. Agents without Python can read the tables directly.
 
 **For maintainers** · [Run recurring research](docs/research.md) and [review a proposed update](docs/proposals.md). New evidence goes into a private draft. Approved additions become searchable the next time an agent asks.
 
@@ -161,8 +188,13 @@ Every lookup reads the current local files. New records work on the next search.
 
 ```sh
 python gamedev.py check
+python vocabulary.py check
 python gamedev.py stale --days 180
 python -m unittest discover -s tests
 ```
 
 `check` validates the data and cross-references offline. `stale` lists entries due for a human review, oldest first. Neither command contacts websites or updates records. See [how to contribute](CONTRIBUTING.md) for the format, review process and search checks.
+
+## License
+
+The project code, documentation and original vocabulary are available under the [MIT License](LICENSE). Include the copyright and permission notice when sharing copies or substantial portions. Linked games, third-party source material, dependencies and separately downloaded models retain their own terms.

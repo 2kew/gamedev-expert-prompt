@@ -10,7 +10,8 @@ The default transport is stdio, where the client starts this script itself. HTTP
 127.0.0.1 only and has no login. See docs/agent-access.md before hosting it.
 
 Every call reads data/games.json, data/terms/*.json and data/graph.json again, so published
-edits show up without a restart. No tool takes a path, writes a file or starts a process.
+edits show up without a restart. The vocabulary tool also reads vocabulary/*.md.
+No tool takes a path, writes a file or starts a process.
 """
 
 import argparse
@@ -25,6 +26,7 @@ from typing import Annotated, Any, Literal
 
 import gamedev
 import semantic
+import vocabulary as baseline
 
 try:
     from mcp.server.fastmcp import FastMCP
@@ -44,6 +46,8 @@ INSTRUCTIONS = """\
 Game design vocabulary: plain-English player wording mapped to mechanics, their links, build
 plans and sourced game examples. Start with search, or semantic_search when the wording is
 indirect. Then pass the chosen term id to graph or plan.
+If neither fits, vocabulary searches a wider unreviewed word list. Its entries are only names to
+consider: they have no sources, graph or plan.
 Matches are suggestions: compare the definition with the request. Keep "don't", "unless" and
 "only" as separate constraints, because no tool interprets them. A game observation supports
 only its own term. Implementation ideas and numbers are starting points, not facts about a game.
@@ -120,7 +124,9 @@ def _captured(command, args, *catalog):
     return json.loads(out.getvalue())
 
 
-def build_server(data_dir=gamedev.DATA_DIR, index=None, port=8000):
+def build_server(
+    data_dir=gamedev.DATA_DIR, index=None, port=8000, vocabulary_dir=baseline.VOCABULARY_DIR
+):
     data_dir = Path(data_dir)
     index = index or semantic.SemanticIndex()
     server = StrictMCP(
@@ -229,6 +235,26 @@ def build_server(data_dir=gamedev.DATA_DIR, index=None, port=8000):
         "suggestions" lists the nearest terms.
         """
         return _captured(gamedev.command_plan, Namespace(query=query, json=True), *catalog())
+
+    @server.tool(annotations=READ_ONLY)
+    @_catalog_errors()
+    def vocabulary(query: Query, limit: Limit = 5) -> dict[str, Any]:
+        """Find unreviewed baseline terms when the reviewed search has no good match.
+
+        Matches shared words in the term, its topic and an example request. Entries already in
+        the reviewed catalog are left out. Results have no id, so graph and plan cannot use them.
+        """
+        terms, _ = catalog()
+        try:
+            rows = baseline.load(vocabulary_dir)
+        except gamedev.DataError as error:
+            for problem in error.problems[:5]:
+                print(f"error: {problem}", file=sys.stderr)
+            raise ToolError(
+                f"The baseline vocabulary has {len(error.problems)} problem(s). "
+                "Run: python vocabulary.py check. The other tools work without it."
+            ) from None
+        return baseline.search_result(query, rows, terms, limit)
 
     return server
 
