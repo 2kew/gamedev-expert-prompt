@@ -439,13 +439,14 @@ STOPWORDS = frozenset(
     them then there these they thing things this those to too use used uses using
     very video want wants was way we were what whats when where which while who why
     will with word would you your
+    arent cant couldnt didnt doesnt hadnt hasnt havent shouldnt wasnt werent wont wouldnt
     """.split()
 )
 # Words that help choose between good matches but are not evidence on their own.
 WEAK_WORDS = frozenset(
     """
     after again all always back before bit down even every just last more most never new not
-    no off once one only out over right still two up until without
+    no off once one only out over right still two up until without work
     """.split()
 )
 
@@ -516,18 +517,13 @@ def _runs(text, longest=10):
     return {name for name, _, _ in _word_spans(text, longest)}
 
 
-def _game_words(term, games, query, runs):
-    """Title words of example games that the query really refers to.
-
-    Titles are full of ordinary words ("Left 4 Dead"), so one shared word in a
-    longer query does not count.
-    """
+def _game_words(term, games, runs):
+    """Only credit a complete title or alias. Fragments like 'part 2' are ambiguous."""
     found = set()
     for game_id in term["examples"]:
         for name in _game_names(game_id, games[game_id]):
-            words = _stems(name)
-            if _joined(name) in runs or len(words & query) > 1:
-                found |= words
+            if _joined(name) in runs:
+                found |= _stems(name)
     return found
 
 
@@ -555,7 +551,7 @@ def search(query, terms, games, limit=5):
         names = _names(term)
         fields = {
             "names": _stems(" ".join(names)),
-            "game": _game_words(term, games, content, runs),
+            "game": _game_words(term, games, runs),
             "phrases": _stems(" ".join(term["phrases"])),
             "definition": _stems(term["definition"]),
             "details": _stems(term["implementation"] + " " + term["tradeoff"]),

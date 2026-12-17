@@ -539,6 +539,21 @@ class VocabularyTests(unittest.TestCase):
                     matches = gamedev.search(name, self.terms, self.games, len(self.terms))
                     self.assertEqual({t["id"] for _, t in matches}, expected, name)
 
+    def test_title_fragment_does_not_pick_a_game_mechanic(self):
+        result = gamedev.resolve("the boss part 2 is unfair", self.terms, self.games)
+        self.assertIn(result["status"], {"none", "choices"})
+        game = gamedev.resolve("in The Last of Us Part 2", self.terms, self.games)
+        self.assertEqual(game["game"], "tlou-2")
+
+    def test_negative_contractions_are_not_search_evidence(self):
+        for query in ("I can't", "it doesn’t work", "it won't work", "it didn't work"):
+            with self.subTest(query=query):
+                self.assertEqual(gamedev.search(query, self.terms, self.games), [])
+        results = gamedev.search("the door doesn't open", self.terms, self.games)
+        self.assertEqual(results, gamedev.search("door open", self.terms, self.games))
+        jump = gamedev.resolve("I can't jump after leaving a ledge", self.terms, self.games)
+        self.assertEqual(jump["term"]["id"], "coyote-time")
+
     def test_common_short_titles(self):
         for name, term in [("Apex", "ping-system"), ("Smash", "hitstop"),
                            ("Stardew", "npc-schedule"), ("Isaac", "procedural-generation"),
