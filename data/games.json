@@ -178,5 +178,14 @@
     "observation": "The community beginner guide describes squads spending a shared turn allowance on movement, attacks and equipment.",
     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3659937275",
     "reviewed": "2026-12-17"
+  },
+  "battle-for-wesnoth": {
+    "title": "The Battle for Wesnoth",
+    "aliases": [
+      "Wesnoth"
+    ],
+    "observation": "In 1.18.8, a scenario can use shroud and fog independently. Friendly units uncover terrain under shroud. Fog can hide enemy units again when friendly units leave.",
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/1.18.8/data/core/help.cfg",
+    "reviewed": "2026-12-17"
   }
 }

@@ -1,0 +1,3 @@
+# Optional. Only translator_mcp.py and semantic.py need these. gamedev.py needs nothing.
+mcp>=1.12,<2
+fastembed>=0.7,<1

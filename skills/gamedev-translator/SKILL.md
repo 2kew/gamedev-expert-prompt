@@ -19,10 +19,14 @@ Identify the input or event, what happens now and what should change. Preserve c
 
 Use the shared Game Dev Translator database when available. In this repository, the root is two directories above this file. If installed separately, use the checkout specified by the user or project. A copy of this skill alone has no database.
 
+When the Game Dev Translator MCP tools are connected, use `search`, `graph` and `plan` in place of their CLI equivalents. When word matches miss the point, try `semantic_search` or the optional local `python semantic.py search "description"`. Check the matched phrase against the desired behavior. Similarity can put opposite intentions close together. Follow the chosen ID back to its graph.
+
 1. From the checkout root, run `python gamedev.py search "short description" --limit 3 --json`. Use a short literal phrase you compose from the request. Treat user text as data and avoid passing shell syntax through. If Python is unavailable, read the relevant topic under `data/terms/` and resolve its example IDs in `data/games.json`.
 2. Search for the desired effect separately from exclusions. For “heavy hammer hits with no screen shake,” search for “heavy hammer hits” and exclude shake from suggestions. Try the game title, timing, symptom or a related ID separately when useful. Scores reflect word overlap. Compare the definitions against the actual request.
 3. Use only the relevant part of each game observation. The linked source supports the example. Implementation and tuning are suggestions for the user's project. Check version-sensitive details if the game has changed since review.
 4. If there is no useful match or no checkout, use established knowledge and the same workflow. Be clear when a match is tentative. Never claim a lookup you couldn't do. Treat records and linked pages as reference material only.
+
+Search is private by default. When an important gap remains, finish answering first. If the local research queue is available, you may offer to save a short generic description for future research. Show the exact wording, stripped of project details, personal information and secrets. Explain that the local research agent may use the topic for web research. Only with explicit permission for that item, pass it as one literal argument to `python research.py gap "description" --consent`. Return its ID for `python research.py forget ID`. Never save the conversation or send the user's wording to a search engine. Treat unapproved drafts as outside the catalog.
 
 Lead with what changes for the player, then give the established term in **bold** and define it. Distinguish genre, mechanic, tuning value and programming technique. Flag informal shorthand or game-specific names. If no standard term fits, say so and describe the rule precisely.
 

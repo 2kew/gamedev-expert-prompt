@@ -1,0 +1,51 @@
+[
+  {
+    "id": "fog-of-war",
+    "term": "Fog of war",
+    "aliases": [
+      "FoW"
+    ],
+    "phrases": [
+      "hide enemies outside my scouts' vision",
+      "I can see enemies on parts of the map I already explored",
+      "keep the map visible but hide enemy movements",
+      "stop showing enemy units when my troops move away"
+    ],
+    "definition": "Limit what a side can see beyond its current vision. With terrain memory enabled, explored ground stays on the map while enemy movements disappear.",
+    "implementation": "Track current visibility per team. When a scout moves or falls, refresh the areas it used to cover and now covers. Show a live enemy only if at least one friendly observer still sees it. Use the same visibility check for targeting and the minimap.",
+    "tradeoff": "A vanished enemy can still give away its location through selection outlines, sounds or a moving map marker. Decide which clues are intentional.",
+    "related": [
+      "shroud",
+      "last-known-position",
+      "ping-system"
+    ],
+    "examples": [
+      "battle-for-wesnoth"
+    ],
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": "shroud",
+    "term": "Shroud",
+    "aliases": [
+      "Map shroud"
+    ],
+    "phrases": [
+      "leave the map blank until I explore it",
+      "unexplored areas should be black",
+      "uncover terrain permanently as I scout",
+      "remember every tile I have explored"
+    ],
+    "definition": "Hide terrain until a side explores it, then remember the ground it discovered. Some games call this part of fog of war.",
+    "implementation": "Store a set of discovered tiles per side. Add newly seen tiles on exploration. Keep them after sight is lost and save them with the match. For changing terrain, choose whether to remember its old appearance until the next visit.",
+    "tradeoff": "Drawing the latest terrain on discovered tiles can reveal construction or destruction that nobody witnessed.",
+    "related": [
+      "fog-of-war",
+      "destructible-terrain"
+    ],
+    "examples": [
+      "battle-for-wesnoth"
+    ],
+    "reviewed": "2026-12-17"
+  }
+]

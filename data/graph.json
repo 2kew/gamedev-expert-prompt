@@ -2374,6 +2374,55 @@
       "tests": [
         "Apply two effects in opposite orders. Verify predictable resolution and a way to reset."
       ]
+    },
+    "fog-of-war": {
+      "intent": "Make scouting necessary to follow enemy movements across familiar ground.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "shroud",
+          "why": "Use separate flags for prior exploration and current sight so losing an enemy does not erase the terrain."
+        },
+        {
+          "type": "interacts",
+          "target": "last-known-position",
+          "why": "If both sides obey vision rules, stop updating an AI opponent's memory the moment its side loses sight of the target."
+        },
+        {
+          "type": "interacts",
+          "target": "ping-system",
+          "why": "A ping on a hidden enemy should stop tracking its position unless shared vision is intentional."
+        }
+      ],
+      "techniques": [
+        "query",
+        "network"
+      ],
+      "tests": [
+        "Move one of two overlapping scouts away. The enemy should remain visible until both lose sight. Then check the main view, minimap and target selection."
+      ]
+    },
+    "shroud": {
+      "intent": "Let players build a lasting map by sending scouts into unknown territory.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "fog-of-war",
+          "why": "A cleared tile can still hide enemies if no friendly unit sees it now."
+        },
+        {
+          "type": "interacts",
+          "target": "destructible-terrain",
+          "why": "When a hidden wall breaks, update the remembered map only when the chosen discovery rule permits it."
+        }
+      ],
+      "techniques": [
+        "data",
+        "save"
+      ],
+      "tests": [
+        "Explore a tile, retreat, save and reload. The terrain should remain known to the exploring side and unknown to a side that never visited it."
+      ]
     }
   },
   "techniques": {

@@ -4,6 +4,10 @@
 
 Describe one moment in a game. Find the words for it, compare what the player would experience, then work out how the systems fit together.
 
+**For agents** · [Connect the read-only MCP server and local semantic search](docs/agent-access.md). Try “let me leap for a split second after stepping into empty space” and compare the suggestions with **coyote time**.
+
+**For maintainers** · [Run recurring research](docs/research.md) and [review a proposed update](docs/proposals.md). New evidence goes into a private draft. Approved additions become searchable the next time an agent asks.
+
 ## Explore the knowledge graph
 
 Run these commands in the project folder with Python 3.10 or newer. The graph works offline.
@@ -147,8 +151,11 @@ The JSON files are the shared vocabulary. A tool can read them directly or call 
 | “I want a reason to save my dodge.” | [Actions, resources and retries](data/terms/actions.json) |
 | “I want the town to remember what I did.” | [Worlds, enemies and story](data/terms/world.json) |
 | “I want something to carry over when I die.” | [Progression, economies and team communication](data/terms/progression.json) |
+| “Keep the map visible but hide enemy movements.” | [Reviewed additions, including fog of war and shroud](data/terms/discoveries.json) |
 
 ## Keep it current
+
+Run `python research.py brief` to see what needs research, including missing examples, gaps people chose to share and a rotating topic. The [maintenance routine](docs/research.md) explains how a scheduled agent researches sources and gets an independent review. Installing this repository alone does not schedule jobs. Searches do not automatically log misses.
 
 Every lookup reads the current local files. New records work on the next search. For an unmodified Git checkout, run `git pull --ff-only` to receive published changes. Downloaded copies and chat attachments are snapshots.
 

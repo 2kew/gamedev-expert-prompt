@@ -1,5 +1,7 @@
 # Adding a term or correcting an example
 
+For recurring research, follow the [maintenance routine](docs/research.md) and [proposal format](docs/proposals.md). Keep drafts and review records under `.local/proposals/`. A human approves the specific reviewed file before additions enter the catalog. Direct edits below are for maintainers working on the live files, including corrections that require replacing existing content.
+
 Start with a real sentence that was hard to express. Remove any personal or project details. Search for the sentence, a likely term and a familiar game before adding anything.
 
 - **The concept exists.** Add the wording to `phrases` or an established synonym to `aliases`. “I pressed too early” is player wording. “Jump buffer” is an alias.

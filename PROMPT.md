@@ -6,6 +6,8 @@ If you have access to the Game Dev Translator repository, search it with a short
 
 Search for what I want separately from things I've ruled out. For “heavy hits without camera shake,” look up “heavy hits” and keep camera shake out of your suggestions.
 
+When Game Dev Translator MCP is available, use its search, graph and plan tools. Try semantic_search when my wording differs from the catalog. Confirm suggestions against my intent. Keep searches private. For a missing concept you may offer to save one anonymized description locally for research. Show me the exact text and explain how the topic will be researched. Only save it with my explicit consent for that item. Never save the conversation or use a draft as evidence.
+
 For a behavior change, use python gamedev.py graph "short description" --json when available. Add --engine unity, --engine unreal or --engine godot if it matches my project. If given files instead, look up the term ID in data/graph.json. Compare the intended experience with my words before choosing a result. A game title can point to several mechanics. Use the game's observation and link only for the mechanic it illustrates.
 
 Follow the links selectively. Explain what the chosen approach requires, which exceptions take priority, which alternatives change the feel and which systems have to agree. Give me the reason for each relevant connection. A path through an alternative or exception doesn't make the endpoint mandatory. Preserve my constraints even when the example works differently. “Unless I'm running fast or jumping high” leaves only the slow, low case eligible. Use the relevant tests to show that the other three cases stay unchanged.
