@@ -13,7 +13,7 @@ button svg,i svg{width:18px;height:18px;display:block;flex-shrink:0}
 .top,.brand,.tune-head,.preset-title,.sheet-head,.sheet-actions,.tune-foot,.keys,.hud,.keys span,.tools,.slots,.touch,.demo-actions,.tune-head h2{display:flex;align-items:center}
 .top{height:88px;gap:17px}
 .brand{font-size:23px;line-height:1;gap:10px;letter-spacing:-1px;font-weight:720}
-.product{padding-left:17px;border-left:1px solid #403d4d;color:var(--sub);font-size:14px}
+.product{padding:12px 0 12px 17px;border-left:1px solid #403d4d;color:var(--sub);font-size:14px;text-underline-offset:4px}
 #saved{margin-left:auto;font-size:12px;color:var(--sub);display:flex;align-items:center;gap:7px}
 #saved svg{color:var(--mint);width:16px;height:16px}
 .primary{color:#1b1233;background:#bda3ff;padding:0 18px;min-height:40px;font-weight:670}
@@ -128,7 +128,7 @@ textarea{background:#121119;border:1px solid var(--line);border-radius:8px;resiz
   .sliders.full{gap:18px 28px}
   .tabs button{flex-direction:row}
   .tune-head{padding:14px 18px 8px}
-  .product{display:none}
+  .product{font-size:12px;border:0;padding-left:0}
 }
 @media(pointer:coarse),(max-width:600px){
   .touch{display:flex}
@@ -176,6 +176,7 @@ textarea{background:#121119;border:1px solid var(--line);border-radius:8px;resiz
   dialog{padding:14px}
 }
 @media(max-width:360px){
+  #saved,.brand svg{display:none}
   .touch button i{display:none}
   #measurements{font-size:9px}
   .presets small{font-size:9px}

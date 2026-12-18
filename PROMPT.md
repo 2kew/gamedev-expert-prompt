@@ -6,6 +6,8 @@ If you have access to the Game Dev Translator repository, search it with a short
 
 Search for what I want separately from things I've ruled out. For “heavy hits without camera shake,” look up “heavy hits” and keep camera shake out of your suggestions.
 
+For interacting mechanics use the compose tool or python compose.py "player goal" --json when available. Check the proposed cases against my exact constraints. Resolve questions and conflicts before implementing. For a trusted local game in scope, use --project PATH on the CLI to find possible existing implementations and check them in the actual project. If I want to try settings, point me to the checkout's index.html and the matching Motion Lab tab.
+
 If the reviewed catalog misses a concept, try the vocabulary tool, python vocabulary.py search "short phrase" --json, or the relevant table under vocabulary/ if supplied. Each baseline row pairs a candidate name with one example request. Check that it fits, label it as a suggestion and explain what you would test. A row alone supplies no game evidence or verified implementation. If you have a single attached reference, use its reviewed section and baseline tables the same way.
 
 When Game Dev Translator MCP is available, use its search, graph and plan tools. Try semantic_search when my wording differs from the catalog. Confirm suggestions against my intent. Keep searches private. For a missing concept you may offer to save one anonymized description locally for research. Show me the exact text and explain how the topic will be researched. Only save it with my explicit consent for that item. Never save the conversation or use a draft as evidence.

@@ -1,0 +1,75 @@
+// Optional browser integration suite. See docs/guide.md for setup.
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {pathToFileURL} = require('node:url');
+const path = require('node:path');
+const fs = require('node:fs');
+const url = pathToFileURL(path.join(__dirname,'../index.html')).href;
+
+test('offline field guide, Motion Lab and brief handoff', {
+  skip: !process.env.GUIDE_CHROME && 'Set GUIDE_CHROME and make playwright-core available to run this suite'
+}, async t => {
+  const browser = await require('playwright-core').chromium.launch({executablePath:process.env.GUIDE_CHROME});
+  t.after(()=>browser.close());
+  const page = await browser.newPage({offline:true,viewport:{width:1366,height:850}});
+  const errors = [];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>{ if(/^https?:/.test(r.url())) errors.push('Requested '+r.url()); });
+  page.setDefaultTimeout(4000);
+  await page.goto(url);
+  const search = async (query,expected) => {
+    await page.fill('input',query);
+    assert.equal(await page.textContent('article h2'),expected);
+  };
+  await search('Foot IK','Foot IK');
+  assert.match(await page.textContent('.eyebrow'),/Unreviewed/);
+  await search('Celeste','Celeste');
+  assert.match(await page.getAttribute('article a','href'),/^https:\/\//);
+  await search('Land heavily without losing speed','Landing recovery');
+  await page.click('#pick');
+  await page.click('article a.btn');
+  assert.equal(await page.textContent('#tabs [aria-pressed=true]'),'Land');
+  await page.click('.product');
+  await page.click('#brief');
+  assert.match(await page.inputValue('#preview'),/no braking/);
+  await page.fill('#goal','Never slow on landing unless fast or high');
+  assert.equal(await page.inputValue('#mode'),'ask');
+  await page.fill('#goal','Short hops should keep momentum but big jumps should slow me down');
+  assert.equal(await page.inputValue('#mode'),'only-high');
+  assert.match(await page.inputValue('#preview'),/## Deceleration/);
+  await page.selectOption('#mode','only-high');
+  await page.fill('#limits','no braking');
+  assert.match(await page.inputValue('#preview'),/Conflict/);
+  await page.selectOption('#mode','pose');
+  await page.fill('#limits','no animation blending');
+  assert.match(await page.inputValue('#preview'),/Conflict/);
+  await page.selectOption('#mode','slow-low');
+  await page.fill('#goal','Slow down on landing unless fast or high');
+  await page.fill('#limits','Skip wall jumps');
+  assert.equal(await page.inputValue('#mode'),'slow-low');
+  const [download] = await Promise.all([page.waitForEvent('download'),page.click('#download')]);
+  assert.equal(fs.readFileSync(await download.path(),'utf8'),await page.inputValue('#preview'));
+  await page.click('#items button');
+  await page.fill('#limits','');
+  await page.fill('#goal','');
+  await page.click('#close');
+  assert.match(await page.textContent('#pick'),/Add/);
+  await search('jump-buffering','Jump buffering');
+  await page.click('#pick');
+  await page.click('#brief');
+  await page.fill('#limits','no input buffering');
+  assert.match(await page.inputValue('#preview'),/conflict/i);
+  assert.doesNotMatch(await page.inputValue('#preview'),/## Input buffering/);
+  await page.click('#close');
+  await page.fill('input','xyzzyplugh');
+  assert.equal(await page.locator('.result').count(),0);
+  await page.click('#clear');
+  await page.setViewportSize({width:320,height:740});
+  await page.click('.result');
+  await page.click('article [data-key="mechanics/wall-jump"]');
+  assert.equal(await page.textContent('article h2'),'Wall jump');
+  await page.click('#back');
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.key),'mechanics/wall-jump');
+  assert.equal(await page.evaluate(()=>document.body.scrollWidth),320);
+  assert.deepEqual(errors,[]);
+});

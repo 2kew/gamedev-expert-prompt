@@ -266,7 +266,8 @@
   }
   window.addEventListener('blur',clearInput);
   document.addEventListener('visibilitychange',clearInput);
-  selectTab('Jump');
+  const section = location.hash.slice(1);
+  selectTab(Object.hasOwn(Motion.groups,section) ? section : 'Jump');
   const readout=$('#readout');
   let readoutUntil=0;
   function announce(message) {

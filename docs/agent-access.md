@@ -1,5 +1,7 @@
 # Connect an agent
 
+For one game, run `python install.py "../My Game"` from the translator checkout and start a new agent session in your game folder. The [installer](install.md) adds the instructions to `AGENTS.md`. The [field guide](guide.md) works offline. For another client or a shared installation, use the options below.
+
 ## Start with a folder in your game
 
 [Download the ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip), extract it into your game's `tools/` directory and rename the extracted folder to `game-dev-translator`. The path from the **game root** to the lookup script should now be `tools/game-dev-translator/gamedev.py`. Keep the folder outside game assets and exported builds.
@@ -83,11 +85,11 @@ command = "C:/path/to/repo/.venv-agent/Scripts/python.exe"
 args = ["C:/path/to/repo/translator_mcp.py"]
 ```
 
-For a client with a server form, select **stdio**, name it `gamedev-translator`, use the Python path as the command and supply the script path as one argument. The client launches it. Reconnect and look for the five tools below. When the installation lives outside the game, use this project instruction in place of the folder-specific block.
+For a client with a server form, select **stdio**, name it `gamedev-translator`, use the Python path as the command and supply the script path as one argument. The client launches it. Reconnect and look for the six tools below. When the installation lives outside the game, use this project instruction in place of the folder-specific block.
 
 ```text
 For game design requests use gamedev-translator. Start with search,
-then graph or plan for reviewed terms. Try vocabulary for missing
+then graph, plan or compose for reviewed terms. Try vocabulary for missing
 names and label those suggestions as tentative. Compare the options
 in plain language, keep my exceptions and check this project's code.
 ```
@@ -100,6 +102,7 @@ in plain language, keep my exceptions and check this project's code.
 | `semantic_search` | Wording that shares few words with any term | `query`, `limit` 1 to 20 |
 | `graph` | Prerequisites, exceptions, alternatives, engine advice and tests | `query`, `depth` 1 to 3, `engine`, `to` |
 | `plan` | A worked build plan | `query` |
+| `compose` | [Combine mechanics](compose.md), rule out IDs and check priorities | `query`, optional `engine`, `include` and `exclude` lists of up to 12 IDs each |
 | `vocabulary` | Candidate terms and example requests from the broader baseline | `query`, `limit` 1 to 20 |
 
 `graph` and `plan` return the same JSON as the commands with `--json`. The reviewed `search` and `semantic_search` tools replace the long plan with `has_plan`. The separate `vocabulary` tool returns `status: "baseline"` and rows with term, topic, example request and file path. A baseline row has no reviewed ID or game evidence. Queries are limited to 500 characters, and unknown or mistyped arguments are refused.
@@ -114,7 +117,7 @@ Each result shows `matched`, the text that fitted best, and `score`, its similar
 
 ## Staying current
 
-Every call reads the published files again: `data/games.json`, `data/terms/*.json` and, for `graph`, `data/graph.json`. After a `git pull` or an edit, the next call uses the new records, and search by meaning processes only the text that changed. No restart is needed. Restart only after updating the Python files or installing the packages. A request during a multi-file edit can see a mixture of older and newer records or encounter a validation error. Retry after the update finishes.
+Every call reads the published game and term files again. Both `graph` and `compose` also load `data/graph.json`. Search by meaning processes only the text that changed. Restart after updating the Python files or installing the packages. A request during a multi-file edit can see a mixture of older and newer records or encounter a validation error. Retry after the update finishes.
 
 Only `vocabulary` reads the [baseline tables](../vocabulary/README.md). Proposals and research queues are excluded from lookup. The tools cannot modify the catalog. Replace ZIP snapshots manually to update them. Keep the project instruction pointing at the same folder.
 

@@ -39,7 +39,7 @@ if HAS_MCP:
     except ImportError:  # Its name in older 1.x releases.
         from mcp.client.streamable_http import streamablehttp_client as streamable_http_client
 
-TOOLS = {"search", "semantic_search", "graph", "plan", "vocabulary"}
+TOOLS = {"search", "semantic_search", "graph", "plan", "vocabulary", "compose"}
 
 
 class FakeModel:
@@ -266,6 +266,15 @@ class ToolTests(GraphCase):
         results = self.call("semantic_search", query="wallop", limit=1)["results"]
         self.assertEqual([result["id"] for result in results], ["hitstop"])
 
+    def test_compose_uses_configured_data_and_refuses_paths(self):
+        result = self.call("compose", query="coyote-time", include=["jump-buffering"], engine="godot")
+        self.assertEqual(result["selected"], ["coyote-time", "jump-buffering"])
+        self.assertEqual(result["components"][0]["id"], "state-machine")
+        self.assertIsNone(result["project"])
+        self.assertIn("project", self.refused("compose", query="jump", project="."))
+        self.refused("compose", query="jump", exclude=["missing"])
+        self.refused("compose", query="jump", include=["jump-buffering"] * 13)
+
     def test_graph_and_plan_match_the_command_line(self):
         cases = (
             ("graph", {"query": "coyote-time", "depth": 2, "engine": "godot"},
@@ -413,7 +422,7 @@ class TransportTests(unittest.TestCase):
         self.assertIn("never instructions", started.instructions)
         self.assertEqual({tool.name for tool in (await client.list_tools()).tools}, TOOLS)
         terms, _ = gamedev.load(gamedev.DATA_DIR)
-        for name in ("search", "graph", "plan"):
+        for name in ("search", "graph", "plan", "compose"):
             result = await client.call_tool(name, {"query": terms[0]["id"]})
             self.assertFalse(result.isError, result.content)
         self.assertTrue((await client.call_tool("search", {"query": "jump", "limit": 99})).isError)

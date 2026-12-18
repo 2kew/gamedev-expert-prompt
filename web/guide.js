@@ -1,0 +1,365 @@
+(() => {
+  'use strict';
+  if (typeof guideData==='undefined' || typeof createScene==='undefined' || typeof Motion==='undefined') return;
+  const $ = s => document.querySelector(s);
+  const input = $('input'), list = $('#results'), detail = $('#detail'), dialog = $('dialog');
+  const compact = matchMedia('(max-width:800px)');
+  const {mechanics, names, games, cases} = guideData;
+  const families = {mechanics, names, games};
+  const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const norm = s => s.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const byKey = new Map(), linkedGames = new Map();
+  const lab = {
+    Jump:'coyote-time jump-buffering variable-jump-height apex-gravity',
+    Move:'acceleration deceleration air-control planar-speed',
+    Land:'landing-recovery animation-blending',
+    Camera:'camera-damping camera-lookahead camera-shake',
+    Hit:'hitstop hitbox knockback recovery'
+  };
+  const glyphs = {
+    locomotion:'M4 4v9l4-4m-4 4-3-3M2 19h20M13 5h7v7m0-7-8 8',
+    movement:'M3 19C3 4 15 1 21 15m-6-2 6 3 1-7',
+    combat:'M5 3l12 12-2 2L3 5V3zm7 16 7-7m-3 4 5 5M4 14v7m-3-4h6',
+    camera:'M2 7h6l2-3h4l2 3h6v13H2zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+    games:'M8 6h8q4 0 5 6l1 5q0 5-6-1H8q-6 6-6 1l1-5q1-6 5-6M6 11h5m-2.5-2.5v5M16 12h.3m2-2h.3',
+    names:'M12 5Q8 2 2 4v15q6-2 10 1 4-3 10-1V4q-6-2-10 1v15',
+    other:'M12 2l10 6-10 6L2 8zM2 13l10 6 10-6M2 17l10 6 10-6'
+  };
+  const featured = ['landing-recovery','coyote-time','jump-buffering','hitstop','camera-damping','air-control','drifting'];
+  const stem = w => w.replace(/(?:ing|ed|s)$/,'');
+  const tokens = s => norm(s).split(' ').filter(w=>w.length>1 && !/^(the|it|that|for|to|when|on|me|my|let|and|in|is|can|make|want|like|should|with)$/.test(w)).map(stem);
+  const frequencies = new Map();
+  for (const [kind, rows] of Object.entries(families)) {
+    for (const row of rows) {
+      row.kind = kind;
+      row.name = row.term || row.title;
+      row.key = kind+'/'+(row.id || norm(row.name).replaceAll(' ','-'));
+      row.hint = row.phrases?.[0] || row.request || row.observation;
+      row.family = kind === 'mechanics' ? row.topic : kind;
+      row.labels = [row.name, row.id || row.name, ...(row.aliases || [])].map(norm);
+      if (kind === 'games') {
+        row.linked = mechanics.filter(m => m.examples.includes(row.id));
+        linkedGames.set(row.id,row);
+      }
+      const hints = [...(row.phrases || [row.hint]),row.topic || '',row.definition || '',
+        ...(row.examples || []).flatMap(id=>games.filter(g=>g.id===id).map(g=>g.title)),
+        ...(row.linked || []).map(t=>t.term)];
+      row.terms = new Set(tokens([...row.labels,...hints].join(' ')));
+      row.examplesText = hints.map(norm);
+      byKey.set(row.key,row);
+      for (const w of row.terms) frequencies.set(w,(frequencies.get(w)||0)+1);
+    }
+    const priority = r => featured.includes(r.id) ? featured.indexOf(r.id) : 100;
+    rows.sort((a,b)=>priority(a)-priority(b) || a.name.localeCompare(b.name));
+  }
+  const mechanic = id => byKey.get('mechanics/'+id);
+  function rank(row,q,words) {
+    if (!q) return 1;
+    if (row.labels.includes(q)) return 10000;
+    if (row.examplesText.includes(q)) return 8000;
+    if (row.labels.some(s=>s.startsWith(q))) return 3000;
+    if (row.labels.some(s=>s.includes(q))) return 1500;
+    if (row.id==='landing-recovery' && /\bland(ing)?\b/.test(q) && /heav|slow|speed/.test(q) && !/punch|hit|plane/.test(q)) return 1000;
+    if (row.id==='slow-motion' && /land (a )?(hit|punch)/.test(q)) return 1000;
+    let score=0;
+    for(const word of words) {
+      if(row.terms.has(word)) score += Math.log(1200/frequencies.get(word));
+    }
+    return score;
+  }
+  let tab='mechanics', selected, results, shown, previousScroll=0;
+  const sessionKey='gamedev.guide.v1';
+  let picks=new Set(), manualMode=false;
+  try {
+    const draft=JSON.parse(sessionStorage.getItem(sessionKey));
+    if(draft) {
+      picks=new Set(draft.keys.filter(k=>byKey.has(k)));
+      $('#goal').value=draft.goal;
+      $('#limits').value=draft.limits;
+      $('#mode').value=draft.mode;
+      manualMode=Boolean(draft.manualMode);
+    }
+  } catch {}
+  function save() {
+    $('#count').textContent=picks.size;
+    try {
+      sessionStorage.setItem(sessionKey,JSON.stringify({keys:[...picks],goal:$('#goal').value,
+        limits:$('#limits').value,mode:$('#mode').value,manualMode}));
+    } catch { $('#count').title='Draft kept on this page only'; }
+  }
+  function visibleRows() {
+    for (const r of results[tab].slice(shown,shown+40)) {
+      const b=document.createElement('button');
+      const family=r.family;
+      b.className='result';
+      b.dataset.key=r.key;
+      b.setAttribute('aria-current',r===selected);
+      b.innerHTML='<i data-family="'+esc(family)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(glyphs[family]||glyphs.other)+'"/></svg></i>'+
+        '<span><strong>'+esc(r.name)+'</strong><small>'+ (r.kind==='names'?'Unreviewed · ':'')+esc(r.hint)+'</small></span>';
+      list.append(b);
+    }
+    shown+=40;
+    if (shown<results[tab].length) list.insertAdjacentHTML('beforeend','<button id="more">Show more</button>');
+  }
+  function render(auto=false, target=null) {
+    const q=norm(input.value), words=new Set(tokens(q));
+    results={};
+    for(const [kind,rows] of Object.entries(families)) {
+      results[kind]=rows.map(r=>[r,rank(r,q,words)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+    }
+    if(auto && q) {
+      const best=Object.keys(families).map(k=>results[k][0]).filter(Boolean)
+        .sort((a,b)=>rank(b,q,words)-rank(a,q,words))[0];
+      if(best) tab=best.kind;
+    }
+    for (const b of document.querySelectorAll('#tabs button')) {
+      b.setAttribute('aria-pressed',b.dataset.tab===tab);
+      b.querySelector('b').textContent=results[b.dataset.tab].length.toLocaleString('en-US');
+    }
+    selected=target || results[tab][0];
+    $('#status').textContent=results[tab].length+' results in '+tab;
+    list.replaceChildren();
+    shown=0;
+    if (!selected) {
+      list.innerHTML='<p>No results in this section. Try another tab or a shorter phrase.</p><button id="clear">Clear search</button>';
+    } else {
+      visibleRows();
+      const index=results[tab].indexOf(selected);
+      while(index>=shown) {
+        $('#more').remove();
+        visibleRows();
+      }
+    }
+    list.scrollTop=0;
+    showDetail();
+    if(target && !compact.matches) list.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
+  }
+  const jump = r => '<button class="text" data-key="'+esc(r.key)+'">'+esc(r.name)+'</button>';
+  const section = (title,content) => '<section><h3>'+title+'</h3>'+content+'</section>';
+  const bullets = rows => '<ul>'+rows.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
+  function observation(game) {
+    return '<p>'+esc(game.observation)+'</p><a href="'+esc(game.url)+'" target="_blank" rel="noreferrer">View source ↗</a> <small> · Checked '+esc(game.reviewed)+'</small>';
+  }
+  function showDetail() {
+    const r=selected;
+    detail.replaceChildren();
+    if(!r) return;
+    const isName=r.kind==='names', isGame=r.kind==='games';
+    const area=Object.keys(lab).find(k=>lab[k].split(' ').includes(r.id));
+    const label=isName?'Unreviewed name · '+r.topic:isGame?'Game source':'Reviewed mechanic · '+r.topic;
+    let html='<button id="back">← Back to results</button><span class="eyebrow '+(isName?'warning':'')+'">'+esc(label)+'</span>'+
+      '<h2 tabindex="-1">'+esc(r.name)+'</h2>';
+    if (isGame) {
+      html+=section('Observed behavior',observation(r))+section('Explore mechanics',bullets(r.linked.map(m=>jump(m)+' — '+esc(m.definition))));
+    } else {
+      html+='<p class="lead">'+esc(r.definition||r.request)+'</p>';
+    }
+    html+='<div class="actions"><button id="pick" class="primary">'+(picks.has(r.key)?'✓ In brief':'＋ Add to brief')+'</button>';
+    if(area) html+='<a class="btn" href="playground/index.html#'+area+'" title="Opens the tuning tab without changing either profile">Open '+area+' in Motion Lab ↗</a>';
+    html+='</div>';
+    if(isName) html+=section('Research lead','<p>Check this name against the game before using it. This suggestion has no reviewed definition or game source.</p>');
+    if(r.kind==='mechanics') {
+      const rule=r.id==='landing-recovery'?'To keep speed, blend into a knee bend and leave horizontal movement alone. For a real slowdown, brake once on touchdown. Choose the rate from takeoff speed and duration from jump height.':r.implementation;
+      html+=section('One way to build it','<p>'+esc(rule)+'</p><h3>Watch for</h3><p>'+esc(r.tradeoff)+'</p>');
+      if(r.plan) {
+        const plan=r.plan;
+        html+='<section><details><summary>Compare approaches</summary><p>'+esc(plan.question)+'</p>'+bullets(plan.options.map(esc))+'</details>'+
+          '<details><summary>Worked example · values to playtest</summary><ol>'+plan.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+
+          bullets(plan.cases.map(c=>esc(c.when)+' — '+esc(c.then)))+bullets(plan.interrupts.map(esc))+'</details></section>';
+      }
+      if(r.links?.length) html+=section('How it fits together',bullets(r.links.map(l=>
+        '<small>'+({requires:'Requires',exception:'Exception',interacts:'Interacts with',alternative:'Alternative'})[l.type]+'</small> '+jump(mechanic(l.target))+' — '+esc(l.why))));
+      if(r.tests) html+=section('Playtest',bullets(r.tests.map(esc)));
+      html+=section('Game references',r.examples.map(k=>'<h3>'+jump(linkedGames.get(k))+'</h3>'+observation(linkedGames.get(k))).join('') || '<p>No direct example has been verified yet.</p>');
+    }
+    detail.innerHTML=html;
+  }
+  function openRow(row) {
+    if(!document.body.classList.contains('reading')) previousScroll=scrollY;
+    if(row.kind!==tab || !results[tab].includes(row)) {
+      input.value=''; tab=row.kind; render(false,row);
+    } else if(results[tab].indexOf(row)>=shown) {
+      render(false,row);
+    } else {
+      selected=row;
+      for(const b of list.querySelectorAll('.result')) b.setAttribute('aria-current',b.dataset.key===row.key);
+      showDetail();
+    }
+    document.body.classList.add('reading');
+    if(compact.matches) scrollTo(0,0);
+    else if(detail.getBoundingClientRect().top<0) detail.scrollIntoView({block:'start'});
+    detail.querySelector('h2').focus({preventScroll:true});
+    history.replaceState(null,'','#'+row.key);
+  }
+  function back() {
+    document.body.classList.remove('reading');
+    history.replaceState(null,'',location.href.split('#')[0]);
+    scrollTo(0,previousScroll);
+    list.querySelector('[aria-current=true]')?.focus({preventScroll:true});
+    list.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
+  }
+  function search(auto=true) {
+    document.body.classList.remove('reading');
+    if(location.hash) history.replaceState(null,'',location.href.split('#')[0]);
+    render(auto);
+  }
+  input.oninput=()=>search();
+  input.onkeydown=e=>{if(e.key==='Enter' && selected) openRow(selected);};
+  document.addEventListener('keydown',e=>{
+    if(dialog.open || e.target===input || e.ctrlKey || e.metaKey || e.altKey) return;
+    if(e.key==='/') {
+      e.preventDefault();
+      if(compact.matches && document.body.classList.contains('reading')) back();
+      input.focus();
+    } else if(e.key==='Escape' && document.body.classList.contains('reading')) back();
+  });
+  $('#samples').onclick=e=>{
+    if(e.target.matches('button')) {input.value=e.target.textContent; search(); input.focus();}
+  };
+  $('#tabs').onclick=e=>{
+    const button=e.target.closest('button');
+    if(button) {tab=button.dataset.tab; search(false);}
+  };
+  $('#browse').onclick=e=>{
+    const b=e.target.closest('button');
+    if(!b) return;
+    if(b.dataset.key) openRow(byKey.get(b.dataset.key));
+    if(b.id==='clear') {input.value=''; search(); input.focus();}
+    if(b.id==='more') {const prev=b.previousElementSibling; b.remove(); visibleRows(); prev.nextElementSibling.focus();}
+    if(b.id==='back') back();
+    if(b.id==='pick') {
+      if(picks.has(selected.key)) { openBrief(); return; }
+      if(!picks.size && !$('#goal').value) $('#goal').value=input.value;
+      if(selected.id==='landing-recovery') inferLanding();
+      picks.add(selected.key);
+      b.textContent='✓ In brief';
+      save();
+      $('#status').textContent='Added '+selected.name+' to brief';
+    }
+  };
+  function inferLanding() {
+    if(manualMode) return;
+    const q=norm($('#goal').value);
+    const keep=/\b(keep|without losing|preserve|retain).*?(speed|momentum)|dont slow|do not slow|never slow|no slow|no braking/.test(q);
+    let mode='ask';
+    if (!$('#limits').value.trim()) {
+      if(/\b(short|small|low) hops?.*(keep|not stop).*but.*(big|high) jump/.test(q)) mode='only-high';
+      else if (keep && !/\b(unless|except|only)\b/.test(q)) {
+        mode=/wall ?jump/.test(q) && !/\b(all|every|any|ordinary|normal)\b/.test(q)?'wall-only':'pose';
+      } else if (!keep && /slow.*unless.*fast.*or.*high/.test(q)) mode='slow-low';
+    }
+    $('#mode').value=mode;
+  }
+  function excluded(rows, text) {
+    const negatives=norm(text).split(/\b(?:no|without|exclude|avoid|disable|never use|(?:do not|dont) (?:add|use|include))\s+/).slice(1);
+    return new Set(rows.filter(r=>negatives.some(n=>r.labels.some(label=>
+      (' '+n.split(' but ')[0]+' ').includes(' '+label+' ')))));
+  }
+  // The browser composes explicitly selected mechanics. Free text stays in the brief as constraints.
+  function preview() {
+    const rows=[...picks].map(k=>byKey.get(k));
+    const chosen=rows.filter(r=>r.kind==='mechanics'), mode=$('#mode').value;
+    const hasLanding=chosen.includes(mechanic('landing-recovery'));
+    $('#modeLabel').hidden=!hasLanding;
+    const lines=['# Mechanics brief','','Goal — '+($('#goal').value||'Confirm the intended player experience.'),
+      'Exceptions — '+($('#limits').value||'Preserve unrelated behavior.'),'',
+      'Check the existing project first. Resolve any conflict with the goal or exceptions before editing.'];
+    const veto=excluded(mechanics,$('#goal').value+' '+$('#limits').value);
+    const visited=new Set(), conflicts=new Set();
+    function add(r) {
+      if(visited.has(r)) return;
+      if(veto.has(r)) {
+        conflicts.add(r.name);
+        return;
+      }
+      visited.add(r);
+      const landing=r.id==='landing-recovery';
+      for(const l of r.links||[]) {
+        if(l.type!=='requires') continue;
+        if(landing && ['pose','ask','wall-only'].includes(mode) && l.target!=='ground-detection') continue;
+        add(mechanic(l.target));
+      }
+      lines.push('','## '+r.name+' ['+r.id+']'+(chosen.includes(r)?'':' · prerequisite'));
+      if(landing) {
+        if(!['ask','wall-only'].includes(mode) && veto.has(mechanic('animation-blending')))
+          conflicts.add('Animation blending');
+        lines.push('Consume walkable contact once. Cancel on jump, lost support, forced movement or respawn.');
+        if(!veto.has(mechanic('jump-buffering'))) lines.push('A legal queued jump wins.');
+        if(!veto.has(mechanic('wall-jump'))) lines.push('Exempt wall launches even if the state changes in flight.');
+        if(mode==='wall-only' && veto.has(mechanic('wall-jump'))) conflicts.add('Wall jump');
+        if(mode==='pose') lines.push('Weight through knee bend only. Add no braking. Compare horizontal speed immediately before and after contact on level ground.');
+        else if(mode==='wall-only') lines.push('Preserve wall-jump speed. Confirm ordinary jumps behave exactly as before.');
+        else if(mode==='ask') lines.push('Decide whether to change speed or only blend the pose. Confirm exclusions before choosing values.');
+        else {
+          lines.push('Proposed values. Fast starts at 5 m/s horizontal takeoff speed. High starts at 1.5 m peak rise. Clamp speed at zero. Use one movement owner.');
+          for(const c of cases) {
+            const skip=mode==='slow-low' && (c.height==='high'||c.speed==='fast') || mode==='only-high' && c.height==='low';
+            lines.push('- '+c.speed+' / '+c.height+' — '+(skip?'keep speed':c.brake+' m/s² for '+c.duration_ms+' ms')+', '+c.pose+', blend '+c.blend_ms+' ms.');
+          }
+          lines.push('Test each boundary and cancel on interruption or respawn.');
+        }
+      } else if(r.id==='deceleration' && hasLanding && !chosen.includes(r)) {
+        lines.push('Replace drive even with run held during active braking. Reduce current speed by rate times elapsed seconds, limited to the remaining window.');
+      } else {
+        lines.push(r.implementation);
+        if(chosen.includes(r)) {
+          for(const link of r.links||[]) if(!veto.has(mechanic(link.target)) && (link.type==='exception'||chosen.includes(mechanic(link.target))))
+            lines.push('- '+link.target+' — '+link.why);
+        }
+        for(const test of r.tests||[]) lines.push('- Check — '+test);
+      }
+    }
+    chosen.forEach(add);
+    if(conflicts.size) {
+      lines.splice(5);
+      lines.push('', 'Conflict — '+[...conflicts].join(', ')+' is both excluded and selected or required. Resolve before building.');
+    }
+    for(const r of rows) {
+      if(r.kind==='names') lines.push('','Unreviewed lead to verify — '+r.name+' · '+r.request);
+      if(r.kind==='games') lines.push('','Observed in '+r.name+' — '+r.observation,r.url);
+    }
+    $('#preview').value=picks.size?lines.join('\n'):'';
+    $('#copy').disabled=$('#download').disabled=!picks.size;
+    $('#notice').textContent='';
+    save();
+  }
+  function openBrief() {
+    $('#items').innerHTML=[...picks].map(k=>'<p>'+ (byKey.get(k).kind==='names'?'Unreviewed · ':'')+esc(byKey.get(k).name)+
+      '<button data-remove="'+esc(k)+'">Remove</button></p>').join('')||'<p>Add mechanics, sources or unreviewed leads from the field guide.</p>';
+    preview();
+    if(!dialog.open) dialog.showModal();
+  }
+  $('#items').onclick=e=>{
+    if(e.target.dataset.remove) {
+      picks.delete(e.target.dataset.remove);
+      if(e.target.dataset.remove==='mechanics/landing-recovery') manualMode=false;
+      if(selected?.key===e.target.dataset.remove) $('#pick').textContent='＋ Add to brief';
+      openBrief();
+      $('#close').focus();
+    }
+  };
+  $('#close').onclick=()=>dialog.close();
+  $('#brief').onclick=openBrief;
+  for(const id of ['#goal','#limits']) $(id).oninput=()=>{inferLanding();preview();};
+  $('#mode').onchange=()=>{manualMode=true;preview();};
+  $('#copy').onclick=async()=>{
+    try {
+      await navigator.clipboard.writeText($('#preview').value);
+      $('#notice').textContent='Copied';
+    } catch {
+      $('#preview').focus(); $('#preview').select(); $('#notice').textContent='Selected for manual copy';
+    }
+  };
+  $('#download').onclick=()=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([$('#preview').value],{type:'text/markdown;charset=utf-8'}));
+    a.download='mechanics-brief.md'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  };
+  createScene($('canvas')).cover();
+  save();
+  render();
+  const deepLink=byKey.get(location.hash.slice(1));
+  if(deepLink) openRow(deepLink);
+  $('#error').hidden=true;
+})();

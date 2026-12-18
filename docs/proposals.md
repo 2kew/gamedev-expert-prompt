@@ -57,8 +57,10 @@ Run `check` again. It prints the proposal's SHA-256, additions, evidence, review
 
 ```sh
 python gamedev.py check
+python build_guide.py
+python build_guide.py --check
 python -m unittest discover -s tests
-git diff -- data
+git diff -- data web/catalog.js
 ```
 
 ## Limits

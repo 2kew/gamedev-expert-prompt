@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Field guide · Game Dev Translator</title>
+<link rel="stylesheet" href="web/guide.css">
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="index.html">
+    <svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#8662ef" d="M1 18h6v-6h6v6H7v6H1zM8 26h6v-6h6v6h-6v6H8z"/><path fill="#c4acff" d="M15 2h21v21h-7v-9l-7 7-6-6 7-7h-8z"/></svg>
+    Game Dev Translator
+  </a>
+  <nav><span>Field guide</span><a href="playground/index.html">Motion Lab <b>↗</b></a></nav>
+  <button id="brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z M14 3v6h5M9 13h6m-6 4h4"/></svg>Brief <span id="count">0</span></button>
+</header>
+<main class="wrap">
+  <section id="hero">
+    <canvas aria-hidden="true"></canvas>
+    <div class="intro">
+      <h1>What should it feel like?</h1>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" aria-label="Search by description, mechanic or game" placeholder="Describe a moment or game…" maxlength="500" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div id="samples">Try <button>Land heavily without losing speed</button><button>Foot IK</button><button>Celeste</button></div>
+    </div>
+  </section>
+  <div id="tabs" aria-label="Filter results" role="group">
+    <button data-tab="mechanics"><span>Reviewed </span>mechanics <b></b></button>
+    <button data-tab="names"><span>Unreviewed </span>names <b></b></button>
+    <button data-tab="games">Games <b></b></button>
+  </div>
+  <div id="status" class="sr" role="status"></div>
+  <section id="browse" aria-label="Field guide results">
+    <div id="results" aria-label="Matches"></div>
+    <article id="detail"></article>
+  </section>
+  <p id="error">The field guide could not start. Keep the extracted files together and enable JavaScript.</p>
+</main>
+<dialog aria-labelledby="title">
+  <div class="heading"><h2 id="title">Mechanics brief</h2><button id="close" aria-label="Close">×</button></div>
+  <div id="items"></div>
+  <label>Player goal<textarea rows="2" maxlength="1000" id="goal" placeholder="What should the player feel?"></textarea></label>
+  <label>Exceptions<textarea id="limits" rows="2" maxlength="1000" placeholder="What should stay unchanged?"></textarea></label>
+  <label id="modeLabel">Landing behavior<select id="mode"><option value="ask">Leave open for discussion</option><option value="pose">Pose only · keep speed</option><option value="brake">Brake on regular jumps</option><option value="slow-low">Brake only on slow, low jumps</option><option value="only-high">Brake only on high jumps</option><option value="wall-only">Only exempt wall jumps</option></select></label>
+  <label>Markdown preview<textarea id="preview" rows="9" readonly spellcheck="false"></textarea></label>
+  <div class="actions"><small id="notice" role="status"></small><button id="download">Download</button><button id="copy" class="primary">Copy brief</button></div>
+</dialog>
+<script src="web/catalog.js"></script>
+<script src="playground/physics.js"></script>
+<script src="playground/scene.js"></script>
+<script src="web/guide.js"></script>
+</body>
+</html>

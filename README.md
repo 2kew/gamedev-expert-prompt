@@ -4,6 +4,14 @@
 
 Describe one moment in a game. Find the words for it, compare what the player would experience, then work out how the systems fit together.
 
+## Start in the field guide
+
+[Download the ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip), extract it and open [index.html](index.html) in a browser. No server or account is needed.
+
+Try **Land heavily without losing speed**. Add Landing recovery to your brief, then open Land in Motion Lab. Set both braking rates to zero and adjust the knee bend. Compare the feel before handing your agent the Markdown brief.
+
+Search **Celeste** to explore a game's documented mechanics, or **Foot IK** to see a name that still needs verification. The [field guide](docs/guide.md) keeps reviewed mechanics, unreviewed suggestions and game observations separate.
+
 ## Play with the controls in Motion Lab
 
 [Download the ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip), extract it and open [playground/index.html](playground/index.html) in a browser. Keep the folder together. The playground runs offline without an install.
@@ -16,6 +24,22 @@ Describe one moment in a game. Find the words for it, compare what the player wo
 The [playground guide](playground/README.md) covers the measurements, storage limits and tests.
 
 ## Use it in your own game
+
+With Python 3.10 or newer, run this from the extracted translator folder. Replace the example path with your game root.
+
+```sh
+python install.py "../My Game"
+```
+
+This [installs the tools](docs/install.md) under `tools/game-dev-translator/` and adds a block to your game's `AGENTS.md`. Use `--dry-run` to preview. Start a fresh Codex session in the game and ask *“Slow down when I land unless I'm running fast or jumping high. Which systems need to agree?”*
+
+To [compose a brief](docs/compose.md) yourself, run this from the game root. The [project scanner](docs/project.md) checks for Unity, Unreal and Godot markers and points to possible existing controllers, animation and input logic.
+
+```sh
+python tools/game-dev-translator/compose.py "slow down when I land unless I was running fast or jumped high" --project .
+```
+
+### Manual setup
 
 1. [Download the ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip). Extract it into your game's `tools/` directory and rename the extracted folder to `game-dev-translator`. Keep the scripts, data, vocabulary and skill together. You can use it offline.
 2. Append the following to your agent's project instructions, or paste it into the chat for one session.
@@ -195,11 +219,12 @@ The JSON files are the shared vocabulary. A tool can read them directly or call 
 
 Run `python research.py brief` to see what needs research, including missing examples, gaps people chose to share and a rotating topic. The [maintenance routine](docs/research.md) explains how a scheduled agent researches sources and gets an independent review. Installing this repository alone does not schedule jobs. Searches do not automatically log misses.
 
-Every lookup reads the current local files. New records work on the next search. For an unmodified Git checkout, run `git pull --ff-only` to receive published changes. Downloaded copies and chat attachments are snapshots.
+CLI and MCP lookups read current local files. After editing the public catalog or baseline, regenerate the offline guide with `python build_guide.py`. For an unmodified Git checkout, run `git pull --ff-only` to receive published changes. Rerun the installer to refresh a game copy. Downloaded copies and chat attachments are snapshots.
 
 ```sh
 python gamedev.py check
 python vocabulary.py check
+python build_guide.py --check
 python gamedev.py stale --days 180
 python -m unittest discover -s tests
 ```

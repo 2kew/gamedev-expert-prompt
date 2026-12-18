@@ -95,6 +95,13 @@ class ResearchCase(unittest.TestCase):
         self.assertEqual((code, err), (0, ""))
         return out.split()[-1]
 
+    def add_baseline(self, names):
+        self.write("vocabulary/action.md", (
+            "# Action\n\nBaseline suggestions only. Check the fit before building.\n\n"
+            "## Combat\n\n| Term | What someone might ask for |\n| --- | --- |\n"
+            + "".join(f"| {name} | Show me {name}. |\n" for name in names)
+        ))
+
     def brief(self, today=TODAY):
         code, out, err = self.run_cli("brief", today=today)
         self.assertEqual((code, err), (0, ""))
@@ -258,6 +265,39 @@ class ProposalTests(ResearchCase):
         self.assertEqual(len(brief["problems"]), 1)
         self.assertNotIn("Adds one mechanic", json.dumps(brief))
 
+    def test_baseline_skips_catalog_and_draft_names_ids_and_aliases_in_every_review_state(self):
+        self.write("data/terms/defense.json", [
+            dict(make_term("parry-window", ["block at the right moment"]), term="Parry", aliases=["Timed block"]),
+        ])
+        self.write(".local/proposals/waiting.json", make_draft(
+            terms=[{"id": "guard-break", "term": "Broken guard", "aliases": ["Stagger", "private alias"]}],
+            extend={"coyote-time": {"aliases": ["Edge grace"]}},
+        ))
+        self.write(".local/proposals/good.json", make_draft())
+        self.write(".local/proposals/bad.json", make_draft(terms=[{"id": "stun", "term": "Hit stun"}]))
+        self.record_review("good", "approve")
+        self.record_review("bad", "reject")
+        self.add_gap()
+        self.add_baseline([
+            "Parry window", "PARRY", "Timed-block", "Guard Break", "broken-guard", "Stagger",
+            "Edge grace", "PostureMeter", "Hitstun", "Riposte",
+        ])
+        brief = self.brief()
+        self.assertEqual(brief["problems"], [])
+        self.assertNotIn("private alias", json.dumps(brief))
+        self.assertEqual(brief["focus"]["baseline_candidates"], [{
+            "term": "Riposte", "topic": "Combat", "request": "Show me Riposte.", "source": "vocabulary/action.md",
+        }])
+
+    def test_rejected_update_ids_also_block_baseline_suggestions(self):
+        self.write(".local/proposals/bad.json", make_draft(
+            terms=[], nodes={"guard-break": {}}, extend={"cost-meter": {}},
+        ))
+        self.record_review("bad", "reject")
+        self.add_baseline(["Guard Break", "Cost Meter", "Riposte"])
+        rows = self.brief()["focus"]["baseline_candidates"]
+        self.assertEqual([row["term"] for row in rows], ["Riposte"])
+
     def test_review_counts_only_for_the_version_it_covered(self):
         self.write(".local/proposals/a.json", make_draft())
         self.record_review("a", "reject")
@@ -321,6 +361,22 @@ class ProposalTests(ResearchCase):
             self.skipTest("this account cannot create symbolic links")
         self.assertNotIn("zebra", json.dumps(self.brief()).lower())
 
+    def test_linked_baseline_is_skipped(self):
+        self.add_baseline(["zebra"])
+        folder = self.root / "vocabulary"
+        target = self.root / "fixture"
+        folder.rename(target)
+        if sys.platform == "win32":
+            import _winapi
+            _winapi.CreateJunction(str(target), str(folder))
+        else:
+            folder.symlink_to(target, target_is_directory=True)
+        self.addCleanup(folder.rmdir if sys.platform == "win32" else folder.unlink)
+        brief = self.brief()
+        self.assertEqual(brief["focus"]["baseline_candidates"], [])
+        self.assertIn("linked", brief["problems"][0])
+        self.assertNotIn("zebra", json.dumps(brief))
+
     def test_linked_folder_is_refused(self):
         target = self.outside_file()
         before = target.read_bytes()
@@ -346,6 +402,8 @@ class RotationTests(ResearchCase):
         brief = self.brief()
         self.assertEqual(brief["gaps"], [])
         self.assertIn(brief["focus"]["genre"], research.GENRES)
+        self.assertEqual(brief["focus"]["baseline_candidates"], [])
+        self.assertEqual(brief["problems"], [])
         self.assertEqual(brief["focus"]["games_without_genre_mapping"], ["newgame"])
         catalog = brief["catalog"]
         self.assertEqual((catalog["games"], catalog["terms"], catalog["terms_missing_game_example"]), (2, 8, 7))
@@ -383,6 +441,32 @@ class RotationTests(ResearchCase):
         seen = [brief["focus"]["terms_needing_game_example"] for brief in self.weeks(2)]
         self.assertTrue(all(len(terms) == research.FOCUS_TERMS for terms in seen))
         self.assertEqual(len(set(seen[0] + seen[1])), 7)
+
+    def test_baseline_shortlist_rotates_on_monday_without_saving_anything(self):
+        names = [f"Lead {i}" for i in range(7)]
+        self.add_baseline(names)
+        before = self.snapshot()
+        monday = date(2026, 12, 28)
+        first = self.brief(monday)
+        self.assertIn("unverified research leads", first["notice"])
+        self.assertEqual(first["focus"], self.brief(monday + timedelta(days=6))["focus"])
+        batches = [
+            [row["term"] for row in self.brief(monday + timedelta(weeks=w))["focus"]["baseline_candidates"]]
+            for w in range(3)
+        ]
+        self.assertTrue(all(len(batch) == 3 for batch in batches))
+        self.assertEqual(len(set(batches[0] + batches[1])), 6)
+        self.assertEqual(set().union(*batches), set(names))
+        self.assertEqual(self.snapshot(), before)
+
+    def test_malformed_baseline_keeps_triage_available_without_echoing_bad_rows(self):
+        self.add_gap()
+        self.add_baseline(["zebra", "zebra"])
+        brief = self.brief()
+        self.assertEqual(len(brief["gaps"]), 1)
+        self.assertEqual(brief["focus"]["baseline_candidates"], [])
+        self.assertIn("vocabulary.py check", brief["problems"][0])
+        self.assertNotIn("zebra", json.dumps(brief))
 
     def test_first_week_flags_and_bounded_source_checks(self):
         self.write("data/games.json", {

@@ -340,5 +340,17 @@ function createScene(canvas) {
       }
     }
   }
+  // Static field guide cover, using the same palette, terrain and sprite as the lab.
+  render.cover = () => {
+    g.drawImage(sky,0,0);
+    for (const layer of [far,mid,near]) g.drawImage(layer,0,0);
+    g.drawImage(grove,-48,0); g.drawImage(land,-48,0);
+    flag(408,base-24,1.5);
+    for (let i=0;i<=26;i++) {
+      const u=i/26;
+      box(239+133*u,base-12-24*u-264*u*(1-u),2,2,'#99ffdf');
+    }
+    hero(295,base-75,{vy:1,face:1},0,0.6,false);
+  };
   return render;
 }

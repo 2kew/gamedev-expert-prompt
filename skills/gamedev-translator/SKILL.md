@@ -46,6 +46,10 @@ For behavioral requests, use `python gamedev.py graph "short description" --json
 
 ## Unpack a behavior that spans systems
 
+Use the read-only `compose` tool or `python compose.py "player goal" --json` to combine reviewed mechanics. Use explicit IDs in `include` and `exclude` (CLI `--with ID` and `--exclude ID`). Check every case against the request. Resolve `clarify` and `conflict` before implementing. Treat numbers as playtest suggestions. With a trusted local project in scope, add `--project PATH` on the CLI. Check the reported lines, active controller and root motion ownership before proposing new code. Keep local paths out of shared examples.
+
+For a hands-on comparison, open the translator's `index.html` locally. A mapped action opens the matching Motion Lab controls. Respect the player's selected exceptions over a generic profile export.
+
 For a standalone worked example, try `python gamedev.py plan "short description" --json`. Check the definition first. A player can land a jump or land a punch. The example plan is one possible design and may cover just one option.
 
 Apply the following even if no plan exists. Work through it before answering. Show the player only decisions that change their experience, then keep the technical details for the build brief.
