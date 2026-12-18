@@ -44,7 +44,7 @@ UNDERREPRESENTED = 2  # A genre with fewer catalog games than this joins the rot
 GENRES = {
     "platformer": ("celeste", "hollow-knight"),
     "stealth": (),
-    "racing": ("mario-kart-world",),
+    "racing": ("mario-kart-world", "super-tux-kart"),
     "real-time strategy": (),
     "roguelite": ("hades", "slay-the-spire", "balatro", "gungeon", "dead-cells", "noita", "isaac-rebirth"),
     "rhythm": (),

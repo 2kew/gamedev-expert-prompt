@@ -2423,6 +2423,45 @@
       "tests": [
         "Explore a tile, retreat, save and reload. The terrain should remain known to the exploring side and unknown to a side that never visited it."
       ]
+    },
+    "elimination-race": {
+      "intent": "Make staying in the race a short-term goal for the back of the pack.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "grand-prix",
+          "why": "Use elimination order to assign finishing places if the event contributes to a series."
+        },
+        {
+          "type": "interacts",
+          "target": "checkpoint",
+          "why": "If a racer resets to the track, retain their elimination status."
+        }
+      ],
+      "techniques": [
+        "state",
+        "timer"
+      ],
+      "tests": [
+        "With three drivers, trigger the same lap boundary twice. Only one driver drops out."
+      ]
+    },
+    "grand-prix": {
+      "intent": "Reward consistent results across a series of races.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "elimination-race",
+          "why": "Decide how eliminated drivers score before the series begins."
+        }
+      ],
+      "techniques": [
+        "data",
+        "save"
+      ],
+      "tests": [
+        "Reload after scoring race two. The next race starts with the saved totals and race two scores only once."
+      ]
     }
   },
   "techniques": {

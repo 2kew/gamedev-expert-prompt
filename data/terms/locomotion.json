@@ -326,7 +326,8 @@
       "state-machine"
     ],
     "examples": [
-      "mario-kart-world"
+      "mario-kart-world",
+      "super-tux-kart"
     ],
     "reviewed": "2026-12-17",
     "plan": {

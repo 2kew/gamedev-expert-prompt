@@ -47,5 +47,49 @@
       "battle-for-wesnoth"
     ],
     "reviewed": "2026-12-17"
+  },
+  {
+    "id": "elimination-race",
+    "term": "Elimination race",
+    "aliases": [
+      "knockout race"
+    ],
+    "phrases": [
+      "drop the last racer at the end of each lap",
+      "knock drivers out until only one is left"
+    ],
+    "definition": "Racers drop out as the event progresses. The win condition depends on surviving eliminations.",
+    "implementation": "At a lap boundary, snapshot the standings once. Remove the last eligible racer, switch their view to a spectator camera and stop when one remains.",
+    "tradeoff": "An early loss can leave a player waiting through most of the event.",
+    "related": [
+      "checkpoint",
+      "grand-prix"
+    ],
+    "examples": [
+      "super-tux-kart"
+    ],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "grand-prix",
+    "term": "Grand Prix",
+    "aliases": [
+      "race series"
+    ],
+    "phrases": [
+      "add up points across several races",
+      "win the cup even if I lose the final race"
+    ],
+    "definition": "In this racing format, performance over several events determines the overall winner.",
+    "implementation": "Award points by finishing place once per event. Store the completed event ID alongside the totals. After the last race, rank by points and apply a declared tie rule.",
+    "tradeoff": "A runaway points lead can decide a short series before the final race.",
+    "related": [
+      "elimination-race",
+      "checkpoint"
+    ],
+    "examples": [
+      "super-tux-kart"
+    ],
+    "reviewed": "2026-12-18"
   }
 ]

@@ -187,5 +187,11 @@
     "observation": "In 1.18.8, a scenario can use shroud and fog independently. Friendly units uncover terrain under shroud. Fog can hide enemy units again when friendly units leave.",
     "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/1.18.8/data/core/help.cfg",
     "reviewed": "2026-12-17"
+  },
+  "super-tux-kart": {
+    "title": "SuperTuxKart",
+    "observation": "In Follow-the-Leader, racers face elimination and must stay behind the leader kart. A Grand Prix awards points by finish position across races. In version 1.5, holding a drift charges one of two boost levels for release.",
+    "url": "https://supertuxkart.net/FAQ",
+    "reviewed": "2026-12-18"
   }
 }
