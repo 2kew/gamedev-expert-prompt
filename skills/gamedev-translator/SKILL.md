@@ -64,6 +64,8 @@ If they choose to preserve small hops, exempt both low rows from braking. If the
 
 ## Show the choice
 
+If the player wants to try movement, jumping, landing, camera follow or melee impact and the checkout is available, offer its local `playground/index.html`. Link the file in the actual checkout. Suggest one focused experiment. For a snappy descent with more time to aim, choose Quick fall, copy A to B, then raise Apex hang only in B. Compare both jumps with the same input. Camera and strikes are tested manually on the course. The player can copy the active Build brief back to you. Treat it as a tuning reference. Keep explicit constraints, adapt units to the project, and implement only the requested parts.
+
 Replay **one small scene** under each plausible option. Use short lettered lines, a before/after timeline or a compact comparison. For each option show the player-visible difference, the rule that creates it, a useful tuning control and the main cost or failure mode. Say which options can stack. For several goals, start with the one that determines the others.
 
 If the behavior is settled but the user wants implementation options, hold the behavior constant. Compare approaches on project fit, effort, maintainability and edge cases. Avoid padding a clear answer with extra options.

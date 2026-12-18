@@ -4,6 +4,17 @@
 
 Describe one moment in a game. Find the words for it, compare what the player would experience, then work out how the systems fit together.
 
+## Play with the controls in Motion Lab
+
+[Download the ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip), extract it and open [playground/index.html](playground/index.html) in a browser. Keep the folder together. The playground runs offline without an install.
+
+1. **Play.** Use A/D or the arrow keys to move, Space to jump and J to strike the training targets. R restarts the course. P pauses. Touch controls appear on small screens and touch devices.
+2. **Compare.** A starts on Quick fall, B on Floaty. Choose **Compare A & B** to watch both jump at half speed on a flat runway. Try a 100 ms tap and a full hold. The measurements use normal game time. Each profile starts at its own run speed.
+3. **Mix.** Select A or B, choose a jump preset, then adjust one slider. Try Quick fall with more Apex hang. For a heavier landing without an extra brake, open Land, set both braking rates to zero and increase Knee bend.
+4. **Hand it off.** Select **Build brief** to copy or download the active profile as Markdown. Give it to your agent along with the parts of the game you want changed. The agent can use the included catalog IDs to look up the mechanics.
+
+The [playground guide](playground/README.md) covers the measurements, storage limits and tests.
+
 ## Use it in your own game
 
 1. [Download the ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip). Extract it into your game's `tools/` directory and rename the extracted folder to `game-dev-translator`. Keep the scripts, data, vocabulary and skill together. You can use it offline.

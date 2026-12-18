@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Motion Lab · Game Dev Translator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="lab">
+  <header class="top">
+    <div class="brand">
+      <svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#8662ef" d="M1 18h6v-6h6v6H7v6H1zM8 26h6v-6h6v6h-6v6H8z"/><path fill="#c4acff" d="M15 2h21v21h-7v-9l-7 7-6-6 7-7h-8z"/></svg>
+      Motion Lab
+    </div>
+    <span class="product">Game Dev Translator</span>
+    <span id="saved" role="status">Local settings</span>
+    <button id="brief" class="primary"><i data-icon="file"></i>Build brief</button>
+  </header>
+  <main>
+    <section class="play" aria-label="Game and jump presets">
+      <div class="viewport" id="viewport">
+        <div class="stage">
+          <canvas tabindex="0" aria-label="Training course. Move with A and D or arrows. Jump with Space. Strike with J. Reset with R."></canvas>
+          <div class="hud">
+            <span id="tag"></span>
+            <div class="tools">
+              <button data-icon="pause" id="pause" aria-label="Pause" title="Pause (P)"></button>
+              <button data-icon="reset" id="restart" aria-label="Restart course" title="Restart (R)"></button>
+              <button data-icon="expand" id="expand" aria-label="Full screen" title="Full screen"></button>
+            </div>
+          </div>
+          <div id="paused" hidden><button class="primary" id="resume"><i data-icon="play"></i>Resume</button></div>
+          <div id="readout" hidden></div>
+          <div id="results" hidden>
+            <div id="measurements"></div>
+            <div class="demo-actions">
+              <button id="length">Hold</button><button id="replay" data-icon="reset" title="Replay comparison" aria-label="Replay"></button>
+              <button id="back">Play</button>
+            </div>
+          </div>
+        </div>
+        <div class="touch" aria-label="Touch controls">
+          <button data-control="left" data-icon="left" aria-label="Left"></button>
+          <button data-control="right" data-icon="right" aria-label="Right"></button>
+          <button data-control="strike" aria-label="Strike"><i data-icon="hit"></i>Strike</button>
+          <button data-control="jump" aria-label="Jump"><i data-icon="jump"></i>Jump</button>
+        </div>
+        <div class="keys">
+          <span><kbd>A</kbd><kbd>D</kbd> Move</span>
+          <span><kbd>Space</kbd> Jump</span>
+          <span><kbd>J</kbd> Strike</span>
+          <span><kbd>R</kbd> Reset</span>
+          <label title="Preview a held jump at full run speed on flat ground"><input type="checkbox" id="trail"><b></b>Run arc</label>
+        </div>
+      </div>
+      <div class="preset-title"><h2>Jump presets</h2><button id="compare"><i data-icon="play"></i>Compare A &amp; B</button></div>
+      <div class="presets" id="presets"></div>
+    </section>
+    <section class="tuning" aria-label="Mechanic tuning">
+      <div class="tune-head">
+        <h2><i data-icon="tune"></i>Tuning</h2>
+        <div class="slots" aria-label="Saved profiles"><button id="A" title="Edit profile A">A</button><button id="B" title="Edit profile B">B</button></div>
+      </div>
+      <div class="tabs" aria-label="Tuning category" id="tabs"></div>
+      <div class="sliders" id="sliders"></div>
+      <div class="tune-foot"><button id="reset"><i data-icon="reset"></i><span>Reset jump</span></button><button id="duplicate"><i data-icon="copy"></i><span>Copy A to B</span></button></div>
+    </section>
+  </main>
+  <dialog id="sheet">
+    <div class="sheet-head"><h2 id="dialog-title">Build brief</h2><button id="close" aria-label="Close" data-icon="close"></button></div>
+    <p id="details"></p>
+    <textarea readonly spellcheck="false" aria-label="Build brief text"></textarea>
+    <div class="sheet-actions"><span id="notice" role="status"></span><button id="download" aria-label="Save brief as Markdown" title="Save Markdown" data-icon="download"></button><button id="copy" class="primary"><i data-icon="copy"></i>Copy brief</button></div>
+  </dialog>
+</div>
+<script src="physics.js"></script>
+<script src="scene.js"></script>
+<script src="brief.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
