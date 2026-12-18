@@ -7,6 +7,8 @@ Keep the extracted repository together and open [index.html](../index.html) loca
 3. Choose **Add to brief**. Include a game separately if you want its observation in the brief. Add other mechanics, then open **Brief** to set the player goal and exceptions. For landing recovery, confirm the landing behavior after editing the wording. Compare the preview with your constraints before copying or downloading.
 4. Follow **Open Land in Motion Lab** to adjust the matching controls. The link opens a tuning tab and leaves both profiles unchanged. For visual weight, set both braking rates to zero and vary Knee bend. The lab's **Build brief** exports the measured profile separately. Send the relevant settings along with your guide brief.
 
+For technical requests, try **God rays**, **visible flashlight beam** or **low-pass filter**. In entries with notes, follow **Compare** to see what changes between options. Only the terms you add are selected. The brief includes each selected note and its engine reference. The notes work offline. Opening external references requires internet access.
+
 When browser storage is available, the guide keeps your selections and draft in that tab's session. Browsers can restrict storage for local files. Download a copy before closing the tab. Ordinary searches do not enter the research queue. The browser cannot inspect the game folder. Use [compose](compose.md) for project-aware output.
 
 ## Maintain the guide

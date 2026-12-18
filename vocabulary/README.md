@@ -1,17 +1,21 @@
 # Game development vocabulary
 
-These tables pair **1,000 candidate terms across 62 topics** with short requests, complaints and design goals. They were drafted with AI assistance for this project and have not been individually source-checked. Browse by subject or search from the translator folder. Agents with MCP can call `vocabulary` with the same query.
+These tables pair **1,203 candidate terms across 80 topics** with everyday requests, complaints and development tasks. They were drafted with AI assistance for this project. Individual rows still need review. Browse by subject or search from the translator folder. Agents with MCP can call `vocabulary` with the same query.
 
 | Table | Topics | Terms | What you can look up |
 | --- | ---: | ---: | --- |
 | [Action](action.md) | 20 | 323 | Movement, collisions, landing, rigging, animation, controls, camera, fighting, shooting and vehicles |
 | [Systems](systems.md) | 22 | 352 | Enemies, stealth, levels, procedural worlds, story, quests, progression, economy, survival, strategy, simulation, puzzles, cards and rhythm |
 | [Technology](technology.md) | 20 | 325 | Interfaces, accessibility, rendering, art, lighting, effects, audio, multiplayer, networking, performance, saves, tools, testing and localization |
+| [Graphics](graphics.md) | 10 | 120 | Fog, light, shadows, reflections, materials, textures, post-processing, artifacts, particles and GPU diagnostics |
+| [Production](production.md) | 8 | 83 | Animation authoring, rigs, sound, music, networking, editor workflows, content builds and runtime debugging |
 
 ```sh
 python vocabulary.py search "two enemies attack at once" --limit 3
 python vocabulary.py search "rubber banding" --json
 python vocabulary.py search "landing blend"
+python vocabulary.py search "god rays" --limit 1
+python vocabulary.py search "cut the low rumble from dialogue" --json
 python vocabulary.py check
 ```
 
@@ -21,6 +25,12 @@ A request illustrates **one possible meaning**. These are leads for a conversati
 
 For example, **rubber-banding** could mean trailing racers getting a speed boost or an online player snapping back after a correction. Ask which moment the player saw. A racing designer might tune the catch-up rule. A network programmer might inspect the difference between the local and server positions.
 
+## Compare technical options
+
+For visual effects, sound and developer workflows, start with these tables. Selected terms have [technical notes](notes.json). Each note includes alternate search phrases, a definition, a change to try, a check, nearby terms and an engine reference. The change and check are suggestions to adapt to your project.
+
+For example, search **reflections disappear at screen edges**. The note for **Screen space reflections** suggests keeping a puddle in view while turning away from the reflected building. Compare **Planar reflection** if reflections must include objects outside the camera view. Check the extra rendering cost on the target hardware.
+
 ## Combine a baseline term with a reviewed mechanic
 
 > I want a heavy landing when I come down fast. Keep the speed I was running at, skip wall jumps, and let me jump again immediately.
@@ -29,4 +39,4 @@ For example, **rubber-banding** could mean trailing racers getting a speed boost
 2. Look up [impact speed](action.md#landing-measurements-and-movement-rules) and [blend duration](action.md#animation-transitions-and-state-changes). A possible rule is to sample the downward speed relative to the floor just before contact and blend into a deeper knee bend on harder impacts. Leave horizontal velocity alone.
 3. Check the previous jump state before the grounded transition. Skip wall jumps and let a valid queued jump take priority. Compare two landings with the same running speed and different fall speeds. The pose should differ, and both should preserve speed. A jump on contact should play immediately.
 
-The second and third steps are design suggestions for this request. Baseline rows carry **no verified game example, implementation plan or source**. Use the [reviewed catalog](../README.md#browse-the-database) for richer entries, the [agent setup](../docs/agent-access.md) to use both layers in a game, and the [contribution guide](../CONTRIBUTING.md) to add or promote terms.
+The second and third steps are design suggestions for this request. Baseline rows carry **no verified game example or reviewed implementation plan**. Use the [reviewed catalog](../README.md#browse-the-database) for richer entries, the [agent setup](../docs/agent-access.md) to use both layers in a game, and the [contribution guide](../CONTRIBUTING.md) to add or promote terms.

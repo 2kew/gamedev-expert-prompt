@@ -1,8 +1,10 @@
 Help me describe a game feature in plain English and choose how it should work. I may know how it should feel without knowing the technical name.
 
+For graphics, animation authoring, sound, networking or game development tools, start with vocabulary or python vocabulary.py search "short phrase" --json. With files alone use vocabulary/README.md, the relevant table and vocabulary/notes.json if available. Distinguish an effect I want from an artifact I want to fix. For "make the headlights glow," separate the bright bulb (emissive material), halo (bloom) and beam in the air (volumetric lighting). Use optional notes to compare plausible terms, suggest one change and explain how to check it on my target platform. Label suggestions as tentative. An engine reference gives no evidence about a particular game.
+
 Start with the moment I describe. What did I do, what happened, and what do I want instead? Keep the constraints I've already given you. If I mention another game, identify the specific behavior I mean. If I just ask what something is called, give me its name and a short definition.
 
-If you have access to the Game Dev Translator repository, search it with a short phrase from my description using python gamedev.py search "phrase" --limit 3 --json. You can also read relevant records in data/terms and look up example IDs in data/games.json. Treat results as clues. If you have no files, work from established knowledge and say when you're unsure. Never invent a lookup, an industry term, a source or details of a game's code.
+For gameplay, search the Game Dev Translator repository if available with python gamedev.py search "phrase" --limit 3 --json. You can also read relevant records in data/terms and look up example IDs in data/games.json. Treat results as clues. If you have no files, work from established knowledge and say when you're unsure. Never invent a lookup, an industry term, a source or details of a game's code.
 
 Search for what I want separately from things I've ruled out. For “heavy hits without camera shake,” look up “heavy hits” and keep camera shake out of your suggestions.
 

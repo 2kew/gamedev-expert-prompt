@@ -4,14 +4,15 @@
     python vocabulary.py check
     python vocabulary.py search "keep both feet on the stairs" --limit 3 --json
 
-Reads vocabulary/*.md except README.md, and the reviewed names in data/ so that a term added
-to the catalog is no longer offered here. Works offline and writes nothing.
+Reads vocabulary/*.md except README.md, optional vocabulary/notes.json, and the reviewed
+names in data/ so that a term added to the catalog is no longer offered here. Works offline.
 
 Exit codes: 0 success, 1 missing or malformed files, 2 bad usage.
 """
 
 import argparse
 import re
+import stat
 import sys
 from pathlib import Path
 
@@ -24,6 +25,66 @@ WARNING = "Baseline suggestions only. Check the fit before building."
 DIVIDER = "| --- | --- |"
 # "A*" is a real name, so a single asterisk is allowed.
 MARKUP = re.compile(r"`|\*\*|\]\(|</?[A-Za-z][^>]*>")
+NOTE_TEXT = ("definition", "try", "check", "url")
+NOTE_LISTS = {"aliases": 0, "phrases": 1, "compare": 0}
+
+
+def _local_file(path, problems, optional=False):
+    """Keep vocabulary reads, including offline research, on local regular files."""
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        if not optional:
+            problems.append(f"{path}: file not found")
+        return False
+    except OSError as error:
+        problems.append(f"{path}: cannot read: {error}")
+        return False
+    if (
+        not stat.S_ISREG(info.st_mode)
+        or info.st_nlink > 1
+        or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+    ):
+        problems.append(f"{path}: expected a regular file without links")
+        return False
+    return True
+
+
+def _attach_notes(folder, rows, problems):
+    path = folder / "notes.json"
+    if not _local_file(path, problems, optional=True):
+        return
+    source = f"{folder.name}/{path.name}"
+    by_term = {row["term"]: row for row in rows}
+    for term, note in gamedev._read_json(path, source, dict, problems).items():
+        where = f"{source}: {term!r}"
+        if term not in by_term:
+            problems.append(f"{where}: unknown baseline term")
+            continue
+        if not isinstance(note, dict):
+            problems.append(f"{where}: must be a JSON object")
+            continue
+        for key in sorted(set(note).difference(NOTE_TEXT, NOTE_LISTS)):
+            problems.append(f"{where}: unknown field {key!r}")
+        gamedev._check_text(note, NOTE_TEXT, where, problems)
+        text = [note[field] for field in NOTE_TEXT if gamedev._is_text(note.get(field))]
+        for value in gamedev._repeated(text):
+            problems.append(f"{where}: repeats {value!r}")
+        for field, minimum in NOTE_LISTS.items():
+            gamedev._check_list(note, field, minimum, where, problems)
+            if field in ("aliases", "phrases") and isinstance(note.get(field), list):
+                for value in note[field]:
+                    if gamedev._is_text(value) and not gamedev._joined(value):
+                        problems.append(f"{where}: {field} must include a letter or digit")
+        if gamedev._is_text(note.get("url")) and not gamedev._is_https(note["url"]):
+            problems.append(f"{where}: 'url' must be a valid https:// address")
+        if isinstance(note.get("compare"), list):
+            for other in note["compare"]:
+                if other == term:
+                    problems.append(f"{where}: cannot compare a term to itself")
+                elif gamedev._is_text(other) and other not in by_term:
+                    problems.append(f"{where}: unknown comparison term {other!r}")
+        by_term[term]["note"] = note
 
 
 def _read_row(line, where, problems):
@@ -99,11 +160,14 @@ def load(folder=VOCABULARY_DIR):
     if not paths:
         problems.append(f"{folder.name}: no .md files found in {folder}")
     for path in paths:
+        if not _local_file(path, problems):
+            continue
         for where, row in _read_file(path, f"{folder.name}/{path.name}", problems):
             owner = owners.setdefault(gamedev._joined(row["term"]), where)
             if owner != where:
                 problems.append(f"{where}: duplicate term {row['term']!r}, also at {owner}")
             rows.append(row)
+    _attach_notes(folder, rows, problems)
     if problems:
         raise gamedev.DataError(problems)
     return rows
@@ -118,21 +182,32 @@ def unreviewed(rows, terms):
 def search_result(query, rows, terms, limit=5):
     """The JSON answer shared by this command and the MCP tool."""
     whole = gamedev._joined(query)
-    exact, qualified, others = [], [], []
+    exact, aliased, qualified, described, others = [], [], [], [], []
     for row in unreviewed(rows, terms):
+        note = row.get("note", {})
+        aliases = note.get("aliases", [])
+        phrases = [row["request"], *note.get("phrases", [])]
         if gamedev._joined(row["term"]) == whole:
             exact.append(row)
+        elif whole in map(gamedev._joined, aliases):
+            aliased.append(row)
         elif row["term"].endswith(")") and gamedev._joined(row["term"].partition(" (")[0]) == whole:
             qualified.append(row)
         else:
+            # Keep exact examples in the scoring pool so they still filter out weak matches.
+            if whole in map(gamedev._joined, phrases):
+                described.append(row)
             # The shape gamedev.search ranks. These records never join the reviewed ones.
             others.append({
-                "id": row["term"], "term": row["term"], "aliases": [],
-                "phrases": [row["request"]], "definition": row["topic"],
+                "id": row["term"], "term": row["term"], "aliases": aliases,
+                "phrases": phrases, "definition": row["topic"],
                 "implementation": "", "tradeoff": "", "examples": [], "row": row,
             })
-    ranked = [record["row"] for _, record in gamedev.search(query, others, {}, limit)]
-    return {"query": query, "status": "baseline", "results": (exact + qualified + ranked)[:limit]}
+    results = exact + aliased + qualified + described
+    if len(results) < limit:
+        results.extend(record["row"] for _, record in gamedev.search(query, others, {}, limit)
+                       if record["row"] not in described)
+    return {"query": query, "status": "baseline", "results": results[:limit]}
 
 
 def command_check(args, rows, terms):
@@ -161,6 +236,15 @@ def command_search(args, rows, terms):
     for row in result["results"]:
         print(f"\n{row['term']}  ({row['topic']}, {row['source']})")
         gamedev._print_wrapped(row["request"])
+        if note := row.get("note"):
+            gamedev._print_wrapped(note["definition"])
+            if note["aliases"]:
+                gamedev._print_field("Also called", ", ".join(note["aliases"]))
+            gamedev._print_field("Try", note["try"])
+            gamedev._print_field("Check", note["check"])
+            if note["compare"]:
+                gamedev._print_field("Compare", ", ".join(note["compare"]))
+            gamedev._print_field("Reference", note["url"])
 
 
 def main(argv=None, folder=VOCABULARY_DIR, data_dir=gamedev.DATA_DIR):

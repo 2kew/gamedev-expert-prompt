@@ -36,12 +36,13 @@
       row.key = kind+'/'+(row.id || norm(row.name).replaceAll(' ','-'));
       row.hint = row.phrases?.[0] || row.request || row.observation;
       row.family = kind === 'mechanics' ? row.topic : kind;
-      row.labels = [row.name, row.id || row.name, ...(row.aliases || [])].map(norm);
+      row.labels = [row.name, row.id || row.name, ...(row.aliases || []), ...(row.note?.aliases || [])].map(norm);
       if (kind === 'games') {
         row.linked = mechanics.filter(m => m.examples.includes(row.id));
         linkedGames.set(row.id,row);
       }
       const hints = [...(row.phrases || [row.hint]),row.topic || '',row.definition || '',
+        ...(row.note?.phrases || []),
         ...(row.examples || []).flatMap(id=>games.filter(g=>g.id===id).map(g=>g.title)),
         ...(row.linked || []).map(t=>t.term)];
       row.terms = new Set(tokens([...row.labels,...hints].join(' ')));
@@ -53,9 +54,11 @@
     rows.sort((a,b)=>priority(a)-priority(b) || a.name.localeCompare(b.name));
   }
   const mechanic = id => byKey.get('mechanics/'+id);
+  const byTerm = new Map([...names,...mechanics].map(r=>[r.term,r]));
   function rank(row,q,words) {
     if (!q) return 1;
     if (row.labels.includes(q)) return 10000;
+    if (row.labels.some(label=>label.replaceAll(' ','')===q.replaceAll(' ',''))) return 9000;
     if (row.examplesText.includes(q)) return 8000;
     if (row.labels.some(s=>s.startsWith(q))) return 3000;
     if (row.labels.some(s=>s.includes(q))) return 1500;
@@ -63,11 +66,11 @@
     if (row.id==='slow-motion' && /land (a )?(hit|punch)/.test(q)) return 1000;
     let score=0;
     for(const word of words) {
-      if(row.terms.has(word)) score += Math.log(1200/frequencies.get(word));
+      if(row.terms.has(word)) score += Math.log((byKey.size+1)/frequencies.get(word));
     }
     return score;
   }
-  let tab='mechanics', selected, results, shown, previousScroll=0;
+  let tab='mechanics', selected, results, shown, previousScroll=0, selectionGoal='';
   const sessionKey='gamedev.guide.v1';
   let picks=new Set(), manualMode=false;
   try {
@@ -157,7 +160,15 @@
     html+='<div class="actions"><button id="pick" class="primary">'+(picks.has(r.key)?'✓ In brief':'＋ Add to brief')+'</button>';
     if(area) html+='<a class="btn" href="playground/index.html#'+area+'" title="Opens the tuning tab without changing either profile">Open '+area+' in Motion Lab ↗</a>';
     html+='</div>';
-    if(isName) html+=section('Research lead','<p>Check this name against the game before using it. This suggestion has no reviewed definition or game source.</p>');
+    if(isName && r.note) {
+      const note=r.note, compare=note.compare.map(name=>byTerm.get(name)).filter(Boolean);
+      html+=section('What it means','<p>'+esc(note.definition)+'</p>'+
+        (note.aliases.length?'<small>Also called '+esc(note.aliases.join(', '))+'</small>':''));
+      if(compare.length) html+=section('Compare',bullets(compare.map(other=>
+        jump(other)+' — '+esc(other.note?.definition || other.definition || other.request))));
+      html+=section('Try this','<p>'+esc(note.try)+'</p>')+
+        section('How to check','<p>'+esc(note.check)+'</p><a href="'+esc(note.url)+'" target="_blank" rel="noreferrer">Engine reference ↗</a>');
+    } else if(isName) html+=section('Research lead','<p>Check this name against the game before using it. This suggestion has no reviewed definition or game source.</p>');
     if(r.kind==='mechanics') {
       const rule=r.id==='landing-recovery'?'To keep speed, blend into a knee bend and leave horizontal movement alone. For a real slowdown, brake once on touchdown. Choose the rate from takeoff speed and duration from jump height.':r.implementation;
       html+=section('One way to build it','<p>'+esc(rule)+'</p><h3>Watch for</h3><p>'+esc(r.tradeoff)+'</p>');
@@ -174,7 +185,9 @@
     }
     detail.innerHTML=html;
   }
-  function openRow(row) {
+  function openRow(row,followingLink=false) {
+    // A comparison can move outside the filtered list. Keep the original request for the brief.
+    if(!followingLink) selectionGoal=input.value;
     if(!document.body.classList.contains('reading')) previousScroll=scrollY;
     if(row.kind!==tab || !results[tab].includes(row)) {
       input.value=''; tab=row.kind; render(false,row);
@@ -199,6 +212,7 @@
     list.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
   }
   function search(auto=true) {
+    selectionGoal=input.value;
     document.body.classList.remove('reading');
     if(location.hash) history.replaceState(null,'',location.href.split('#')[0]);
     render(auto);
@@ -223,13 +237,13 @@
   $('#browse').onclick=e=>{
     const b=e.target.closest('button');
     if(!b) return;
-    if(b.dataset.key) openRow(byKey.get(b.dataset.key));
+    if(b.dataset.key) openRow(byKey.get(b.dataset.key),detail.contains(b));
     if(b.id==='clear') {input.value=''; search(); input.focus();}
     if(b.id==='more') {const prev=b.previousElementSibling; b.remove(); visibleRows(); prev.nextElementSibling.focus();}
     if(b.id==='back') back();
     if(b.id==='pick') {
       if(picks.has(selected.key)) { openBrief(); return; }
-      if(!picks.size && !$('#goal').value) $('#goal').value=input.value;
+      if(!picks.size && !$('#goal').value) $('#goal').value=selectionGoal;
       if(selected.id==='landing-recovery') inferLanding();
       picks.add(selected.key);
       b.textContent='✓ In brief';
@@ -251,9 +265,14 @@
     $('#mode').value=mode;
   }
   function excluded(rows, text) {
-    const negatives=norm(text).split(/\b(?:no|without|exclude|avoid|disable|never use|(?:do not|dont) (?:add|use|include))\s+/).slice(1);
-    return new Set(rows.filter(r=>negatives.some(n=>r.labels.some(label=>
-      (' '+n.split(' but ')[0]+' ').includes(' '+label+' ')))));
+    const negative=/\b(?:no|without|exclude|avoid|disable|never use|(?:do not|dont) (?:add|use|include))\s+/;
+    const negatives=text.split(/[.!?;\n]+/).flatMap(sentence=>norm(sentence).split(negative).slice(1))
+      .map(n=>n.split(/\b(?:but|keep|preserve|instead)\b/)[0].trim());
+    return new Set(rows.filter(r=>negatives.some(n=>{
+      const words=' '+n+' ';
+      return r.labels.some(label=>words.includes(' '+label+' ') || words.includes(' '+label.replaceAll(' ','')+' ')) ||
+        r.note?.phrases.some(phrase=>norm(phrase)===n);
+    })));
   }
   // The browser composes explicitly selected mechanics. Free text stays in the brief as constraints.
   function preview() {
@@ -264,7 +283,8 @@
     const lines=['# Mechanics brief','','Goal — '+($('#goal').value||'Confirm the intended player experience.'),
       'Exceptions — '+($('#limits').value||'Preserve unrelated behavior.'),'',
       'Check the existing project first. Resolve any conflict with the goal or exceptions before editing.'];
-    const veto=excluded(mechanics,$('#goal').value+' '+$('#limits').value);
+    const candidates=rows.filter(r=>r.kind==='names');
+    const veto=excluded([...mechanics,...candidates],$('#goal').value+'\n'+$('#limits').value);
     const visited=new Set(), conflicts=new Set();
     function add(r) {
       if(visited.has(r)) return;
@@ -310,12 +330,20 @@
       }
     }
     chosen.forEach(add);
+    for(const r of candidates) if(veto.has(r)) conflicts.add(r.name);
     if(conflicts.size) {
       lines.splice(5);
       lines.push('', 'Conflict — '+[...conflicts].join(', ')+' is both excluded and selected or required. Resolve before building.');
     }
     for(const r of rows) {
-      if(r.kind==='names') lines.push('','Unreviewed lead to verify — '+r.name+' · '+r.request);
+      if(r.kind==='names' && !veto.has(r)) {
+        lines.push('','Unreviewed lead to verify — '+r.name+' · '+r.request);
+        if(r.note) {
+          lines.push(r.note.definition,'- Try — '+r.note.try,'- Check — '+r.note.check);
+          if(r.note.compare.length) lines.push('- Compare — '+r.note.compare.join(', '));
+          lines.push('- Engine reference — '+r.note.url);
+        }
+      }
       if(r.kind==='games') lines.push('','Observed in '+r.name+' — '+r.observation,r.url);
     }
     $('#preview').value=picks.size?lines.join('\n'):'';

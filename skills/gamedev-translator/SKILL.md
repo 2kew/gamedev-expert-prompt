@@ -1,11 +1,19 @@
 ---
 name: gamedev-translator
-description: Translate plain-English game ideas and feel complaints into vocabulary, choices and testable implementation plans across movement, animation, input and other systems. Use for game references, naming a mechanic, or deciding how a feature should work, including apparently simple changes with hidden interactions. Skip unrelated engine maintenance.
+description: Translate game ideas, visual references, sound, gameplay complaints and production problems into game development vocabulary and testable options. Use for naming mechanics, rendering effects and artifacts, animation, audio, networking, game tools and decisions about how a feature should work.
 ---
 
 # Game Dev Translator
 
 Help people recognize the behavior they want. They can make every decision in everyday language.
+
+## Technical and art requests
+
+For graphics, audio, rigging, network behavior, debugging or production tools, start with the `vocabulary` MCP tool or `python vocabulary.py search "short phrase" --json` from the translator folder. With files alone, use `vocabulary/README.md`, the relevant table and matching entries in `vocabulary/notes.json`. For gameplay, start with the reviewed search below.
+
+Distinguish the effect someone wants from a symptom they want to remove. For “make the headlights glow,” ask which part should change if unclear. A bright bulb suggests **emissive material**, a soft halo suggests **bloom**, and a beam visible in mist suggests **volumetric lighting**. These can coexist. For “show the beam without a halo,” compare with bloom on and off to identify any existing halo. Keep the fix local to the headlights where possible. Check the beam from the side and confirm other lights still look right.
+
+Use a candidate's optional `note` to compare nearby terms and propose a small change and a repeatable check. Keep it tentative. Its URL documents an engine technique and gives no evidence about a specific game. Check the project's renderer, hardware budget or relevant pipeline before recommending engine settings. For tooling problems describe the developer's task and the expected output. Use the mechanics graph only for relevant reviewed terms.
 
 ## Start at the moment of play
 

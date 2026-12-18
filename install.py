@@ -24,19 +24,21 @@ data/terms/actions.json data/terms/camera.json data/terms/combat.json
 data/terms/discoveries.json data/terms/locomotion.json data/terms/movement.json
 data/terms/progression.json data/terms/world.json
 vocabulary/README.md vocabulary/action.md vocabulary/systems.md vocabulary/technology.md
+vocabulary/graphics.md vocabulary/production.md vocabulary/notes.json
 docs/agent-access.md docs/proposals.md docs/research.md docs/install.md
 index.html web/catalog.js web/guide.js web/guide.css
 playground/README.md playground/index.html playground/app.js playground/brief.js
 playground/physics.js playground/scene.js playground/style.css
 """.split()
 OPTIONAL = ("docs/compose.md", "docs/project.md", "docs/guide.md")
-BLOCK = b"""<!-- game-dev-translator:start -->
+LEGACY_BLOCK = b"""<!-- game-dev-translator:start -->
 For game design and gameplay requests, read
 tools/game-dev-translator/skills/gamedev-translator/SKILL.md.
 Look up the player's words from tools/game-dev-translator/ and check
 the fit against this game's code. Explain choices in player language.
 Keep my exceptions, and change the game only when I ask you to build.
 <!-- game-dev-translator:end -->"""
+BLOCK = LEGACY_BLOCK.replace(b"game design and gameplay", b"game design, graphics, audio and technical game development")
 
 
 def checked(path):
@@ -78,9 +80,14 @@ def instructions(old):
     if b"\0" in old:
         raise ValueError("Expected UTF-8 text in AGENTS.md")
     if b"<!-- game-dev-translator:" in text:
-        if BLOCK not in text or text.count(b"<!-- game-dev-translator:") != 2:
-            raise ValueError("Check the edited or duplicate translator block in AGENTS.md")
-        return old
+        if text.count(b"<!-- game-dev-translator:") == 2:
+            if BLOCK in text:
+                return old
+            for newline in (b"\n", b"\r\n"):
+                legacy = LEGACY_BLOCK.replace(b"\n", newline)
+                if legacy in old:
+                    return old.replace(legacy, BLOCK.replace(b"\n", newline))
+        raise ValueError("Check the edited or duplicate translator block in AGENTS.md")
     newline = b"\r\n" if b"\r\n" in old else b"\n"
     gap = b"" if not old else newline if old.endswith(b"\n") else newline * 2
     return old + gap + BLOCK.replace(b"\n", newline) + newline

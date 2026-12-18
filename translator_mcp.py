@@ -10,7 +10,7 @@ The default transport is stdio, where the client starts this script itself. HTTP
 127.0.0.1 only and has no login. See docs/agent-access.md before hosting it.
 
 Every call reads data/games.json, data/terms/*.json and data/graph.json again, so published
-edits show up without a restart. The vocabulary tool also reads vocabulary/*.md.
+edits show up without a restart. The vocabulary tool also reads vocabulary tables and notes.
 No tool takes a path, writes a file or starts a process.
 """
 
@@ -44,11 +44,11 @@ except ImportError as error:
     )
 
 INSTRUCTIONS = """\
-Game design vocabulary: plain-English player wording mapped to mechanics, their links, build
-plans and sourced game examples. Start with search, or semantic_search when the wording is
-indirect. Then pass the chosen term id to graph or plan.
-If neither fits, vocabulary searches a wider unreviewed word list. Its entries are only names to
-consider: they have no sources, graph or plan.
+For graphics, animation authoring, audio, networking and production, start with vocabulary.
+For gameplay, start with search or semantic_search, then pass the chosen term id to graph
+or plan. If those miss, try vocabulary. Its unreviewed suggestions can include a technical
+note with comparisons, a proposed change, a check and an engine reference. The reference
+explains a technique and supplies no game evidence.
 Matches are suggestions: compare the definition with the request. Keep "don't", "unless" and
 "only" as separate constraints. Use compose for multiple mechanics and check its interpretation
 of exclusions against the request. A game observation supports
@@ -260,10 +260,10 @@ def build_server(
     @server.tool(annotations=READ_ONLY)
     @_catalog_errors()
     def vocabulary(query: Query, limit: Limit = 5) -> dict[str, Any]:
-        """Find unreviewed baseline terms when the reviewed search has no good match.
+        """Find technical game development terms or fill gaps in the reviewed search.
 
-        Matches shared words in the term, its topic and an example request. Entries already in
-        the reviewed catalog are left out. Results have no id, so graph and plan cannot use them.
+        Try "god rays" or "visible flashlight beam". Some unreviewed rows have a note with
+        definition, try, check, compare and url. Rows have no id for graph or plan.
         """
         terms, _ = catalog()
         try:

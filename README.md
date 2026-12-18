@@ -2,7 +2,7 @@
 
 # Game Dev Translator
 
-Describe one moment in a game. Find the words for it, compare what the player would experience, then work out how the systems fit together.
+Describe what you want to see, hear or do in a game. Find the words for it, compare options and work out how to build and test it.
 
 ## Start in the field guide
 
@@ -10,7 +10,7 @@ Describe one moment in a game. Find the words for it, compare what the player wo
 
 Try **Land heavily without losing speed**. Add Landing recovery to your brief, then open Land in Motion Lab. Set both braking rates to zero and adjust the knee bend. Compare the feel before handing your agent the Markdown brief.
 
-Search **Celeste** to explore a game's documented mechanics, or **Foot IK** to see a name that still needs verification. The [field guide](docs/guide.md) keeps reviewed mechanics, unreviewed suggestions and game observations separate.
+Try **God rays** to find **Light shafts**. Follow **Volumetric lighting** under **Compare** to explore how to make a flashlight beam visible in dusty air. Add it to a brief to send your agent a proposed change, a test and an engine reference. The [field guide](docs/guide.md) keeps these suggestions separate from reviewed mechanics and observations about games like **Celeste**.
 
 ## Play with the controls in Motion Lab
 
@@ -45,7 +45,7 @@ python tools/game-dev-translator/compose.py "slow down when I land unless I was 
 2. Append the following to your agent's project instructions, or paste it into the chat for one session.
 
 ```text
-For game design and gameplay requests, read
+For game design, graphics, audio and technical game development requests, read
 tools/game-dev-translator/skills/gamedev-translator/SKILL.md.
 Look up the player's words from tools/game-dev-translator/ and check
 the fit against this game's code. Explain choices in player language.
@@ -65,6 +65,10 @@ Start with a moment you can picture. The [baseline list](vocabulary/README.md) p
 | Movement, animation, cameras, weapons or vehicles | [Action and controls](vocabulary/action.md) |
 | Enemy behavior, worlds, story, progression or genre rules | [Game systems](vocabulary/systems.md) |
 | Interfaces, accessibility, graphics, sound, multiplayer or performance | [Presentation and technology](vocabulary/technology.md) |
+| Fog, shadows, materials, texture filtering, rendering artifacts or GPU diagnostics | [Graphics](vocabulary/graphics.md) |
+| Rigging, audio mixing, network updates, editor tools, asset imports or debugging | [Production](vocabulary/production.md) |
+
+“Make the headlights glow” can mean three different things. An **emissive material** makes the lamp itself bright. **Bloom** adds a halo. **Volumetric lighting** makes the beam visible in mist. An agent can ask which part should change, then suggest a check that isolates it. Try `python vocabulary.py search "visible flashlight beam" --limit 1`.
 
 From the translator folder, try `python vocabulary.py search "feet on stairs"` for names or `python gamedev.py graph "slow down when I land"` for a worked connection between systems. Both run offline with Python 3.10+. Agents without Python can read the tables directly.
 

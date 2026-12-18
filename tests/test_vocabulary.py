@@ -30,6 +30,16 @@ Baseline suggestions only. Check the fit before building.
 | Hit pause | Freeze for a moment on impact. |
 """
 
+NOTE = {
+    "aliases": ["Sole alignment"],
+    "phrases": ["The boots float above the ramp."],
+    "definition": "Adjust the leg pose to put the foot on the ground.",
+    "try": "Use the surface under each foot as its target.",
+    "check": "Stand on a slope and check both heels.",
+    "compare": ["Foot IK blending"],
+    "url": "https://example.com/foot-ik",
+}
+
 
 def write_vocabulary(parent, text=ANIMATION):
     folder = parent / "vocabulary"
@@ -57,6 +67,88 @@ class VocabularyTests(DataCase):
         code, out, err = self.run_vocabulary("search", query, "--json", *args)
         self.assertEqual((code, err), (0, ""))
         return [row["term"] for row in json.loads(out)["results"]]
+
+    def write_notes(self, notes):
+        (self.folder / "notes.json").write_text(json.dumps(notes), encoding="utf-8")
+
+    def test_optional_notes_belong_to_exact_rows_and_remain_baseline(self):
+        original = vocabulary.load(self.folder)
+        self.write_notes({"Foot IK": NOTE, "Hit pause": dict(NOTE, aliases=[], compare=[])})
+        rows = vocabulary.load(self.folder)
+        self.assertEqual(rows[0], dict(original[0], note=NOTE))
+        self.assertEqual(rows[1:-1], original[1:-1])
+        code, out, err = self.run_vocabulary("search", "sole-alignment", "--json")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(json.loads(out), {
+            "query": "sole-alignment", "status": "baseline", "results": [rows[0]],
+        })
+        self.assertEqual(self.names("hit pause"), [])
+        self.assertEqual(self.names("floating boots"), ["Foot IK"])
+        self.assertEqual(self.names("align the sole"), ["Foot IK"])
+
+    def test_primary_term_then_exact_alias_then_weak_matches(self):
+        self.write_notes({"Look-at constraint": dict(NOTE, aliases=["Foot IK", "uneven stairs"])})
+        self.assertEqual(self.names("foot-ik"), ["Foot IK", "Look-at constraint", "Foot IK blending"])
+        self.assertEqual(self.names("uneven-stairs", "--limit", "1"), ["Look-at constraint"])
+
+    def test_note_details_in_text(self):
+        self.write_notes({"Foot IK": NOTE})
+        code, out, err = self.run_vocabulary("search", "sole alignment")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("not reviewed", out)
+        for field in ("definition", "try", "check", "url"):
+            self.assertIn(NOTE[field], out)
+        self.assertIn("Also called: Sole alignment", out)
+        self.assertIn("Compare: Foot IK blending", out)
+
+    def test_note_validation(self):
+        cases = (
+            ([], "top level"),
+            ({"foot ik": NOTE}, "unknown baseline term"),
+            ({"Foot IK": None}, "JSON object"),
+            ({"Foot IK": dict(NOTE, reviewed=True)}, "unknown field"),
+            ({"Foot IK": dict(NOTE, aliases="sole")}, "array"),
+            ({"Foot IK": dict(NOTE, aliases=["sole", " Sole "])}, "repeats"),
+            ({"Foot IK": dict(NOTE, aliases=["!!!"])}, "letter or digit"),
+            ({"Foot IK": dict(NOTE, phrases=["---"])}, "letter or digit"),
+            ({"Foot IK": dict(NOTE, phrases=[])}, "at least one entry"),
+            ({"Foot IK": dict(NOTE, phrases=["   "])}, "non-empty"),
+            ({"Foot IK": dict(NOTE, check=" ")}, "non-empty"),
+            ({"Foot IK": dict(NOTE, check=NOTE["try"])}, "repeats"),
+            ({"Foot IK": dict(NOTE, url="http://example.com")}, "https://"),
+            ({"Foot IK": dict(NOTE, compare=[{}])}, "array"),
+            ({"Foot IK": dict(NOTE, compare=["foot ik blending"])}, "unknown comparison"),
+            ({"Foot IK": dict(NOTE, compare=["Foot IK"])}, "itself"),
+        )
+        for notes, problem in cases:
+            with self.subTest(notes):
+                self.write_notes(notes)
+                code, out, err = self.run_vocabulary("check")
+                self.assertEqual((code, out), (1, ""))
+                self.assertIn("vocabulary/notes.json", err)
+                self.assertIn(problem, err)
+        for key in NOTE:
+            with self.subTest(key):
+                self.write_notes({"Foot IK": {k: v for k, v in NOTE.items() if k != key}})
+                self.assertIn(f"missing '{key}'", self.run_vocabulary("check")[2])
+
+    def test_duplicate_json_keys_in_notes_are_errors(self):
+        for text in ('{"Foot IK": {}, "Foot IK": {}}', '{"Foot IK": {"try": 1, "try": 2}}'):
+            (self.folder / "notes.json").write_text(text, encoding="utf-8")
+            self.assertIn("duplicate key", self.run_vocabulary("check")[2])
+
+    def test_notes_cannot_link_outside_vocabulary(self):
+        outside = self.folder.parent / "notes.json"
+        outside.write_text(json.dumps({"Foot IK": NOTE}), encoding="utf-8")
+        self.assertNotIn("note", vocabulary.load(self.folder)[0])
+        link = self.folder / "notes.json"
+        try:
+            link.symlink_to(outside)
+        except OSError:
+            link.hardlink_to(outside)
+        code, out, err = self.run_vocabulary("check")
+        self.assertEqual((code, out), (1, ""))
+        self.assertIn("without links", err)
 
     def test_json_result(self):
         code, out, _ = self.run_vocabulary("search", "head follows the speaker", "--json")
@@ -172,6 +264,31 @@ class VocabularyTests(DataCase):
         rows = vocabulary.load()
         for row in vocabulary.unreviewed(rows, terms)[:1]:
             self.assertEqual(vocabulary.search_result(row["term"], rows, terms)["results"][0], row)
+
+    def test_technical_requests_find_distinct_suggestions(self):
+        terms, _ = gamedev.load(gamedev.DATA_DIR)
+        rows = vocabulary.load()
+        for query, expected in (
+            ("god rays", "Light shafts"),
+            ("visible flashlight beam", "Volumetric lighting"),
+            ("light beams in fog", "Volumetric lighting"),
+            ("show the beam without a halo", "Volumetric lighting"),
+            ("show the beam", "Volumetric lighting"),
+            ("AO", "Ambient occlusion"),
+            ("PBR", "Physically based rendering"),
+            ("soft halo around headlights", "Bloom"),
+            ("the bulb itself should glow", "Emissive material"),
+            ("SSR", "Screen space reflections"),
+            ("cut the low rumble from dialogue", "High-pass filter"),
+            ("actor dormancy", "Network dormancy"),
+        ):
+            with self.subTest(query):
+                response = vocabulary.search_result(query, rows, terms, limit=1)
+                self.assertEqual(response["status"], "baseline")
+                row = response["results"][0]
+                self.assertEqual(row["term"], expected)
+                self.assertTrue(row["note"]["compare"])
+                self.assertNotIn("id", row)
 
 
 if __name__ == "__main__":

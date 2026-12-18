@@ -39,9 +39,23 @@ class InstallTests(unittest.TestCase):
         self.assertIn(b"landing-recovery", run(install.DEST / "gamedev.py", "graph",
                                               "landing-recovery", "--json"))
         run(install.DEST / "vocabulary.py", "check")
+        result = json.loads(run(install.DEST / "vocabulary.py", "search", "god rays", "--json"))
+        self.assertEqual(result["results"][0]["term"], "Light shafts")
+        self.assertIn("Volumetric lighting", result["results"][0]["note"]["compare"])
         brief = run(install.DEST / "compose.py", "landing-recovery", "--project", ".", "--json")
         self.assertEqual(json.loads(brief)["project"]["engine"], "godot")
         self.assertEqual(install.plan(self.game), {})
+
+    def test_upgrade_only_the_original_instruction_block(self):
+        for newline in (b"\r\n", b"\n"):
+            def page(block):
+                return b"Before\n" + block.replace(b"\n", newline) + b"\nAfter"
+
+            updated = install.instructions(page(install.LEGACY_BLOCK))
+            self.assertEqual(updated, page(install.BLOCK))
+            self.assertEqual(install.instructions(updated), updated)
+            with self.assertRaises(ValueError):
+                install.instructions(page(install.LEGACY_BLOCK.replace(b"gameplay", b"sports")))
 
     def fixture(self):
         source = self.base / "translator"
