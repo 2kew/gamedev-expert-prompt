@@ -28,7 +28,9 @@
     ],
     "examples": [
       "hades",
-      "dead-cells"
+      "dead-cells",
+      "rogue-legacy",
+      "rogue-legacy-2"
     ],
     "reviewed": "2026-12-17",
     "plan": {
@@ -175,7 +177,12 @@
     ],
     "examples": [
       "slay-the-spire",
-      "balatro"
+      "balatro",
+      "monster-train",
+      "wildfrost",
+      "inscryption",
+      "vault-of-the-void",
+      "across-the-obelisk"
     ],
     "reviewed": "2026-12-16"
   },
@@ -200,7 +207,9 @@
     ],
     "examples": [
       "balatro",
-      "slay-the-spire"
+      "slay-the-spire",
+      "across-the-obelisk",
+      "risk-of-rain-2"
     ],
     "reviewed": "2026-12-16"
   },
@@ -223,7 +232,8 @@
       "interconnected-world"
     ],
     "examples": [
-      "slay-the-spire"
+      "slay-the-spire",
+      "monster-train"
     ],
     "reviewed": "2026-12-16"
   },
@@ -247,7 +257,9 @@
     "examples": [
       "gungeon",
       "noita",
-      "isaac-rebirth"
+      "isaac-rebirth",
+      "ftl",
+      "valheim"
     ],
     "reviewed": "2026-12-16"
   },
@@ -267,7 +279,12 @@
       "throughput"
     ],
     "examples": [
-      "stardew-valley"
+      "stardew-valley",
+      "subnautica",
+      "raft",
+      "valheim",
+      "terraria",
+      "grounded"
     ],
     "reviewed": "2026-12-16"
   },

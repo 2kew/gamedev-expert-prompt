@@ -8,6 +8,8 @@ Research can suggest new games and vocabulary. [proposals.py](../proposals.py) k
 | 2. Open the sources and record a verdict | Independent reviewer | `python proposals.py review FILE --verdict approve --note "TEXT"` or `--verdict reject` |
 | 3. Approve this exact file | Person | `python proposals.py apply FILE --approve SHA256` |
 
+For scheduled or delegated review, append `--expect-proposal PROPOSAL_SHA256 --expect-data CATALOG_SHA256` to the review command with the two hashes independently returned by the reviewer. The command rejects a partial or mismatched pair. Leave both off only when reviewing interactively. Several current approvals can be [previewed and applied together](batches.md).
+
 Only `apply` changes `data/`. Exit code 0 means success, 1 means refused and 2 means the command was typed incorrectly. Keep proposal files outside `data/`, for example in the ignored `.local/` folder.
 
 ## File format

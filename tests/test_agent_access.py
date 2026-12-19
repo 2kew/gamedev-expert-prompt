@@ -39,7 +39,7 @@ if HAS_MCP:
     except ImportError:  # Its name in older 1.x releases.
         from mcp.client.streamable_http import streamablehttp_client as streamable_http_client
 
-TOOLS = {"search", "semantic_search", "graph", "plan", "vocabulary", "compose"}
+TOOLS = {"search", "semantic_search", "graph", "plan", "vocabulary", "compose", "answer"}
 
 
 class FakeModel:
@@ -261,6 +261,17 @@ class ToolTests(GraphCase):
         self.assertEqual(result["id"], "coyote-time")
         self.assertIs(result["has_plan"], True)
         self.assertNotIn("plan", result)
+
+    def test_answer_keeps_candidates_separate_and_refuses_paths(self):
+        candidate = self.call("answer", query="Foot IK")
+        self.assertEqual(candidate["status"], "candidate")
+        self.assertFalse(candidate["reviewed"])
+        self.assertIsNone(candidate["brief"])
+        found = self.call("answer", query="coyote time")
+        self.assertEqual(found["reviewed"][0]["id"], "coyote-time")
+        self.assertTrue(found["brief"]["components"])
+        self.refused("answer", query="jump", project=".")
+        self.refused("answer", query="jump", path=".")
 
     def test_semantic_search(self):
         results = self.call("semantic_search", query="wallop", limit=1)["results"]

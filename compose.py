@@ -17,7 +17,8 @@ DECISIONS = [
 ]
 POSE = re.compile(r"\b(?:keep|preserve|retain) (?:\w+ ){0,4}(?:momentum|speed)|without (?:losing|reducing|slowing)|(?:don't|dont|do not|never|no) (?:slow|brak)|pose only|visual only")
 EXCEPTION = re.compile(r"\b(?:unless|except|skip|excluding|but not|other than)\b")
-NEG = re.compile(r"\b(?:without|no|avoid|exclude|(?:don't|dont|do not|never) (?:add|use|include)|disable)\s+")
+NEG = re.compile(r"\b(?:without|no|avoid|exclude|remove|(?:don't|dont|do not|never) (?:add|use|include)|disable)\s+")
+NEGATIVE_START = re.compile(r"^(?:don't|dont|do not|never|no|avoid|exclude|disable|remove|without)\b")
 WALL = re.compile(r"\bwall[- ]?jump")
 LANDING_RULES = [
     "Fast begins at 5 m/s of support-relative horizontal takeoff speed. High begins at 1.5 m peak rise. "
@@ -85,7 +86,7 @@ def landing_mode(text):
     return "brake"
 
 
-def resolve_request(text, terms, games):
+def resolve_request(text, terms, games, index=None):
     # Preserve a whole authored request before considering clause boundaries.
     owners = gamedev._phrase_owners(text, terms)
     for pattern, ids, question in DECISIONS:
@@ -111,13 +112,14 @@ def resolve_request(text, terms, games):
             if named and named["id"] != LAND:
                 extras.add(named["id"])
         return [LAND, *sorted(extras)], [], []
-    if re.match(r"^(?:don't|dont|do not|never|no|avoid|disable|remove|without)\b", text):
+    if NEGATIVE_START.match(text):
         return [], [], ["What should happen instead? Keep the stated exclusion."]
     selected, choices, questions = [], [], []
+    index = index or gamedev.LookupIndex(terms, games)
     for part in re.split(r"\s+(?:and|plus|with)\s+|[,;+]", text):
         if not part.strip():
             continue
-        found = gamedev.resolve(part.strip(), terms, games)
+        found = index.resolve(part.strip())
         if found["term"]:
             selected.append(found["term"]["id"])
         else:
@@ -126,7 +128,7 @@ def resolve_request(text, terms, games):
     return selected, choices, questions
 
 
-def compose(query, include=(), exclude=(), engine=None, project=None, *, catalog=None):
+def compose(query, include=(), exclude=(), engine=None, project=None, *, catalog=None, index=None):
     if catalog is None:
         terms, games = gamedev.load(gamedev.DATA_DIR)
         graph = gamedev.load_graph(gamedev.DATA_DIR, terms)
@@ -156,7 +158,7 @@ def compose(query, include=(), exclude=(), engine=None, project=None, *, catalog
     if exact:
         ids, choices, questions = [exact["id"]], [], []
     else:
-        ids, choices, questions = resolve_request(positive, terms, games)
+        ids, choices, questions = resolve_request(positive, terms, games, index)
     if any(key not in by_id for key in ids + choices):
         questions.append("This catalog lacks one of the suggested mechanics. Verify the behavior first.")
     choices = [key for key in choices if key in by_id and key not in veto]

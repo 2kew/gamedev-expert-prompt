@@ -91,5 +91,226 @@
       "super-tux-kart"
     ],
     "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Card upgrade",
+    "phrases": [
+      "improve one card without adding another copy",
+      "give my existing spell card an extra effect"
+    ],
+    "definition": "A card already owned gains a stronger or different effect.",
+    "implementation": "Keep the base definition shared. Attach a modifier to one owned copy and preview its resulting text and cost before confirmation.",
+    "tradeoff": "A shared definition accidentally modified at runtime can change every copy.",
+    "aliases": [],
+    "id": "card-upgrade",
+    "related": [
+      "deckbuilding",
+      "synergy"
+    ],
+    "examples": [
+      "monster-train",
+      "vault-of-the-void",
+      "across-the-obelisk"
+    ],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "local-co-op",
+    "term": "Local co-op",
+    "aliases": [
+      "couch co-op",
+      "local cooperative play"
+    ],
+    "phrases": [
+      "play together on the same console with two controllers",
+      "let a friend join my team from the couch",
+      "beat the level together on one computer"
+    ],
+    "definition": "Here, local co-op means players share one device and work toward the same goal. They can share a camera or each have a separate view.",
+    "implementation": "In a lobby, let a player press Join on an unused controller to take a team slot. Bind that controller to the new character. On disconnect, reserve the slot until the player reconnects or chooses to leave.",
+    "tradeoff": "An occupied slot can block a replacement player if the lost controller is the only way to release it. Give the host a way to remove an absent player.",
+    "related": [
+      "cooperative-play",
+      "split-screen"
+    ],
+    "examples": [
+      "it-takes-two",
+      "overcooked-2",
+      "unrailed"
+    ],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "split-screen",
+    "term": "Split screen",
+    "aliases": [
+      "split-screen multiplayer"
+    ],
+    "phrases": [
+      "give two players on one couch their own view",
+      "show my camera on one half of the TV and theirs on the other",
+      "let us walk in opposite directions and still see both players on one screen"
+    ],
+    "definition": "Different parts of a single display show separate player views at the same time. The players can be in the same room or connected online.",
+    "implementation": "For two players, give each camera half of the display and a separate follow target. Draw prompts within the matching half. Restore the remaining camera to full width when the second player leaves.",
+    "tradeoff": "A narrower view can hide hazards at the sides. Shrinking prompts to fit can make them hard to read from a couch.",
+    "related": [
+      "local-co-op",
+      "camera-collision",
+      "camera-damping"
+    ],
+    "examples": [
+      "it-takes-two"
+    ],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "asymmetric-co-op",
+    "term": "Asymmetric co-op",
+    "aliases": [
+      "asymmetrical co-op",
+      "asymmetric cooperative play"
+    ],
+    "phrases": [
+      "my partner has different abilities and we have to work together",
+      "one of us reads the clues while the other works the controls",
+      "give teammates different tools for the same mission"
+    ],
+    "definition": "Teammates share an objective, but their roles give them different actions, information or access to the world. Those differences change how each player contributes.",
+    "implementation": "For a two-player room, show a sequence of symbols to one role and give the other role a panel of buttons. Open the exit when the operator enters the sequence. Clear progress on a mistake and restore both roles on retry.",
+    "tradeoff": "The reader can spend much of the puzzle waiting once the operator knows the sequence. Swap roles between rooms so both players get to use the panel.",
+    "related": [
+      "cooperative-play",
+      "quick-chat",
+      "checkpoint"
+    ],
+    "examples": [
+      "deep-rock-galactic",
+      "we-were-here"
+    ],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Production chain",
+    "phrases": [
+      "Turn ore into plates and plates into engine parts",
+      "connect machines so the output of one feeds the next"
+    ],
+    "definition": "Successive production steps transform inputs into intermediate goods and final products.",
+    "implementation": "Give each machine input slots, a recipe and an output buffer. Reserve output space before consuming inputs, then finish the recipe once.",
+    "tradeoff": "A single full output can stall every upstream machine. Show what each one is waiting for.",
+    "aliases": [],
+    "id": "production-chain",
+    "related": [
+      "throughput",
+      "crafting"
+    ],
+    "examples": [
+      "dyson-sphere-program",
+      "shapez",
+      "shapez-2",
+      "mindustry"
+    ],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Conveyor belt",
+    "phrases": [
+      "carry boxes along a moving belt between machines",
+      "line up parts on a belt that stops when the next machine is full"
+    ],
+    "definition": "A moving lane transports items between locations and can buffer them in transit.",
+    "implementation": "Track distance along the lane. Advance downstream items first and clamp followers to a minimum gap. Transfer ownership once at a junction.",
+    "tradeoff": "Resolving each item separately can become costly in a large factory. Profile long saturated lines.",
+    "aliases": [],
+    "id": "conveyor-belt",
+    "related": [
+      "production-chain",
+      "throughput"
+    ],
+    "examples": [
+      "satisfactory",
+      "dyson-sphere-program",
+      "shapez-2",
+      "mindustry"
+    ],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Grid snapping",
+    "phrases": [
+      "line up the building preview with the nearest tile",
+      "make construction pieces click to fixed grid points"
+    ],
+    "definition": "Placement rounds a continuous position to a discrete grid.",
+    "implementation": "Transform the cursor into grid-local coordinates. Round from a common origin and check the rotated footprint before committing.",
+    "tradeoff": "Odd and even footprints may need different anchor offsets.",
+    "aliases": [],
+    "id": "grid-snapping",
+    "related": [
+      "conveyor-belt"
+    ],
+    "examples": [
+      "dyson-sphere-program"
+    ],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Tactical pause",
+    "phrases": [
+      "freeze the battle so I can give orders",
+      "pause the fight and queue commands before resuming"
+    ],
+    "definition": "Combat simulation stops while the player can still inspect the battle and issue orders.",
+    "implementation": "Separate the simulation clock from selection and interface input. Validate queued orders again on resume and dispatch each valid order once.",
+    "tradeoff": "Commands can become invalid when an earlier action changes the target.",
+    "aliases": [],
+    "id": "tactical-pause",
+    "related": [
+      "slow-motion",
+      "cooldown"
+    ],
+    "examples": [
+      "ftl"
+    ],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Oxygen meter",
+    "phrases": [
+      "let me dive until my air tank runs low",
+      "refill my air supply inside the underwater base"
+    ],
+    "definition": "A limited breathing supply constrains time in an environment where the character cannot breathe.",
+    "implementation": "Drain a clamped reserve per simulation second in unsafe water. Refill in breathable zones and warn before depletion.",
+    "tradeoff": "An unclear safe-zone boundary can make a time limit feel arbitrary.",
+    "aliases": [],
+    "id": "oxygen-meter",
+    "related": [
+      "stamina"
+    ],
+    "examples": [
+      "subnautica"
+    ],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Recipe discovery",
+    "phrases": [
+      "learn what I can make at a research table",
+      "unlock a recipe when I examine an ingredient"
+    ],
+    "definition": "An action reveals or unlocks instructions for making a particular item.",
+    "implementation": "Store learned recipe IDs separately from inventory. Grant the ID once when research completes and refresh the crafting list.",
+    "tradeoff": "Hiding all locked recipes can make the next objective difficult to discover.",
+    "aliases": [],
+    "id": "recipe-discovery",
+    "related": [
+      "crafting"
+    ],
+    "examples": [
+      "raft"
+    ],
+    "reviewed": "2026-12-18"
   }
 ]

@@ -133,7 +133,8 @@
       "checkpoint"
     ],
     "examples": [
-      "dead-cells"
+      "dead-cells",
+      "risk-of-rain"
     ],
     "reviewed": "2026-12-16"
   },
@@ -177,7 +178,15 @@
       "quick-chat"
     ],
     "examples": [
-      "portal-2"
+      "portal-2",
+      "across-the-obelisk",
+      "it-takes-two",
+      "deep-rock-galactic",
+      "overcooked-2",
+      "unrailed",
+      "we-were-here",
+      "risk-of-rain",
+      "valheim"
     ],
     "reviewed": "2026-12-16"
   },

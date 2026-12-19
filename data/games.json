@@ -193,5 +193,175 @@
     "observation": "In Follow-the-Leader, racers face elimination and must stay behind the leader kart. A Grand Prix awards points by finish position across races. In version 1.5, holding a drift charges one of two boost levels for release.",
     "url": "https://supertuxkart.net/FAQ",
     "reviewed": "2026-12-18"
+  },
+  "monster-train": {
+    "title": "Monster Train",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/1102190/",
+    "observation": "Players build a deck, pick routes with different rewards and can upgrade or duplicate cards.",
+    "aliases": []
+  },
+  "wildfrost": {
+    "title": "Wildfrost",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/1811990/",
+    "observation": "Players collect cards while crossing the tundra to build a deck.",
+    "aliases": []
+  },
+  "inscryption": {
+    "title": "Inscryption",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/1092790/",
+    "observation": "Deckbuilding is combined with escape-room puzzles and psychological horror.",
+    "aliases": []
+  },
+  "vault-of-the-void": {
+    "title": "Vault of the Void",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/1135810/",
+    "observation": "Players customize a deck and use Void Stones to add abilities to individual cards.",
+    "aliases": []
+  },
+  "across-the-obelisk": {
+    "title": "Across the Obelisk",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/1385380/",
+    "observation": "Players build decks with upgradeable cards, combine cards with heroes and items, and can adventure with friends.",
+    "aliases": []
+  },
+  "it-takes-two": {
+    "title": "It Takes Two",
+    "observation": "Two players tackle challenges together in split screen, whether they play on the couch or online.",
+    "url": "https://store.steampowered.com/app/1426210/It_Takes_Two/",
+    "reviewed": "2026-12-18"
+  },
+  "deep-rock-galactic": {
+    "title": "Deep Rock Galactic",
+    "observation": "Miners can combine the tools of four classes while exploring caves together. The Scout lights the way with flares and the Driller cuts paths through the terrain.",
+    "url": "https://store.steampowered.com/app/548430/Deep_Rock_Galactic/",
+    "reviewed": "2026-12-18"
+  },
+  "overcooked-2": {
+    "title": "Overcooked! 2",
+    "observation": "Up to four players can cook together on the couch or online, working as a team to earn a high score.",
+    "url": "https://store.steampowered.com/app/728880/Overcooked_2/",
+    "reviewed": "2026-12-18"
+  },
+  "unrailed": {
+    "title": "Unrailed!",
+    "observation": "Players can team up locally or online to gather materials and make more track before the train reaches the end of the line. The team has one tool of each kind.",
+    "url": "https://store.steampowered.com/app/1016920/Unrailed/",
+    "reviewed": "2026-12-18"
+  },
+  "we-were-here": {
+    "title": "We Were Here",
+    "observation": "One player is confined to a small part of the castle while the other searches the halls for them. The pair talk by walkie-talkie to solve puzzles together.",
+    "url": "https://store.steampowered.com/app/582500/We_Were_Here/",
+    "reviewed": "2026-12-18"
+  },
+  "satisfactory": {
+    "title": "Satisfactory",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/526870/",
+    "observation": "Players connect factories by conveyor belt and can automate trains and trucks for distant outposts.",
+    "aliases": []
+  },
+  "dyson-sphere-program": {
+    "title": "Dyson Sphere Program",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/1366540/",
+    "observation": "Belts move materials between processing stages. Buildings align to a grid, and belt placement can snap into alignment.",
+    "aliases": []
+  },
+  "shapez": {
+    "title": "shapez",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/1318690/",
+    "observation": "Players automate the extraction and production of increasingly complex shapes.",
+    "aliases": []
+  },
+  "shapez-2": {
+    "title": "shapez 2",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/2162800/",
+    "observation": "Players connect factory layers with belts or trains to process and deliver shapes.",
+    "aliases": []
+  },
+  "mindustry": {
+    "title": "Mindustry",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/1127400/",
+    "observation": "Players build belt networks that feed ammunition to turrets and supply materials for construction.",
+    "aliases": []
+  },
+  "ftl": {
+    "title": "FTL: Faster Than Light",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/212680/",
+    "observation": "Players travel through a randomly generated galaxy and may pause a battle to issue orders.",
+    "aliases": []
+  },
+  "risk-of-rain-2": {
+    "title": "Risk of Rain 2",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/632360/",
+    "observation": "Collected items combine their effects during a run.",
+    "aliases": []
+  },
+  "rogue-legacy": {
+    "title": "Rogue Legacy",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/241600/",
+    "observation": "After a character dies, the player can spend accumulated gold on manor upgrades that benefit the next heir.",
+    "aliases": []
+  },
+  "risk-of-rain": {
+    "title": "Risk of Rain (2013)",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/248820/",
+    "observation": "The original game features permanent death and can be played alone or cooperatively online.",
+    "aliases": []
+  },
+  "rogue-legacy-2": {
+    "title": "Rogue Legacy 2",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/1253920/",
+    "observation": "New heirs take over after death while persistent upgrades carry between runs.",
+    "aliases": []
+  },
+  "subnautica": {
+    "title": "Subnautica",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/264710/",
+    "observation": "Players turn gathered resources into diving equipment and submersibles. They monitor oxygen in caves and can refill it at an underwater base.",
+    "aliases": []
+  },
+  "raft": {
+    "title": "Raft",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/648800/",
+    "observation": "Players craft survival gear and weapons, and use a research table to learn what else they can make.",
+    "aliases": []
+  },
+  "valheim": {
+    "title": "Valheim",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/892970/",
+    "observation": "Players can cooperate in a generated world and craft weapons for their expeditions.",
+    "aliases": []
+  },
+  "terraria": {
+    "title": "Terraria",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/105600/",
+    "observation": "Players dig for raw materials to craft gear and machinery.",
+    "aliases": []
+  },
+  "grounded": {
+    "title": "Grounded",
+    "reviewed": "2026-12-18",
+    "url": "https://store.steampowered.com/app/962130/",
+    "observation": "Players craft and improve weapons and armor to change their character’s stats.",
+    "aliases": []
   }
 }

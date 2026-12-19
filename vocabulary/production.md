@@ -84,7 +84,6 @@ Baseline suggestions only. Check the fit before building.
 | Term | What someone might ask for |
 | --- | --- |
 | Transform gizmo | Give me arrows and rings to move and rotate the selected prop. |
-| Grid snapping | Move walls in fixed increments so the corridor pieces line up. |
 | Vertex snapping | Drag this roof corner exactly onto the matching corner of the wall. |
 | Surface snapping | Make props stick to the hillside as I drag them around the editor. |
 | Pivot editing | Move the door's rotation point from its center to the hinge. |

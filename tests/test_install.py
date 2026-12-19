@@ -39,6 +39,11 @@ class InstallTests(unittest.TestCase):
         self.assertIn(b"landing-recovery", run(install.DEST / "gamedev.py", "graph",
                                               "landing-recovery", "--json"))
         run(install.DEST / "vocabulary.py", "check")
+        answer = json.loads(run(install.DEST / "answer.py", "coyote time", "--project", ".", "--json"))
+        self.assertEqual(answer["engine"], "godot")
+        self.assertEqual(answer["reviewed"][0]["examples"][0]["title"], "Celeste")
+        self.assertGreaterEqual(json.loads(run(install.DEST / "pipeline.py", "status", "--json"))
+                                ["candidates"]["game_leads"], 500)
         result = json.loads(run(install.DEST / "vocabulary.py", "search", "god rays", "--json"))
         self.assertEqual(result["results"][0]["term"], "Light shafts")
         self.assertIn("Volumetric lighting", result["results"][0]["note"]["compare"])

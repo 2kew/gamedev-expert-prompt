@@ -286,7 +286,6 @@ Baseline suggestions only. Check the fit before building.
 | Term | What someone might ask for |
 | --- | --- |
 | Crafting recipe | Tell me which ingredients make a healing potion. |
-| Recipe discovery | Let me mix things and learn what they make. |
 | Crafting station | Make me use a forge to build metal tools. |
 | Crafting queue | Let me line up several items to be made in order. |
 | Resource node | Put rocks around the map that I can mine. |
@@ -323,9 +322,7 @@ Baseline suggestions only. Check the fit before building.
 
 | Term | What someone might ask for |
 | --- | --- |
-| Production chain | Turn wheat into flour and flour into bread. |
 | Bottleneck | Show me which machine is holding everything up. |
-| Conveyor belt | Let me move items between machines on moving tracks. |
 | Logistics network | Let robots carry supplies wherever they are needed. |
 | Power grid | Make machines need electricity from connected generators. |
 | Worker assignment | Let me choose who farms and who builds. |

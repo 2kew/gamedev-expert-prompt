@@ -27,7 +27,7 @@ These are identifier matches. Comments, strings, inactive code and NPCs can prod
 | --- | --- |
 | `engine` | `unity`, `godot`, `unreal` or `unknown`. Missing or multiple root markers give `unknown`. |
 | `version` | A recognized version string or `null`. Confirm the editor version separately. |
-| `evidence` | Records with `kind`, project-relative `path`, one-based `line` and `detail`. An engine marker refers to the file itself at line 1. Other kinds are `version`, `controller`, `animation`, `root-motion` and `mechanic`. Mechanic leads include a catalog `term_id` for a graph lookup. |
+| `evidence` | Records with `kind`, project-relative `path`, one-based `line` and `detail`. An engine marker refers to the file itself at line 1. Other kinds are `version`, `controller`, `animation`, `root-motion`, `rendering`, `audio` and `mechanic`. Mechanic leads include a catalog `term_id` for a graph lookup. |
 | `warnings` | Uncertainties and scan limits encountered. |
 | `guidance` | Suggested integration checks and playtests. |
 | `files_scanned` | Files read, including any rejected as binary or invalid UTF-8. |

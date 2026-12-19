@@ -12,6 +12,20 @@ Try **Land heavily without losing speed**. Add Landing recovery to your brief, t
 
 Try **God rays** to find **Light shafts**. Follow **Volumetric lighting** under **Compare** to explore how to make a flashlight beam visible in dusty air. Add it to a brief to send your agent a proposed change, a test and an engine reference. The [field guide](docs/guide.md) keeps these suggestions separate from reviewed mechanics and observations about games like **Celeste**.
 
+## Ask about your project
+
+From this folder, try a request or a game title. Python 3.10+ is enough.
+
+```sh
+python answer.py "freeze the battle so I can give orders" --engine godot
+python answer.py "visible flashlight beam" --project "path/to/game"
+python answer.py "FTL" --json
+```
+
+The first request finds **Tactical pause**. Look at the linked game observations, then decide how input and time should interact in your game. The flashlight request suggests **Volumetric lighting** and explains how to distinguish the beam from a halo. Replace the example path with a trusted game root. The scanner reads local files without running the game. It may miss settings selected at runtime.
+
+Agents can use the [read-only answer tool](docs/agent-access.md#tools) without access to project files. Check proposed rules against the player's exceptions. Candidate vocabulary, nearby game examples and verified observations about the selected term are labeled separately.
+
 ## Play with the controls in Motion Lab
 
 [Download the ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip), extract it and open [playground/index.html](playground/index.html) in a browser. Keep the folder together. The playground runs offline without an install.
@@ -220,6 +234,8 @@ The JSON files are the shared vocabulary. A tool can read them directly or call 
 | “Keep the map visible but hide enemy movements.” | [Reviewed additions, including fog of war and shroud](data/terms/discoveries.json) |
 
 ## Keep it current
+
+Run `python pipeline.py status` for published coverage, private review counts and daily research capacity. The [daily queue](docs/research.md) reserves up to 30 game leads and 45 concepts per day. Over seven days that is 105 times the previous two-game, three-concept weekly ceiling. Source availability and independent review determine how many reach publication. A person can approve an [exact batch](docs/batches.md) in one decision. For a local load test in a source checkout, `python benchmark.py` runs 100 synthetic drafts in temporary storage.
 
 Run `python research.py brief` to see what needs research, including missing examples, gaps people chose to share and a rotating topic. The [maintenance routine](docs/research.md) explains how a scheduled agent researches sources and gets an independent review. Installing this repository alone does not schedule jobs. Searches do not automatically log misses.
 

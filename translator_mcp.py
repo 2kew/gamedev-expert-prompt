@@ -24,6 +24,7 @@ from argparse import Namespace
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
+import answer as translator
 import compose as composer
 import gamedev
 import semantic
@@ -44,7 +45,8 @@ except ImportError as error:
     )
 
 INSTRUCTIONS = """\
-For graphics, animation authoring, audio, networking and production, start with vocabulary.
+Use answer for a complete first pass on a game idea, including evidence and project-independent checks.
+For graphics, animation authoring, audio, networking and production, use vocabulary for more options.
 For gameplay, start with search or semantic_search, then pass the chosen term id to graph
 or plan. If those miss, try vocabulary. Its unreviewed suggestions can include a technical
 note with comparisons, a proposed change, a check and an engine reference. The reference
@@ -165,6 +167,16 @@ def build_server(
         if graph is None:
             raise ToolError("This copy has no graph data. The search and plan tools still work.")
         return terms, games, graph
+
+    @server.tool(annotations=READ_ONLY)
+    @_catalog_errors()
+    def answer(query: Query, engine: Literal["unity", "unreal", "godot"] | None = None) -> dict[str, Any]:
+        """Explain a request with mechanics, direct game evidence, connected systems and tests.
+
+        Candidates are tentative. Check status and conflicts before building. For local project
+        inspection, use answer.py --project directly. This server never accepts project paths.
+        """
+        return translator.answer(query, engine, catalog=catalog(with_graph=True), folder=vocabulary_dir)
 
     @server.tool(annotations=READ_ONLY)
     @_catalog_errors()

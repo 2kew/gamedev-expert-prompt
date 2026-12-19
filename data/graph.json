@@ -2462,6 +2462,228 @@
       "tests": [
         "Reload after scoring race two. The next race starts with the saved totals and race two scores only once."
       ]
+    },
+    "card-upgrade": {
+      "intent": "improve one card without adding another copy",
+      "tests": [
+        "Own two copies and upgrade one. Draw both after saving and loading. Only the chosen card should change."
+      ],
+      "techniques": [
+        "data",
+        "save"
+      ],
+      "links": [
+        {
+          "type": "interacts",
+          "target": "deckbuilding",
+          "why": "Improving a copy changes a deck without increasing its size."
+        },
+        {
+          "type": "interacts",
+          "target": "synergy",
+          "why": "An added property can trigger a previously unavailable combination."
+        }
+      ]
+    },
+    "local-co-op": {
+      "intent": "Let a second player join the team on the same device and control their own character.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "cooperative-play",
+          "why": "Count contributions from both local players toward the same objective."
+        },
+        {
+          "type": "interacts",
+          "target": "split-screen",
+          "why": "If players have separate views, keep the same camera and prompts assigned to each slot when a controller reconnects."
+        }
+      ],
+      "techniques": [
+        "input",
+        "state"
+      ],
+      "tests": [
+        "Press Join twice on the first controller. Only one player occupies a slot. Join with a second controller and verify each stick moves only its own character.",
+        "Disconnect the second controller and reconnect it. The same character responds again and no extra player appears.",
+        "Disconnect again and remove the absent player through the host menu. A different controller can now claim the empty slot."
+      ]
+    },
+    "split-screen": {
+      "intent": "Keep each player's surroundings visible on one display when the players separate.",
+      "links": [
+        {
+          "type": "interacts",
+          "target": "camera-collision",
+          "why": "A wall behind one player should move only that player's camera."
+        },
+        {
+          "type": "interacts",
+          "target": "camera-damping",
+          "why": "Track smoothing separately for each camera so a sudden turn in one view leaves the other steady."
+        },
+        {
+          "type": "interacts",
+          "target": "local-co-op",
+          "why": "Use the active local player slots to decide when to divide the display in a couch game."
+        }
+      ],
+      "techniques": [
+        "camera",
+        "state"
+      ],
+      "tests": [
+        "Move one player behind a wall while the other stands still. Each view keeps its own player visible and the stationary player's framing stays fixed.",
+        "Approach an interactable with only the second player. Its prompt fits within the second view.",
+        "Remove the second player. The first view fills the display and the second prompt disappears."
+      ]
+    },
+    "asymmetric-co-op": {
+      "intent": "Give each teammate a distinct way to help solve the same problem.",
+      "links": [
+        {
+          "type": "requires",
+          "target": "cooperative-play",
+          "why": "Both roles must receive the shared result even when only one player can trigger the final action."
+        },
+        {
+          "type": "interacts",
+          "target": "quick-chat",
+          "why": "If players can communicate without voice, provide a message for each symbol the reader needs to describe."
+        },
+        {
+          "type": "interacts",
+          "target": "checkpoint",
+          "why": "Restore the reader's clue and the operator's panel from the same puzzle state on retry."
+        }
+      ],
+      "techniques": [
+        "state",
+        "data",
+        "network"
+      ],
+      "tests": [
+        "Start the puzzle on two devices. Only the reader sees the target sequence and only the operator can press the buttons.",
+        "Enter a wrong symbol after a correct one. Progress clears and the exit stays shut. Enter the complete sequence correctly and verify the exit opens for both players.",
+        "Retry from the room entrance midway through the sequence. Both roles return and the displayed sequence works from the first button."
+      ]
+    },
+    "production-chain": {
+      "intent": "Turn ore into plates and plates into engine parts",
+      "tests": [
+        "Block the last output, then reopen it. Production should resume without losing inputs or duplicating products."
+      ],
+      "techniques": [
+        "data",
+        "timer"
+      ],
+      "links": [
+        {
+          "type": "interacts",
+          "target": "throughput",
+          "why": "The slowest sustained processing stage can limit output."
+        },
+        {
+          "type": "interacts",
+          "target": "crafting",
+          "why": "A recipe defines the quantities exchanged at each stage."
+        }
+      ]
+    },
+    "conveyor-belt": {
+      "intent": "carry boxes along a moving belt between machines",
+      "tests": [
+        "Stop the receiving machine. The queue should fill back toward the source without overlaps."
+      ],
+      "techniques": [
+        "data",
+        "movement"
+      ],
+      "links": [
+        {
+          "type": "interacts",
+          "target": "production-chain",
+          "why": "Belts move the intermediate goods used by later steps."
+        },
+        {
+          "type": "interacts",
+          "target": "throughput",
+          "why": "The belt speed and item spacing bound delivery rate."
+        }
+      ]
+    },
+    "grid-snapping": {
+      "intent": "line up the building preview with the nearest tile",
+      "tests": [
+        "Rotate a two-cell piece on either side of the origin. Preview and final occupied cells must agree."
+      ],
+      "techniques": [
+        "query",
+        "input"
+      ],
+      "links": [
+        {
+          "type": "interacts",
+          "target": "conveyor-belt",
+          "why": "Aligned endpoints help neighboring belt pieces connect."
+        }
+      ]
+    },
+    "tactical-pause": {
+      "intent": "freeze the battle so I can give orders",
+      "tests": [
+        "Pause with a projectile in flight, select a target and resume. The projectile must stay still while paused and the order execute once."
+      ],
+      "techniques": [
+        "timer",
+        "input"
+      ],
+      "links": [
+        {
+          "type": "alternative",
+          "target": "slow-motion",
+          "why": "A slowed simulation keeps threats moving while orders are chosen."
+        },
+        {
+          "type": "interacts",
+          "target": "cooldown",
+          "why": "Choose whether ability timers also stop while giving orders."
+        }
+      ]
+    },
+    "oxygen-meter": {
+      "intent": "let me dive until my air tank runs low",
+      "tests": [
+        "Cross an air pocket at low oxygen. The warning should clear after refilling and resume at the same threshold on the next dive."
+      ],
+      "techniques": [
+        "timer",
+        "state"
+      ],
+      "links": [
+        {
+          "type": "interacts",
+          "target": "stamina",
+          "why": "Keep endurance and breath separate unless swimming effort should affect consumption."
+        }
+      ]
+    },
+    "recipe-discovery": {
+      "intent": "learn what I can make at a research table",
+      "tests": [
+        "Learn a recipe twice and reload. It should appear just once and still require materials."
+      ],
+      "techniques": [
+        "save",
+        "data"
+      ],
+      "links": [
+        {
+          "type": "interacts",
+          "target": "crafting",
+          "why": "Knowledge and having enough ingredients are separate eligibility checks."
+        }
+      ]
     }
   },
   "techniques": {

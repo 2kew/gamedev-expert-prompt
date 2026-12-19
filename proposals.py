@@ -31,6 +31,7 @@ from gamedev import DataError
 
 NEW_TERMS = "terms/discoveries.json"
 LOCK = ".proposals.lock"
+MAX_FILE_BYTES = 1_000_000
 SECTIONS = {"summary": str, "games": dict, "terms": list, "nodes": dict, "evidence": list}
 KINDS = {str: "a non-empty string", dict: "a JSON object", list: "a JSON array"}
 GAME_KEYS = (*gamedev.GAME_TEXT, "aliases")
@@ -46,6 +47,14 @@ REVIEW_KEYS = ("proposal_sha256", "data_sha256", "verdict", "note", "reviewed_at
 
 def _sha256(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def _read_local(path):
+    """Only review regular, bounded queue files, never linked copies."""
+    if (path.resolve() != path.absolute() or not path.is_file() or path.stat().st_nlink != 1
+            or path.stat().st_size > MAX_FILE_BYTES):
+        raise DataError(["expected an unlinked local proposal or review up to 1 MB"])
+    return path.read_bytes()
 
 
 def _hidden(value):
@@ -262,27 +271,33 @@ def _lookups(terms, games):
             yield name, "game", game_id
 
 
-def _finds(lookup, terms, games):
+def _finds(lookup, index, resolved):
     query, kind, key = lookup
-    found = gamedev.resolve(query, terms, games)
+    if query not in resolved:
+        found = index.resolve(query)
+        resolved[query] = (found["game"], found["term"]["id"] if found["term"] else None)
+    game, term = resolved[query]
     if kind == "game":
-        return found["game"] == key
-    return found["term"] is not None and found["term"]["id"] == key
+        return game == key
+    return term == key
 
 
 def _check_lookups(old, new):
     """New names and phrases must find their record, and existing ones must still do so."""
     problems = []
     existing = set(_lookups(*old))
+    before = gamedev.LookupIndex(*old)
+    after = gamedev.LookupIndex(*new)
+    previous, current = {}, {}
     for lookup in _lookups(*new):
         query, kind, key = lookup
         if lookup in existing:
-            if not _finds(lookup, *new) and _finds(lookup, *old):
+            if not _finds(lookup, after, current) and _finds(lookup, before, previous):
                 problems.append(f"lookup: {query!r} would no longer find {kind} {key}")
             continue
-        works = _finds(lookup, *new)
+        works = _finds(lookup, after, current)
         if works and kind == "term":
-            works = [term["id"] for _, term in gamedev.search(query, *new, 1)] == [key]
+            works = [term["id"] for _, term in after.search(query, 1)] == [key]
         if not works:
             problems.append(f"lookup: {query!r} does not lead to {kind} {key}")
     return problems
@@ -311,9 +326,9 @@ def _review_path(path):
 def _read_review(path):
     """Return the recorded review, None if there is none, or raise DataError."""
     path = _review_path(path)
-    if not path.exists():
+    if not path.exists() and not path.is_symlink():
         return None
-    review = _parse(path.read_bytes(), path.name)
+    review = _parse(_read_local(path), path.name)
     if (set(review) != set(REVIEW_KEYS) or not all(map(gamedev._is_text, review.values()))
             or review["verdict"] not in ("approve", "reject")):
         raise DataError([f"{path.name}: not a valid review record"])
@@ -330,10 +345,11 @@ def _check_rejected_copy(path, raw):
     """A different filename in this queue must not bypass a recorded rejection."""
     digest = _sha256(raw)
     for other in path.parent.glob("*.review.json"):
-        if other == _review_path(path) or not other.is_file() or other.is_symlink():
+        if other == _review_path(path):
             continue
+        content = _read_local(other)
         try:
-            record = _parse(other.read_bytes(), other.name)
+            record = _parse(content, other.name)
         except DataError:
             continue  # Unrelated malformed sidecars are reported by the brief.
         if record.get("proposal_sha256") == digest and record.get("verdict") == "reject":
@@ -483,6 +499,9 @@ def command_check(args, raw, data_dir):
 
 def command_review(args, raw, data_dir):
     files = _snapshot(data_dir)
+    if (args.expect_proposal, args.expect_data) not in (
+            (None, None), (_sha256(raw), _data_digest(files))):
+        raise DataError(["supply both matching reviewer digests. Recheck the proposal and catalog."])
     earlier = _read_review(args.file)
     if earlier and _is_current(earlier, raw, files):
         raise DataError([f"this exact proposal already has a review: {earlier['verdict']}. "
@@ -497,6 +516,8 @@ def command_review(args, raw, data_dir):
     path = _review_path(args.file)
     _write_new(_staged(path), _dump(review, b""))
     try:
+        if _read_local(args.file) != raw or _snapshot(data_dir) != files:
+            raise DataError(["proposal or catalog changed during review. Recheck both."])
         _replace(path)
     finally:
         _staged(path).unlink(missing_ok=True)
@@ -517,6 +538,9 @@ def command_apply(args, raw, data_dir):
             raise DataError([f"the review rejected this proposal: {review['note']}"])
         _check_rejected_copy(args.file, raw)
         proposal, changes = _validate(raw, files)
+        if _read_local(args.file) != raw or _read_review(args.file) != review:
+            raise DataError(["the proposal or verdict changed during validation. Recheck both."])
+        _check_rejected_copy(args.file, raw)
         _commit(data_dir, files, changes)
     _print_proposal(proposal, changes)
     print("Applied to local files only. Run the tests and inspect the diff before committing.")
@@ -543,6 +567,8 @@ def build_parser():
     check.set_defaults(run=command_check)
     review = commands.add_parser("review", help="record an independent review beside the proposal")
     review.add_argument("--verdict", choices=("approve", "reject"), required=True)
+    review.add_argument("--expect-proposal", type=_digest, help="proposal SHA-256 checked by the reviewer")
+    review.add_argument("--expect-data", type=_digest, help="catalog SHA-256 checked by the reviewer")
     review.add_argument("--note", type=_note, required=True, help="what was verified, and where")
     review.set_defaults(run=command_review)
     apply = commands.add_parser("apply", help="write a reviewed proposal that a person approved")
@@ -560,14 +586,16 @@ def main(argv=None, data_dir=gamedev.DATA_DIR):
     try:
         if args.file.resolve().is_relative_to(data_dir.resolve()):
             raise DataError(["keep proposals outside data/"])
+        if args.file.parent.resolve() != args.file.parent.absolute():
+            raise DataError(["use a direct path to the proposal folder"])
         # Serialize decisions in this queue from the initial read through replacement.
         # Scheduled reviewers only need permission to write inside the proposal folder.
         lock = contextlib.nullcontext() if args.command == "check" else _locked(args.file.parent, ".reviews.lock")
         with lock:
-            raw = args.file.read_bytes()
+            raw = _read_local(args.file)
             print(f"SHA-256: {_sha256(raw)}")
             args.run(args, raw, data_dir)
-    except (DataError, OSError) as error:
+    except (DataError, OSError, RuntimeError) as error:
         for problem in getattr(error, "problems", [str(error)]):
             print(f"error: {problem}", file=sys.stderr)
         return 1

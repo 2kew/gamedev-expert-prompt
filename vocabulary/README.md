@@ -1,14 +1,14 @@
 # Game development vocabulary
 
-These tables pair **1,203 candidate terms across 80 topics** with everyday requests, complaints and development tasks. They were drafted with AI assistance for this project. Individual rows still need review. Browse by subject or search from the translator folder. Agents with MCP can call `vocabulary` with the same query.
+These tables pair **1,198 candidate terms across 80 topics** with everyday requests, complaints and development tasks. They were drafted with AI assistance for this project. Individual rows still need review. Browse by subject or search from the translator folder. Agents with MCP can call `vocabulary` with the same query.
 
 | Table | Topics | Terms | What you can look up |
 | --- | ---: | ---: | --- |
-| [Action](action.md) | 20 | 323 | Movement, collisions, landing, rigging, animation, controls, camera, fighting, shooting and vehicles |
-| [Systems](systems.md) | 22 | 352 | Enemies, stealth, levels, procedural worlds, story, quests, progression, economy, survival, strategy, simulation, puzzles, cards and rhythm |
+| [Action](action.md) | 20 | 322 | Movement, collisions, landing, rigging, animation, controls, camera, fighting, shooting and vehicles |
+| [Systems](systems.md) | 22 | 349 | Enemies, stealth, levels, procedural worlds, story, quests, progression, economy, survival, strategy, simulation, puzzles, cards and rhythm |
 | [Technology](technology.md) | 20 | 325 | Interfaces, accessibility, rendering, art, lighting, effects, audio, multiplayer, networking, performance, saves, tools, testing and localization |
 | [Graphics](graphics.md) | 10 | 120 | Fog, light, shadows, reflections, materials, textures, post-processing, artifacts, particles and GPU diagnostics |
-| [Production](production.md) | 8 | 83 | Animation authoring, rigs, sound, music, networking, editor workflows, content builds and runtime debugging |
+| [Production](production.md) | 8 | 82 | Animation authoring, rigs, sound, music, networking, editor workflows, content builds and runtime debugging |
 
 ```sh
 python vocabulary.py search "two enemies attack at once" --limit 3

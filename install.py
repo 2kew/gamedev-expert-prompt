@@ -16,8 +16,8 @@ MANIFEST = ".translator-install.json"
 # List public files individually. Even data/ and docs/ can contain local drafts.
 FILES = """
 .gitignore LICENSE README.md CONTRIBUTING.md PROMPT.md assets/icon.svg
-gamedev.py compose.py project.py vocabulary.py semantic.py translator_mcp.py
-proposals.py research.py requirements-agent.txt
+gamedev.py answer.py compose.py project.py vocabulary.py semantic.py translator_mcp.py
+proposals.py research.py pipeline.py batches.py intake.py research/games.tsv requirements-agent.txt
 skills/gamedev-translator/SKILL.md skills/gamedev-translator/agents/openai.yaml
 data/games.json data/graph.json
 data/terms/actions.json data/terms/camera.json data/terms/combat.json
@@ -25,7 +25,7 @@ data/terms/discoveries.json data/terms/locomotion.json data/terms/movement.json
 data/terms/progression.json data/terms/world.json
 vocabulary/README.md vocabulary/action.md vocabulary/systems.md vocabulary/technology.md
 vocabulary/graphics.md vocabulary/production.md vocabulary/notes.json
-docs/agent-access.md docs/proposals.md docs/research.md docs/install.md
+docs/agent-access.md docs/proposals.md docs/research.md docs/batches.md docs/install.md
 index.html web/catalog.js web/guide.js web/guide.css
 playground/README.md playground/index.html playground/app.js playground/brief.js
 playground/physics.js playground/scene.js playground/style.css

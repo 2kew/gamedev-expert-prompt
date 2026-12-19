@@ -206,7 +206,6 @@ Baseline suggestions only. Check the fit before building.
 | Orbit camera | Let me swing the view all the way around my character. |
 | Chase camera | Keep the view behind my car as it speeds along. |
 | Free camera | Let me fly the view anywhere without moving my character. |
-| Split screen | Give two players on one couch their own view. |
 | Field of view | Let me see more of the world at the edges. |
 | Dynamic field of view | Widen the view a little when I sprint. |
 | Orthographic projection | Draw far objects the same size as near ones. |

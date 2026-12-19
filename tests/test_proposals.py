@@ -85,6 +85,30 @@ class ProposalCase(GraphCase):
 
 
 class HappyPathTests(ProposalCase):
+    def test_intervening_draft_change_blocks_apply(self):
+        self.assertOk(self.review())
+        validate = proposals._validate
+        def edit(*args):
+            result = validate(*args)
+            self.put("{}")
+            return result
+        with mock.patch.object(proposals, "_validate", side_effect=edit):
+            self.assertRefused(self.apply(), "changed during validation")
+
+    def test_hardlinked_review_refused(self):
+        self.assertOk(self.review())
+        os.link(self.sidecar, self.file.parent / "another-copy")
+        self.assertRefused(self.apply(), "unlinked")
+
+    def test_expected_review_pair(self):
+        args = ["review", self.file, "--verdict", "approve", "--note", "Fixture source."]
+        data = proposals._data_digest(proposals._snapshot(self.data))
+        for proposal, catalog in (("0"*64, data), (self.digest(), "0"*64)):
+            self.assertRefused(self.cli(*args, "--expect-proposal", proposal, "--expect-data", catalog),
+                               "matching reviewer digests")
+            self.assertFalse(self.sidecar.exists())
+        self.assertOk(self.cli(*args, "--expect-proposal", self.digest(), "--expect-data", data))
+
     def test_dump_uses_the_majority_line_ending(self):
         for primary, odd in ((b"\n", b"\r\n"), (b"\r\n", b"\n")):
             data = proposals._dump({"key": "value"}, b"one" + primary + b"two" + primary + b"three" + odd)

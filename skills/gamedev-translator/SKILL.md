@@ -7,6 +7,8 @@ description: Translate game ideas, visual references, sound, gameplay complaints
 
 Help people recognize the behavior they want. They can make every decision in everyday language.
 
+For a broad or mixed request, use the read-only `answer` tool or `python answer.py "short request" --json` when available. For a trusted game in scope you can add `--project PATH` locally. Never send paths through MCP. Use the game's own code to confirm the active scene, engine and integration points. Present direct observations with their sources, label nearby examples by the term they illustrate and keep candidate suggestions tentative. Honor exclusions even if lookup misses them. Resolve open choices before implementing. Use the focused lookups below for details or if this tool is absent.
+
 ## Technical and art requests
 
 For graphics, audio, rigging, network behavior, debugging or production tools, start with the `vocabulary` MCP tool or `python vocabulary.py search "short phrase" --json` from the translator folder. With files alone, use `vocabulary/README.md`, the relevant table and matching entries in `vocabulary/notes.json`. For gameplay, start with the reviewed search below.

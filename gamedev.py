@@ -20,8 +20,9 @@ import re
 import sys
 import textwrap
 import unicodedata
-from collections import Counter, deque
+from collections import Counter, defaultdict, deque
 from datetime import date, timedelta
+from functools import cached_property
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -498,6 +499,9 @@ def _stems(text):
     return {_stem(word) for word in _words(text) if word not in STOPWORDS}
 
 
+WEAK_STEMS = frozenset(map(_stem, WEAK_WORDS))
+
+
 def _joined(text):
     """Spacing-insensitive form, so 'hit stop', 'hit-stop' and 'hitstop' agree."""
     # Stemming each piece first removes the middle 'e' in e.g. 'dodge roll'.
@@ -517,96 +521,208 @@ def _runs(text, longest=10):
     return {name for name, _, _ in _word_spans(text, longest)}
 
 
-def _game_words(term, games, runs):
-    """Only credit a complete title or alias. Fragments like 'part 2' are ambiguous."""
-    found = set()
-    for game_id in term["examples"]:
-        for name in _game_names(game_id, games[game_id]):
-            if _joined(name) in runs:
-                found |= _stems(name)
-    return found
-
-
 def _names(term):
     return [term["term"], term["id"], *term["aliases"]]
 
 
+class LookupIndex:
+    """Reusable lookups for one catalog. Rebuild after changing terms or games.
+
+    Keep the original records for results. Build the word index only when ranking
+    is needed, so checking existing names and authored phrases stays inexpensive.
+    """
+
+    def __init__(self, terms, games):
+        self.terms = terms
+        self._titles = defaultdict(list)
+        self._linked = defaultdict(list)
+        for order, (key, game) in enumerate(games.items()):
+            for name in _game_names(key, game):
+                self._titles[_joined(name)].append((order, key, _stems(name)))
+        for pos, term in enumerate(terms):
+            for key in term["examples"]:
+                self._linked[key].append(pos)
+
+    @cached_property
+    def _names(self):
+        names = defaultdict(list)
+        for pos, term in enumerate(self.terms):
+            for name in _names(term):
+                names[_joined(name)].append((pos, name))
+        return names
+
+    @cached_property
+    def _mentions(self):
+        return {name: self.terms[entries[-1][0]]["id"] for name, entries in self._names.items()}
+
+    @cached_property
+    def _owners(self):
+        owners = defaultdict(list)
+        for term in self.terms:
+            for key in set(map(_phrase_key, term["phrases"])):
+                if key:
+                    owners[key].append(term)
+        return owners
+
+    @cached_property
+    def _postings(self):
+        """Map each word to the strongest matching field per term.
+
+        Game words depend on which complete titles occur in the query. They
+        contribute to the frequency and score only for that search.
+        """
+        postings = defaultdict(dict)
+        for pos, term in enumerate(self.terms):
+            fields = {
+                "names": " ".join(_names(term)),
+                "phrases": " ".join(term["phrases"]),
+                "definition": term["definition"],
+                "details": term["implementation"] + " " + term["tradeoff"],
+            }
+            for field, text in fields.items():
+                for word in _stems(text):
+                    matches = postings[word]
+                    matches[pos] = max(matches.get(pos, (0, 0)), FIELDS[field])
+        return postings
+
+    @cached_property
+    def _phrases(self):
+        return [[_stems(text) for text in term["phrases"]] for term in self.terms]
+
+    def _matches(self, query_words, runs):
+        """Share static postings. Copy only those affected by game mentions."""
+        matches = {word: self._postings.get(word, {}) for word in query_words}
+        copied = set()
+        for run in runs:
+            for _, key, words in self._titles.get(run, ()):
+                for word in words & query_words:
+                    if word not in copied:
+                        matches[word] = matches[word].copy()
+                        copied.add(word)
+                    for pos in self._linked.get(key, ()):
+                        matches[word][pos] = max(matches[word].get(pos, (0, 0)), FIELDS["game"])
+        return matches
+
+    def search(self, query, limit=5):
+        """Return up to `limit` (score, term) pairs, best first."""
+        whole = _joined(query)
+        if whole in self._titles:
+            # A complete title is a lookup. "Dead Cells" should not suggest dead zones.
+            positions = {
+                pos for _, key, _ in self._titles[whole] for pos in self._linked.get(key, ())
+            }
+            matches = sorted((self.terms[pos] for pos in positions), key=lambda t: t["id"])
+            return [(100.0, term) for term in matches[:limit]]
+
+        runs = _runs(query)
+        query_words = _stems(query)
+        content = query_words - WEAK_STEMS
+        matches = self._matches(query_words, runs)
+        # Rare words identify a mechanic better than common ones such as "jump".
+        weight = {
+            word: 1 + math.log(len(self.terms) / len(hits)) if hits else UNKNOWN_WORD_WEIGHT
+            for word, hits in matches.items()
+        }
+        total = sum(weight[word] for word in content)
+
+        # A joined name like "hitstop" can match even with no common stems.
+        named = defaultdict(list)
+        for run in runs | {whole}:
+            for pos, name in self._names.get(run, ()):
+                named[pos].append(name)
+        candidates = set(named)
+        # Strength never exceeds 1. Skip common postings when even their
+        # combined weight cannot qualify a term by itself. Score every word
+        # for the remaining candidates, including names and borderline hits.
+        skipped = 0.0
+        for word in sorted(content, key=lambda w: len(matches[w]), reverse=True):
+            share = (skipped + weight[word]) / total
+            if share < MIN_RELEVANCE and not math.isclose(share, MIN_RELEVANCE):
+                skipped += weight[word]
+            else:
+                candidates.update(matches[word])
+        ranked = []
+        for pos in candidates:
+            score = evidence = 0.0
+            for word in query_words:
+                if pos not in matches[word]:
+                    continue
+                rank, strength = matches[word][pos]
+                if word in content:
+                    score += weight[word] * rank
+                    evidence += weight[word] * strength
+                else:
+                    score += 0.2 * weight[word] * rank
+
+            # A name used in the query counts by how much of the query it explains.
+            if pos in named:
+                exact = any(_joined(name) == whole for name in named[pos])
+                explained = max(
+                    sum(weight[word] for word in _stems(name) & content) for name in named[pos]
+                )
+                score += 10 + 40 * (1.0 if exact or not total else explained / total)
+            elif not total or evidence / total < MIN_RELEVANCE:
+                continue
+
+            # Reward one phrase matching closely over words scattered across several.
+            closest = 0.0
+            for phrase_words in self._phrases[pos]:
+                size = len(phrase_words) + len(query_words)
+                if size:
+                    closest = max(closest, 2 * len(phrase_words & query_words) / size)
+            score += 30 * closest**2
+            ranked.append((round(score, 2), self.terms[pos]))
+
+        ranked.sort(key=lambda item: (-item[0], item[1]["id"]))
+        return [item for item in ranked if item[0] >= ranked[0][0] * MIN_SHARE_OF_BEST][:limit]
+
+    def resolve(self, query):
+        """Resolve as in resolve(), reusing this catalog's name and phrase indexes."""
+        found = {"status": "none", "score": None, "term": None, "game": None, "suggestions": []}
+        names = self._names.get(_joined(query))
+        if names:
+            term = self.terms[names[0][0]]
+            return {**found, "status": "exact", "score": 100.0, "term": term}
+
+        words = _stems(query)
+        # Preserve game file order when several names fit after ignoring filler.
+        titles = [(order, key) for run in _runs(query)
+                  for order, key, stems in self._titles.get(run, ()) if words <= stems]
+        if titles:
+            _, key = min(titles)
+            linked = sorted(
+                (self.terms[i] for i in self._linked.get(key, ())), key=lambda t: t["id"]
+            )
+            return {**found, "status": "game", "game": key, "suggestions": linked}
+        owners = self._owners.get(_phrase_key(query), ())
+        mentioned = _mentioned_ids(query, self._mentions)
+        several = len(owners) > 1 or len(mentioned) > 1
+        if owners and not several:
+            return {**found, "status": "match", "score": 100.0, "term": owners[0]}
+        ranked = self.search(query, len(self.terms))
+        if not ranked and not owners:
+            return found
+        if not several:
+            best, term = ranked[0]
+            clear = len(ranked) == 1 or ranked[1][0] < best * AMBIGUOUS_SHARE
+            if best >= MIN_GRAPH_SCORE and clear:
+                return {**found, "status": "match", "score": best, "term": term}
+        suggestions = [term for _, term in ranked]
+        if several:
+            # Offer all named terms, even where the ranking drops one.
+            ids = mentioned.union(t["id"] for t in owners)
+            named = [term for term in self.terms if term["id"] in ids]
+            suggestions.sort(key=lambda term: term["id"] not in ids)
+            ranked_ids = {term["id"] for term in suggestions}
+            missing = [term for term in named if term["id"] not in ranked_ids]
+            suggestions = missing + suggestions
+            return {**found, "status": "choices", "suggestions": suggestions[:max(5, len(named))]}
+        return {**found, "status": "choices", "suggestions": suggestions[:5]}
+
+
 def search(query, terms, games, limit=5):
     """Return up to `limit` (score, term) pairs, best first."""
-    runs, whole = _runs(query), _joined(query)
-    # A complete title is a lookup. "Dead Cells" should not suggest dead zones.
-    titles = {
-        key for key, game in games.items()
-        if whole in map(_joined, _game_names(key, game))
-    }
-    if titles:
-        matches = [term for term in terms if titles.intersection(term["examples"])]
-        return [(100.0, term) for term in sorted(matches, key=lambda t: t["id"])[:limit]]
-
-    query_words = _stems(query)
-    content = query_words - {_stem(word) for word in WEAK_WORDS}
-
-    indexed = []
-    for term in terms:
-        names = _names(term)
-        fields = {
-            "names": _stems(" ".join(names)),
-            "game": _game_words(term, games, runs),
-            "phrases": _stems(" ".join(term["phrases"])),
-            "definition": _stems(term["definition"]),
-            "details": _stems(term["implementation"] + " " + term["tradeoff"]),
-        }
-        indexed.append((term, names, fields))
-
-    # Rare words identify a mechanic better than common ones such as "jump".
-    frequency = Counter(
-        word for _, _, fields in indexed for word in set().union(*fields.values())
-    )
-    weight = {
-        word: 1 + math.log(len(terms) / frequency[word])
-        if frequency[word]
-        else UNKNOWN_WORD_WEIGHT
-        for word in query_words
-    }
-    total = sum(weight[word] for word in content)
-
-    ranked = []
-    for term, names, fields in indexed:
-        score = evidence = 0.0
-        for word in query_words:
-            matches = [FIELDS[name] for name, words in fields.items() if word in words]
-            if not matches:
-                continue
-            rank, strength = max(matches)
-            if word in content:
-                score += weight[word] * rank
-                evidence += weight[word] * strength
-            else:
-                score += 0.2 * weight[word] * rank
-
-        # A name used in the query counts by how much of the query it explains.
-        named = [name for name in names if _joined(name) in runs or _joined(name) == whole]
-        if named:
-            exact = any(_joined(name) == whole for name in named)
-            explained = max(
-                sum(weight[word] for word in _stems(name) & content) for name in named
-            )
-            score += 10 + 40 * (1.0 if exact or not total else explained / total)
-        elif not total or evidence / total < MIN_RELEVANCE:
-            continue
-
-        # Reward one phrase matching closely over words scattered across several.
-        closest = 0.0
-        for phrase in term["phrases"]:
-            phrase_words = _stems(phrase)
-            size = len(phrase_words) + len(query_words)
-            if size:
-                closest = max(closest, 2 * len(phrase_words & query_words) / size)
-        score += 30 * closest**2
-        ranked.append((round(score, 2), term))
-
-    ranked.sort(key=lambda item: (-item[0], item[1]["id"]))
-    return [item for item in ranked if item[0] >= ranked[0][0] * MIN_SHARE_OF_BEST][:limit]
+    return LookupIndex(terms, games).search(query, limit)
 
 
 def _term_named(query, terms):
@@ -658,6 +774,10 @@ def find_plan(query, terms, games):
 def _mentioned(query, terms):
     """Ids of terms named in the query, ignoring names inside a longer matched name."""
     names = {_joined(name): term["id"] for term in terms for name in _names(term)}
+    return _mentioned_ids(query, names)
+
+
+def _mentioned_ids(query, names):
     # Keep the longest match at each start. A later match is nested only
     # if an earlier one reaches at least as far as its end.
     matches = {}
@@ -700,36 +820,7 @@ def resolve(query, terms, games):
       none     nothing matches
     Only "exact" and "match" set a term.
     """
-    found = {"status": "none", "score": None, "term": None, "game": None, "suggestions": []}
-    term = _term_named(query, terms)
-    if term:
-        return {**found, "status": "exact", "score": 100.0, "term": term}
-    key = _game_named(query, games)
-    if key:
-        linked = sorted((t for t in terms if key in t["examples"]), key=lambda t: t["id"])
-        return {**found, "status": "game", "game": key, "suggestions": linked}
-    owners = _phrase_owners(query, terms)
-    mentioned = _mentioned(query, terms)
-    several = len(owners) > 1 or len(mentioned) > 1
-    if owners and not several:
-        return {**found, "status": "match", "score": 100.0, "term": owners[0]}
-    ranked = search(query, terms, games, len(terms))
-    if not ranked and not owners:
-        return found
-    if not several:
-        best, term = ranked[0]
-        clear = len(ranked) == 1 or ranked[1][0] < best * AMBIGUOUS_SHARE
-        if best >= MIN_GRAPH_SCORE and clear:
-            return {**found, "status": "match", "score": best, "term": term}
-    suggestions = [term for _, term in ranked]
-    if several:
-        # The terms the query names must all be offered, even where the ranking drops one.
-        named = [term for term in terms if term in owners or term["id"] in mentioned]
-        suggestions.sort(key=lambda term: term not in named)
-        missing = [term for term in named if term not in suggestions]
-        suggestions = missing + suggestions
-        return {**found, "status": "choices", "suggestions": suggestions[:max(5, len(named))]}
-    return {**found, "status": "choices", "suggestions": suggestions[:5]}
+    return LookupIndex(terms, games).resolve(query)
 
 
 def links_from(graph, term_id):

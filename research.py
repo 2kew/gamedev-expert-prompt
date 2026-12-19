@@ -14,7 +14,9 @@ import argparse
 import hashlib
 import json
 import re
+import stat
 import sys
+import tempfile
 import unicodedata
 from datetime import date, timedelta
 from pathlib import Path
@@ -27,7 +29,7 @@ ROOT = Path(__file__).resolve().parent
 
 GAP_ID = re.compile(r"g-[0-9a-f]{12}")
 MAX_PHRASE = 160
-MAX_FILE_BYTES = 1_000_000
+MAX_FILE_BYTES = proposals.MAX_FILE_BYTES
 MAX_NAME = 80  # Draft names come from web research, so keep them short in the brief.
 
 STALE_GAP_DAYS = 28
@@ -49,16 +51,20 @@ GENRES = {
     "roguelite": ("hades", "slay-the-spire", "balatro", "gungeon", "dead-cells", "noita", "isaac-rebirth"),
     "rhythm": (),
     "fighting": ("smash-ultimate",),
-    "survival crafting": (),
+    "survival crafting": ("raft", "valheim", "terraria", "grounded", "subnautica"),
     "turn-based tactics": ("into-the-breach", "menace", "battle-for-wesnoth"),
+    "cooperative": ("overcooked-2", "it-takes-two", "we-were-here", "deep-rock-galactic", "unrailed"),
+    "run-based action": ("rogue-legacy", "rogue-legacy-2", "risk-of-rain", "risk-of-rain-2"),
+    "real-time tactics": ("ftl",),
     "sports": (),
     "role-playing": ("undertale",),
     "survival horror": ("tlou-2",),
     "shooter": ("left-4-dead", "apex-legends", "valorant", "portal-2"),
     "city building and management": (),
-    "factory automation": ("factorio",),
+    "factory automation": ("factorio", "satisfactory", "dyson-sphere-program", "mindustry", "shapez", "shapez-2"),
     "narrative adventure": (),
-    "deckbuilder": ("slay-the-spire", "balatro"),
+    "deckbuilder": ("slay-the-spire", "balatro", "monster-train", "wildfrost", "inscryption",
+                    "vault-of-the-void", "across-the-obelisk"),
     "massively multiplayer": (),
     "exploration": ("outer-wilds", "hollow-knight"),
     "tower defense": (),
@@ -130,15 +136,23 @@ def gap_id(phrase):
 def _folder(root, name):
     """Return .local/<name>, refusing a link that leads somewhere else."""
     path = root / ".local" / name
-    if path.resolve() != path:
-        raise Refused(f".local/{name} is a link to another location", 1)
+    # The root is already canonical. Resolving a missing Windows path while
+    # another worker creates its parents can produce a spurious mismatch.
+    for directory in (path.parent, path):
+        try:
+            attrs = directory.lstat()
+        except FileNotFoundError:
+            continue
+        if not stat.S_ISDIR(attrs.st_mode) or getattr(attrs, "st_reparse_tag", 0):
+            raise Refused(f".local/{name} is a link to another location", 1)
     return path
 
 
 def _read_object(path):
     """Return the JSON object in a local file, or None if it is unusable."""
     try:
-        if path.resolve() != path or not path.is_file() or path.stat().st_size > MAX_FILE_BYTES:
+        if (path.resolve() != path or not path.is_file() or path.stat().st_nlink != 1
+                or path.stat().st_size > MAX_FILE_BYTES):
             return None
         value = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=gamedev._unique_keys)
     except (OSError, ValueError, RuntimeError):  # RuntimeError: deep nesting or a link loop.
@@ -147,8 +161,11 @@ def _read_object(path):
 
 
 def _file_hash(path):
-    """Return the hash of a file _read_object would accept, or None."""
-    return None if _read_object(path) is None else hashlib.sha256(path.read_bytes()).hexdigest()
+    """Rejections can cover malformed JSON. Compare the exact reviewed bytes."""
+    try:
+        return proposals._sha256(proposals._read_local(path))
+    except (OSError, gamedev.DataError, RuntimeError):
+        return None
 
 
 def _read_gap(path):
@@ -177,7 +194,14 @@ def record_gap(root, text, consent, today):
         return key, False
     path.parent.mkdir(parents=True, exist_ok=True)
     record = {"id": key, "phrase": phrase, "consent": True, "recorded": today.isoformat()}
-    path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if path.exists() and path.stat().st_nlink != 1:
+        raise Refused("gap record has multiple links", 1)
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        staged = Path(tmp) / path.name
+        staged.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if _read_gap(path):
+            return key, False
+        staged.replace(path)
     return key, True
 
 
@@ -203,6 +227,7 @@ def _rotate(items, week, step, size):
 
 def _gaps(root, terms, games, today, problems):
     shown = []
+    index = gamedev.LookupIndex(terms, games)
     for path in sorted(_folder(root, "gaps").glob("*.json")):
         if not GAP_ID.fullmatch(path.stem):
             problems.append("gaps: ignored a file whose name is not a gap id")
@@ -220,7 +245,7 @@ def _gaps(root, terms, games, today, problems):
             "age_days": age,
             "stale": age >= STALE_GAP_DAYS,
             "nearest_terms": [
-                term["id"] for _, term in gamedev.search(phrase, terms, games, NEAREST_TERMS)
+                term["id"] for _, term in index.search(phrase, NEAREST_TERMS)
             ],
         })
     return sorted(shown, key=lambda gap: (gap["recorded"], gap["id"]))
@@ -228,6 +253,20 @@ def _gaps(root, terms, games, today, problems):
 
 def _clip(text):
     return " ".join(text.split())[:MAX_NAME]
+
+
+def _draft_games(draft):
+    games = (draft or {}).get("games")
+    if not isinstance(games, dict):
+        return set()
+    names = set(games)
+    for game in games.values():
+        if isinstance(game, dict):
+            if gamedev._is_text(game.get("title")):
+                names.add(game["title"])
+            if isinstance(game.get("aliases"), list):
+                names.update(a for a in game["aliases"] if gamedev._is_text(a))
+    return {gamedev._joined(n) for n in names}
 
 
 def _draft_names(draft):
@@ -274,7 +313,27 @@ def _draft_names(draft):
     return found, valid, covered
 
 
-def _verdict(path, problems, catalog_hash):
+def _applied(draft, records):
+    """Recognize exact applied additions still awaiting archival, including extensions."""
+    def still_present(term, current):
+        # Later proposals can append aliases, examples and phrases before archival.
+        return current is not None and term.keys() == current.keys() and all(
+            (current[k][:len(v)] == v if k in proposals.EXTEND_KEYS else current[k] == v)
+            for k, v in term.items())
+
+    try:
+        proposals._check_shape(draft)
+        terms, games, nodes = records
+        return (all(games.get(k) == g for k, g in draft["games"].items())
+                and all(still_present(t, terms.get(t["id"])) for t in draft["terms"])
+                and all(nodes.get(k) == n for k, n in draft["nodes"].items())
+                and all(all(value in terms[k][field] for field, values in fields.items() for value in values)
+                        for k, fields in draft.get("extend", {}).items()))
+    except (KeyError, TypeError, gamedev.DataError):
+        return False
+
+
+def _verdict(path, problems, catalog_hash, records=None):
     """Return 'approve', 'reject' or None if the draft as it stands has no usable review."""
     review_path = path.with_name(f"{path.name}.review.json")
     if not review_path.exists():
@@ -285,7 +344,13 @@ def _verdict(path, problems, catalog_hash):
             or review.get("verdict") not in ("approve", "reject")):
         problems.append(f"proposals: {_clip(path.stem)} has an unusable review; treated as pending")
         return None
-    if review["proposal_sha256"] != _file_hash(path) or (
+    unchanged = review["proposal_sha256"] == _file_hash(path)
+    if unchanged and review["verdict"] == "approve" and not _read_object(path):
+        return None
+    if (unchanged and records and review["verdict"] == "approve" and
+            review["data_sha256"] != catalog_hash and _applied(_read_object(path), records)):
+        return "applied"
+    if not unchanged or (
         review["verdict"] == "approve" and review["data_sha256"] != catalog_hash
     ):
         problems.append(f"proposals: {_clip(path.stem)} changed after its review; treated as pending")
@@ -293,18 +358,26 @@ def _verdict(path, problems, catalog_hash):
     return review["verdict"]
 
 
-def _proposals(root, today, problems):
-    groups = {"pending": [], "approve": [], "reject": []}
+def _proposals(root, today, problems, game_names=None):
+    groups = {"pending": [], "approve": [], "reject": [], "applied": []}
     covered = set()
     data = root / "data"
-    catalog_hash = proposals._data_digest(proposals._snapshot(data)) if (data / "graph.json").exists() else None
+    records, catalog_hash = None, None
+    if (data / "graph.json").exists():
+        snapshot = proposals._snapshot(data)
+        catalog_hash = proposals._data_digest(snapshot)
+        records = ({t["id"]: t for name, raw in snapshot.items() if name.startswith("terms/")
+                    for t in json.loads(raw)}, json.loads(snapshot["games.json"]), json.loads(snapshot["graph.json"])["nodes"])
     for path in sorted(_folder(root, "proposals").glob("*.json")):
         if path.name.endswith(".review.json"):
             continue
         if not gamedev.KEBAB.fullmatch(path.stem):
             problems.append("proposals: ignored a file with an invalid id")
             continue
-        names, valid, draft_terms = _draft_names(_read_object(path))
+        draft = _read_object(path)
+        if game_names is not None:
+            game_names.update(_draft_games(draft))
+        names, valid, draft_terms = _draft_names(draft)
         covered.update(draft_terms)
         if not valid:
             problems.append(f"proposals: {_clip(path.stem)} is malformed; only usable names are listed")
@@ -313,8 +386,10 @@ def _proposals(root, today, problems):
         except (OSError, ValueError, OverflowError):
             age = None
         entry = {"id": _clip(path.stem), "age_days": age, "malformed": not valid, **names}
-        groups[_verdict(path, problems, catalog_hash) or "pending"].append(entry)
+        groups[_verdict(path, problems, catalog_hash, records) or "pending"].append(entry)
     drafts = {"pending": groups["pending"], "approved": groups["approve"], "rejected": groups["reject"]}
+    if groups["applied"]:
+        drafts["applied"] = groups["applied"]
     return drafts, covered
 
 

@@ -37,6 +37,9 @@ VERSION = {
 
 # Only emit these fixed labels. Never copy a matched identifier or source line.
 SIGNALS = {
+    "rendering": ("WorldEnvironment", "volumetric_fog_enabled", "glow_enabled",
+                  "VolumeProfile", "PostProcessVolume", "ExponentialHeightFog", "Bloom"),
+    "audio": ("AudioStreamPlayer", "AudioSource", "AudioMixer", "AudioComponent", "AudioBusLayout"),
     "controller": (
         "CharacterController", "Rigidbody", "Rigidbody2D", "CharacterBody2D",
         "CharacterBody3D", "KinematicBody", "KinematicBody2D", "move_and_slide",
@@ -189,7 +192,17 @@ def _guidance(kinds):
         steps.append("Check whether the active clip moves the player. Avoid applying the same displacement or braking twice.")
     if "mechanic" in kinds:
         steps.append("Follow the matching rule through its trigger, exceptions and reset before adding another implementation.")
+    steps.extend(media_guidance(kinds))
     steps.append("Playtest the requested behavior and a nearby case that should stay unchanged.")
+    return steps
+
+
+def media_guidance(kinds):
+    steps = []
+    if "rendering" in kinds:
+        steps.append("Check the active scene's lighting and post-processing settings. Toggle one effect at a time and compare frame time on the target device.")
+    if "audio" in kinds:
+        steps.append("Trace the playing sound to its mixer bus. Compare the same scene with the bus effect bypassed.")
     return steps
 
 
