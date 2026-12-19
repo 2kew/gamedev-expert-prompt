@@ -39,7 +39,7 @@ if HAS_MCP:
     except ImportError:  # Its name in older 1.x releases.
         from mcp.client.streamable_http import streamablehttp_client as streamable_http_client
 
-TOOLS = {"search", "semantic_search", "graph", "plan", "vocabulary", "compose", "answer"}
+TOOLS = {"search", "semantic_search", "graph", "plan", "vocabulary", "compose", "answer", "atlas"}
 
 
 class FakeModel:
@@ -366,6 +366,26 @@ class ToolTests(GraphCase):
                 self.assertTrue(self.call("search", query="hitstop")["results"])
                 self.assertTrue(self.call("plan", query="coyote-time")["results"])
 
+    def test_atlas_path_and_source_pagination(self):
+        path = self.call("atlas", query="coyote-time", to="coyote-time")
+        self.assertEqual(path["node"]["id"], "coyote-time")
+        self.assertEqual(path["path"], [])
+        self.refused("vocabulary", query="jump", example_offset=-1)
+        self.refused("atlas", query="jump", path=".")
+        self.refused("atlas", query="jump", example_offset=-1)
+        write_vocabulary(self.data.parent, GLOSSARY)
+        items = [dict(EVIDENCE, game=f"Test game {i}") for i in range(7)]
+        write_evidence(self.vocabulary, items)
+        first = self.call("atlas", query="Foot IK")["node"]
+        self.assertEqual(first["next_offset"], 6)
+        last = self.call("atlas", query="Foot IK", example_offset=6)["node"]
+        self.assertIsNone(last["next_offset"])
+        self.assertEqual(len(first["examples"]) + len(last["examples"]), 7)
+        match = self.call("vocabulary", query="Test game 6")["results"][0]
+        self.assertEqual(match["examples"][0]["game"], "Test game 6")
+        (self.data / "graph.json").unlink()
+        self.assertEqual(self.call("atlas", query="Foot IK")["node"]["term"], "Foot IK")
+
     def test_vocabulary(self):
         result = self.call("vocabulary", query="feet planted on stairs", limit=1)
         self.assertEqual(result, {
@@ -404,7 +424,7 @@ class ToolTests(GraphCase):
                 self.assertIn("vocabulary.py check", message)
                 self.assertNotIn(str(self.data.parent), message)
                 self.assertIn("vocabulary", log.getvalue())
-                for name in sorted(TOOLS - {"vocabulary"}):
+                for name in sorted(TOOLS - {"vocabulary", "atlas"}):
                     self.call(name, query="hitstop")
 
     def test_missing_model_is_explained(self):

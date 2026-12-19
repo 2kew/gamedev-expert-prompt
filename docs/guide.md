@@ -11,11 +11,15 @@ For technical requests, try **God rays**, **visible flashlight beam** or **low-p
 
 When browser storage is available, the guide keeps your selections and draft in that tab's session. Browsers can restrict storage for local files. Download a copy before closing the tab. Ordinary searches do not enter the research queue. The browser cannot inspect the game folder. Use [compose](compose.md) for project-aware output.
 
+## Compare approaches
+
+Follow the [atlas](atlas.md) links to understand how two concepts interact. Use **Visual Labs** to [compare two settings](labs.md) with identical timing. **Reference finder** can [compare local frames](references.md) or search observations by title. For entries with many game examples, an exact title search keeps the selected game with the term in the brief when you search again. Remove and re-add a term to switch its example.
+
 ## Find game examples and gaps
 
 Search for a game title and choose **Glossary**. Look for the title beneath a result, then open the term. Each **Game examples** entry identifies the game, the kind of evidence (behavior, implementation or production), the observation and the date it was checked. The source link names the section or other location to inspect. **Try this** and **How to check** are suggestions for your project. A game can appear here even if it has no separate **Games** page.
 
-The coverage bar counts each glossary term with at least one verified example once. It also shows how many terms still need examples, how many examples there are and how many distinct games they cover. These totals reflect the whole glossary in the loaded catalog. Candidate names, engine references and reviewed mechanics don't count toward coverage.
+The coverage bar counts each glossary term with at least one verified example once. It also shows how many terms still need examples, how many examples there are and how many normalized game labels they cover, including editions and mods. These totals reflect the whole glossary in the loaded catalog. Candidate names, engine references and reviewed mechanics don't count toward coverage.
 
 Choose **With examples** or **Missing examples** to narrow the results. The number on the **Glossary** tab reflects the current search and filter. Clear the search to see all terms in that group. Choose **All glossary terms** to remove the filter.
 

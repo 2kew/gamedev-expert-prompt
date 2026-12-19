@@ -1,4 +1,4 @@
-# Check a game's existing movement code
+# Check a game's existing implementation
 
 From the translator folder, pass the **game project root** to the offline scanner. Use Python 3.10 or newer.
 
@@ -19,6 +19,8 @@ Suppose the player wants a heavy landing while keeping full speed. The report mi
 
 These are identifier matches. Comments, strings, inactive code and NPCs can produce false positives. Custom names, binary assets such as Blueprints and skipped files can hide a feature. Verify the active scene and runtime behavior before recommending an edit.
 
+For other systems, start with [engine-specific advice](engines.md) and follow the matching evidence back into the project. For example, a Godot project may contain both a `FogVolume` and a `Compatibility` renderer setting. Check which renderer the target platform uses before adjusting fog density. A Unity render pipeline class in a script is a lead only. Check the active pipeline asset at the intended quality level.
+
 ## Read the report
 
 `project.inspect_project(path)` accepts a string or `pathlib.Path` and returns the same dictionary as `--json`.
@@ -27,12 +29,12 @@ These are identifier matches. Comments, strings, inactive code and NPCs can prod
 | --- | --- |
 | `engine` | `unity`, `godot`, `unreal` or `unknown`. Missing or multiple root markers give `unknown`. |
 | `version` | A recognized version string or `null`. Confirm the editor version separately. |
-| `evidence` | Records with `kind`, project-relative `path`, one-based `line` and `detail`. An engine marker refers to the file itself at line 1. Other kinds are `version`, `controller`, `animation`, `root-motion`, `rendering`, `audio` and `mechanic`. Mechanic leads include a catalog `term_id` for a graph lookup. |
+| `evidence` | Records with `kind`, project-relative `path`, one-based `line` and `detail`. An engine marker refers to the file itself at line 1. Other kinds are `version`, `controller`, `animation`, `root-motion`, `rendering`, `audio`, `ai`, `camera`, `networking`, `vfx`, `materials`, `combat` and `mechanic`. Mechanic leads include a catalog `term_id` for a graph lookup. |
 | `warnings` | Uncertainties and scan limits encountered. |
 | `guidance` | Suggested integration checks and playtests. |
 | `files_scanned` | Files read, including any rejected as binary or invalid UTF-8. |
 
-The scanner looks for Unity's `ProjectSettings/ProjectVersion.txt` and `m_EditorVersion`, Godot's `project.godot` and `config/features`, or a root `.uproject` and its numeric `EngineAssociation`. The Godot value is a feature version. In a repository with several games, point the scan at one game at a time.
+The scanner looks for Unity's `ProjectSettings/ProjectVersion.txt` and `m_EditorVersion`, Godot's `project.godot` and `config/features`, or a root `.uproject` and its numeric `EngineAssociation`. The Godot value is a feature version. An explicit Godot `renderer/rendering_method` can also yield a fixed `Forward+`, `Mobile` or `Compatibility` label. The scan does not resolve platform overrides. In a repository with several games, point the scan at one game at a time.
 
 An unknown engine is a successful scan. Invalid, inaccessible or linked roots raise `ValueError` in Python and exit with status 1 in the CLI. Bad command syntax exits with status 2.
 
@@ -40,6 +42,14 @@ An unknown engine is a successful scan. Invalid, inaccessible or linked roots ra
 
 Use a trusted, stable local checkout and a trusted copy of the scanner. The scanner rechecks file links and parent directories before reading. A concurrent change between the check and the read can still redirect it.
 
-The scanner skips symlinks, files with multiple hard links, Windows reparse points, dot-prefixed names, common generated and dependency folders, the `game-dev-translator` folder and common secret or credential names. It reads only the markers above and selected UTF-8 game files (`.cs`, `.gd`, `.cpp`, `.h`, `.hpp`, `.tscn`, `.tres`, `.prefab`, `.unity`, `.controller`). Output includes relative file names and fixed labels without source excerpts. Names can reveal private information. Treat paths as untrusted data and review reports before sharing.
+The scanner skips symlinks, files with multiple hard links, Windows reparse points, dot-prefixed names, common generated and dependency folders, the `game-dev-translator` folder and common secret or credential names. It reads only the markers above and selected game files, accepting UTF-8 text.
+
+| Priority after markers | Extensions |
+| --- | --- |
+| Scripts | `.cs`, `.gd`, `.cpp`, `.h`, `.hpp` |
+| Scenes and resources | `.tscn`, `.tres`, `.prefab`, `.unity`, `.controller` |
+| Shaders and media settings | `.gdshader`, `.shader`, `.shadergraph`, `.hlsl`, `.mat`, `.mixer`, `.anim` |
+
+Output includes relative file names and fixed labels without source excerpts. Names can reveal private information. Treat paths as untrusted data and review reports before sharing.
 
 A scan checks up to 20,000 directory entries through 12 subdirectory levels. It reads at most 512 files, 256 KiB per file and 8 MiB total, prioritizing markers and scripts before scene files. It keeps up to 60 records and shows each gameplay label once per file across up to three files. Follow up manually if the relevant code lies outside those limits.

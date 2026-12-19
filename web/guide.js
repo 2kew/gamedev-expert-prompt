@@ -98,10 +98,15 @@
   let tab='mechanics', selected, results, shown, previousScroll=0, selectionGoal='';
   const sessionKey='gamedev.guide.v1';
   let picks=new Set(), manualMode=false;
+  const pickedGames = new Map();
   try {
     const draft=JSON.parse(sessionStorage.getItem(sessionKey));
     if(draft) {
       picks=new Set(draft.keys.filter(k=>byKey.has(k)));
+      for (const key of picks) {
+        const value=draft.games?.[key];
+        if(typeof value==='string') pickedGames.set(key,value);
+      }
       $('#goal').value=draft.goal;
       $('#limits').value=draft.limits;
       $('#mode').value=draft.mode;
@@ -111,7 +116,7 @@
   function save() {
     $('#count').textContent=picks.size;
     try {
-      sessionStorage.setItem(sessionKey,JSON.stringify({keys:[...picks],goal:$('#goal').value,
+      sessionStorage.setItem(sessionKey,JSON.stringify({keys:[...picks],games:Object.fromEntries(pickedGames),goal:$('#goal').value,
         limits:$('#limits').value,mode:$('#mode').value,manualMode}));
     } catch { $('#count').title='Draft kept on this page only'; }
   }
@@ -119,12 +124,14 @@
     for (const r of results[tab].slice(shown,shown+40)) {
       const b=document.createElement('button');
       const family=r.family;
+      const match=r.gameTitles?.find(t=>gameKey(t)===gameKey(input.value));
+      const titles=match ? [match,...r.gameTitles.filter(t=>t!==match)] : r.gameTitles;
       b.className='result';
       b.dataset.key=r.key;
       b.setAttribute('aria-current',r===selected);
       b.innerHTML='<i data-family="'+esc(family)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(glyphs[family]||glyphs.other)+'"/></svg></i>'+
         '<span><strong>'+esc(r.name)+'</strong><small>'+esc(r.hint)+'</small>'+
-        (r.gameTitles?'<small class="titles">'+esc(r.gameTitles.join(' · '))+'</small>':'')+'</span>';
+        (r.gameTitles?'<small class="titles">'+esc(titles.slice(0,3).join(' · ')+(r.gameTitles.length>3?' +'+(r.gameTitles.length-3):''))+'</small>':'')+'</span>';
       list.append(b);
     }
     shown+=40;
@@ -164,12 +171,10 @@
         '<p>No terms match this filter and search.</p><button id="reset">Show all glossary terms</button>' :
         '<p>No results in this section. Try another tab or a shorter phrase.</p><button id="clear">Clear search</button>';
     } else {
-      visibleRows();
+      // Keep a deep link visible without constructing thousands of earlier rows.
       const index=results[tab].indexOf(selected);
-      while(index>=shown) {
-        $('#more').remove();
-        visibleRows();
-      }
+      if(index>=40) results[tab].unshift(...results[tab].splice(index,1));
+      visibleRows();
     }
     list.scrollTop=0;
     showDetail();
@@ -181,9 +186,15 @@
   function observation(game) {
     return '<p>'+esc(game.observation)+'</p><a href="'+esc(game.url)+'" target="_blank" rel="noreferrer">View source ↗</a> <small> · Checked '+esc(game.reviewed)+'</small>';
   }
+  function examplesFor(row,key=gameKey(input.value)) {
+    const matches=row.examples.filter(e=>gameKey(e.game)===key);
+    return matches.length ? matches : row.examples;
+  }
   function gameExamples(row) {
     if(!row.examples?.length) return '<p>No verified game example yet.</p>';
-    return row.examples.map(e=>'<div class="example"><strong>'+esc(e.game)+'</strong> <small>'+esc(e.kind)+'</small>'+
+    const group=row.examples.length>6?examplesFor(row):row.examples;
+    const all=group.length>6 ? '<a href="references/index.html#'+encodeURIComponent(row.term)+'">Browse all '+count(group.length)+' observations ↗</a>':'';
+    return all+group.slice(0,6).map(e=>'<div class="example"><strong>'+esc(e.game)+'</strong> <small>'+esc(e.kind)+'</small>'+
       '<p>'+esc(e.observation)+'</p><a href="'+esc(e.url)+'" target="_blank" rel="noreferrer">'+
       'Source · '+esc(e.locator)+' ↗</a> <small> · Checked '+esc(e.reviewed)+'</small></div>').join('');
   }
@@ -205,8 +216,16 @@
     }
     html+='<div class="actions"><button id="pick" class="primary">'+(picks.has(r.key)?'✓ In brief':'＋ Add to brief')+'</button>';
     if(area) html+='<a class="btn" href="playground/index.html#'+area+'" title="Opens the tuning tab without changing either profile">Open '+area+' in Motion Lab ↗</a>';
+    if(isName && r.examples?.length) html+='<a class="btn" href="references/index.html#'+encodeURIComponent(r.term)+'">Check sources ↗</a>';
     html+='</div>';
     if(isName && r.definition) {
+      const links=(r.connections||[]).filter(l=>l.type!=='compare' && byTerm.has(l.target));
+      if(links.length)html+=section('Connections',bullets(links.map(l=>
+        '<small>'+esc(l.type.replaceAll('_',' '))+'</small> '+jump(byTerm.get(l.target))+' — '+esc(l.why))));
+      const study=r.experiment;
+      if(study)html+='<section><details><summary>Build and compare</summary><p>'+esc(study.question)+'</p>'+
+        bullets(study.options.map(esc))+'<h3>Steps</h3><ol>'+study.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+
+        '</ol><h3>Check the result</h3>'+bullets(study.tests.map(esc))+'<p>'+esc(study.pitfalls.join(' '))+'</p></details></section>';
       html+=section('Game examples',gameExamples(r));
       html+=section('Example request','<p>'+esc(r.request)+'</p>');
       const other=byTerm.get(r.related);
@@ -301,6 +320,10 @@
       if(!picks.size && !$('#goal').value) $('#goal').value=selectionGoal;
       if(selected.id==='landing-recovery') inferLanding();
       picks.add(selected.key);
+      const key=gameKey(input.value);
+      if(selected.kind==='names' && selected.examples?.some(e=>gameKey(e.game)===key)) {
+        pickedGames.set(selected.key,key);
+      }
       b.textContent='✓ In brief';
       save();
       $('#status').textContent='Added '+selected.name+' to brief';
@@ -309,7 +332,7 @@
   function inferLanding() {
     if(manualMode) return;
     const q=norm($('#goal').value);
-    const keep=/\b(keep|without losing|preserve|retain).*?(speed|momentum)|dont slow|do not slow|never slow|no slow|no braking/.test(q);
+    const keep=/\b(keep|without losing|preserve|retain).*?(speed|momentum)|dont slow|do not slow|never slow|no slow|no speed loss|no braking/.test(q);
     let mode='ask';
     if (!$('#limits').value.trim()) {
       if(/\b(short|small|low) hops?.*(keep|not stop).*but.*(big|high) jump/.test(q)) mode='only-high';
@@ -401,7 +424,9 @@
         }
         if(r.examples?.length) {
           lines.push('','Game examples');
-          for(const e of r.examples) lines.push('- '+e.game+' ('+e.kind+') — '+e.observation,
+          const group=r.examples.length>6?examplesFor(r,pickedGames.get(r.key)||''):r.examples;
+          if(group.length>6)lines.push('Showing 6 of '+group.length+' observations. Look up the term in Reference finder for all examples.');
+          for(const e of group.slice(0,6)) lines.push('- '+e.game+' ('+e.kind+') — '+e.observation,
             '  Source — '+e.locator+' · Checked '+e.reviewed+' · '+e.url);
         }
       }
@@ -421,6 +446,7 @@
   $('#items').onclick=e=>{
     if(e.target.dataset.remove) {
       picks.delete(e.target.dataset.remove);
+      pickedGames.delete(e.target.dataset.remove);
       if(e.target.dataset.remove==='mechanics/landing-recovery') manualMode=false;
       if(selected?.key===e.target.dataset.remove) $('#pick').textContent='＋ Add to brief';
       openBrief();
@@ -450,5 +476,7 @@
   render();
   const deepLink=byKey.get(location.hash.slice(1));
   if(deepLink) openRow(deepLink);
+  $('#brief').disabled=false;
+  input.disabled=false;
   $('#error').hidden=true;
 })();

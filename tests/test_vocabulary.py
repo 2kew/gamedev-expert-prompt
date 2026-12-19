@@ -398,6 +398,17 @@ class VocabularyTests(DataCase):
         for row in vocabulary.unreviewed(rows, terms)[:1]:
             self.assertEqual(vocabulary.search_result(row["term"], rows, terms)["results"][0], row)
 
+    def test_title_paging_keeps_exact_game_first_and_all_other_records(self):
+        rows = vocabulary.load()
+        term = next(r for r in rows if r["term"] == "Visible raster size")
+        title = "2020 Super Baseball (set 1)"
+        first = vocabulary.example_page(term, title)
+        second = vocabulary.example_page(term, title, first["next_offset"])
+        self.assertEqual(first["examples"][0]["game"], title)
+        self.assertEqual(len({e["game"] for e in first["examples"] + second["examples"]}), 12)
+        remainder = [e for e in term["examples"] if e["game"] != title]
+        self.assertEqual((first["examples"] + second["examples"])[1:], remainder[:11])
+
     def test_glossary_coverage_and_comparisons(self):
         rows = vocabulary.load()
         complete = [r for r in rows if "definition" in r]

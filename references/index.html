@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src blob: data: 'self'; media-src blob:; connect-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>Reference finder · Game Dev Translator</title>
+<link rel="stylesheet" href="reference.css">
+</head>
+<body>
+<header>
+  <a href="../index.html" class="brand"><img src="../assets/icon.svg" alt="" width="34" height="34">Game Dev Translator</a>
+  <nav><a href="../index.html">Field guide</a><a href="../labs/index.html">Visual Labs</a><a href="../playground/index.html">Motion Lab</a></nav>
+</header>
+<main>
+  <div class="top"><div><p class="flag">REFERENCE FINDER</p><h1>What are you seeing?</h1></div>
+    <button id="export" class="primary">Download brief ↓</button></div>
+  <div class="desk">
+    <section>
+      <div id="stage">
+        <canvas width="960" height="540" aria-label="Still frame of the selected reference"></canvas>
+        <div id="frameLabel">Lab sample</div>
+        <div id="dropLabel" hidden>Drop a screenshot or video here</div>
+      </div>
+      <div id="timeline" hidden>
+        <label for="scrub">Frame</label><input type="range" id="scrub" step="0.01" min="0" max="0" value="0">
+        <output id="time" for="scrub">0 s</output><button id="pin">Pin frame</button>
+      </div>
+      <div class="actions">
+        <input id="file" type="file" hidden accept="image/png,image/jpeg,image/webp,image/bmp,video/mp4,video/webm,video/quicktime">
+        <button id="choose">Choose screenshot or video</button>
+        <button id="clear">Clear</button>
+        <button id="sample">Lab sample</button>
+      </div>
+      <p id="status" role="status">Drop a file onto the frame. Media stays in this tab.</p>
+      <section id="observed" hidden>
+        <h2>Measured in this frame</h2>
+        <div id="palette"></div><p id="hex"></p>
+        <dl></dl>
+        <p id="delta"></p>
+      </section>
+    </section>
+    <section class="panel">
+      <p class="flag">01 / INTERPRET</p>
+      <h2>Possible techniques</h2>
+      <label for="focus">What caught your eye?</label>
+      <select id="focus">
+        <option value="">Suggest from measurements</option>
+        <option value="beam">Beams of light in the air</option>
+        <option value="glow">A glow around bright edges</option>
+        <option value="blur">A soft background</option>
+        <option value="surface">Highlights on a surface</option>
+        <option value="motion">A trail behind moving objects</option>
+        <option value="camera">How the camera follows</option>
+        <option value="impact">A pause on contact</option>
+      </select>
+      <p>These are hypotheses. The pixels alone cannot identify a shader or prove how a game works. Include ideas to test. Changing frames, pins or cues resets those selections.</p>
+      <div id="matches"></div>
+    </section>
+  </div>
+  <section id="library">
+    <p class="flag">02 / CHECK A SOURCE</p>
+    <h2>Look up a game or technique</h2>
+    <label for="search">Find documented examples and compare the behavior yourself.</label>
+    <input id="search" type="search" placeholder="Try Fallout 4, volumetric lighting or Portal…" maxlength="180">
+    <div id="suggest"></div>
+    <p id="summary" role="status"></p><div id="sources"></div><button id="more" hidden>Show more</button>
+  </section>
+  <section id="handoff">
+    <p class="flag">03 / HANDOFF</p>
+    <h2>Tell your agent what to keep</h2>
+    <label for="notes">Your goal and exceptions</label>
+    <textarea id="notes" rows="3" maxlength="2000" placeholder="Keep the moving shadows, but leave the overall brightness alone."></textarea>
+    <p id="kept" role="status"></p>
+    <button id="save" class="primary">Download brief ↓</button>
+    <p>Includes measurements, selected ideas, chosen citations and your notes. No files, frames or filenames are saved.</p>
+  </section>
+</main>
+<script src="../web/catalog.js"></script>
+<script src="../labs/scenes.js"></script>
+<script src="measure.js"></script>
+<script src="reference.js"></script>
+</body>
+</html>

@@ -2,13 +2,19 @@
 
 A glossary term can cite multiple games. One game can document many terms, each with its own claim and source. Searching a game title in the **Glossary** includes its observations even if the game has no separate **Games** entry.
 
-Open [the field guide](../index.html) locally or run `python pipeline.py status --json`. Under `glossary.game_evidence`, inspect `missing_terms`, `by_topic` and `with_two_or_more_games`. Coverage counts distinct original entries with a published observation. Another link for a covered term increases depth only. Game counts are based on normalized titles, so a named edition, conversion or mod may count separately.
+Open [the field guide](../index.html) locally or run `python pipeline.py status --json`. Under `glossary.game_evidence`, inspect `missing_terms`, `by_topic` and `with_two_or_more_games`. Coverage counts distinct glossary entries with a published observation. Another link for a covered term increases depth only. Game counts are based on normalized titles, so a named edition, conversion or mod may count separately.
 
 ## Coverage of the original glossary
 
 On December 18, 2026, the first review covered all 1,198 original terms across 80 topics. It produced 589 observations of behavior, 474 of implementation and 135 of production, drawing on 796 distinct sources. The 304 normalized game labels include editions, mods, ports and sample projects. The mechanics catalog has its own coverage counts.
 
 Codex researchers collected examples and separate Codex reviewers checked each against its glossary definition and source. Reviewers supplied corrections or requested replacements when the evidence fell short. Some sites blocked direct access. Where the passage was available in an indexed or saved copy, reviewers could compare that text with the claim. See the source and locator on each entry to check its scope. This initial review was a repository change. The two-review packet process below governs subsequent automatic additions.
+
+## Arcade records and new topics
+
+The [arcade table](../vocabulary/arcade.md) adds 18 terms. Its 14,964 observations describe the configuration of 1,236 machine entries. A separate Codex review parsed the pinned XML independently and checked the wording and locator for each observation. They share one [MAME archive](arcade.md). This is configuration evidence only. The claims do not establish a game's original hardware or in-game behavior.
+
+The [specialist table](../vocabulary/specialists.md) adds editorial definitions and proposed tests. Missing game examples remain visible in the research queue. `glossary.original` tracks the first edition separately, and `glossary.emulated_configuration_links` counts the arcade observations within the overall total.
 
 ## What a source supports
 

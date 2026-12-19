@@ -29,17 +29,69 @@ SENSITIVE = re.compile(
 )
 SCRIPTS = {".cs", ".gd", ".cpp", ".h", ".hpp"}
 SCENES = {".tscn", ".tres", ".prefab", ".unity", ".controller"}
+MEDIA = {".gdshader", ".shader", ".shadergraph", ".hlsl", ".mat", ".mixer", ".anim"}
 VERSION = {
     "unity": re.compile(r"^\s*m_EditorVersion:\s*([0-9]{1,4}\.\d{1,3}\.\d{1,4}[abfp]\d{1,3})\s*$"),
     "godot": re.compile(r'^\s*config/features\s*=\s*PackedStringArray\(\s*"(\d{1,2}\.\d{1,3})"'),
     "unreal": re.compile(r'"EngineAssociation"\s*:\s*"(\d{1,2}\.\d{1,3}(?:\.\d{1,3})?)"'),
 }
+GODOT_RENDERER = re.compile(
+    r'^\s*renderer/rendering_method\s*=\s*"(forward_plus|mobile|gl_compatibility)"\s*(?:;.*)?$'
+)
+RENDERERS = {"forward_plus": "Forward+", "mobile": "Mobile", "gl_compatibility": "Compatibility"}
 
 # Only emit these fixed labels. Never copy a matched identifier or source line.
 SIGNALS = {
-    "rendering": ("WorldEnvironment", "volumetric_fog_enabled", "glow_enabled",
-                  "VolumeProfile", "PostProcessVolume", "ExponentialHeightFog", "Bloom"),
-    "audio": ("AudioStreamPlayer", "AudioSource", "AudioMixer", "AudioComponent", "AudioBusLayout"),
+    "rendering": (
+        "WorldEnvironment", "volumetric_fog_enabled", "glow_enabled", "FogVolume",
+        "VolumeProfile", "PostProcessVolume", "ExponentialHeightFog", "Bloom",
+        "APostProcessVolume", "AExponentialHeightFog", "UExponentialHeightFogComponent",
+        "FPostProcessSettings", "UniversalRenderPipelineAsset", "HDRenderPipelineAsset",
+        "UniversalAdditionalCameraData", "HDAdditionalCameraData", "LocalVolumetricFog",
+        "DirectionalLight3D", "SpotLight3D", "USpotLightComponent", "ReflectionProbe",
+    ),
+    "audio": (
+        "AudioStreamPlayer", "AudioStreamPlayer2D", "AudioStreamPlayer3D", "AudioServer",
+        "AudioBusLayout", "AudioEffectLowPassFilter", "AudioEffectCompressor",
+        "AudioSource", "AudioMixer", "AudioMixerGroup", "AudioMixerController", "PlayScheduled",
+        "AudioComponent", "UAudioComponent", "USoundClass", "USoundCue", "USoundMix",
+        "USoundSubmix", "UMetaSoundSource", "UQuartzClockHandle",
+    ),
+    "ai": (
+        "NavMeshAgent", "NavMeshSurface", "SetDestination", "NavigationAgent2D",
+        "NavigationAgent3D", "NavigationRegion2D", "NavigationRegion3D", "get_next_path_position",
+        "AAIController", "UAIPerceptionComponent", "UBehaviorTree", "UBlackboardComponent",
+        "RunBehaviorTree", "MoveToActor", "BehaviorTree", "Blackboard",
+    ),
+    "camera": (
+        "Camera", "Camera2D", "Camera3D", "SpringArm3D", "CinemachineBrain",
+        "CinemachineVirtualCamera", "CinemachineCamera", "USpringArmComponent",
+        "UCameraComponent", "APlayerCameraManager", "UCameraShakeBase",
+    ),
+    "networking": (
+        "NetworkObject", "NetworkBehaviour", "NetworkVariable", "NetworkTransform",
+        "NetworkManager", "ServerRpc", "ClientRpc", "MultiplayerAPI", "MultiplayerSpawner",
+        "MultiplayerSynchronizer", "ENetMultiplayerPeer", "is_multiplayer_authority", "rpc",
+        "GetLifetimeReplicatedProps", "DOREPLIFETIME", "HasAuthority", "bReplicates",
+        "ReplicatedUsing", "NetMulticast", "NetDormancy",
+    ),
+    "vfx": (
+        "ParticleSystem", "VisualEffect", "TrailRenderer", "GPUParticles3D", "GPUParticles2D",
+        "CPUParticles3D", "CPUParticles2D", "ParticleProcessMaterial", "UNiagaraComponent",
+        "UNiagaraSystem", "UNiagaraFunctionLibrary", "UParticleSystemComponent",
+    ),
+    "materials": (
+        "MaterialPropertyBlock", "ShaderGraph", "Shader", "sharedMaterial", "ShaderProperty",
+        "StandardMaterial3D", "ShaderMaterial", "shader_type", "set_shader_parameter",
+        "UMaterialInstanceDynamic", "UMaterialInterface", "CreateDynamicMaterialInstance",
+        "SetScalarParameterValue", "SetVectorParameterValue",
+    ),
+    "combat": (
+        "Hitbox", "Hurtbox", "OnTriggerEnter", "OnTriggerEnter2D", "OverlapSphereNonAlloc",
+        "Area2D", "Area3D", "area_entered", "body_entered", "RayCast2D", "RayCast3D",
+        "ApplyDamage", "TakeDamage", "OnComponentBeginOverlap", "LineTraceSingleByChannel",
+        "SweepMultiByChannel", "UAbilitySystemComponent",
+    ),
     "controller": (
         "CharacterController", "Rigidbody", "Rigidbody2D", "CharacterBody2D",
         "CharacterBody3D", "KinematicBody", "KinematicBody2D", "move_and_slide",
@@ -48,7 +100,9 @@ SIGNALS = {
     ),
     "animation": (
         "Animator", "AnimatorController", "AnimationTree", "AnimationPlayer",
-        "UAnimInstance", "UAnimMontage", "PlayAnimMontage",
+        "UAnimInstance", "UAnimMontage", "PlayAnimMontage", "UAnimNotify",
+        "AnimationNodeStateMachine", "AnimationClip", "BlendTree", "UBlendSpace",
+        "OnAnimatorIK", "SkeletonModifier3D", "FAnimNode_TwoBoneIK",
     ),
     "root-motion": (
         "applyRootMotion", "OnAnimatorMove", "deltaPosition", "root_motion_track",
@@ -152,7 +206,7 @@ def _candidates(root, warnings):
                             children.append((path, depth + 1))
                     elif stat.S_ISREG(info.st_mode):
                         relative = path.relative_to(root).as_posix()
-                        if _marker(relative) or path.suffix.lower() in SCRIPTS | SCENES:
+                        if _marker(relative) or path.suffix.lower() in SCRIPTS | SCENES | MEDIA:
                             yield relative
         except OSError:
             if folder == root:
@@ -203,6 +257,16 @@ def media_guidance(kinds):
         steps.append("Check the active scene's lighting and post-processing settings. Toggle one effect at a time and compare frame time on the target device.")
     if "audio" in kinds:
         steps.append("Trace the playing sound to its mixer bus. Compare the same scene with the bus effect bypassed.")
+    for kind, step in (
+        ("ai", "Check the active agent's path and perception separately. Block its sight line while keeping a walkable route."),
+        ("camera", "Identify the camera driving the view. Check follow and obstruction recovery in a tight corner."),
+        ("networking", "Identify the authority for each state change. Test a late join and a repeated input under latency."),
+        ("vfx", "Trigger overlapping bursts and inspect particle bounds, overdraw and cleanup after the last burst."),
+        ("materials", "Change one instance and verify that other objects sharing the material keep their appearance."),
+        ("combat", "Trace the active hit window and collision filters. Count hits when one swing crosses two colliders on the same target."),
+    ):
+        if kind in kinds:
+            steps.append(step)
     return steps
 
 
@@ -210,7 +274,12 @@ def inspect_project(path: str | Path) -> dict:
     """Return JSON-ready static leads for one game root. Invalid roots raise ValueError."""
     root = _root(path)
     warnings = set()
-    files = sorted(_candidates(root, warnings), key=lambda p: (not _marker(p), Path(p).suffix.lower() in SCENES, p))
+
+    def priority(relative):
+        suffix = Path(relative).suffix.lower()
+        return not _marker(relative), suffix in MEDIA, suffix in SCENES, relative
+
+    files = sorted(_candidates(root, warnings), key=priority)
     markers = [p for p in files if _marker(p)]
     engine = "unknown"
     version = None
@@ -260,12 +329,23 @@ def inspect_project(path: str | Path) -> dict:
             continue
         if marker:
             if engine == marker:
+                section = ""
                 for number, line in enumerate(text.splitlines(), 1):
-                    found = VERSION[marker].search(line)
-                    if found:
+                    if marker == "godot" and line.lstrip().startswith("["):
+                        section = line.partition(";")[0].strip()
+                    if len(evidence) >= MAX_EVIDENCE:
+                        warnings.add("Evidence limit reached. Additional matches may exist.")
+                        break
+                    if not version and (found := VERSION[marker].search(line)):
                         version = found.group(1)
                         evidence.append({"kind": "version", "path": relative, "line": number, "detail": version})
-                        break
+                        if marker != "godot":
+                            break
+                    if marker == "godot" and section == "[rendering]" and (renderer := GODOT_RENDERER.fullmatch(line)):
+                        detail = RENDERERS[renderer.group(1)]
+                        if detail not in counts:
+                            counts[detail] = 1
+                            evidence.append({"kind": "rendering", "path": relative, "line": number, "detail": detail})
             continue
         for kind, number, detail in _hints(text):
             if len(evidence) >= MAX_EVIDENCE:

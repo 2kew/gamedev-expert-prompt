@@ -12,6 +12,13 @@ Try **Land heavily without losing speed**. Add Landing recovery to your brief, t
 
 Try **God rays** to find **Light shafts**. Follow **Volumetric lighting** under **Compare** to explore how to make a flashlight beam visible in dusty air. Add it to a brief to send your agent a proposed change, a test and an engine reference. The [field guide](docs/guide.md) keeps these suggestions separate from reviewed mechanics and observations about games like **Celeste**.
 
+## Explore and compare
+
+* Open [Visual Labs](labs/index.html) and play two versions of the same scene side by side. Tune movement, combat, lighting, camera, materials, animation, guard perception, audio or particles. [Save the comparison](docs/labs.md) with your notes and export it for an agent.
+* Open [Reference finder](references/index.html) to [compare frames](docs/references.md) from a screenshot or recording, or look up a game by name. The viewer processes media locally. A visual match is a hypothesis to test.
+* Use the [design atlas](docs/atlas.md) to trace a connection or choose a test. Try `python atlas.py path "Impact speed" "Landing recovery"`. The original glossary includes 586 distinct A/B comparisons. The additional technical terms have shorter implementation notes and checks.
+* Give [one request with constraints](docs/intent.md), such as “Give landings weight with no speed loss and let me jump immediately.” Add a trusted project path to get [engine-specific advice](docs/engines.md) for Unity, Godot or Unreal.
+
 ## Ask about your project
 
 From this folder, try a request or a game title. Python 3.10+ is enough.
@@ -23,7 +30,7 @@ python answer.py "visible flashlight beam" --project "path/to/game"
 python answer.py "FTL" --json
 ```
 
-The first request finds **Tactical pause**. Look at the linked game observations, then decide how input and time should interact in your game. The flashlight request suggests **Volumetric lighting** and explains how to distinguish the beam from a halo. Replace the example path with a trusted game root. The scanner reads local files without running the game. It may miss settings selected at runtime.
+The second request finds **Tactical pause**. Look at the linked game observations, then decide how input and time should interact in your game. The flashlight request suggests **Volumetric lighting** and explains how to distinguish the beam from a halo. Replace the example path with a trusted game root. The scanner reads local files without running the game. It may miss settings selected at runtime.
 
 Agents can use the [read-only answer tool](docs/agent-access.md#tools) without access to project files. Check proposed rules against the player's exceptions. Glossary entries, nearby game examples and verified observations about the selected term are labeled separately.
 
@@ -73,7 +80,7 @@ See [setup for Codex, Claude Code, Cursor and chat](docs/agent-access.md) for wh
 
 ## Browse the vocabulary
 
-Start with a moment you can picture. The [glossary](vocabulary/README.md) covers **1,198 terms across 80 topics**. Each entry includes a request, a definition, one implementation idea, an observable check, a comparison and a sourced game example. Open **Glossary** in the field guide to see [game examples and sources](docs/evidence.md), filter by coverage or search by game. For example, try `python vocabulary.py search "Light shafts" --limit 1` to see how moving branches affect sunbeams in Fallout 4. Each observation identifies the game or specific mod, the source and the section to check. The [mechanics catalog](#browse-the-database) adds system dependencies, tradeoffs, engine guidance and game observations where available.
+Start with a moment you can picture. The [glossary](vocabulary/README.md) covers **5,428 terms across 296 topics**. Each entry includes a request, definition, implementation idea, observable check and comparison. All 1,198 original entries have sourced examples. The [specialist glossary](vocabulary/specialists.md) adds 4,212 concepts, from light transport to quest design. The [arcade table](vocabulary/arcade.md) adds 18 terms with 14,964 [emulated configuration observations](docs/arcade.md) from a single MAME archive. The research queue prioritizes entries without a game example. Open **Glossary** in the field guide to see [game examples and sources](docs/evidence.md), filter by coverage or search by game. For example, try `python vocabulary.py search "Light shafts" --limit 1` to see how moving branches affect sunbeams in Fallout 4. Each observation identifies the game or specific mod, the source and the section to check. The [mechanics catalog](#browse-the-database) adds system dependencies, tradeoffs, engine guidance and game observations where available.
 
 | I want to explore… | Start with… |
 | --- | --- |
@@ -82,6 +89,8 @@ Start with a moment you can picture. The [glossary](vocabulary/README.md) covers
 | Interfaces, accessibility, graphics, sound, multiplayer or performance | [Presentation and technology](vocabulary/technology.md) |
 | Fog, shadows, materials, texture filtering, rendering artifacts or GPU diagnostics | [Graphics](vocabulary/graphics.md) |
 | Rigging, audio mixing, network updates, editor tools, asset imports or debugging | [Production](vocabulary/production.md) |
+| Cabinet settings, arcade controls and display timing | [Arcade](vocabulary/arcade.md) |
+| Specialist rendering, animation, sound, AI, online services, game programming and writing | [Specialists](vocabulary/specialists.md) |
 
 “Make the headlights glow” can mean three different things. An **emissive material** makes the lamp itself bright. **Bloom** adds a halo. **Volumetric lighting** makes the beam visible in mist. An agent can ask which part should change, then suggest a check that isolates it. Try `python vocabulary.py search "visible flashlight beam" --limit 1`.
 

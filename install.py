@@ -20,6 +20,9 @@ MANIFEST = ".translator-install.json"
 FILES = """
 .gitignore LICENSE README.md CONTRIBUTING.md PROMPT.md assets/icon.svg
 gamedev.py answer.py compose.py project.py vocabulary.py semantic.py translator_mcp.py
+atlas.py research/atlas.json research/arcade.py engines.py intent.py
+labs/index.html labs/labs.css labs/labs.js labs/scenes.js
+references/index.html references/reference.css references/reference.js references/measure.js
 proposals.py research.py pipeline.py batches.py intake.py research/games.tsv requirements-agent.txt
 skills/gamedev-translator/SKILL.md skills/gamedev-translator/agents/openai.yaml
 data/games.json data/graph.json
@@ -27,13 +30,14 @@ data/terms/actions.json data/terms/camera.json data/terms/combat.json
 data/terms/discoveries.json data/terms/locomotion.json data/terms/movement.json
 data/terms/progression.json data/terms/world.json
 vocabulary/README.md vocabulary/action.md vocabulary/systems.md vocabulary/technology.md
-vocabulary/graphics.md vocabulary/production.md vocabulary/notes.json
+vocabulary/graphics.md vocabulary/production.md vocabulary/arcade.md vocabulary/specialists.md vocabulary/notes.json
 docs/agent-access.md docs/proposals.md docs/research.md docs/batches.md docs/install.md
 index.html web/catalog.js web/guide.js web/guide.css
 playground/README.md playground/index.html playground/app.js playground/brief.js
 playground/physics.js playground/scene.js playground/style.css
 """.split()
-OPTIONAL = ("docs/compose.md", "docs/project.md", "docs/guide.md", "docs/evidence.md")
+OPTIONAL = ("docs/compose.md", "docs/project.md", "docs/guide.md", "docs/evidence.md", "docs/engines.md",
+            "docs/atlas.md", "docs/intent.md", "docs/labs.md", "docs/references.md", "docs/arcade.md")
 LEGACY_BLOCK = b"""<!-- game-dev-translator:start -->
 For game design and gameplay requests, read
 tools/game-dev-translator/skills/gamedev-translator/SKILL.md.

@@ -84,12 +84,13 @@ def _attach_examples(rows, located, problems):
     glossary = {r["term"]: r for r in rows if "definition" in r}
     seen = {_claim(term, e) for term, row in glossary.items() for e in row.get("examples", [])}
     pending = []
+    valid_urls = set()
     for where, item in located:
         if not isinstance(item, dict) or item.keys() != EVIDENCE_FIELDS:
             problems.append(f"{where}: expected an object with exactly {', '.join(sorted(EVIDENCE_FIELDS))}")
             continue
         invalid = [k for k, v in item.items() if not gamedev._is_text(v) or v != v.strip()
-                   or not _printable(v) or (k != "url" and (MARKUP.search(v) or not gamedev._joined(v)))]
+                   or not _printable(v) or (k != "url" and (MARKUP.search(v) or not (re.search(r"[^\W_]", v) or gamedev._joined(v))))]
         if invalid:
             problems.append(f"{where}: expected plain, non-empty text without control or invisible "
                             f"characters in {', '.join(invalid)}")
@@ -100,9 +101,10 @@ def _attach_examples(rows, located, problems):
         if item["kind"] not in EVIDENCE_KINDS:
             problems.append(f"{where}: expected kind {' or '.join(EVIDENCE_KINDS)}")
         gamedev._check_date(item, where, problems)
-        if not _source_url(item["url"]):
+        if item["url"] not in valid_urls and not _source_url(item["url"]):
             problems.append(f"{where}: expected a public HTTPS url without credentials or secrets")
             continue
+        valid_urls.add(item["url"])
         claim = _claim(term, item)
         if claim in seen:
             problems.append(f"{where}: duplicate claim for {term!r} in {item['game']!r}")
@@ -320,7 +322,18 @@ def visible(rows, terms, *, retain_evidence=True):
 unreviewed = visible
 
 
-def search_result(query, rows, terms, limit=5):
+def example_page(row, query, offset=0, limit=6):
+    """Bound common terms without burying the exact game the user requested."""
+    examples = row.get("examples", [])
+    if len(examples) <= limit and not offset:
+        return row
+    target = gamedev._joined(query)
+    ordered = sorted(examples, key=lambda e: gamedev._joined(e["game"]) != target)
+    return {**row, "examples": ordered[offset:offset+limit], "example_count": len(ordered),
+            "example_offset": offset, "next_offset": offset+limit if offset+limit < len(ordered) else None}
+
+
+def search_result(query, rows, terms, limit=5, *, example_offset=0):
     """The JSON answer shared by this command and the MCP tool."""
     whole = gamedev._joined(query)
     exact, aliased, qualified, described, others = [], [], [], [], []
@@ -353,7 +366,7 @@ def search_result(query, rows, terms, limit=5):
     if len(results) < limit:
         results.extend(record["row"] for _, record in gamedev.search(query, others, games, limit)
                        if record["row"] not in described)
-    hits = results[:limit]
+    hits = [example_page(row, query, example_offset) for row in results[:limit]]
     types = {"glossary" if "definition" in row else "baseline" for row in (hits or rows)}
     status = types.pop() if len(types) == 1 else "mixed"
     return {"query": query, "status": status, "results": hits}
@@ -378,7 +391,7 @@ def command_check(args, rows, terms):
 
 
 def command_search(args, rows, terms):
-    result = search_result(args.query, rows, terms, args.limit)
+    result = search_result(args.query, rows, terms, args.limit, example_offset=args.example_offset)
     if args.json:
         gamedev._print_json(result)
         return
@@ -413,6 +426,9 @@ def command_search(args, rows, terms):
             gamedev._print_field("Locator", e["locator"])
             print(f"  Source (reviewed {e['reviewed']}): {e['url']}")
 
+        if row.get("next_offset") is not None:
+            print(f"  More examples available. Repeat this query with --example-offset {row['next_offset']}.")
+
 
 def main(argv=None, folder=VOCABULARY_DIR, data_dir=gamedev.DATA_DIR):
     parser = argparse.ArgumentParser(
@@ -424,9 +440,12 @@ def main(argv=None, folder=VOCABULARY_DIR, data_dir=gamedev.DATA_DIR):
     find = commands.add_parser("search", help="find glossary terms by shared words or game title")
     find.add_argument("query", type=semantic._query, help="a term, topic, description or game title")
     find.add_argument("--limit", type=semantic._limit, default=5, help="default: 5")
+    find.add_argument("--example-offset", type=int, default=0, help="skip this many game examples per term")
     find.add_argument("--json", action="store_true", help="print JSON")
     find.set_defaults(run=command_search)
     args = parser.parse_args(argv)
+    if getattr(args, "example_offset", 0) < 0:
+        parser.error("example offset must be nonnegative")
     try:
         rows = load(folder)
         terms, _ = gamedev.load(Path(data_dir))

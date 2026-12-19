@@ -21,6 +21,26 @@ async function offlineGuide(t) {
   return {page,errors};
 }
 
+test('deep links are bounded and a selected machine stays in the brief',options,async t => {
+  const {page,errors}=await offlineGuide(t);
+  await page.goto(url+'#names/linguistic-testing');
+  assert.equal(await page.textContent('article h2'),'Linguistic testing');
+  assert.ok(await page.locator('button.result').count()<=40);
+  await page.fill('input','Indoor Soccer (set 1)');
+  await page.click('[data-tab="names"]');
+  await page.locator('button.result').first().click();
+  await page.click('#pick');
+  await page.fill('input','2020 Super Baseball (set 1)');
+  for (let i=0;i<2;i++) {
+    await page.click('#brief');
+    const brief=await page.inputValue('#preview');
+    assert.match(brief,/Game examples[\s\S]+Indoor Soccer \(set 1\)/);
+    assert.doesNotMatch(brief,/2020 Super Baseball/);
+    await page.reload();
+  }
+  assert.deepEqual(errors,[]);
+});
+
 test('offline field guide, Motion Lab and brief handoff', options, async t => {
   const {page,errors}=await offlineGuide(t);
   await page.goto(url);

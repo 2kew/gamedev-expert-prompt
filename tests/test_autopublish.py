@@ -265,6 +265,19 @@ class EvidenceTests(RepositoryCase):
         evidence.review(self.root, "sprint", self.sha, "approve", "Private fixture note")
         self.batch = evidence.preview(self.root, "sprint")["batch_sha256"]
 
+    def test_atlas_changes_invalidate_snapshot_and_reject_invalid_parent(self):
+        directory = self.root / "research"
+        directory.mkdir(exist_ok=True)
+        before = evidence.snapshot(self.root)
+        path = directory / "atlas.json"
+        path.write_text("{}", encoding="utf8")
+        self.assertNotEqual(before, evidence.snapshot(self.root))
+        path.unlink()
+        directory.rmdir()
+        directory.write_text("not a folder", encoding="utf8")
+        with self.assertRaisesRegex(gamedev.DataError, "unsafe"):
+            evidence.snapshot(self.root)
+
     def test_verified_evidence_only(self):
         with self.assertRaisesRegex(ValueError, "disabled"):
             evidence.publish(self.root, "sprint", self.sha)

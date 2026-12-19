@@ -5,6 +5,8 @@ import re
 import sys
 
 import compose
+import intent
+import engines
 import gamedev
 import project
 import vocabulary
@@ -24,8 +26,16 @@ def _names(row):
 
 def _game_rows(rows, titles):
     names = set(map(gamedev._joined, titles))
-    return [row for row in rows
-            if any(gamedev._joined(e["game"]) in names for e in row.get("examples", []))]
+    result = []
+    for row in rows:
+        matching = [e for e in row.get("examples", []) if gamedev._joined(e["game"]) in names]
+        if matching:
+            # Retain comparisons for small sets. For paged terms show only the
+            # requested game, so navigation never drops a hit or shifts offsets.
+            if len(row["examples"]) <= 6:
+                matching += [e for e in row["examples"] if gamedev._joined(e["game"]) not in names]
+            result.append({**row, "examples": matching})
+    return result
 
 
 def _evidence_title(query, rows, canonical=None):
@@ -80,13 +90,80 @@ def _split_candidates(query, rows, terms):
 
 def _with_engine_warnings(result):
     engine = result["engine"]
+    design = result.get("intent")
     for row in result["candidates"] + result["glossary"]:
         url = row.get("note", {}).get("url", "")
         for host, source in (("dev.epicgames.com", "unreal"), ("docs.godotengine.org", "godot"),
                              ("docs.unity3d.com", "unity")):
             if engine and source != engine and host in url:
                 result["warnings"].append(f"{row['term']} cites {source.title()} documentation. Verify equivalent controls in {engine.title()}.")
+    result["glossary"] = [vocabulary.example_page(row, result["query"]) for row in result["glossary"]]
+    concepts = [r["id"] for r in result["reviewed"]] + [r["term"] for r in result["glossary"]]
+    if engine and concepts and not result["game"]:
+        advice = engines.advise(engine, concepts, result["project"])
+        if design:
+            advice = [a for a in advice if intent.allows_lighting_advice(
+                design, " ".join(a[k] for k in ("approach", "pitfall", "performance", "check")))]
+        result["engine_guidance"] = advice
     return result
+
+
+def _design_glossary(row, design):
+    """Keep the catalog intact when a general suggestion conflicts with this design."""
+    row = row.copy()
+    if row["term"] == "Light shafts" and "Volumetric lighting" in design["excluded_terms"]:
+        # The usual implementation and comparison both describe volume marching.
+        row.pop("implementation")
+        row.pop("related")
+    elif row["related"] in design["excluded_terms"]:
+        row.pop("related")
+    if note := row.get("note"):
+        if not intent.allows_lighting_advice(design, note["try"]):
+            row.pop("note")
+        else:
+            row["note"] = dict(note, compare=[n for n in note["compare"] if n not in design["excluded_terms"]])
+    return row
+
+
+def _intent_answer(result, design, rows, catalog, index):
+    """Use only positive selections. The original wording stays in the brief."""
+    terms, games, _ = catalog
+    query = result["query"]
+    lookup = {row["term"]: row for row in rows}
+    result.update(intent=design, status="clarify" if design["questions"] else "proposal",
+                  glossary=[_design_glossary(lookup[name], design) for name in design["terms"]])
+    ids = design["mechanics"]
+    if ids:
+        seed = "land heavily without losing speed" if design["landing_mode"] == "pose" else ids[0]
+        brief = compose.compose(seed, include=ids, exclude=design["excluded_mechanics"],
+                                engine=result["engine"], catalog=catalog, index=index)
+        brief["query"] = query
+        brief.pop("project")
+        brief["questions"] = list(dict.fromkeys(design["questions"] + brief["questions"]))
+        if brief["questions"] and brief["status"] == "proposal":
+            brief["status"] = "clarify"
+        result.update(status=brief["status"], brief=brief)
+        for c in brief["components"]:
+            if c["selected"] and c["id"] in design["component_overrides"]:
+                c.update(design["component_overrides"][c["id"]])
+        for t in terms:
+            if t["id"] in brief["selected"]:
+                result["reviewed"].append({**_option(t, games), "tradeoff": t["tradeoff"],
+                                           "examples": gamedev._examples(t, games)})
+    return _with_engine_warnings(result)
+
+
+def _explain_design(design):
+    lines = ["", "## Design choices"]
+    for key, label in (("requirements", "Goal"), ("exceptions", "Exception"),
+                       ("exclusions", "Keep out"), ("assumptions", "Assumption"),
+                       ("questions", "Open question")):
+        lines.extend(f"- {label} — {value}" for value in design[key])
+    for option in design["options"]:
+        lines += ["", "### " + option["title"], option["approach"], "Tradeoff — " + option["tradeoff"]]
+    if design["checks"]:
+        lines += ["", "### Test the result", *("- " + test for test in design["checks"])]
+    return lines
 
 
 def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOCABULARY_DIR):
@@ -126,9 +203,17 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
     candidates, rows, exact = [], [], []
     remaining = query
     alternative = False
+    excluded = []
     if found["status"] != "exact" and not gamedev._phrase_owners(query, terms):
         try:
             rows = vocabulary.load(folder)
+        except gamedev.DataError:
+            result["warnings"].append("Candidate lookup unavailable. Check the vocabulary files.")
+        design = intent.analyze(query, rows, terms)
+        if design["matched"]:
+            return _intent_answer(result, design, rows, catalog, index)
+        excluded = design["excluded_mechanics"]
+        if rows:
             # Keep authored descriptions intact, including "show the beam without a halo".
             raw = query.lower().replace("’", "'").strip()
             veto = compose.NEG.search(raw)
@@ -152,8 +237,6 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
                     alternative = bool(re.search(r"\b(?:or|versus|vs)\b", positive))
                     if remaining and veto and not alternative:
                         remaining += " " + raw[veto.start():]
-        except gamedev.DataError:
-            result["warnings"].append("Candidate lookup unavailable. Check the vocabulary files.")
     if exact:
         result.update(status="candidate", candidates=exact)
     if alternative:
@@ -162,7 +245,7 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
         result["warnings"].append("Which of these behaviors should take priority?")
         remaining = ""
     if remaining:
-        brief = compose.compose(remaining, engine=engine, catalog=catalog, index=index)
+        brief = compose.compose(remaining, exclude=excluded, engine=engine, catalog=catalog, index=index)
         brief["query"] = query
         brief.pop("project")
         selected = brief["selected"]
@@ -220,6 +303,8 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
 
 def markdown(result):
     lines = ["# " + result["query"], *result["warnings"]]
+    if "intent" in result:
+        lines.extend(_explain_design(result["intent"]))
     if game := result["game"]:
         lines += ["", f"## {game['title']}", game["observation"], game["url"]]
     for item in result["reviewed"]:
@@ -241,9 +326,12 @@ def markdown(result):
     if result["glossary"]:
         lines += ["", "## Game development glossary"]
         for row in result["glossary"]:
-            lines += ["", "### " + row["term"], row["definition"],
-                      "Try — " + row["implementation"], "Check — " + row["check"],
-                      "Compare — " + row["related"]]
+            lines += ["", "### " + row["term"], row["definition"]]
+            if row.get("implementation"):
+                lines.append("Try — " + row["implementation"])
+            lines.append("Check — " + row["check"])
+            if row.get("related"):
+                lines.append("Compare — " + row["related"])
             if note := row.get("note"):
                 lines += ["Technical note — " + note["definition"], "Try — " + note["try"],
                           "Check — " + note["check"]]
@@ -253,6 +341,8 @@ def markdown(result):
             for e in row.get("examples", []):
                 lines += ["", f"- {e['game']} ({e['kind']}) — {e['observation']}",
                           f"  {e['locator']} · reviewed {e['reviewed']} · <{e['url']}>"]
+            if row.get("next_offset"):
+                lines.append(f"{row['example_count']} examples in all. Look up {row['term']} with the vocabulary tool and example_offset={row['next_offset']}.")
     if result["candidates"]:
         lines += ["", "## Candidate suggestions · verify the fit before building"]
         for row in result["candidates"]:
@@ -260,6 +350,11 @@ def markdown(result):
             if note := row.get("note"):
                 lines += [note["definition"], "Try — " + note["try"], "Check — " + note["check"],
                           "Compare — " + ", ".join(note["compare"]), "Engine reference — " + note["url"]]
+    for advice in result.get("engine_guidance", []):
+        lines += ["", "## " + advice["engine"].title() + " · " + advice["domain"],
+                  ", ".join(advice["components"]), advice["approach"],
+                  "Watch for — " + advice["pitfall"], "Performance — " + advice["performance"],
+                  "Check — " + advice["check"], advice["url"]]
     if result["status"] == "unknown":
         lines.append("No close catalog match. Describe the trigger and the result you want to see or hear.")
     return "\n".join(lines)

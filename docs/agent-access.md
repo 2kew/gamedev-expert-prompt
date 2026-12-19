@@ -86,7 +86,7 @@ command = "C:/path/to/repo/.venv-agent/Scripts/python.exe"
 args = ["C:/path/to/repo/translator_mcp.py"]
 ```
 
-For a client with a server form, select **stdio**, name it `gamedev-translator`, use the Python path as the command and supply the script path as one argument. The client launches it. Reconnect and look for the seven tools below. When the installation lives outside the game, use this project instruction in place of the folder-specific block.
+For a client with a server form, select **stdio**, name it `gamedev-translator`, use the Python path as the command and supply the script path as one argument. The client launches it. Reconnect and look for the eight tools below. When the installation lives outside the game, use this project instruction in place of the folder-specific block.
 
 ```text
 Use gamedev-translator. Try answer for mixed requests. For rendering, audio, animation tools, networking
@@ -106,7 +106,10 @@ in plain language, keep my exceptions and check this project's code.
 | `graph` | Prerequisites, exceptions, alternatives, engine advice and tests | `query`, `depth` 1 to 3, `engine`, `to` |
 | `plan` | A worked build plan | `query` |
 | `compose` | [Combine mechanics](compose.md), rule out IDs and check priorities | `query`, optional `engine`, `include` and `exclude` lists of up to 12 IDs each |
-| `vocabulary` | Definitions, implementation ideas, tests, comparisons and optional technical notes | `query`, `limit` 1 to 20 |
+| `vocabulary` | Definitions, implementation ideas, tests, comparisons and optional technical notes | `query`, `limit` 1 to 20, `example_offset` from 0 |
+| `atlas` | A named concept, A/B plan and typed links or a path to another concept | `query`, optional `to`, `example_offset` from 0 |
+
+Use `atlas` or `python atlas.py show "Light shafts"` for a named term's experiment and connections. Use `python atlas.py path "Impact speed" "Landing recovery"` to trace interactions. Only an explicit requirement implies a dependency. Keep A/B settings provisional. A game example supports its stated observation only. MAME records describe emulated configurations. For paged examples, repeat the same vocabulary or atlas query with `example_offset` set to `next_offset`. For comparisons, try `labs/index.html`. For screenshots or clips, `references/index.html` can compare local frames and suggest hypotheses. Pixels alone cannot identify the implementation.
 
 For a game title, `answer` offers the linked terms. For a request, separate `reviewed` records and their direct examples from `related_example`, editorial `glossary` entries and any remaining tentative `candidates`. A glossary-only response has status `glossary`. A mixed feature can include both a mechanics brief and glossary results. Read the brief's questions, exclusions and conflicts. Only the CLI accepts project paths. For example, run `python tools/game-dev-translator/answer.py "visible flashlight beam" --project .` from the game root.
 
@@ -124,7 +127,7 @@ Each result shows `matched`, the text that fitted best, and `score`, its similar
 
 Every call reads the published game and term files again. The tools `answer`, `graph` and `compose` also load `data/graph.json`. Search by meaning processes only the text that changed. Restart after updating the Python files or installing the packages. A request during a multi-file edit can see a mixture of older and newer records or encounter a validation error. Retry after the update finishes.
 
-Both `answer` and `vocabulary` can read the [glossary tables](../vocabulary/README.md). Proposals and research queues are excluded from lookup. The tools cannot modify the catalog. Replace ZIP snapshots manually to update them. Keep the project instruction pointing at the same folder.
+`atlas`, `answer` and `vocabulary` can read the [glossary tables](../vocabulary/README.md). Proposals and research queues are excluded from lookup. The tools cannot modify the catalog. Replace ZIP snapshots manually to update them. Keep the project instruction pointing at the same folder.
 
 ## Privacy and hosting
 

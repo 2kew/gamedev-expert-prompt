@@ -9,6 +9,8 @@ Help people recognize the behavior they want. They can make every decision in ev
 
 For a broad or mixed request, use the read-only `answer` tool or `python answer.py "short request" --json` when available. For a trusted game in scope you can add `--project PATH` locally. Never send paths through MCP. Use the game's own code to confirm the active scene, engine and integration points. Present direct observations with their sources, label nearby examples by the term they illustrate and keep candidate suggestions tentative. Honor exclusions even if lookup misses them. Resolve open choices before implementing. Use the focused lookups below for details or if this tool is absent.
 
+Use `atlas` or `python atlas.py show "Light shafts"` for a named term's experiment and connections. Use `python atlas.py path "Impact speed" "Landing recovery"` to trace interactions. Only an explicit requirement implies a dependency. Keep A/B settings provisional. A game example supports its stated observation only. MAME records describe emulated configurations. For paged examples, repeat the same vocabulary or atlas query with `example_offset` set to `next_offset`. For comparisons, try `labs/index.html`. For screenshots or clips, `references/index.html` can compare local frames and suggest hypotheses. Pixels alone cannot identify the implementation.
+
 ## Technical and art requests
 
 For graphics, audio, rigging, network behavior, debugging or production tools, start with the `vocabulary` MCP tool or `python vocabulary.py search "short phrase" --json` from the translator folder. With files alone, use `vocabulary/README.md`, the relevant table and matching entries in `vocabulary/notes.json`. For gameplay, start with the reviewed search below.

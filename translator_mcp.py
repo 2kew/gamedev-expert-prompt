@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Annotated, Any, Literal
 
 import answer as translator
+import atlas as connections
 import compose as composer
 import gamedev
 import semantic
@@ -47,6 +48,7 @@ except ImportError as error:
 INSTRUCTIONS = """\
 Use answer for a complete first pass on a game idea, including evidence and project-independent checks.
 For graphics, animation authoring, audio, networking and production, use vocabulary for more options.
+Use atlas with the exact name to get relationships, proposed experiments or a path to another term.
 For gameplay, start with search or semantic_search, then pass the chosen term id to graph
 or plan. If those miss, try vocabulary. Glossary entries include implementation ideas,
 checks and related terms. Glossary examples cite a specific game, source and locator.
@@ -150,7 +152,7 @@ def build_server(
         ),
     )
 
-    def catalog(with_graph=False):
+    def catalog(with_graph=False, optional=False):
         """Read the published files. Nothing is kept between calls."""
         try:
             terms, games = gamedev.load(data_dir)
@@ -165,7 +167,7 @@ def build_server(
             ) from error
         if not with_graph:
             return terms, games
-        if graph is None:
+        if graph is None and not optional:
             raise ToolError("This copy has no graph data. The search and plan tools still work.")
         return terms, games, graph
 
@@ -272,12 +274,28 @@ def build_server(
 
     @server.tool(annotations=READ_ONLY)
     @_catalog_errors()
-    def vocabulary(query: Query, limit: Limit = 5) -> dict[str, Any]:
+    def atlas(query: Query, to: Text | None = None,
+              example_offset: Annotated[int, Field(strict=True, ge=0)] = 0) -> dict[str, Any]:
+        """Find a glossary or mechanic name, its proposed build plan and typed connections.
+
+        With to, find a shortest path. A comparison or alternative is not a prerequisite.
+        """
+        terms, _, graph_data = catalog(with_graph=True, optional=True)
+        rows = baseline.load(vocabulary_dir)
+        index = connections.build(rows, terms, graph_data)
+        node = index.describe(query)
+        return {"query": query, "node": baseline.example_page(node, query, example_offset) if node else None,
+                "to": to, "path": index.path(query, to) if to else None}
+
+    @server.tool(annotations=READ_ONLY)
+    @_catalog_errors()
+    def vocabulary(query: Query, limit: Limit = 5,
+                   example_offset: Annotated[int, Field(strict=True, ge=0)] = 0) -> dict[str, Any]:
         """Find technical game development terms or fill gaps in the reviewed search.
 
         Try a game title, "god rays" or "visible flashlight beam". Glossary rows include a
         definition, implementation, check and related term. Optional examples include a game,
-        observation, kind, source URL, locator and review date. Rows have no id for graph or plan.
+        observation, kind, source URL, locator and review date. Use next_offset as example_offset for the next page. For connections, use atlas.
         """
         terms, _ = catalog()
         try:
@@ -289,7 +307,7 @@ def build_server(
                 f"The baseline vocabulary has {len(error.problems)} problem(s). "
                 "Run: python vocabulary.py check. The other tools work without it."
             ) from None
-        return baseline.search_result(query, rows, terms, limit)
+        return baseline.search_result(query, rows, terms, limit, example_offset=example_offset)
 
     return server
 

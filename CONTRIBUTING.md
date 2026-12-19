@@ -1,5 +1,7 @@
 # Adding a term or correcting an example
 
+For the [atlas](docs/atlas.md), use exact term names and explain how the two concepts interact. Preserve game editions and distinguish [emulation records](docs/arcade.md) from observed gameplay. Update the [glossary index](vocabulary/README.md) for new tables.
+
 After changing published data or vocabulary, run `python build_guide.py` and include the generated `web/catalog.js` in the same change. Verify with `python build_guide.py --check`. For a new public topic file also update the installer's file list and test a fresh installation.
 
 For a technical distinction worth explaining, add a [note](vocabulary/notes.json) keyed by the exact glossary name. Include `aliases`, one or more plain-English `phrases`, a `definition`, a change to `try`, an observable `check`, exact glossary names to `compare` and an HTTPS `url` to primary documentation. Keep example settings and tests separate from claims about a shipped game. When moving a term into the reviewed catalog, migrate useful details and remove its note and any references to its old glossary name.

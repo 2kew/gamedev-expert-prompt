@@ -1,6 +1,6 @@
 # Game development vocabulary
 
-These tables cover **1,198 terms across 80 topics**. Each includes an everyday request, a plain definition, a way to build it, a concrete test and a comparison. Codex drafted the entries and separate Codex reviewers checked them for meaning and fit. Each [game example](evidence/) has a separate source and locator. A reviewer checked its particular claim. Proposed implementation steps and tests still need to be tried in your project. Browse by subject or search from the translator folder. Agents with MCP can call `vocabulary` with the same query.
+These tables cover **5,428 terms across 296 topics**. The first five tables retain their 1,198 sourced examples. The specialists table contains editorial guidance, with examples added separately as sources pass review. Each includes an everyday request, a plain definition, a way to build it, a concrete test and a comparison. Codex drafted the entries and separate Codex reviewers checked them for meaning and fit. Each [game example](evidence/) cites a source and locator. Multiple observations can share a source. See the [evidence guide](../docs/evidence.md) for the limits of each claim. A reviewer checked its particular claim. Proposed implementation steps and tests still need to be tried in your project. Browse by subject or search from the translator folder. Agents with MCP can call `vocabulary` with the same query.
 
 | Table | Topics | Terms | What you can look up |
 | --- | ---: | ---: | --- |
@@ -9,6 +9,8 @@ These tables cover **1,198 terms across 80 topics**. Each includes an everyday r
 | [Technology](technology.md) | 20 | 325 | Interfaces, accessibility, rendering, art, lighting, effects, audio, multiplayer, networking, performance, saves, tools, testing and localization |
 | [Graphics](graphics.md) | 10 | 120 | Fog, light, shadows, reflections, materials, textures, post-processing, artifacts, particles and GPU diagnostics |
 | [Production](production.md) | 8 | 82 | Animation authoring, rigs, sound, music, networking, editor workflows, content builds and runtime debugging |
+| [Arcade](arcade.md) | 1 | 18 | Emulated inputs, display timing, audio and cabinet settings |
+| [Specialists](specialists.md) | 215 | 4,212 | Rendering, motion, audio, art, AI, interfaces, combat, strategy, programming, multiplayer and narrative |
 
 ```sh
 python vocabulary.py search "two enemies attack at once" --limit 3

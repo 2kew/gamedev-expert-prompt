@@ -13,8 +13,8 @@
     <svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#8662ef" d="M1 18h6v-6h6v6H7v6H1zM8 26h6v-6h6v6h-6v6H8z"/><path fill="#c4acff" d="M15 2h21v21h-7v-9l-7 7-6-6 7-7h-8z"/></svg>
     Game Dev Translator
   </a>
-  <nav><span>Field guide</span><a href="playground/index.html">Motion Lab <b>↗</b></a></nav>
-  <button id="brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z M14 3v6h5M9 13h6m-6 4h4"/></svg>Brief <span id="count">0</span></button>
+  <nav><span>Field guide</span><a href="labs/index.html">Visual Labs</a><a href="references/index.html">Reference finder</a><a href="playground/index.html">Motion Lab <b>↗</b></a></nav>
+  <button id="brief" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z M14 3v6h5M9 13h6m-6 4h4"/></svg>Brief <span id="count">0</span></button>
 </header>
 <main class="wrap">
   <section id="hero">
@@ -23,7 +23,7 @@
       <h1>What should it feel like?</h1>
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input type="search" aria-label="Search by description, effect, mechanic or game" placeholder="Describe a look, sound or action…" maxlength="500" autocomplete="off">
+        <input disabled type="search" aria-label="Search by description, effect, mechanic or game" placeholder="Describe a look, sound or action…" maxlength="500" autocomplete="off">
         <kbd>/</kbd>
       </label>
       <div id="samples">Try <button>Land heavily without losing speed</button><button>God rays</button><button>Celeste</button></div>
@@ -51,7 +51,7 @@
     <div id="results" aria-label="Matches"></div>
     <article id="detail"></article>
   </section>
-  <p id="error">The field guide could not start. Keep the extracted files together and enable JavaScript.</p>
+  <p id="error">Loading the field guide… If it stays here, check that the extracted files are together and JavaScript is enabled.</p>
 </main>
 <dialog aria-labelledby="title">
   <div class="heading"><h2 id="title">Mechanics brief</h2><button id="close" aria-label="Close">×</button></div>

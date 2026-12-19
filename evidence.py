@@ -31,6 +31,12 @@ def snapshot(root, omit=None):
     folder = root / "vocabulary"
     batches._check_path(folder, directory=True)
     paths = [*folder.glob("*.md"), *folder.glob("notes.json"), *vocabulary.evidence_paths(folder)]
+    try:
+        batches._check_path(root / "research", directory=True)
+    except FileNotFoundError:
+        pass  # Older catalogs have no research directory.
+    else:
+        paths.extend((root / "research").glob("atlas.json"))
     files = {}
     for path in paths:
         if path != omit:
