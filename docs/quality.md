@@ -75,9 +75,23 @@ Strict mode returns a failure for a missed replay, a routing error or a broken d
 
 The offline ranker scores word matches across fields. It gives extra weight to nearby words in the same field. [Search cues](../vocabulary/cues.json) are unordered words that Codex wrote using just the name, topic and definition of each concept. Neither ranking nor grading treats them as alternate requests. An isolated cue or observation word needs corroboration. Ordinary search also uses authored phrases and exact game titles.
 
+### Live Codex on new player descriptions
+
+**232 of 240 correct first choices (96.67%)** with eight misses and zero abstentions. A separate Codex author wrote player descriptions from a random sample of 240 concept names, topics and definitions across 198 topics. The author received no original player requests or results. The frozen questions had no normalized duplicates, matches to published requests or mechanic phrases, or literal target names. They are synthetic descriptions. The score measures this first evaluation, and the now-published set is a regression suite.
+
+The automatic lookup considered 11,018 candidates, including 99 additional mechanics. A first pass selected candidates from names and topics. The second pass compared their definitions, implementation ideas and checks. Neither pass received the expected answers. All choices were eligible for reuse. The run used 16 shared-context batches of 15 descriptions with one requested result per description. Shared context may influence choices. Single questions in the live gateway are always isolated. The benchmark took 308 seconds, with no claim about single-request latency. A separate reviewer reproduced the score from the saved selections.
+
+```sh
+python evaluate_online.py --codex-executable /absolute/path/to/codex
+```
+
+This command sends the public questions and concept text to ChatGPT and consumes your Codex allowance. Use `--batch-size 1` for a separate context per question. Use `--save NEW_FILE` to keep the ordered decisions locally. A complete run needs at least 217 correct to pass. Missing selections count as misses and an incomplete run cannot pass. The evaluator checks the SHA-256 of [the benchmark](../research/unseen.json) with LF line endings, `475b1c871b0c6fe5ecef6d33a10acdd6590dbd591274dc08d6cfa28abfb1c0df`. The original local selections had SHA-256 `4ff636cebcc5ee63a5090e443a00752e0ee8656dbdaaeec0e7945a4d4e149a10`. Live results can vary. Lookup never reads these selections.
+
+The separate offline regression suite now includes 32 [additional compound requests](../research/compound-queries.json) for a total of 58 design contracts, alongside 21 routing cases. The historical scores below cover the earlier release.
+
 ### Blind retrieval with Codex
 
-For a new request use the [Codex instructions](../skills/gamedev-translator/SKILL.md#name-a-behavior-with-codex). Codex picks the concept. Python provides the public menu and comparisons. No background client sends player text, and the regular offline ranker runs without a model. To reproduce the full assessment, start with an unused directory.
+For a new request use the [Codex instructions](../skills/gamedev-translator/SKILL.md#name-a-behavior-with-codex). Codex picks the concept. Python provides the public menu and comparisons. This manual workflow uses the current session. The regular offline ranker runs without a model. To reproduce the full assessment, start with an unused directory.
 
 ```sh
 python evaluate.py --prepare-codex .local/blind-run

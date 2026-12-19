@@ -57,12 +57,12 @@ def _profile_glossary(query, glossary, profile):
     else:
         hits = glossary.search(query, 3)["results"]
         rows = [glossary.records[glossary.positions[hit["term"]]]["row"] for hit in hits]
-    listing = f"https://store.steampowered.com/app/{profile['appid']}/"
+    listing = f"https://store.steampowered.com/app/{profile['appid']}/" if profile.get("appid") else None
     title_key = gamedev._joined(profile["game"])
     relevant = []
     for row in rows:
         examples = [e for e in row.get("examples", ()) if e["url"] == listing or (
-            not e["url"].startswith("https://store.steampowered.com/app/")
+            (not listing or not e["url"].startswith("https://store.steampowered.com/app/"))
             and gamedev._joined(e["game"]) == title_key)]
         if examples:
             scoped = dict(row, examples=examples, example_count=len(examples),
@@ -73,6 +73,8 @@ def _profile_glossary(query, glossary, profile):
 
 def _requests_design(query):
     """Distinguish a reference game in an implementation request from an explanation."""
+    if systems.refuses_code(query):
+        query = systems._NO_CODE.sub("", systems._normalize(query))
     return bool(re.search(
         r"\b(?:(?:how (?:do|can|should|would|could) (?:i|we|you)|how to|and|then|please|help me) "
         r"(?:design|build|make|add|implement|code|create|prototype|adapt|develop|recreate|simulate)|"
@@ -223,6 +225,67 @@ def _explain_design(design):
     return lines
 
 
+# Rules whose IDs differ from the system name. A rule implements one operation,
+# not the entire proposed system. Conditional rules are selected by contract below.
+_SYSTEM_RULES = {
+    "inventory": ("inventory-management", "inventory-reservation"),
+    "farming": ("soil-moisture", "crop-growth", "harvest-yield"),
+    "production": ("production-chain",),
+    "market": ("supply-and-demand",),
+    "crafting": ("crafting-queue",),
+    "loot": ("loot-table",),
+    "waves": ("wave-spawning", "spawn-budget"),
+    "deck": ("hand-limit", "reshuffle"),
+    "turns": ("action-points",),
+    "quest": ("quest-prerequisite",),
+    "noise": ("noise-propagation",),
+    "sight": ("vision-cone",),
+    "sound": ("audio-occlusion",),
+    "captions": ("caption-priority",),
+    "music": ("music-quantization",),
+    "scent": ("scent-trail",),
+    "investigation": ("investigation",),
+}
+
+
+def _implementation_ids(result):
+    design = result.get("architecture", {})
+    brief = result["brief"] or {}
+    if (result["status"] not in {"proposal", "glossary"} or result["choices"]
+            or brief.get("questions") or brief.get("conflicts") or design.get("questions")
+            or design.get("conflicts") or design.get("exceptions")
+            or systems.refuses_code(result["query"])):
+        return []
+    ids = []
+    for entry in result["reviewed"] + result["glossary"]:
+        hits = kit.find(entry.get("id", entry["term"]), limit=1)
+        if hits and gamedev._joined(hits[0]["id"]) == gamedev._joined(entry["term"]):
+            ids.append(hits[0]["id"])
+    edges = {(e["source"], e["target"]): e for e in design.get("interactions", ())}
+    for part in design.get("mechanisms", ()):
+        key = part["id"]
+        if key in _SYSTEM_RULES:
+            ids.extend(_SYSTEM_RULES[key])
+        elif not part["inferred"] and not key.startswith("glossary:"):
+            hits = kit.find(key, limit=1)
+            if hits and hits[0]["id"] == key:
+                ids.append(key)
+    if ("scent", "memory") in edges:
+        ids.append("scent-memory")
+    if ("bait", "decision") in edges:
+        ids.append("lure-selection")
+    if "shelter" in edges.get(("weather", "scent"), {}).get("rule", ""):
+        ids.append("rain-washout")
+    if ("sound", "captions") in edges:
+        ids.append("caption-direction")
+    excluded = set(brief.get("excluded", ()))
+    # A helper can cover only part of a broader system (e.g. crop growth).
+    # Preserve narrower vetoes even when the architecture supersedes the brief.
+    fragments = systems.scope(systems._normalize(result["query"]))[1]
+    blocked = {name for clause in fragments for name in gamedev._runs(clause)}
+    return [key for key in dict.fromkeys(ids) if key not in excluded and gamedev._joined(key) not in blocked]
+
+
 def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOCABULARY_DIR,
            index=None, glossary=None, profile_rows=None):
     """Combine catalog lookup with scoped system designs, profiles and reusable rules."""
@@ -256,50 +319,50 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
         result["warnings"].append("Game profiles are unavailable. Check the installed data.")
     if profile:
         result["profile"] = profile
-    if ambiguous or result["status"] == "profile":
+    if (ambiguous or result["status"] == "profile" or result["game"]
+            or (not designing and glossary is not None and glossary.title(query))):
         return result
     intent_data = result.get("intent", {})
     if (glossary is not None and not result["game"] and
             not any(intent_data.get(k) for k in ("exclusions", "exceptions", "questions", "excluded_terms"))):
         design = systems.design(goal, glossary.rows, terms, graph, games)
-        if design["specialized"] and design["compound"]:
+        if ((design["specialized"] and (design["compound"] or design["exceptions"] or
+                                       (design["exclusions"] and not result["glossary"])))
+                or design["conflicts"]):
             design["query"] = query
             result["architecture"] = design
             # A complete system design can beat an incidental fuzzy match
             # such as matching "add" and "rain" to ambient sound effects.
             brief = result["brief"] or {}
-            constrained = (brief.get("excluded") or brief.get("conflicts") or
-                           (result["choices"] and re.search(r"\b(?:or|versus|vs)\b", goal, re.I)))
-            if (not constrained and not intent_data and (not result["reviewed"] or (
+            explicit = {p["id"] for p in design["mechanisms"] if not p["inferred"] and p["specialized"]}
+            named_choices = {r["id"] for r in result["choices"]} & gamedev._mentioned_ids(goal, index._mentions)
+            excluded = set(brief.get("excluded", ()))
+            system_terms = {gamedev._joined(term) for m in systems.MECHANISMS.values() for term in m.terms}
+            unrelated_veto = any(gamedev._joined(key) not in system_terms and key != "audio-ducking"
+                                 for key in excluded)
+            constrained = (brief.get("conflicts") or unrelated_veto or
+                           (named_choices and re.search(r"\b(?:or|versus|vs)\b", goal, re.I)
+                            and systems.scope(systems._normalize(goal))[3]))
+            # Keep explicitly named reviewed actions alongside a resolved design.
+            # Suggestions for system clauses already covered by that design are redundant.
+            selected = set(brief.get("selected", ()))
+            direct = {p["id"] for p in design["mechanisms"] if not p["inferred"]}
+            if (unrelated_veto and not intent_data and design["status"] == "proposal"
+                    and selected and selected <= direct and not brief["conflicts"] and not named_choices
+                    and brief["choices"] and len(explicit) >= 2):
+                brief.update(questions=[], choices=[], status="proposal")
+                result.update(status="proposal", choices=[], candidates=[])
+            elif (not constrained and not intent_data and (len(explicit) >= 2 or not result["reviewed"] or (
                     not design["unknowns"] and not gamedev._mentioned_ids(goal, index._mentions)
                     and not index._owners.get(gamedev._phrase_key(goal))))):
-                result.update(status=design["status"], choices=[], brief=None, reviewed=[], glossary=[])
+                result.update(status=design["status"], choices=[], brief=None, reviewed=[], glossary=[], candidates=[])
                 result.pop("engine_guidance", None)
             elif design["conflicts"] or design["questions"]:
                 result["status"] = "clarify"
-    if result["engine"] and not result["game"]:
-        rules = []
-        for entry in result["reviewed"] + result["glossary"]:
-            key = gamedev._joined(entry["term"])
-            hits = kit.find(entry.get("id", entry["term"]), limit=1)
-            if hits and gamedev._joined(hits[0]["id"]) == key and hits[0] not in rules:
-                rules.append(hits[0])
-        ids = [r["id"] for r in rules[:3]]
-        architecture = result.get("architecture", {})
-        parts = {p["id"] for p in architecture.get("mechanisms", ())}
-        if "scent" in parts and not architecture["conflicts"]:
-            ids.append("scent-trail")
-            if any(edge["source"] == "weather" and edge["target"] == "scent" and
-                   "shelter" in edge["rule"] for edge in architecture["interactions"]):
-                ids.append("rain-washout")
-            if "memory" in parts:
-                ids.append("scent-memory")
-            if {"bait", "decision"} <= parts:
-                ids.append("lure-selection")
-            if "investigation" in parts:
-                ids.append("investigation")
-        if ids:
-            result["implementations"] = [kit.show(key, result["engine"]) for key in dict.fromkeys(ids)]
+    if result["engine"]:
+        ids = _implementation_ids(result)
+        if ids or result.get("architecture"):
+            result["implementations"] = [kit.show(key, result["engine"]) for key in ids]
     return result
 
 
@@ -326,6 +389,14 @@ def _answer(query, engine, path, catalog, index, glossary, profile=None, ambiguo
     if profile and (not game_id or gamedev._joined(query) not in map(
             gamedev._joined, gamedev._game_names(game_id, games[game_id]))):
         result.update(status="profile", glossary=_profile_glossary(query, glossary, profile))
+        return result
+    if not game_id and (title_id := systems.game_question(query, games)):
+        game = games[title_id]
+        result.update(status="game", game=game)
+        if glossary is not None:
+            result["glossary"] = _profile_glossary(query, glossary, {"game": game["title"]})
+        if not result["glossary"]:
+            result["warnings"].append("No matching game-specific observation was found for this behavior.")
         return result
     if game_id:
         result.update(status="game", game=games[game_id],
@@ -355,7 +426,11 @@ def _answer(query, engine, path, catalog, index, glossary, profile=None, ambiguo
         design = intent.analyze(query, rows, terms)
         if design["matched"]:
             return _intent_answer(result, design, rows, catalog, index)
-        excluded = design["excluded_mechanics"]
+        # A later instruction may end a veto list. Use the same boundaries as compose
+        # before carrying inferred exclusions from the intent interpreter into it.
+        wanted, _, _, _ = systems.scope(systems._normalize(query))
+        positive_ids = gamedev._mentioned_ids(" ".join(wanted), index._mentions)
+        excluded = [key for key in design["excluded_mechanics"] if key not in positive_ids]
         if rows:
             # Keep authored descriptions intact, including "show the beam without a halo".
             raw = query.lower().replace("’", "'").strip()

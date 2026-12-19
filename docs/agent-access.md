@@ -1,5 +1,7 @@
 # Connect an agent
 
+For a connected online agent, use the [online gateway](online.md) through MCP or JSON. Send only the short gameplay description to `vocabulary` for naming. Use `answer` with the full constraints, an engine and `bundle: true` for a proposed implementation with runnable tests. Resolve open questions before using any source. The server can forward vocabulary questions to Codex. Use `offline: true` to keep a lookup on the translator host.
+
 For one game, run `python install.py "../My Game"` from the translator checkout and start a new agent session in your game folder. The [installer](install.md) adds the instructions to `AGENTS.md`. The [field guide](guide.md) works offline. For another client or a shared installation, use the options below.
 
 ## Start with a folder in your game
@@ -100,23 +102,23 @@ in plain language, keep my exceptions and check this project's code.
 
 | Tool | Use it for | Arguments |
 | --- | --- | --- |
-| `answer` | First pass combining definitions, sources, alternatives, project-independent checks and glossary guidance | `query`, optional `engine` |
+| `answer` | First pass combining definitions, sources, alternatives, project-independent checks and glossary guidance | `query`, optional `engine` and `bundle` |
 | `systems` | Connected rules, event flow, build order, constraints and acceptance checks | `query` |
 | `profile` | Documented game features, design interpretations and unknowns by title or Steam AppID | `query`, optional `limit` 1 to 20 |
-| `implementation` | Find portable gameplay code. An exact ID with an engine returns code and cases | `query`, optional `engine` and `limit` 1 to 20 |
+| `implementation` | Find portable gameplay code. An exact ID with an engine returns code and cases | `query`, optional `engine`, `bundle` and `limit` 1 to 20 |
 | `search` | Shared words, a term name or an exact game title | `query`, `limit` 1 to 20 |
 | `semantic_search` | Wording that shares few words with any term | `query`, `limit` 1 to 20 |
 | `graph` | Prerequisites, exceptions, alternatives, engine advice and tests | `query`, `depth` 1 to 3, `engine`, `to` |
 | `plan` | A worked build plan | `query` |
 | `compose` | [Combine mechanics](compose.md), rule out IDs and check priorities | `query`, optional `engine`, `include` and `exclude` lists of up to 12 IDs each |
-| `vocabulary` | Definitions, implementation ideas, tests, comparisons and optional technical notes | `query`, `limit` 1 to 20, `example_offset` from 0 |
+| `vocabulary` | Definitions, implementation ideas, tests, comparisons and optional technical notes | `query`, `limit` 1 to 20, `example_offset` from 0, optional `offline` |
 | `atlas` | A named concept, A/B plan and typed links or a path to another concept | `query`, optional `to`, `example_offset` from 0 |
 
 Use `atlas` or `python atlas.py show "Light shafts"` for a named term's experiment and connections. Use `python atlas.py path "Impact speed" "Landing recovery"` to trace interactions. Only an explicit requirement implies a dependency. Keep A/B settings provisional. A game example supports its stated observation only. MAME records describe emulated configurations. For paged examples, repeat the same vocabulary or atlas query with `example_offset` set to `next_offset`. For comparisons, try `labs/index.html`. For screenshots or clips, `references/index.html` can compare local frames and suggest hypotheses. Pixels alone cannot identify the implementation.
 
 For a game title, `answer` offers the linked terms. For a request, separate `reviewed` records and their direct examples from `related_example`, editorial `glossary` entries and any remaining tentative `candidates`. A glossary-only response has status `glossary`. A mixed feature can include both a mechanics brief and glossary results. Read the brief's questions, exclusions and conflicts. Only the CLI accepts project paths. For example, run `python tools/game-dev-translator/answer.py "visible flashlight beam" --project .` from the game root.
 
-`graph` and `plan` return the same JSON as the commands with `--json`. The reviewed `search` and `semantic_search` tools replace the long plan with `has_plan`. The separate `vocabulary` tool returns `status: "glossary"` with `term`, `topic`, `request`, `source`, `definition`, `implementation`, `check` and `related`. Older two-column tables return `baseline`. Results containing both kinds return `mixed`. An optional `note` adds `aliases`, `phrases`, `definition`, `try`, `check`, `compare` and an engine reference in `url`. A glossary entry can have an `examples` array. Each example includes `game`, `kind`, `observation`, `url`, `locator` and `reviewed`. Cite the specific example and keep the edition, mod or tool in scope. Glossary rows do not have graph IDs. Queries are limited to 500 characters, and unknown or mistyped arguments are refused.
+`graph` and `plan` return the same JSON as the commands with `--json`. The reviewed `search` and `semantic_search` tools replace the long plan with `has_plan`. In local mode the separate `vocabulary` tool returns `status: "glossary"` with `term`, `topic`, `request`, `source`, `definition`, `implementation`, `check` and `related`. Older two-column tables return `baseline`. Results containing both kinds return `mixed`. An optional `note` adds `aliases`, `phrases`, `definition`, `try`, `check`, `compare` and an engine reference in `url`. A glossary entry can have an `examples` array. Each example includes `game`, `kind`, `observation`, `url`, `locator` and `reviewed`. Cite the specific example and keep the edition, mod or tool in scope. Glossary rows do not have graph IDs. Queries are limited to 500 characters, and unknown or mistyped arguments are refused.
 
 You can also search by meaning from a terminal:
 
@@ -134,7 +136,7 @@ Every call reads the published game and term files again. The tools `answer`, `g
 
 ## Privacy and hosting
 
-Only `semantic.py prepare` uses the network. Queries are processed on the computer running the server. Your agent still sends its conversation, including tool results, to its own model provider.
+Local search runs on the server. `semantic.py prepare` downloads the optional embedding model. When configured, `vocabulary` can send the query and public catalog data to ChatGPT through Codex. The online gateway accepts authenticated agent calls through a private HTTPS proxy. Your agent still sends its conversation, including tool results, to its own model provider.
 
 The default connection is stdio, with no open port. To share one running server between clients on the same computer:
 

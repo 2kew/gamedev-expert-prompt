@@ -321,6 +321,7 @@ def _report(args):
         del report["topics"]
     designer = systems.SystemDesigner(rows, terms, graph, games)
     tests = json.loads((ROOT / "research/design-queries.json").read_text(encoding="utf-8"))
+    tests.extend(json.loads((ROOT / "research/compound-queries.json").read_text(encoding="utf-8")))
     report["designs"] = contracts(designer, tests)
     report["integrated"] = integrated((terms, games, graph), glossary, profiles.load())
     return report

@@ -1,0 +1,962 @@
+[
+  {
+    "query": "Can I draw a split sun for my republic and have that same banner fly over captured ports and beside my seat at peace talks?",
+    "term": "National flag design"
+  },
+  {
+    "query": "Moving my campaign from the fjords to the delta should give even the starter granary reed walls and stilts. Why am I still placing log cabins?",
+    "term": "Regional building styles"
+  },
+  {
+    "query": "My skyscraper empties at five. Could I lease ten floors to families and reserve the lobby for shops while keeping offices upstairs?",
+    "term": "Tower tenant mix"
+  },
+  {
+    "query": "I'd like to promise the mill two carloads of coal every Monday and see another pickup appear each week until the deal expires.",
+    "term": "Recurring freight contracts"
+  },
+  {
+    "query": "I've been courting the ship's cook for three chapters. How do I get her private shore leave scenes and the ending where we settle down together?",
+    "term": "Romance route"
+  },
+  {
+    "query": "The inspector wants my whole night's log. Can I hand over the broken curfew entry but leave out the hidden radio so the guards never raid that apartment?",
+    "term": "Selective reporting"
+  },
+  {
+    "query": "Before launch, how can we tell at what point between 500 and 5000 simultaneous auction bidders the server starts taking over a second to reply?",
+    "term": "Load testing"
+  },
+  {
+    "query": "A player typed an e followed by a separate acute accent in their guild name. Why does the accent sit in its own slot instead of over the letter?",
+    "term": "Combining mark"
+  },
+  {
+    "query": "With the minimap off, could I work out where to dig by measuring angles to the lighthouse from both ends of a known stretch of beach?",
+    "term": "Surveying"
+  },
+  {
+    "query": "I can swivel all the way around in the detective's chair. Can we hide one half of the code just behind where the view wraps back to the window?",
+    "term": "Panoramic clue search"
+  },
+  {
+    "query": "Even with the boat perfectly level and anchored, the deck should rise and fall as each swell passes underneath.",
+    "term": "Heave"
+  },
+  {
+    "query": "Our animators and a programmer keep getting reassigned individually. Can I keep them together on the sequel while a second crew maintains the original?",
+    "term": "Project teams"
+  },
+  {
+    "query": "I'd love to play a forest guardian who can pin a bandit with roots and turn into a bear when the rest close in.",
+    "term": "Druid"
+  },
+  {
+    "query": "Every dungeon rebuild leaves behind the arrays used to sort corridors. Can we reclaim all that memory as soon as the finished layout is ready?",
+    "term": "Temporary allocation"
+  },
+  {
+    "query": "Can we close off the gorge to save spring runoff so the town taps keep working when the river dries up in August?",
+    "term": "Water supply dams"
+  },
+  {
+    "query": "Spending everything on my boxer's super punch should still leave me enough of the other meter to break out of a combo.",
+    "term": "Dual combat gauges"
+  },
+  {
+    "query": "For party ping-pong, let us swap the standard white sphere for one that goes invisible after it bounces, with the paddles staying the same.",
+    "term": "Arcade table tennis balls"
+  },
+  {
+    "query": "I'd like to move my fleet one sector, let the other empires act, then steer ships and fire as the fight unfolds without waiting for anyone.",
+    "term": "Turn-based star map with real-time battles"
+  },
+  {
+    "query": "At a triangle edge our pixel shader needs neighboring values for texture gradients. How can the uncovered pixels participate without incrementing our fragment counter?",
+    "term": "Helper invocation"
+  },
+  {
+    "query": "Our reflections get much cheaper when nearby pixels shoot in similar directions even with identical sample counts. Why does that help the GPU walk the scene?",
+    "term": "Ray coherence"
+  },
+  {
+    "query": "Can the apprentice who spends a season repairing boots get faster at leatherwork while staying just as bad at forging blades?",
+    "term": "Learning on the job"
+  },
+  {
+    "query": "I was up by twenty black pieces before the last few flips. Why did white win when the board filled with just two more white faces?",
+    "term": "Final disc majority"
+  },
+  {
+    "query": "Let scenario makers move the arrival gates, redraw the controller sectors and add a no-fly zone before the first plane checks in.",
+    "term": "Airspace editor"
+  },
+  {
+    "query": "The pier pays cash for tuna right away. Can I send that same catch to auction instead and risk a fee for a better price?",
+    "term": "Sales channel selection"
+  },
+  {
+    "query": "Can I pull straight back from watching one tank to directing whole armies as symbols without pausing or switching screens?",
+    "term": "Strategic zoom"
+  },
+  {
+    "query": "My runner is blue and lands across a blue and yellow seam. Only the part of the boot touching blue should keep her from falling through.",
+    "term": "Color-dependent footing"
+  },
+  {
+    "query": "Engines off, deep below the convoy, I'd like to sweep a dial until I can hear propellers and call out their bearing without sending a ping.",
+    "term": "Hydrophone listening"
+  },
+  {
+    "query": "My grenade finished off our own medic. Why did the scoreboard credit me with an enemy elimination?",
+    "term": "Teamkill"
+  },
+  {
+    "query": "The island voted to leave my kingdom. How do I get it to show up as an independent country with its old borders intact?",
+    "term": "Secession"
+  },
+  {
+    "query": "Can we record the shadow draws and resource transitions on a worker thread and submit the whole thing to the graphics queue later?",
+    "term": "Command buffer"
+  },
+  {
+    "query": "Could my ancient river people adopt a seafaring identity in the next era while I keep their cities and everything I've built?",
+    "term": "Cultural succession"
+  },
+  {
+    "query": "On each run I'd like the final monster to get a different combination of legs and attacks, with the ground stomp ruled out if it rolls wings instead.",
+    "term": "Procedural boss assembly"
+  },
+  {
+    "query": "One inmate keeps coming back for drunk driving. Can I schedule addiction counseling before his sentence ends to lower his chances of returning?",
+    "term": "Prison rehabilitation"
+  },
+  {
+    "query": "My friends should be able to unzip the demo onto a USB stick and run it on a clean PC without an installer.",
+    "term": "Portable build"
+  },
+  {
+    "query": "When I tab across the inventory with a keyboard, give the slot that Enter will open a bright outline.",
+    "term": "Focus ring"
+  },
+  {
+    "query": "Could the little ivory whistle in my pack call a friendly wolf when I use it, even on a character with no magic?",
+    "term": "Summoning trinket"
+  },
+  {
+    "query": "My hammer has all its weight out at the head. Once I've started a swing, reversing it should take longer than with a sword of equal weight.",
+    "term": "Weapon inertia"
+  },
+  {
+    "query": "The queen dies in the main campaign but survives a holiday episode. Which version should the sequel's writers treat as true?",
+    "term": "Canon"
+  },
+  {
+    "query": "My friend and I are standing at the same coordinates. I see a rebuilt inn after finishing the quest and he still sees smoking ruins. Can we keep both versions online?",
+    "term": "World phasing"
+  },
+  {
+    "query": "Winning the neighborhood boxing title should let me book a bout at the civic center and eventually headline the stadium.",
+    "term": "Arena promotion"
+  },
+  {
+    "query": "Our squad needs something for the guy covering us from 400 meters. Can he get a scoped semiauto with better reach than our carbines that still lets him keep up on patrol?",
+    "term": "Designated marksman rifle"
+  },
+  {
+    "query": "My save writes a thousand identical snow tiles in a row. Could we just store snow once and how many squares to paint before the next change?",
+    "term": "Run-length encoding"
+  },
+  {
+    "query": "I'd like to drag the path through the coaster station, then tug the little arms on either side of the bend to smooth the approach.",
+    "term": "Spline editor"
+  },
+  {
+    "query": "Left click shoots a bolt. Can right click detonate every bolt already stuck in a wall without swapping guns?",
+    "term": "Alternate fire"
+  },
+  {
+    "query": "Which kind of pirate would suit me if I want to vault a railing, parry with a rapier and lunge in for the kill?",
+    "term": "Swashbuckler"
+  },
+  {
+    "query": "When one sardine turns near the aquarium glass the others should follow its lead but never bunch up into a single point.",
+    "term": "Fish schooling"
+  },
+  {
+    "query": "Can we fill the vault corridor with crisscrossing red lines so I have to crouch under one and step over the next without tripping the alarm?",
+    "term": "Laser grid"
+  },
+  {
+    "query": "In my factory town, owners should demand theaters as their profits rise while the people on their payroll still struggle to afford bread.",
+    "term": "Social class simulation"
+  },
+  {
+    "query": "We found a great stone texture in the project. Where can artists check who made it and which scan pack it came from?",
+    "term": "Asset provenance"
+  },
+  {
+    "query": "Half strength gray on our test ramp measures about 22 percent of peak brightness on the monitor. What exponent should the calibration screen use?",
+    "term": "Display gamma"
+  },
+  {
+    "query": "Dealer gave me two eights. Can I put down another ten chips and play each eight against the dealer separately?",
+    "term": "Pair splitting"
+  },
+  {
+    "query": "After the cave troll kills me I'd still like to float through the locked gate and light the way for the survivors.",
+    "term": "Afterlife assistance"
+  },
+  {
+    "query": "A missile is coming from behind. Can I keep flying toward the bridge while spiraling around my original path to throw it off?",
+    "term": "Evasive barrel roll"
+  },
+  {
+    "query": "Three crews are chasing the same idol. As soon as one gets it aboard the escape boat, end the match and give the other two a loss.",
+    "term": "Sole extraction winner"
+  },
+  {
+    "query": "All 600 villagers look for work on the same second and the game hiccups. Could they each still check once a second but take turns throughout it?",
+    "term": "Staggered updates"
+  },
+  {
+    "query": "Let me turn my co-op buddy into a chunk of ice so I can climb onto his head and jump to the high switch.",
+    "term": "Ally freezing"
+  },
+  {
+    "query": "I want to record players talking around a tabletop with one mic in the middle. Which pickup pattern would keep the person behind it just as loud?",
+    "term": "Omnidirectional microphone"
+  },
+  {
+    "query": "Can I light a rag in a glass flask and lob it at the doorway so the shattered contents burn anyone crossing for a few seconds?",
+    "term": "Incendiary bottle"
+  },
+  {
+    "query": "The quest pane should always take about a third of the window and resize smoothly as I drag the edge, even between our usual resolutions.",
+    "term": "Fluid layout"
+  },
+  {
+    "query": "I've already stripped the sunken ferry for steel. Could finding its black box also earn a one-off payout from the harbor office?",
+    "term": "Wreck objective rewards"
+  },
+  {
+    "query": "I keep getting passed at the net. How far back should I recover after each forehand so I can chase deep shots to either corner?",
+    "term": "Baseline play"
+  },
+  {
+    "query": "Every time my frontier village becomes self-sufficient, send me to a fresh valley with a few wagons to start another town in the same campaign.",
+    "term": "Repeated settlement founding"
+  },
+  {
+    "query": "Once in a while could our inn host a touring diva who needs a soundproof suite and a midnight meal while regular bookings carry on?",
+    "term": "Special guest stays"
+  },
+  {
+    "query": "My patrols keep starting wars when foreign ships pass nearby. Can I tell the whole fleet to hold fire unless fired upon until I change the order?",
+    "term": "Rules of engagement"
+  },
+  {
+    "query": "The healer and both knights are down. Let the thief finish the dungeon alone if she can still get the crown to the exit.",
+    "term": "Last standing adventurer"
+  },
+  {
+    "query": "Which drawing should I nail down first to show the furthest point the pitcher's arm reaches back before it whips forward?",
+    "term": "Extreme pose"
+  },
+  {
+    "query": "We last saw land at the cape. With nothing visible in the fog, can I plot where we probably are from our heading, speed and time underway?",
+    "term": "Dead reckoning"
+  },
+  {
+    "query": "Holding three of the five flags should drain the enemy's reserve faster, and every replacement soldier should cost them another ticket.",
+    "term": "Conquest mode"
+  },
+  {
+    "query": "How do I stamp the runway markings straight down onto the terrain so they line up from above even if they stretch on steep banks?",
+    "term": "Planar UV projection"
+  },
+  {
+    "query": "I'd like the robot to tuck its limbs into a sphere and coast down ramps, then unfold to walk up stairs.",
+    "term": "Rolling transformation"
+  },
+  {
+    "query": "My mage learned frostbite from a scroll yesterday. Where should it still appear even if I didn't prepare it this morning?",
+    "term": "Known spell"
+  },
+  {
+    "query": "I unlocked six permanent perks but only want the two I put in my belt to work. Removing the owl badge should immediately end night vision.",
+    "term": "Equippable passives"
+  },
+  {
+    "query": "Is it worth giving up two apartment lots for a playground if families nearby get happier and more people want to move in?",
+    "term": "Park planning"
+  },
+  {
+    "query": "Our logic puzzle accepts my grid and a second one with two houses swapped. How can we check each daily before publishing so only one arrangement works?",
+    "term": "Unique solution"
+  },
+  {
+    "query": "Riding past the farmhouse shouldn't count as a delivery. Make me aim my newspaper at the little box by the road and land it inside.",
+    "term": "Mailbox targeting"
+  },
+  {
+    "query": "I keep failing the guitar solo four minutes in. Can I jump right to that bar to rehearse it without replaying the intro?",
+    "term": "Practice stage start"
+  },
+  {
+    "query": "When the miners in my colony strike, let me negotiate a vote on shorter shifts or send guards to make them get back to work.",
+    "term": "Leadership by force or consent"
+  },
+  {
+    "query": "During the breakup scene I need to see both actors' reactions in the same frame all the way through the conversation.",
+    "term": "Two-shot"
+  },
+  {
+    "query": "Why does my rubber coat reduce a lightning strike and a sword cut equally? I want it to protect me only against electricity.",
+    "term": "Damage types"
+  },
+  {
+    "query": "The striker's contract expired yesterday. Can three clubs offer him different salaries this week and let him decide where to sign without a transfer fee?",
+    "term": "Free agent bidding"
+  },
+  {
+    "query": "We're restoring a coin-op game. Where do we specify that the stick takes only four directions and the panel has two push buttons per player?",
+    "term": "Arcade control layout"
+  },
+  {
+    "query": "When I bring a roof beam near a matching socket on the post, can it rotate and lock neatly into place on its own?",
+    "term": "Snap connections for building parts"
+  },
+  {
+    "query": "Pulling the nose up harder at the airshow should eventually make the wings lose lift and the plane drop even with the engine running.",
+    "term": "Aerodynamic stall"
+  },
+  {
+    "query": "Our keeper quit halfway through a ranked match. Can someone in the queue take his spot for the remaining five minutes?",
+    "term": "Backfill"
+  },
+  {
+    "query": "Pass the ticking parcel around the party. Whoever's holding it when the music cuts out loses a heart.",
+    "term": "Hot potato"
+  },
+  {
+    "query": "How do I let the piston shaft slide in and out of its cylinder while blocking sideways motion and any twisting?",
+    "term": "Prismatic joint"
+  },
+  {
+    "query": "Dragging a crate by one corner should tug that spot toward my cursor with a little springy lag and let the rest swing around.",
+    "term": "Mouse joint"
+  },
+  {
+    "query": "Start me in a locked brig as the ship floods. Getting out onto the upper deck alive should be enough to win.",
+    "term": "Escape mission"
+  },
+  {
+    "query": "Two different skin packs include the exact same audio clip under different filenames. Could we look it up by a digest of its bytes and keep just one copy?",
+    "term": "Content-addressable storage"
+  },
+  {
+    "query": "I uncovered a 3 on the little square and already flagged two bombs touching it. Do diagonals count when I work out where the third is?",
+    "term": "Minesweeper"
+  },
+  {
+    "query": "The mesh looks closed but my slicer complains where three panels all share one edge. What's wrong with that junction?",
+    "term": "Non-manifold geometry"
+  },
+  {
+    "query": "For painted shadows I want white on the upper layer to leave the sprite alone and 50% gray to halve each RGB channel below it.",
+    "term": "Multiply blend mode"
+  },
+  {
+    "query": "Where can I play a village doctor with people who stay in character and won't use things they learned outside the story during a trial?",
+    "term": "Roleplay server"
+  },
+  {
+    "query": "My pause menu fades in fine normally but hangs forever when game speed hits zero. What clock should I use for the fade?",
+    "term": "Unscaled time"
+  },
+  {
+    "query": "After paying my gladiators' trainers I barely have enough purse money left to repair the practice yard. How can I keep the academy afloat between tournaments?",
+    "term": "Arena school finances"
+  },
+  {
+    "query": "My linebacker hits the runner after a ten-yard sprint. Why do they fall in exactly the same spot as when he grabs him from a standstill?",
+    "term": "Momentum tackles"
+  },
+  {
+    "query": "Can my railway raise cash for another line by selling newly created stakes to investors even if that shrinks my percentage of the company?",
+    "term": "Share issuance"
+  },
+  {
+    "query": "I asked for five times the agent's opening salary offer. Could he pack up and end talks entirely so I can't just keep lowering it?",
+    "term": "Negotiation walkout"
+  },
+  {
+    "query": "After switching my racing preferences to imperial, the dash should tell me how fast I'm going in mph even on a European track.",
+    "term": "Speedometer"
+  },
+  {
+    "query": "For fog lighting, could we split each tile of the camera view into a stack of little 3D cells from near to far and accumulate light in each?",
+    "term": "Froxel grid"
+  },
+  {
+    "query": "The shrine's blue eye keeps opening for my white torch. How do I make it respond only when I shine the blue beam directly on it?",
+    "term": "Color keyed light receiver"
+  },
+  {
+    "query": "In the 110 meter event, how do I time each jump over the evenly spaced bars so I land running and don't lose a step?",
+    "term": "Hurdles"
+  },
+  {
+    "query": "I'm modeling a castle turret. Can I pull the top face upward and have the editor create the connecting side walls as I go?",
+    "term": "Extrusion"
+  },
+  {
+    "query": "Our GPU shades the whole distant city before the house in front covers it. Can we draw nearby opaque walls first to reject those hidden pixels early?",
+    "term": "Front-to-back rendering"
+  },
+  {
+    "query": "My rough gold material turns almost black as I increase roughness. How can we put back the energy lost when light ricochets between tiny surface facets?",
+    "term": "Multiple scattering compensation"
+  },
+  {
+    "query": "The bakery has too many rolls left at dusk. Let me knock a quarter off just those prices until closing to lure in extra buyers.",
+    "term": "Discount promotion"
+  },
+  {
+    "query": "A bottle breaks down the hall. What should reach a guard's senses so he learns where the noise came from even though he never saw the thrower?",
+    "term": "Stimulus"
+  },
+  {
+    "query": "Can we score the canyon run only if the pilot squeezes between both rock spires without clipping either wingtip?",
+    "term": "Obstacle threading"
+  },
+  {
+    "query": "We have one laptop and four people. Can each of us plan our kingdom's turn and then pass the keyboard to the next person?",
+    "term": "Hotseat multiplayer"
+  },
+  {
+    "query": "A glowing rock falls from space onto a random block downtown. I'd like rescue crews to rush to the crater and evacuate nearby homes.",
+    "term": "Meteor impact emergency"
+  },
+  {
+    "query": "I'm paused on the line that calls CalculateLoot. Which debugger button takes me to its first instruction so I can watch it pick the item?",
+    "term": "Step into"
+  },
+  {
+    "query": "For my toddler's first matching game, could we initially make only the correct shape draggable and gradually remove that help as she improves?",
+    "term": "Errorless learning"
+  },
+  {
+    "query": "My hospital needs someone who can handle brain surgery on day one. Can I pick an experienced neurosurgeon from the applicants instead of training a generalist?",
+    "term": "Specialist recruitment"
+  },
+  {
+    "query": "Where can I see how my lap points stack up against other drivers since the winter series began, ignoring everything from autumn?",
+    "term": "Seasonal leaderboard"
+  },
+  {
+    "query": "Our clan wants to pool stone and timber to build a fortified keep on the ridge that still belongs to everyone when the founder leaves.",
+    "term": "Guild stronghold construction"
+  },
+  {
+    "query": "How do I pop onto a handrail sideways and balance on the middle of the deck with a set of wheels hanging off each side?",
+    "term": "Boardslide"
+  },
+  {
+    "query": "I paid to change the two on my die to a five. Why am I getting three extra points even when I roll a six?",
+    "term": "Face value upgrades"
+  },
+  {
+    "query": "Could each stock quote in the trading list have a tiny line beside the price showing how it moved over the past week?",
+    "term": "Sparkline"
+  },
+  {
+    "query": "I want thick ink under the character's chin that thins out around the cheek and disappears entirely on the sunlit side.",
+    "term": "Selective outlining"
+  },
+  {
+    "query": "Our physics workers keep fighting over the heap for tiny contact records. Can each worker hang on to its own freed blocks for the next tick?",
+    "term": "Thread cache"
+  },
+  {
+    "query": "Every time a designer adds a damage range to a component, could the inspector show a two-handle slider instead of two raw number fields?",
+    "term": "Custom property drawer"
+  },
+  {
+    "query": "This sea shanty has two big pulses per bar, each going ONE two three. How should I set up the rhythm chart so it doesn't feel like six separate beats?",
+    "term": "Compound meter"
+  },
+  {
+    "query": "My rocket follows the jet's hot exhaust until a brighter flare crosses its field of view. Can it chase the flare instead and miss the plane?",
+    "term": "Infrared missile guidance"
+  },
+  {
+    "query": "Everybody can train ordinary cavalry. Could choosing the steppe empire also let me recruit mounted archers that no other faction gets?",
+    "term": "Civilization exclusive unit"
+  },
+  {
+    "query": "Can I scoop out a hollow in the park terrain and fill it to a chosen waterline so I have a still pond with a beach?",
+    "term": "Lake creation"
+  },
+  {
+    "query": "I knew the key was on the desk and still spent ten minutes clicking because only one tiny speck on its tip responds. How do we fix that frustration?",
+    "term": "Pixel hunting"
+  },
+  {
+    "query": "After my jab connects I want to burst forward into range for the next hit before the usual recovery finishes. A whiff should leave me stuck.",
+    "term": "Dash cancel"
+  },
+  {
+    "query": "How should we organize a dungeon party so one person keeps the boss busy, another keeps everyone alive and the rest burn down its health?",
+    "term": "Tank healer damage trinity"
+  },
+  {
+    "query": "Can I launch a guard with my spear, draw twin blades midair and keep the hit counter going as I cut him on the way down?",
+    "term": "Weapon switching combo"
+  },
+  {
+    "query": "In this newspaper puzzle, does the island marked 4 include the numbered square itself, and must all the black sea squares join up?",
+    "term": "Nurikabe"
+  },
+  {
+    "query": "On mobile our depth surface is cleared at the start of the pass and discarded at the end. Can we keep it entirely in tile storage and save device RAM?",
+    "term": "Memoryless attachment"
+  },
+  {
+    "query": "I need a red door in this scene only. How do I keep the linked cottage receiving roof changes from the master file without losing my paint choice?",
+    "term": "Library override"
+  },
+  {
+    "query": "Is it worth putting a better camera in our next phone if each handset costs more to make but stores will pay us a lot more for it?",
+    "term": "Premium product investment"
+  },
+  {
+    "query": "A family with toddlers wants a quiet dog. Could the shelter warn me if I offer them a high-energy pup that hates children?",
+    "term": "Adopter matching"
+  },
+  {
+    "query": "How can our atmosphere shader make clear skies blue overhead and sunsets red just from the way air molecules redirect different wavelengths?",
+    "term": "Rayleigh scattering"
+  },
+  {
+    "query": "The arcade at our cabin has no Wi-Fi. Can the ten best runs and their initials stay on that machine after a reboot?",
+    "term": "Local high score table"
+  },
+  {
+    "query": "Could I send the animator a quick movie of the rig moving at full speed straight from the viewport without rendering final lighting?",
+    "term": "Playblast"
+  },
+  {
+    "query": "Flip three challenge cards face up in the middle of the table so anyone who builds the pictured patterns can earn the bonus.",
+    "term": "Public objectives"
+  },
+  {
+    "query": "My turn scheduler needs to add and take actors from either end efficiently, since interrupts go up front and retreats sometimes pull the last actor out.",
+    "term": "Deque"
+  },
+  {
+    "query": "Whenever the wrestler lands her finisher, cut from the usual side view to a close-up and follow the slam down before returning to play.",
+    "term": "Cinematic special attack"
+  },
+  {
+    "query": "My little brother keeps losing the kart race. Can he pick an easier preset that makes the computer drivers brake early and miss shortcuts?",
+    "term": "Bot difficulty setting"
+  },
+  {
+    "query": "I want to pick any door on this city block, even the laundromat and the apartments above it, and be able to go inside and explore.",
+    "term": "Fully enterable districts"
+  },
+  {
+    "query": "How do I pull back far enough to see how the desert, mountain kingdoms and southern islands connect across the whole game?",
+    "term": "World map"
+  },
+  {
+    "query": "Can the garage let me bolt on a belt-driven blower for immediate boost off the line even though turning it eats some engine power?",
+    "term": "Supercharger installation"
+  },
+  {
+    "query": "The scrolling signs are crisp in screenshots yet smear when I follow them with my eyes on a fast LCD. Could keeping each frame lit until the next refresh cause that?",
+    "term": "Sample-and-hold blur"
+  },
+  {
+    "query": "Could the artist line up front, side, back and three-quarter drawings of our mechanic so the modeler can check her tool belt all the way around?",
+    "term": "Character turnaround"
+  },
+  {
+    "query": "I'd like to pay once at the ski resort and ride the lifts as often as I want until spring closing day.",
+    "term": "Season pass"
+  },
+  {
+    "query": "After I find the missing child, the journal still says to search the woods. What needs advancing so it tells me to escort him home?",
+    "term": "Quest stage"
+  },
+  {
+    "query": "When I tap the soccer button lightly, send the ball along the ground to my teammate a few yards away even if a striker is sprinting free upfield.",
+    "term": "Short passing"
+  },
+  {
+    "query": "In my dodge game the timer should freeze on the first hit and become my result, with no credit for seconds spent paused.",
+    "term": "Survival time score"
+  },
+  {
+    "query": "I need that delicate music-box sound for the ice palace. What's the piano-like instrument where little hammers hit metal bars when you press the keys?",
+    "term": "Celesta"
+  },
+  {
+    "query": "Out of everyone who clicked Find Match this weekend, what fraction backed out on their own before we found opponents?",
+    "term": "Queue abandonment rate"
+  },
+  {
+    "query": "How do I get those broken pale streaks on the raised edges of a miniature's armor while leaving the recesses dark with barely any paint on the bristles?",
+    "term": "Dry brushing"
+  },
+  {
+    "query": "Since enabling frame history for antialiasing, the bird leaves faint copies of its wings across the sky. How do we get rid of those trails?",
+    "term": "Temporal ghosting"
+  },
+  {
+    "query": "Flu is spreading in my city builder. Can I fund neighborhood clinics where sick residents actually go to get treated and recover?",
+    "term": "Municipal healthcare"
+  },
+  {
+    "query": "The car paint already has a broad metallic glint. How do I get a second sharp reflection from the transparent lacquer on top?",
+    "term": "Clear coat"
+  },
+  {
+    "query": "My city dashboard counts schoolchildren as out of work. Can we show how many residents are actively looking for a job and can't find one?",
+    "term": "Urban unemployment"
+  },
+  {
+    "query": "At 24 frames a second I'd like motion blur from half a frame of exposure. What do I set the virtual camera dial to in degrees?",
+    "term": "Shutter angle"
+  },
+  {
+    "query": "Our gravel sound fires fifty times when a cart rattles over stones. Can I require at least 80 milliseconds between plays of that same effect?",
+    "term": "Retrigger interval"
+  },
+  {
+    "query": "The moon dust looks too smooth with ordinary diffuse shading. What model accounts for uneven little slopes shading each other and brightening toward the viewer near the light direction?",
+    "term": "Oren-Nayar reflectance"
+  },
+  {
+    "query": "When the yellow pump light comes on in my submarine, can I grab a handbook off the shelf right there and look up the correct reset sequence for this model?",
+    "term": "Onboard technical manual"
+  },
+  {
+    "query": "I drove 120 km in two hours including a fuel stop. Why does the trip summary say 80 km/h when the whole journey only works out to 60?",
+    "term": "Average speed"
+  },
+  {
+    "query": "We've narrowed the ghost down to the nursery. Could we have to work out which one of the dolls it's attached to before we can end the haunting?",
+    "term": "Possessed vessel search"
+  },
+  {
+    "query": "Since we built cabins at the forest edge, wolves should sometimes come into town at night and attack livestock or villagers.",
+    "term": "Dangerous wildlife incursions"
+  },
+  {
+    "query": "I've put two blocks between me and the cops. Can the chase end if I stay out of sight for ten seconds, with the countdown resetting if I'm spotted?",
+    "term": "Pursuit evasion"
+  },
+  {
+    "query": "Before I unload my settlers, let me compare the iron, timber and fresh water within reach of each potential town site.",
+    "term": "Founding resource survey"
+  },
+  {
+    "query": "Right after a goal, can we watch the last few seconds again from behind the net before lining up at midfield?",
+    "term": "Instant replay"
+  },
+  {
+    "query": "I paid the land office for a marked stretch of creek. Why can other prospectors still dig gold inside my boundary?",
+    "term": "Mining claims"
+  },
+  {
+    "query": "Is there a fishing setting that turns off bite alerts and automatic hook sets so I have to watch the float and strike myself?",
+    "term": "Angling realism mode"
+  },
+  {
+    "query": "Before we restart after scoring, could I choose a high kick to the left and have our rugby forwards line up to chase it down that side?",
+    "term": "Kickoff tactics"
+  },
+  {
+    "query": "All four of us are steadily losing hearts on the space station. Let us stay alive by doing chores like sweeping floors and replacing filters together.",
+    "term": "Survival through routine tasks"
+  },
+  {
+    "query": "Can I mark a corner of the warehouse for winter grain so haulers keep a reserve there until the lean months?",
+    "term": "Stockpile"
+  },
+  {
+    "query": "My sister beat the swamp before the mines and I did the opposite. Can both routes still get us to the capital without replaying anything?",
+    "term": "Nonlinear progression"
+  },
+  {
+    "query": "At the building site I'd like to measure powder, sand and water into a drum and churn them until I have mortar I can spread between bricks.",
+    "term": "Cement mixing"
+  },
+  {
+    "query": "The ocean shader draws lovely ripples but the horizon stays ruler straight. Can we move the actual mesh points up and down with the waves as it renders?",
+    "term": "Vertex displacement"
+  },
+  {
+    "query": "I'm simulating a splash with thousands of moving droplets. How can each one work out density and pressure by giving closer neighbors more weight without a fixed grid?",
+    "term": "Smoothed particle hydrodynamics"
+  },
+  {
+    "query": "Is the blacksmith someone I can ask out if I want to, or does she only ever offer friendship?",
+    "term": "Romance option"
+  },
+  {
+    "query": "After killing the giant crab I want to stitch its claw onto my shoulder and use it to crush shields.",
+    "term": "Enemy limb grafting"
+  },
+  {
+    "query": "How many people played for the very first time during launch weekend? Leave out anyone who already played in the beta.",
+    "term": "New users"
+  },
+  {
+    "query": "Can I rotate these L and T shapes made of joined squares to fill the suitcase grid without any overlaps or gaps?",
+    "term": "Polyomino packing"
+  },
+  {
+    "query": "My update loop reads every field of one bullet at a time. Can I keep its position, speed and owner together in memory followed immediately by the next bullet's details?",
+    "term": "Array of structures"
+  },
+  {
+    "query": "My cart crosses another player's bridge without stopping there. I'd still like the game to transfer two gold from me to them when I pass.",
+    "term": "Property tolls"
+  },
+  {
+    "query": "Before drawing the expensive dragon, can I have the GPU tell me how many samples of its bounding box would actually pass the depth test?",
+    "term": "Occlusion query"
+  },
+  {
+    "query": "I've done the same 30-second flick drill every morning. Where can I see whether my accuracy and reaction times have improved across those attempts?",
+    "term": "Aim progress history"
+  },
+  {
+    "query": "Can I call up eligible players from clubs abroad, then pick my country's starting eleven for the World Cup qualifier?",
+    "term": "National team management"
+  },
+  {
+    "query": "Let me book the town square for a candidate's speech on Friday and see if more voters in that county turn out afterward.",
+    "term": "Campaign rally"
+  },
+  {
+    "query": "Could I leave a machine beside my orchard overnight and find the ripe apples in its bin while the green ones are still on the trees?",
+    "term": "Automatic harvesting"
+  },
+  {
+    "query": "That was close. Can we both hit play again on the results screen and face each other without going back into matchmaking?",
+    "term": "Rematch"
+  },
+  {
+    "query": "I want to steer the sub and make firing decisions myself but let my officers handle depth changes and calculate torpedo solutions.",
+    "term": "Submarine command delegation"
+  },
+  {
+    "query": "What story do the island elders tell about how the first turtle hauled the world out of the sea before there were any people?",
+    "term": "Creation myth"
+  },
+  {
+    "query": "Can anyone aboard walk into security and use the same bank of cameras to check who went from the engine room to the mess?",
+    "term": "Crew surveillance station"
+  },
+  {
+    "query": "I train on Clover every day before the jumping finals. Could our times improve together without that bonus carrying over when I ride an unfamiliar mare?",
+    "term": "Horse and rider practice"
+  },
+  {
+    "query": "After we finish the highway job, let me spend the payout on a second excavator so we can take on bigger contracts.",
+    "term": "Construction fleet expansion"
+  },
+  {
+    "query": "I'd like my archer to use a stave nearly as tall as she is, pulling the string to her cheek to send heavy arrows across the field.",
+    "term": "Longbow"
+  },
+  {
+    "query": "In the seaside arcade, can I time dropping a token behind the moving shelf so the next forward stroke nudges a whole pile over the front lip?",
+    "term": "Coin pusher"
+  },
+  {
+    "query": "Let me straddle the hole in the asphalt safely but jolt the car and damage a tire if a wheel drops into it.",
+    "term": "Pothole avoidance"
+  },
+  {
+    "query": "Why is wheat still expensive after a bumper crop when the granaries are full and hardly anyone wants to buy?",
+    "term": "Supply and demand"
+  },
+  {
+    "query": "Can my scrapyard melt down worn-out bicycles and send the resulting steel back to the factory to make new frames?",
+    "term": "Material recycling"
+  },
+  {
+    "query": "How does the sender know it can stop resending packet 42 once the other player's machine has received that particular packet?",
+    "term": "Acknowledgment"
+  },
+  {
+    "query": "On the touchpad I'd like to flick the camera around, lift my thumb and have it coast to a stop like a spinning ball.",
+    "term": "Trackball mode"
+  },
+  {
+    "query": "I bought chicks last week and they're already laying eggs. Can we make the farmer wait until they grow into hens before collecting any?",
+    "term": "Livestock production age"
+  },
+  {
+    "query": "Only the cashier gets to see what the customer wants on their burger. Can we make them tell the cooks each topping over voice before the timer runs out?",
+    "term": "Order callouts"
+  },
+  {
+    "query": "From periscope depth I'd like to lead the destroyer and fire something that runs underwater into its hull just below the surface.",
+    "term": "Torpedo attack"
+  },
+  {
+    "query": "Our community already charts songs in another rhythm game. Can we bring those files over and turn the note times and holds into events our lanes understand?",
+    "term": "Beatmap import"
+  },
+  {
+    "query": "After panning across the continent looking for shops I lost my marker. Is there a button that snaps the view back with me in the middle?",
+    "term": "Map recentering"
+  },
+  {
+    "query": "How can I give footsteps and voices different amounts of the same cathedral echo while keeping the original dry sounds audible?",
+    "term": "Reverb send"
+  },
+  {
+    "query": "The train keeps its speed climbing out of the valley. Can I set a two percent uphill stretch followed by a descent where I'll need the brakes?",
+    "term": "Track gradient"
+  },
+  {
+    "query": "As my orchard grows, could each tree decide where to fork and how far to extend each branch so no two end up identical?",
+    "term": "Procedural plant form"
+  },
+  {
+    "query": "In VR I want gentle alternating arm swings to make me walk and faster pumping to put me into a run without pressing a button.",
+    "term": "Gesture gait selection"
+  },
+  {
+    "query": "If I spend gears on stronger springs after wave five, can every spike plate I set in future sieges hit harder too?",
+    "term": "Trap upgrades"
+  },
+  {
+    "query": "My witch asks whether the voyage will end well. Could the fortune teller interpret the Fool and the Tower differently depending on which one lands in the future position?",
+    "term": "Tarot reading"
+  },
+  {
+    "query": "During a sustained tight turn in the jet I'd like my vision to narrow gradually to black and clear again when I ease off the stick.",
+    "term": "High acceleration blackout"
+  },
+  {
+    "query": "My cousin wants to join couch co-op for one night. Can he take the second controller without making an account or keeping a save afterward?",
+    "term": "Guest profile"
+  },
+  {
+    "query": "Our upscaler leaves holes around fast-moving silhouettes. Can the uncertain border pixels borrow motion vectors from the closest foreground surface nearby?",
+    "term": "Velocity dilation"
+  },
+  {
+    "query": "The rogue and ogre both want to act as combat starts. Where can I see who goes first after everyone's speed rolls are ranked?",
+    "term": "Initiative order"
+  },
+  {
+    "query": "Can my ghost jump inside a hostile sentry so I get to walk his patrol route and shoot his gun until I leave his body?",
+    "term": "Enemy possession"
+  },
+  {
+    "query": "My thirsty deer keeps walking into a fence toward a pond. How do I get it to look for another stream it can actually reach to drink?",
+    "term": "Water seeking"
+  },
+  {
+    "query": "I built a market stall out of twenty props. Can I place the whole group as one reference in each town so editing the original updates all of them?",
+    "term": "Collection instance"
+  },
+  {
+    "query": "End the episode just as the rope snaps under the climber and save the reveal of whether she caught the ledge for next week.",
+    "term": "Cliffhanger"
+  },
+  {
+    "query": "My trucking company missed the final payment even after the grace period. When should the bank mark the debt as in breach and repossess the rig?",
+    "term": "Loan default"
+  },
+  {
+    "query": "We captured every outpost but the villagers still refuse to help us. Can winning the operation also require getting most villages on our side?",
+    "term": "Local support victory"
+  },
+  {
+    "query": "How do I get the foundry crew to clock in at six and leave at two even if there are still orders in the hopper?",
+    "term": "Work shift"
+  },
+  {
+    "query": "We have a folder of spare spaceship engines, bridge sections and fins. Can we assemble a new freighter from those pieces without modeling it from scratch?",
+    "term": "Kitbashing"
+  },
+  {
+    "query": "The steam vents in the dungeon should scald anyone standing over them when they erupt, including the monsters.",
+    "term": "Environmental hazard"
+  },
+  {
+    "query": "In the optimized build, why does the compiler throw away my expensive lighting calculation as soon as I stop using its result in the final color?",
+    "term": "Dead code elimination"
+  },
+  {
+    "query": "If I keep pairing my fastest mares with stallions that have great stamina, can I raise a line of better endurance racers over several generations?",
+    "term": "Breeding for performance"
+  },
+  {
+    "query": "Light travels through my crystal at two thirds of its speed in a vacuum. What number should I put in the glass shader to get the right bend?",
+    "term": "Index of refraction"
+  },
+  {
+    "query": "The monster has chased us unarmed for ten minutes. Let us find both bunker keys, open the gun locker and finally go after it together.",
+    "term": "Unlocking a counterattack arsenal"
+  },
+  {
+    "query": "Can residents of our multiplayer port vote to ban duels within the walls and have that law apply even to visiting players?",
+    "term": "Local player government"
+  },
+  {
+    "query": "I'd like a light scrape to dent my bumper but a hard crash to tear it off its brackets and leave it on the road.",
+    "term": "Breakaway vehicle parts"
+  },
+  {
+    "query": "Our wounded soldiers are stranded near the front. Can I call in a dedicated helicopter to take them back to the field hospital for treatment?",
+    "term": "Medical evacuation"
+  },
+  {
+    "query": "How can I peek my head and gun around the doorframe while keeping both boots exactly where they are?",
+    "term": "Leaning"
+  },
+  {
+    "query": "When I put on the carved owl face I want night vision and silent flight. Switching to the frog face should replace both with swimming and a tongue grab.",
+    "term": "Power-granting masks"
+  },
+  {
+    "query": "Could I get a handful of gems the first time I open the game each morning even if I don't play a match?",
+    "term": "Daily login reward"
+  },
+  {
+    "query": "My corn survives on rainfall most weeks. During a prolonged dry spell can we make players haul extra buckets to the fields or lose the crop?",
+    "term": "Drought watering"
+  },
+  {
+    "query": "Our localization team keeps changing the spelling of our fictional brands. Where can I put those names so every language leaves them untouched?",
+    "term": "Do not translate list"
+  },
+  {
+    "query": "Can I set a wire loop on a rabbit trail and come back at dawn to see if anything ran through it overnight?",
+    "term": "Small game trapping"
+  },
+  {
+    "query": "The vaccine project is crawling along with one chemist. Could I move two biologists over from agriculture and see their expertise cut the time left?",
+    "term": "Research staffing"
+  },
+  {
+    "query": "For the episode's licensing paperwork I need a log of every song, who wrote it and exactly when and for how long it played. What should we deliver?",
+    "term": "Music cue sheet"
+  },
+  {
+    "query": "I'd like a mage who can swap from raising stone walls to hurling fire and freezing rivers without changing classes.",
+    "term": "Elementalist"
+  }
+]

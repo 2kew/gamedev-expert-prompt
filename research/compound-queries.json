@@ -1,0 +1,224 @@
+[
+  {
+    "query": "Use stamina for sprinting and dodge rolls with a cooldown.",
+    "include": ["stamina", "sprint", "dodge-roll", "cooldown"],
+    "exclude": ["invulnerability-frames"],
+    "status": "proposal",
+    "requires": [["stamina", "sprint"], ["stamina", "dodge-roll"], ["cooldown", "dodge-roll"]]
+  },
+  {
+    "query": "Sprinting spends stamina. Don't add dodge rolls or use cooldowns.",
+    "include": ["sprint", "stamina"],
+    "exclude": ["dodge-roll", "cooldown"],
+    "status": "proposal",
+    "requires": [["stamina", "sprint"]]
+  },
+  {
+    "query": "Quests grant XP and unlock skills; save progress.",
+    "include": ["quest", "experience-points", "skill-tree", "save"],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [["quest", "experience-points"], ["experience-points", "skill-tree"], ["skill-tree", "save"]]
+  },
+  {
+    "query": "Clear enemy waves, earn experience points, then unlock talents.",
+    "include": ["waves", "experience-points", "skill-tree"],
+    "exclude": ["loot"],
+    "status": "proposal",
+    "requires": [["waves", "experience-points"], ["experience-points", "skill-tree"]]
+  },
+  {
+    "query": "Dialogue changes faction reputation and shop prices.",
+    "include": ["dialogue", "reputation-system", "market"],
+    "exclude": ["quest"],
+    "status": "proposal",
+    "requires": [["dialogue", "reputation-system"], ["reputation-system", "market"]]
+  },
+  {
+    "query": "Completing quests raises reputation, but no merchants or dialogue.",
+    "include": ["quest", "reputation-system"],
+    "exclude": ["market", "dialogue"],
+    "status": "proposal",
+    "requires": [["quest", "reputation-system"]]
+  },
+  {
+    "query": "Craft tools from inventory, track their durability, then repair broken tools.",
+    "include": ["crafting", "inventory", "item-durability", "equipment-repair"],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [["inventory", "crafting"], ["inventory", "item-durability"], ["item-durability", "equipment-repair"]]
+  },
+  {
+    "query": "Use inventory and weapon durability without equipment repair or crafting.",
+    "include": ["inventory", "item-durability"],
+    "exclude": ["equipment-repair", "crafting"],
+    "status": "proposal",
+    "requires": [["inventory", "item-durability"]]
+  },
+  {
+    "query": "Store food in inventory. Food spoils over time and crafting consumes ingredients.",
+    "include": ["inventory", "food-spoilage", "crafting"],
+    "exclude": ["bait"],
+    "status": "proposal",
+    "requires": [["inventory", "food-spoilage"], ["food-spoilage", "crafting"]]
+  },
+  {
+    "query": "A world clock drives food spoilage and market restocks.",
+    "include": ["day-and-night-cycle", "food-spoilage", "market"],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [["day-and-night-cycle", "food-spoilage"], ["day-and-night-cycle", "market"]]
+  },
+  {
+    "query": "Use a day and night cycle. Rain waters crops, then harvests fill inventory.",
+    "include": ["day-and-night-cycle", "weather", "farming", "inventory"],
+    "exclude": ["market"],
+    "status": "proposal",
+    "requires": [["day-and-night-cycle", "farming"], ["weather", "farming"], ["farming", "inventory"]]
+  },
+  {
+    "query": "Use inventory without crafting or markets, then add quests and loot.",
+    "include": ["inventory", "quest", "loot"],
+    "exclude": ["crafting", "market"],
+    "status": "proposal",
+    "requires": [["quest", "loot"], ["loot", "inventory"]]
+  },
+  {
+    "query": "Add inventory and crafting, but do not use multiplayer or enable client prediction.",
+    "include": ["inventory", "crafting"],
+    "exclude": ["online", "prediction"],
+    "status": "proposal",
+    "requires": [["inventory", "crafting"]]
+  },
+  {
+    "query": "No rain, food lures or footsteps. Guards use line of sight.",
+    "include": ["sight", "memory", "decision", "investigation"],
+    "exclude": ["weather", "bait", "noise"],
+    "status": "proposal",
+    "requires": [["sight", "memory"], ["memory", "decision"], ["decision", "investigation"]]
+  },
+  {
+    "query": "Don't add jump buffering or use coyote time; add camera shake and hitstop.",
+    "include": ["camera-shake", "hitstop"],
+    "exclude": ["jump-buffering", "coyote-time"],
+    "status": "proposal",
+    "requires": [["hitbox", "active-frames"], ["active-frames", "hitstop"]]
+  },
+  {
+    "query": "Add jump buffering; then coyote time. Also add camera damping.",
+    "include": ["jump-buffering", "coyote-time", "camera-damping"],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [["ground-detection", "coyote-time"], ["input-buffering", "jump-buffering"]]
+  },
+  {
+    "query": "Use stamina and dodge rolls unless sprinting, then save progress.",
+    "include": ["stamina", "dodge-roll", "save"],
+    "exclude": ["sprint"],
+    "status": "clarify",
+    "requires": [["stamina", "dodge-roll"]]
+  },
+  {
+    "query": "Grant loot on enemy waves except during quests or dialogue. Add inventory.",
+    "include": ["waves", "loot", "inventory"],
+    "exclude": ["quest", "dialogue"],
+    "status": "clarify",
+    "requires": [["waves", "loot"], ["loot", "inventory"]]
+  },
+  {
+    "query": "Use crafting or inventory without multiplayer.",
+    "include": ["crafting", "inventory"],
+    "exclude": ["online"],
+    "status": "clarify",
+    "forbid_dependencies": [["inventory", "crafting"]]
+  },
+  {
+    "query": "Choose either loot or deckbuilding. No market.",
+    "include": ["loot", "deck"],
+    "exclude": ["market"],
+    "status": "clarify",
+    "forbid_dependencies": [["loot", "deck"]]
+  },
+  {
+    "query": "Client prediction without servers; use inventory and crafting.",
+    "include": ["inventory", "crafting"],
+    "exclude": ["online", "prediction"],
+    "status": "clarify",
+    "requires": [["inventory", "crafting"]]
+  },
+  {
+    "query": "Add jump buffering and inventory but no input buffering.",
+    "include": ["jump-buffering", "inventory"],
+    "exclude": ["input-buffering"],
+    "status": "clarify"
+  },
+  {
+    "query": "Use stamina and sprinting, but no stamina.",
+    "include": ["sprint"],
+    "exclude": ["stamina"],
+    "status": "clarify"
+  },
+  {
+    "query": "Rain waters crops; guards track my scent. Add inventory.",
+    "include": ["weather", "farming", "scent", "inventory"],
+    "exclude": [],
+    "status": "clarify",
+    "requires": [["weather", "farming"], ["farming", "inventory"]],
+    "forbid_dependencies": [["weather", "scent"]]
+  },
+  {
+    "query": "Dialogue unlocks quests, then grant loot and fill inventory. No multiplayer.",
+    "include": ["dialogue", "quest", "loot", "inventory"],
+    "exclude": ["online"],
+    "status": "proposal",
+    "requires": [["dialogue", "quest"], ["quest", "loot"], ["loot", "inventory"]]
+  },
+  {
+    "query": "Use directional audio and captions with colorblind icons. Avoid adaptive music.",
+    "include": ["sound", "captions", "access"],
+    "exclude": ["music"],
+    "status": "proposal",
+    "requires": [["sound", "captions"], ["captions", "access"]]
+  },
+  {
+    "query": "Generate random rooms with locked gates. Enemy waves drop cards into my deck.",
+    "include": ["dungeon", "locks", "waves", "loot", "deck"],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [["dungeon", "locks"], ["dungeon", "waves"], ["waves", "loot"], ["loot", "deck"]]
+  },
+  {
+    "query": "Use multiplayer inventory and crafting with autosaves but no client prediction.",
+    "include": ["online", "inventory", "crafting", "save"],
+    "exclude": ["prediction"],
+    "status": "proposal",
+    "requires": [["online", "inventory"], ["inventory", "crafting"], ["crafting", "save"]]
+  },
+  {
+    "query": "Crafting feeds a production chain and market prices; then frobnicate the moon.",
+    "include": ["crafting", "production", "market"],
+    "exclude": [],
+    "status": "clarify",
+    "requires": [["crafting", "production"], ["production", "market"]]
+  },
+  {
+    "query": "Show sunbeams in mist. Profile GPU time without rain or adaptive music.",
+    "include": ["beam", "fog", "budget"],
+    "exclude": ["weather", "music"],
+    "status": "proposal",
+    "requires": [["beam", "fog"], ["fog", "budget"]]
+  },
+  {
+    "query": "Show directional captions for footsteps without enemy hearing.",
+    "include": ["captions"],
+    "exclude": ["noise", "memory", "decision", "investigation"],
+    "status": "proposal"
+  },
+  {
+    "query": "Sprinting or dodge rolls with stamina, but don't use a cooldown.",
+    "include": ["sprint", "dodge-roll", "stamina"],
+    "exclude": ["cooldown"],
+    "requires": [["stamina", "sprint"], ["stamina", "dodge-roll"]],
+    "status": "clarify"
+  }
+]

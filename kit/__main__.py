@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from . import TARGETS, find, show
+from .bundle import preview
 from .check import check
 from .packs import PACKS
 from .rules import catalog
@@ -25,6 +26,12 @@ def main(argv=None):
             command.add_argument("--out", type=Path, required=True, help="destination directory")
         else:
             command.add_argument("--json", action="store_true")
+    bundle = commands.add_parser("bundle", help="prepare source files, integration notes and runnable tests")
+    bundle.add_argument("ids", nargs="+", metavar="RULE")
+    bundle.add_argument("--engine", choices=TARGETS, required=True)
+    mode = bundle.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--out", type=Path, metavar="NEW_DIR")
+    mode.add_argument("--json", action="store_true", help="preview all files without writing")
     test = commands.add_parser("check", help="execute example cases against native ports")
     test.add_argument("--engine", default="custom", choices=[*TARGETS, "all"])
     test.add_argument("--pack", choices=PACKS)
@@ -40,6 +47,17 @@ def main(argv=None):
                     print(f"{entry['id']} [{entry['domain']}]  {entry['output']}")
                 if not entries:
                     print("No matching rules.")
+        elif args.action == "bundle":
+            plan = preview(args.ids, args.engine)
+            if args.json:
+                print(json.dumps(plan, indent=2))
+            else:
+                args.out.mkdir(parents=True, exist_ok=False)
+                for filename, content in plan["files"].items():
+                    with (args.out / filename).open("x", encoding="utf-8", newline="\n") as stream:
+                        stream.write(content)
+                print(args.out / "README.md")
+                print(*plan["steps"], sep="\n")
         elif args.action == "check":
             selected = catalog(args.pack)
             if args.id and args.id not in selected:

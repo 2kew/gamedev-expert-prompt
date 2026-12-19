@@ -27,6 +27,83 @@ class Mechanism:
 
 # Each record can be used alone. Contracts *between* records live in CONNECTIONS.
 MECHANISMS = {
+    "stamina": Mechanism(
+        ("Stamina",), "Exertion budget", "Action request or recovery tick",
+        "available energy, action cost, rest delay", "balance and last spend tick", "EnergySpent(actor, action, amount)",
+        "Reserve the full cost before accepting an action. Regenerate up to capacity after the rest delay.",
+        "Allow debt.", "A final move remains possible but can extend exhaustion.",
+        "Return a reservation if the action fails before starting.",
+        "Submit two actions that together exceed the balance. Only the affordable prefix starts."),
+    "sprint": Mechanism(
+        ("Sprint",), "Locomotion controller", "Run input or movement eligibility changes",
+        "held input, travel direction, movement permissions", "running flag and speed cap", "SprintChanged(actor, active)",
+        "Raise the speed cap during eligible movement. Restore the normal cap immediately on release or interruption.",
+        "Toggle sprint.", "Reduces button holding but requires explicit cancellation.",
+        "Clear the flag when control switches characters.",
+        "Release run while moving forward. Speed returns to the walk range without stopping."),
+    "dodge-roll": Mechanism(
+        ("Dodge roll",), "Evasion controller", "Accepted dodge input",
+        "input direction, collision sweep, duration", "travel progress and remaining distance", "RollStarted(actor, direction, tick)",
+        "Capture a legal direction on entry and sweep the remaining displacement each tick. End on obstruction or completion.",
+        "Allow steering.", "Late corrections reduce commitment.",
+        "Discard repeated presses in the same tick.",
+        "Roll toward a thin wall. Travel stops on the near side and control returns once."),
+    "cooldown": Mechanism(
+        ("Cooldown",), "Action timer", "An action commits",
+        "action ID, simulation clock, duration", "next eligible tick per action", "ReadyChanged(actor, action, ready)",
+        "Allow a request at or after the ready tick. Advance the deadline only on success.",
+        "Use charges.", "Charges permit bursts but need per-charge recovery.",
+        "Keep paused time out of the simulation clock.",
+        "Press before, at and just after the deadline. Only the boundary press succeeds."),
+    "experience-points": Mechanism(
+        ("Experience points",), "Progression ledger", "A credited activity ends",
+        "recipient, activity ID, award", "total experience and credited IDs", "ExperienceAdded(actor, total, delta)",
+        "Credit each completed activity once and process every threshold crossed by the new total.",
+        "Advance only at milestones.", "Predictable pacing reduces freedom to train elsewhere.",
+        "Ignore duplicate completion messages.",
+        "Grant enough experience for two levels in one event. Both thresholds fire exactly once."),
+    "skill-tree": Mechanism(
+        ("Skill tree",), "Skill allocator", "A node purchase is requested",
+        "node, prerequisite ranks, available points", "owned ranks and unspent points", "SkillLearned(actor, node, rank)",
+        "Check prerequisite ranks and cost together. Commit the debit and rank increase atomically.",
+        "Use independent perks.", "Fewer dependencies simplify respecs but remove specialization paths.",
+        "Reject a refund that would orphan a dependent rank.",
+        "Buy a locked node, buy its parent and retry. Only the last child request spends points."),
+    "reputation-system": Mechanism(
+        ("Reputation system",), "Faction ledger", "A faction observes a committed outcome",
+        "faction, event ID, standing delta", "standing and tier per faction", "StandingChanged(faction, tier, value)",
+        "Apply a bounded delta once per event and refresh the tier on a threshold crossing.",
+        "Use binary allegiance.", "Fewer states simplify writing but remove incremental trust.",
+        "Keep unrelated factions unchanged.",
+        "Replay a favor at a tier boundary. Only one increase and one tier change occur."),
+    "item-durability": Mechanism(
+        ("Item durability",), "Equipment condition", "An item use succeeds",
+        "instance ID, wear, maximum condition", "condition per item instance", "ConditionChanged(item, remaining)",
+        "Apply wear once per committed use and clamp at zero. Reject use of a broken item.",
+        "Track wear per stack.", "Less bookkeeping loses individual tool history.",
+        "Cancelled attempts cause no wear.",
+        "Use one of two identical tools until broken. The unused tool remains intact."),
+    "equipment-repair": Mechanism(
+        ("Equipment repair",), "Repair service", "A repair is confirmed",
+        "item, missing condition, repair cost", "pending quote and item revision", "Repaired(item, restored)",
+        "Recheck the quote against the item revision. Pay only for missing condition and commit restoration once.",
+        "Restore a fixed amount.", "Quick repairs may waste resources near the cap.",
+        "Reject stale repair requests after a trade.",
+        "Submit the same repair twice. Condition stays within bounds and only one payment settles."),
+    "food-spoilage": Mechanism(
+        ("Food spoilage",), "Perishable stock", "Elapsed storage time or storage change",
+        "batch, storage conditions, elapsed time", "freshness and last simulated time by batch", "FreshnessChanged(batch, value)",
+        "Integrate decay under the previous storage conditions before moving a batch. Clamp at zero.",
+        "Assign a fixed expiry time.", "Cheaper checks cannot reflect changing storage.",
+        "Preserve age when splitting a stack.",
+        "Move half a batch into cold storage. Only that half decays more slowly."),
+    "day-and-night-cycle": Mechanism(
+        ("Day and night cycle",), "World clock", "Simulation advances",
+        "elapsed seconds, day length", "day index and time of day", "TimeAdvanced(day, hour, elapsed)",
+        "Advance an absolute clock and enumerate crossed day boundaries even during fast forward.",
+        "Advance on actions.", "Predictable time costs remove continuous sunsets.",
+        "Do not fire midnight twice when restoring a snapshot.",
+        "Skip across two midnights. The day index advances twice and the hour wraps correctly."),
     "weather": Mechanism(
         ("Dynamic weather", "Wetness"), "Weather simulation", "Weather tick or shelter change",
         "storm intensity, shelter mask", "exposure by cell", "RainExposure(cell, rate, dt)",
@@ -275,6 +352,54 @@ MECHANISMS = {
 # implement this particular behavior. The reverse runtime notification (e.g.
 # route invalidation) does not imply a second build dependency.
 CONNECTIONS = {
+    ("stamina", "sprint"): (
+        "Pay the running cost per simulation step. Exit sprint when the next step is unaffordable.",
+        "Hold run to exhaustion at two frame rates. Both runs stop at the same simulation time."),
+    ("stamina", "dodge-roll"): (
+        "Reserve a single roll cost before movement begins. Reject an unaffordable roll without moving.",
+        "Attempt a roll just below and exactly at cost. Only the second moves and empties the balance."),
+    ("cooldown", "dodge-roll"): (
+        "Check the roll deadline before authorizing movement. Restart the timer on a successful roll.",
+        "Mash dodge through one deadline. Only the first legal press begins another roll."),
+    ("quest", "experience-points"): (
+        "Credit the completed objective by quest instance and recipient before publishing the new total.",
+        "Repeat a turn-in after reconnecting. The experience total increases once."),
+    ("waves", "experience-points"): (
+        "Grant the wave award on a confirmed clear using the encounter and wave as a unique key.",
+        "Clear two waves and replay the last clear. Only two awards appear."),
+    ("experience-points", "skill-tree"): (
+        "Make earned points available after each level threshold, before validating pending unlocks.",
+        "Cross a threshold with a purchase queued. The earned point can be spent only once."),
+    ("quest", "reputation-system"): (
+        "Apply the quest outcome to the affected faction once per completed stage.",
+        "Abandon then finish the quest. Only the completed stage changes standing."),
+    ("dialogue", "reputation-system"): (
+        "Apply faction consequences on committed replies. Previewing a choice leaves standing unchanged.",
+        "Preview a hostile reply and select a neutral reply. Standing stays unchanged."),
+    ("reputation-system", "market"): (
+        "Requote faction offers when the standing tier changes. Require confirmation of a revised price.",
+        "Cross a discount threshold with a shop open. Only the matching merchant revises its quote."),
+    ("inventory", "item-durability"): (
+        "Bind condition to the transferred item instance across bag and equipment slots.",
+        "Move a worn tool out and back. Its remaining uses stay unchanged."),
+    ("item-durability", "equipment-repair"): (
+        "Quote restoration against the latest condition and cap the result at the original maximum.",
+        "Wear the tool after a quote. The old quote must be refreshed before payment."),
+    ("inventory", "food-spoilage"): (
+        "Move each batch with its original freshness record. Keep different ages separate when stacking.",
+        "Merge old and fresh food. The older units still expire first."),
+    ("food-spoilage", "crafting"): (
+        "Revalidate ingredient freshness at commitment and release the reservation if a batch expired.",
+        "Let a reserved ingredient expire during a queued job. No product or second debit appears."),
+    ("day-and-night-cycle", "food-spoilage"): (
+        "Calculate storage age from elapsed world time including skipped nights.",
+        "Sleep overnight and compare with waiting the same hours. Freshness matches."),
+    ("day-and-night-cycle", "farming"): (
+        "Process each elapsed growth interval once, including intervals crossed during sleep.",
+        "Skip one day and compare with normal speed. Plot maturity and water consumption agree."),
+    ("day-and-night-cycle", "market"): (
+        "Use the day index to run each scheduled restock once, including missed days.",
+        "Reload at the restock boundary. No extra goods enter the market."),
     ("weather", "scent"): (
         "Before sensing, subtract wash rate × local rain exposure × elapsed seconds from each exposed marker. "
         "Clamp once with dry decay. Keep sheltered markers on dry decay.",
@@ -390,23 +515,34 @@ CONNECTIONS = {
 
 # Match observable actions separately so they recombine across genres.
 CUES = {
+    "stamina": r"stamina|endurance (?:meter|bar|cost)",
+    "sprint": r"sprint(?:s|ing|ed)?(?! rac)",
+    "dodge-roll": r"dodge rolls?|dodge rolling|roll(?:ing)? (?:to dodge|out of danger)|evasive rolls?",
+    "cooldown": r"cool ?downs?|recharge delay",
+    "experience-points": r"xp|experience points?|(?:gain|earn|award|grant|give)\w* (?:\w+ ){0,2}experience",
+    "skill-tree": r"skill trees?|talent trees?|(?:unlock|learn|buy)\w* (?:\w+ ){0,2}(?:skills?|talents?)",
+    "reputation-system": r"reputation|faction (?:standing|trust)|standing with (?:the )?factions?",
+    "item-durability": r"durability|(?:tools?|weapons?|gear|equipment) (?:wear\w* (?:out|down)|break\w* (?:with|after))",
+    "equipment-repair": r"(?:equipment|weapon|tool|gear) repairs?|repair\w* (?:\w+ ){0,2}(?:gear|tools?|equipment|weapons?)",
+    "food-spoilage": r"food spoilage|(?:food|meat|produce|ingredients?) (?:\w+ ){0,2}(?:spoil\w*|rot\w*|go\w* bad)|perishable food",
+    "day-and-night-cycle": r"day (?:and )?night cycle|world clock|time of day|day/night cycle|each dawn|every morning",
     "weather": r"rain(?:s|y|ing|fall|storm)?|downpours?|storms?|showers?|dynamic weather",
     "scent": r"scents?|smells?|odou?rs?|sniff\w*|follow where i walked|pick up (?:my|our) trail",
     "bait": r"bait|follow (?:the )?(?:food|meat|treats?)|lure\w*|distract\w*|decoy\w*|entic\w*|divert\w*|attract\w*|draw \w+ (?:off|away)|throw\w*|toss\w*|drop\w*|leave (?:some )?(?:food|meat)",
     "noise": r"footsteps?|hear\w* (?:\w+ ){0,3}(?:footsteps?|steps?|player|noises?|shots?|walking|running)|noise propagation|noise attracts?|sound travels?",
     "sight": r"last saw (?:me|us|the player)|line of sight|vision cones?|see (?:me|us|the player) through|spot (?:me|us|the player)|lose sight",
     "memory": r"sensory memory|remember\w* (?:\w+ ){0,3}(?:clues?|last|saw|heard)|last known position|last (?:saw|seen|heard)|sensor[y]? clues?",
-    "decision": r"utility ai|prioriti[sz]\w* targets?|pick (?:a|their) target|choose (?:between|which)|weigh (?:their )?options",
+    "decision": r"utility ai|prioriti[sz]\w* targets?|pick (?:a|their) target|(?:guards?|enemies|agents?) (?:\w+ ){0,2}choose (?:between|which)|weigh (?:their )?options",
     "investigation": r"investigat\w*|search (?:the )?area|pathfinding|navigate around|find (?:a|their) (?:path|way) around",
-    "inventory": r"inventory|inventories|bag space|backpacks?|storage slots?|carry limit|item stacks?",
+    "inventory": r"inventory|inventories|bag space|backpacks?|storage slots?|carry limit|item stacks?|(?:stash|store|carry)\w* (?:\w+ ){0,2}(?:items?|loot|gear|harvests?)|(?:fill|into|from) (?:\w+ ){0,2}bags?",
     "crafting": r"craft(?:s|ing|ed)?|recipes?|combine ingredients?|make \w+ from \w+",
     "production": r"production (?:chain|line)s?|conveyors?|assembly lines?|factories|factory|machines? (?:feed|make|produce)",
     "farming": r"crops?|farming|grow (?:\w+ ){0,2}(?:seeds?|plants?|wheat|vegetables?)|irrigat\w*|soil moisture|harvests?|watering plants",
-    "market": r"buy|sell|prices?|supply and demand|market(?:s|place)?|vendors?|merchants?|trading posts?",
+    "market": r"buy(?! (?:\w+ ){0,2}(?:skills?|talents?)\b)|sell(?:s|ing)?|prices?|supply and demand|market(?:s|place)?|vendors?|merchants?|trading posts?|shops?|shopkeepers?",
     "loot": r"loot(?:ing)?|drop rates?|item drops?|random rewards?|rewards? (?:items?|players?|cards?)|drop (?:items?|cards?|rewards?)",
     "dungeon": r"procedural(?:ly)? (?:generat\w* )?(?:levels?|maps?|rooms?|dungeons?|generation)|random(?:ly)? (?:generat\w* )?(?:rooms?|levels?|maps?|dungeons?)|world seed|dungeons? (?:change|shuffle|different)|different (?:layout|dungeon|map) (?:each|every)",
     "locks": r"lock and key|locked (?:gates?|doors?)|keys? (?:\w+ ){0,3}(?:door|gate|lock)\w*|keys? before locks?",
-    "waves": r"enemy waves?|waves? (?:of |spawn|attack)|spawn\w* (?:\w+ ){0,3}waves|horde mode|wave spawning",
+    "waves": r"enemy waves?|waves? (?:of |spawn|attack|clear|end|drop)|(?:clear|survive|defeat|spawn)\w* (?:\w+ ){0,3}waves?|horde mode|wave spawning",
     "deck": r"deck ?build\w*|decks?|draw (?:a |more )?cards?|discard pile|reshuffl\w*",
     "turns": r"turn based|action points?|moves? (?:per|each) turn|turn budget",
     "quest": r"quests?|objectives?|mission progress|questline\w*",
@@ -427,9 +563,10 @@ CUES = {
 PATTERNS = {key: re.compile(r"\b(?:" + pattern + r")\b") for key, pattern in CUES.items()}
 FOOD = re.compile(r"\b(?:food|bait|meat|treats?|snacks?|steaks?|fish|bones?|sausages?|rations?)\b")
 
-_NEGATIVE = r"without|avoid|exclude|remove|disable|never|no|not(?! only)|skip|leave out|instead of"
+_NEGATIVE = r"without|avoid|exclude|excluding|remove|disable|never|neither|no|not(?! only)|skip|leave out|instead of|rather than|omit|disallow|forbid"
 _EXCEPTION = r"unless|except(?: for)?|other than|only if|only when"
-_BREAK = re.compile(r"([,;.!?]|\b(?:" + _NEGATIVE + "|" + _EXCEPTION + r"|but|while|plus|and|or|then)\b)")
+_BREAK = re.compile(r"([,;.!?:+—]|\b(?:" + _NEGATIVE + "|" + _EXCEPTION +
+                    r"|but|while|plus|and(?! night cycle\b| demand\b| key\b)|or|nor|versus|vs|then|afterwards?|finally|followed by)\b)")
 _FRESH = re.compile(r"(?:please )?(?:let|make|keep|enable|i|we|add|give|use|show|allow|include|also|just|turn on|(?:enemies|guards|hounds|players?|rain|it|they) (?:should|must|can|will))\b")
 _WASH = re.compile(r"\b(?:wash\w*|wip\w*|eras\w*|remov\w*|weaken\w*|affect\w*|clear\w*|dilut\w*|fad\w*|lose|loses|disappear\w*|vanish\w*)\b")
 _BOOST = re.compile(r"\b(?:intensif\w*|strengthen\w*|stronger|amplif\w*|enhanc\w*|boost\w*)\b")
@@ -470,12 +607,13 @@ def _removes_trail(clause, previous=""):
 
 
 _VETO = {
+    "noise": r"(?:enemy|guard|ai) hearing|hearing|hear\w*|noises?",
     "bait": r"food|bait|lures?|distract\w*|decoys?",
     "scent": r"smell\w*|sniff\w*|scent\w*|odou?rs?|track\w* by smell|tracking",
     "weather": r"weather",
     "sound": r"sounds?|audio|speakers?",
     "music": r"music",
-    "online": r"online|servers?|network\w*",
+    "online": r"online|servers?|network\w*|co ?op",
     "decision": r"utility|scor\w* (?:their )?(?:actions|targets|options)",
     "memory": r"memory|remember\w*",
     "fog": r"volumetrics?|volumetric lighting",
@@ -486,13 +624,48 @@ _VETO = {
 
 def _normalize(text):
     text = text.casefold().replace("’", "'").replace("-", " ")
-    text = re.sub(r"\b(?:cannot|can't|\w+n't|do not|should not|must not|can not)\b", "not", text)
+    text = re.sub(r"\b(?:cannot|can't|dont|doesnt|shouldnt|mustnt|\w+n't|do not|should not|must not|can not)\b", "not", text)
+    text = re.sub(r"[\r\n]+", "; ", text)
     return " ".join(text.split())
 
 
-def _scope(text):
+_NO_CODE = re.compile(
+    r"\b(?:(?:no|without|avoid|skip|omit|exclude)(?: writing)?|"
+    r"(?:not|never)(?: (?:write|show|give|generate|include|provide|send|output|return|add|"
+    r"supply|produce|suggest|implement|want|need|use|share|print)(?: me| us)?)?) "
+    r"(?:any |the |actual )?(?:source |example |sample |implementation )?(?:code|coding|snippets?)\b"
+)
+
+
+def refuses_code(query):
+    return bool(_NO_CODE.search(_normalize(query)))
+
+
+def game_question(query, games):
+    """Identify a named game in an explanation request, never an implementation brief."""
+    if refuses_code(query):
+        # A refusal is a constraint on the reply, not a request to build the game.
+        query = _NO_CODE.sub("", _normalize(query)).rstrip(" .;,!?")
+    if (not games or not re.search(r"\b(?:how|why|what|explain|describe|analy[sz]e)\b", query, re.I)
+            or re.search(r"\b(?:how (?:to|(?:do|can|should|would|could) (?:i|we|you))|"
+                         r"(?:my|our) (?:game|project)|prototype|code|help me)\b", query, re.I)):
+        return None
+    candidates = re.findall(r"\b(?:in|from|about)\s+([^?!,;]+?)(?:\s+(?:work|play|function))?[.?!,;]*$"
+                            r"|\b(?:does|did|is|(?:how|why)(?!\s+(?:does|did|is)\b))\s+(.+?)\s+(?:handles?|uses?|simulates?|implements?|models?|do|plays?|works?)\b",
+                            query, re.I)
+    names = {gamedev._joined(left or right) for left, right in candidates}
+    if names:
+        return next((key for key, game in games.items()
+                     if any(gamedev._joined(name) in names for name in gamedev._game_names(key, game))), None)
+    return None
+
+
+def scope(text):
+    """Return positive clauses, vetoes, conditions and positive choice boundaries."""
     wanted, excluded, exceptions = [], [], []
+    choices = []
     group = wanted
+    coordinated = rejected_use = False
     # In a weather rule "remove" is the requested action, whereas in
     # "remove rain" it is an imperative exclusion.
     text = re.sub(r"\b(rain|showers?|storms?|downpours?) ((?:should |can |must |will )?)remove\b",
@@ -500,19 +673,45 @@ def _scope(text):
     pieces = _BREAK.split(text)
     for marker, phrase in zip([""] + pieces[1::2], pieces[::2]):
         phrase = phrase.strip()
-        if re.fullmatch(_NEGATIVE, marker):
-            group = excluded
-        elif re.fullmatch(_EXCEPTION, marker):
+        if re.fullmatch(_EXCEPTION, marker):
             group = exceptions
-        elif marker not in ("or", "and", ",") or (marker != "or" and _FRESH.match(phrase)):
+        elif group is exceptions and re.fullmatch(_NEGATIVE, marker):
+            # A condition can itself be negative ("unless no stock remains").
+            pass
+        elif re.fullmatch(_NEGATIVE, marker):
+            group = excluded
+            coordinated = marker in {"not", "never", "neither"}
+            # A switch from rejecting an existing feature to adding a new one
+            # starts a fresh instruction ("do not use X and add Y").
+            rejected_use = phrase.startswith("use ")
+        elif marker == "or" and group is excluded and (
+                phrase.startswith("with ") or (not coordinated and _FRESH.match(phrase))):
             group = wanted
-        if phrase and (group is not wanted or phrase not in {"i", "we", "please", "the", "i want"}):
+        elif marker not in ("or", "nor", "and", ",", "versus", "vs") or (
+                marker in ("and", ",") and _FRESH.match(phrase) and not (
+                    group is excluded and coordinated and marker == "and"
+                    and not (rejected_use and phrase.startswith("add "))
+                    and re.match(r"(?:use|add|enable|include|allow|show|make|give|let)\b", phrase))):
+            group = wanted
+        if group is wanted and marker in ("or", "versus", "vs") and wanted:
+            choices.append(len(wanted))
+        if group is wanted and marker == "and" and wanted and re.search(r"\b(?:choose|decide|pick) between\b", wanted[-1]):
+            choices.append(len(wanted))
+        if group is wanted:
+            phrase = phrase.removesuffix(" with")
+        if phrase and (group is not wanted or phrase not in {
+                "i", "we", "please", "the", "i want", "use", "add", "include", "first", "also",
+                "give me code", "show me code", "show me the code", "give me the code"}):
             group.append((marker + " " + phrase).strip() if group is not wanted else phrase)
-    return wanted, excluded, exceptions
+    return wanted, excluded, exceptions, choices
 
 
 def _signals(text, veto=False):
     found = {k for k, p in PATTERNS.items() if p.search(text)}
+    # A caption or spatial mix can name a footstep without asking for AI perception.
+    if (not veto and found & {"captions", "sound"} and
+            not re.search(r"\b(?:hear\w*|guards?|enemies|investigat\w*|noise propagation)\b", text)):
+        found.discard("noise")
     if not FOOD.search(text):
         found.discard("bait")
     if re.search(r"\bfog of war\b", text) and not PATTERNS["fog"].search(text.replace("fog of war", "")):
@@ -597,8 +796,8 @@ class SystemDesigner:
 
     def _named(self, clause):
         """Longest non-overlapping concepts. Avoid incidental one-word terms like 'turn'."""
-        clause = re.sub(r"^(?:(?:and|or|no|not|without|never|avoid|remove|exclude|disable|skip|use|"
-                        r"add|include|give|please|let|i|want|a|an|the|with|me|my|some) )+", "", clause)
+        clause = re.sub(r"^(?:(?:" + _NEGATIVE + r"|and|or|nor|use|enable|implement|build|create|support|"
+                        r"add|include|give|please|let|i|want|a|an|the|with|me|my|some|either|first) )+", "", clause)
         exact = self.names.get(clause) or self.phrases.get(clause)
         if exact:
             return [exact]
@@ -668,6 +867,11 @@ class SystemDesigner:
 
     def design(self, query):
         text = _normalize(query)
+        if game_question(query, self.games):
+            return dict(query=query, status="unknown", matched=False, compound=False, specialized=False,
+                        mechanisms=[], interactions=[], phases=[], exclusions=[], exceptions=[], conflicts=[],
+                        questions=["Check game-specific evidence before proposing a new implementation."],
+                        unknowns=[query], options=[], tests=[])
         # A literal entry such as "No-kill run" or "Squash and stretch" owns
         # its internal punctuation, conjunctions and negative wording.
         literal = text.strip(".!?")
@@ -676,12 +880,23 @@ class SystemDesigner:
             wanted, exclusions, exceptions = [literal], [], []
             direct = {self._key(exact): literal}
         else:
-            wanted, exclusions, exceptions = _scope(text)
+            wanted, exclusions, exceptions, choices = scope(text)
             direct = self._recognize(wanted)
         positive, negative = " ".join(wanted), " ".join(exclusions)
         denied = self._recognize(exclusions, True)
         conflicts, questions, unknowns = [], [], []
-        if not exact and re.search(r"\bor\b", text) and not exclusions and len(direct) > 1:
+        alternatives = set()
+        for boundary in ([] if exact else choices):
+            if boundary >= len(wanted):
+                questions.append("What is the other alternative?")
+                continue
+            left, right = wanted[boundary-1:boundary+1]
+            # Keep shared resources outside the exclusive pair, e.g. "sprint
+            # or dodge with stamina". Shared prerequisites still feed both.
+            for clause, branch in ((left, left.rpartition(" for ")[2]),
+                                   (right, re.split(r" (?:with|using|spending|consuming) ", right, maxsplit=1)[0])):
+                alternatives.update(self._recognize([branch]) or self._recognize([clause]))
+        if alternatives:
             questions.append("Which alternative should be prototyped first? Compare them separately before combining them.")
         if re.search(r"\b(?:without (?:writing )?(?:code|coding)|no code)\b", text):
             direct.setdefault("authoring", "editable without code")
@@ -689,16 +904,17 @@ class SystemDesigner:
             if re.search(r"\b(?:water|rivers?|streams?)\b", positive):
                 questions.append("Should immersion wash existing ground markers or only suppress new deposits?")
         rain_effect = "wash"
-        if ("weather" in direct and "scent" in denied and
-                any(_WASH.search(c) and "scent" in _signals(c) for c in exclusions)):
+        protected = [clause for clause in exclusions if _WASH.search(clause) and re.search(
+            r"\b(?:it|them|scents?|odou?rs?|smells?|trails?|markers?|tracks?)\b", clause)]
+        if "weather" in direct and "scent" in denied and any("scent" in _signals(c) for c in protected):
             direct.setdefault("scent", "protected trail")
         if "weather" in direct and "scent" in direct and (
-                _WASH.search(negative) or re.search(r"\b(?:no effect|leave\w* (?:\w+ ){0,3}intact)\b", text)):
+                protected or re.search(r"\b(?:no effect|leave\w* (?:\w+ ){0,3}intact)\b", text)):
             rain_effect = "independent"
             # In "rain must not erase my scent" the trail is the protected object.
             if not any("scent" in _signals(c, True) and not _WASH.search(c) for c in exclusions):
                 denied.pop("scent", None)
-            if _WASH.search(positive):
+            if any(_removes_trail(c, wanted[i-1] if i else "") for i, c in enumerate(wanted)):
                 conflicts.append("Decide whether rain can remove existing scent markers.")
         elif "scent" in direct and re.search(r"\b(?:decay|fade|fading|expiry|expire|disappear)\b", negative):
             denied["scent"] = "no trail decay"
@@ -740,7 +956,8 @@ class SystemDesigner:
                 unknowns.append(clause)
         if unknowns:
             questions.append("What observable change should the unmapped wording produce?")
-        if exclusions and not denied and rain_effect == "wash" and "authoring" not in reasons:
+        if any(c not in protected and not self._recognize([c], True)
+               and not re.search(r"\b(?:code|coding|no effect)\b", c) for c in exclusions):
             questions.append("Which parts of the design should the exclusion constrain?")
         self._prerequisites(reasons, denied, conflicts, questions)
         parts = {}
@@ -765,7 +982,7 @@ class SystemDesigner:
             parts[key]["inferred"] = key not in direct
             parts[key]["specialized"] = key in MECHANISMS
 
-        links = self._connect(parts, rain_effect, positive)
+        links = self._connect(parts, rain_effect, positive, alternatives)
         phases = []
         sorter = TopologicalSorter({k: p["requires"] for k, p in parts.items()})
         sorter.prepare()
@@ -789,15 +1006,32 @@ class SystemDesigner:
                     options=[dict(mechanism=p["id"], approach=p["alternative"], tradeoff=p["tradeoff"]) for p in ordered],
                     tests=_unique(test for phase in phases for test in phase["tests"]))
 
-    def _connect(self, parts, rain_effect, positive):
+    def _connect(self, parts, rain_effect, positive, alternatives):
         links = {}
+
+        def depends_on(source, target):
+            pending, seen = [source], set()
+            while pending:
+                current = pending.pop()
+                if current == target:
+                    return True
+                if current not in seen:
+                    seen.add(current)
+                    pending.extend(parts[current]["requires"])
+            return False
 
         def connect(source, target, rule, test, kind="contract"):
             if source not in parts or target not in parts or source == target or (source, target) in links:
                 return
+            if source in alternatives and target in alternatives:
+                return
             event = parts[source]["outputs"][0]
             # Graph interactions can run both ways. Only producer contracts and
             # verified prerequisite links impose a build order.
+            if kind == "contract" and depends_on(source, target):
+                # Runtime feedback (e.g. an unlocked quest changes standing)
+                # must not make its own prerequisites impossible to build.
+                kind = "interacts"
             if kind != "interacts":
                 parts[target]["requires"].append(source)
                 parts[target]["inputs"].append(event)
@@ -807,7 +1041,17 @@ class SystemDesigner:
         for pair, (rule, test) in CONNECTIONS.items():
             if pair == ("weather", "scent") and rain_effect == "unspecified":
                 continue
-            if pair == ("dialogue", "quest") and re.search(
+            if pair in {("dialogue", "reputation-system"), ("quest", "reputation-system")}:
+                content = pair[0]
+                noun = CUES[content]
+                standing = CUES["reputation-system"]
+                if re.search(rf"\b(?:{standing}) (?:\w+ ){{0,2}}(?:unlock|open|gate|restrict|control|change)\w* "
+                             rf"(?:\w+ ){{0,2}}(?:{noun})\b|\b(?:{noun}) (?:\w+ ){{0,2}}"
+                             rf"(?:depend\w* on|requir\w*|gated by) (?:\w+ ){{0,2}}(?:{standing})\b", positive):
+                    pair = ("reputation-system", content)
+                    rule = f"Filter available {content} options by the latest faction tier and recheck on selection."
+                    test = f"Cross the required standing threshold. The gated {content} option becomes available once."
+            elif pair == ("dialogue", "quest") and re.search(
                     r"\b(?:quest|objective)s? (?:is |has |was )?(?:complete\w*|finish\w*|end\w*)\b"
                     r"|\b(?:complet\w*|finish\w*) (?:a |the |my )?(?:quest|objective)s?\b", positive):
                 pair = ("quest", "dialogue")

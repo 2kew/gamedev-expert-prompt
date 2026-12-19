@@ -14,6 +14,7 @@ import argparse
 from collections import defaultdict
 from functools import cached_property, lru_cache
 import math
+import os
 import re
 import stat
 import sys
@@ -539,6 +540,37 @@ class GlossaryIndex:
         return {"query": query, "status": status, "results": hits}
 
 
+def semantic_catalog(rows, terms):
+    """Include mechanics with no glossary equivalent. Never use player requests here."""
+    fields = ("term", "topic", "definition", "implementation", "check")
+    complete = [{k: row[k] for k in fields} for row in rows if row.get("definition")]
+    known = {gamedev._joined(row["term"]) for row in complete}
+    for term in terms:
+        name = gamedev._joined(term["term"])
+        if name not in known:
+            known.add(name)
+            checks = term.get("plan", {}).get("tests", [])
+            complete.append(dict(term=term["term"], id=term["id"], topic="Gameplay mechanics",
+                                 source="mechanics", definition=term["definition"],
+                                 implementation=term["implementation"],
+                                 check=" ".join(checks) or term["tradeoff"]))
+    return complete
+
+
+def codex_search(query, rows, terms, executable, limit=5, example_offset=0):
+    """Let Codex choose from descriptions, then attach local evidence to its selections."""
+    import codex_lookup
+    records = semantic_catalog(rows, terms)
+    answer = codex_lookup.lookup(query, records, executable=executable, limit=limit)
+    by_term = {r["term"]: r for r in records}
+    by_term.update({r["term"]: r for r in rows if r.get("definition")})
+    hits = [example_page(by_term[item["term"]], query, example_offset)
+            for item in answer["results"]]
+    return {"query": query, "status": "glossary", "method": "codex",
+            "selection": answer["status"], "results": hits,
+            **({"clarification": answer["clarification"]} if "clarification" in answer else {})}
+
+
 def search_result(query, rows, terms, limit=5, *, example_offset=0):
     """The JSON answer shared by this command and the MCP tool."""
     return GlossaryIndex(rows, terms).search(query, limit, example_offset=example_offset)
@@ -563,10 +595,16 @@ def command_check(args, rows, terms):
 
 
 def command_search(args, rows, terms):
-    result = search_result(args.query, rows, terms, args.limit, example_offset=args.example_offset)
+    executable = None if args.offline else args.codex_executable
+    if executable:
+        result = codex_search(args.query, rows, terms, executable, args.limit, args.example_offset)
+    else:
+        result = search_result(args.query, rows, terms, args.limit, example_offset=args.example_offset)
     if args.json:
         gamedev._print_json(result)
         return
+    if result.get("clarification"):
+        print(result["clarification"])
     reviewed = gamedev._term_named(args.query, terms)
     if reviewed:
         print(f"Reviewed entry available. Try python gamedev.py graph {reviewed['id']}")
@@ -580,10 +618,12 @@ def command_search(args, rows, terms):
         print(f"\n{row['term']}  ({row['topic']}, {row['source']})")
         if result["status"] == "mixed":
             print("Reviewed glossary" if "definition" in row else "Candidate, not reviewed")
-        gamedev._print_wrapped(row["request"])
+        if "request" in row:
+            gamedev._print_wrapped(row["request"])
         if "definition" in row:
             for field in ("definition", "implementation", "check", "related"):
-                gamedev._print_field(field.title(), row[field])
+                if field in row:
+                    gamedev._print_field(field.title(), row[field])
         if note := row.get("note"):
             gamedev._print_wrapped(note["definition"])
             if note["aliases"]:
@@ -603,8 +643,9 @@ def command_search(args, rows, terms):
 
 
 def main(argv=None, folder=VOCABULARY_DIR, data_dir=gamedev.DATA_DIR):
+    import codex_lookup
     parser = argparse.ArgumentParser(
-        prog="vocabulary.py", description="Look up game development vocabulary offline."
+        prog="vocabulary.py", description="Search locally or opt into ChatGPT Codex lookup."
     )
     commands = parser.add_subparsers(dest="command", required=True)
     check = commands.add_parser("check", help="validate and count the baseline terms")
@@ -614,6 +655,10 @@ def main(argv=None, folder=VOCABULARY_DIR, data_dir=gamedev.DATA_DIR):
     find.add_argument("--limit", type=semantic._limit, default=5, help="default: 5")
     find.add_argument("--example-offset", type=int, default=0, help="skip this many game examples per term")
     find.add_argument("--json", action="store_true", help="print JSON")
+    mode = find.add_mutually_exclusive_group()
+    mode.add_argument("--codex-executable", type=Path, default=os.environ.get("GAMEDEV_CODEX"),
+                      help="send query and public concepts to ChatGPT via this trusted native Codex path")
+    mode.add_argument("--offline", action="store_true", help="ignore GAMEDEV_CODEX, use local search only")
     find.set_defaults(run=command_search)
     args = parser.parse_args(argv)
     if getattr(args, "example_offset", 0) < 0:
@@ -622,6 +667,9 @@ def main(argv=None, folder=VOCABULARY_DIR, data_dir=gamedev.DATA_DIR):
         rows = load(folder)
         terms, _ = gamedev.load(Path(data_dir))
         args.run(args, rows, terms)
+    except codex_lookup.LookupError as error:
+        print(f"error: {error} Use --offline for local search.", file=sys.stderr)
+        return 1
     except gamedev.DataError as error:
         shown = error.problems if args.command == "check" else error.problems[:5]
         for problem in shown:

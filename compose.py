@@ -5,6 +5,7 @@ import re
 import sys
 
 import gamedev
+import systems
 from project import inspect_project
 
 LAND = "landing-recovery"
@@ -17,7 +18,7 @@ DECISIONS = [
 ]
 POSE = re.compile(r"\b(?:keep|preserve|retain) (?:\w+ ){0,4}(?:momentum|speed)|without (?:losing|reducing|slowing)|(?:don't|dont|do not|never|no) (?:slow|brak)|pose only|visual only")
 EXCEPTION = re.compile(r"\b(?:unless|except|skip|excluding|but not|other than)\b")
-NEG = re.compile(r"\b(?:without|no|avoid|exclude|remove|(?:don't|dont|do not|never) (?:add|use|include)|disable)\s+")
+NEG = re.compile(r"\b(?:" + systems._NEGATIVE + r"|don't|dont|do not|must not|should not|can't|cannot)\s+")
 NEGATIVE_START = re.compile(r"^(?:don't|dont|do not|never|no|avoid|exclude|disable|remove|without)\b")
 WALL = re.compile(r"\bwall[- ]?jump")
 LANDING_RULES = [
@@ -124,10 +125,13 @@ def resolve_request(text, terms, games, index=None):
         return [], [], ["What should happen instead? Keep the stated exclusion."]
     selected, choices, questions = [], [], []
     index = index or gamedev.LookupIndex(terms, games)
-    for part in re.split(r"\s+(?:and|plus|with)\s+|[,;+]", text):
+    for part in re.split(r"\s+(?:and|plus|with|then|followed by)\s+|[,;+.?!:\n]", text):
         if not part.strip():
             continue
-        found = index.resolve(part.strip())
+        clause = re.sub(r"^(?:(?:first|then|next|finally|also|please|add|enable|use|include) )+", "", part.strip())
+        if not clause or clause in {"then", "next", "finally", "first"}:
+            continue
+        found = index.resolve(clause)
         if found["term"]:
             selected.append(found["term"]["id"])
         else:
@@ -154,24 +158,33 @@ def compose(query, include=(), exclude=(), engine=None, project=None, *, catalog
             raise ValueError("Engine override conflicts with the project markers.")
         engine = scan["engine"]
     text = query.lower().replace("’", "'").strip(" .!?")
-    # Keep exclusions in the original goal. Resolve simple named vetoes separately.
+    # Use the same list and instruction boundaries as the systems handoff.
     veto = set(exclude)
-    for m in NEG.finditer(text):
-        fragment = re.split(r"[,;.]|\b(?:but|and add)\b", text[m.end():])[0]
-        veto.update(gamedev._mentioned(fragment, terms))
-    positive = NEG.split(text, 1)[0].rstrip(" ,").removesuffix(" with").removesuffix(" but")
-    # "Avoid" and "remove" can describe the requested action itself. Keep a
-    # complete catalog phrase intact, while honoring separate explicit vetoes.
     index = index or gamedev.LookupIndex(terms, games)
     owners = index._owners.get(gamedev._phrase_key(text), ())
-    if owners or not positive or LAND in gamedev._mentioned_ids(text, index._mentions) or POSE.search(text):
-        positive = text
     names = index._names.get(gamedev._joined(text))
     exact = terms[names[0][0]] if names else None
+    positive = text
+    wanted, negatives, exceptions, alternatives = systems.scope(systems._normalize(text))
+    if not (owners or exact):
+        for fragment in negatives:
+            veto.update(gamedev._mentioned_ids(fragment, index._mentions))
+        if (negatives or exceptions) and not (
+                POSE.search(text) or LAND in gamedev._mentioned_ids(text, index._mentions)
+                or re.search(r"\b(?:land(?:ings?|s)?|touch ?down|hit the ground)\b", text)):
+            positive = " ".join(("or " if i in alternatives else "and " if i else "") +
+                                part.removesuffix(" with").removesuffix(" but")
+                                for i, part in enumerate(wanted))
     if exact:
         ids, choices, questions = [exact["id"]], [], []
+    elif not positive:
+        ids, choices, questions = [], [], ["What should happen instead? Keep the stated exclusion."]
     else:
         ids, choices, questions = resolve_request(positive, terms, games, index)
+    if exceptions and LAND not in ids and not (owners or exact):
+        questions.append("Which actions change under the exception, and what happens when it ends?")
+    if alternatives and not (owners or exact or questions):
+        questions.append("Which alternative should be implemented first?")
     if any(key not in by_id for key in ids + choices):
         questions.append("This catalog lacks one of the suggested mechanics. Verify the behavior first.")
     choices = [key for key in choices if key in by_id and key not in veto]
@@ -256,7 +269,7 @@ def compose(query, include=(), exclude=(), engine=None, project=None, *, catalog
     if mode in ("pose", "wall-only") and "deceleration" in selected:
         conflicts.append("Clarify where deceleration applies. The protected landings must keep their speed.")
     conflicts.extend(f"{key} was both included and excluded. Resolve the conflict first."
-                     for key in sorted(set(include) & veto))
+                     for key in sorted(set(ids) & veto))
     return dict(query=query, status="conflict" if conflicts else "clarify" if questions else "proposal",
                 selected=selected, excluded=sorted(veto), choices=list(dict.fromkeys(choices)),
                 questions=questions, conflicts=conflicts, components=list(parts.values()), links=edges,

@@ -422,6 +422,25 @@ class ToolTests(GraphCase):
         (self.data / "graph.json").unlink()
         self.assertEqual(self.call("atlas", query="Foot IK")["node"]["term"], "Foot IK")
 
+    def test_server_controlled_codex(self):
+        folder = write_vocabulary(self.data.parent, GLOSSARY)
+        self.server = translator_mcp.build_server(
+            self.data, vocabulary_dir=folder, codex_executable="operator-path")
+        tools = self.session(lambda client: client.list_tools()).tools
+        self.assertEqual([t.name for t in tools if t.annotations.openWorldHint], ["vocabulary"])
+        with mock.patch("codex_lookup.lookup", return_value={
+                "status": "match", "results": [{"term": "Foot IK"}]}) as choose:
+            self.refused("vocabulary", query="feet", executable="caller-program")
+            self.refused("vocabulary", query="feet", offline="false")
+            local = self.call("vocabulary", query="Foot IK", offline=True)
+            self.assertNotIn("method", local)
+            choose.assert_not_called()
+            for limit in (10, 11, 20):
+                result = self.call("vocabulary", query="my boots float", limit=limit)
+                self.assertEqual(result["method"], "codex")
+                self.assertEqual(result["results"][0]["term"], "Foot IK")
+                self.assertEqual(choose.call_args.kwargs, dict(executable="operator-path", limit=limit))
+
     def test_vocabulary(self):
         result = self.call("vocabulary", query="feet planted on stairs", limit=1)
         self.assertEqual(result, {

@@ -7,6 +7,8 @@ description: Translate game ideas, visual references, sound, gameplay complaints
 
 Help people recognize the behavior they want. They can make every decision in everyday language.
 
+For a connected online agent, use the [online gateway](../../docs/online.md) through MCP or JSON. Send only the short gameplay description to `vocabulary` for naming. Use `answer` with the full constraints, an engine and `bundle: true` for a proposed implementation with runnable tests. Resolve open questions before using any source. The server can forward vocabulary questions to Codex. Use `offline: true` to keep a lookup on the translator host.
+
 For a broad or mixed request, use the read-only `answer` tool or `python answer.py "short request" --json` when available. For a trusted game in scope you can add `--project PATH` locally. Never send paths through MCP. Use the game's own code to confirm the active scene, engine and integration points. Present direct observations with their sources, label nearby examples by the term they illustrate and keep candidate suggestions tentative. Honor exclusions even if lookup misses them. Resolve open choices before implementing. Use the focused lookups below for details or if this tool is absent.
 
 For several interacting behaviors, use `systems` or `python systems.py "player goal" --json`. Trace one input through state changes to the player-visible result. Review unresolved decisions, exclusions and dependencies before proposing code. For a specific game, use `profile` or `python profiles.py "game title"`. Check the edition and keep advertised features, interpretation and proposed playtests separate. Use `implementation` or `python -m kit show rule-id --engine godot` to inspect a small tested function. Match the engine, units and ownership of state to the project. Verify the integration separately. For an editable brief, open `designer/index.html` locally. Keep recovery files private.
@@ -15,7 +17,7 @@ Use `atlas` or `python atlas.py show "Light shafts"` for a named term's experime
 
 ## Name a behavior with Codex
 
-In Codex, start a single-concept naming request with the request-free glossary when the translator folder is available. Use the current session to match meaning. The Python commands only read the catalog.
+When no online tool is configured, start a single-concept naming request in Codex with the request-free glossary when the translator folder is available. Use the current session to match meaning. The Python commands only read the catalog.
 
 1. Identify the event, the condition and the outcome. For example, distinguish a visible cone of light in dusty air from a bright halo around the lamp.
 2. Search by several likely technical names and nearby topics with `python codex_retrieval.py menu light shaft bloom`. Each argument matches part of a name or topic. Broaden the words or browse the full menu without arguments if needed. Never restrict the choice to a lexical shortlist.

@@ -4,6 +4,16 @@
 
 Describe what you want to see, hear or do in a game. Find the words for it, compare options and work out how to build and test it.
 
+## Use it from a coding agent
+
+For an agent with web access, share [this reference index](https://raw.githubusercontent.com/2kew/gamedev-expert-prompt/master/llms.txt) and your game request. It links directly to public reference files the agent can read without installing anything.
+
+For interactive lookup and code generation, connect through [authenticated MCP or plain HTTP](docs/online.md). A coding agent needs the operator’s URL and token. It can use its own model and work without a repository checkout. The server can optionally use Codex to name a behavior from a description.
+
+Try **“Remember my jump input until I land, but don’t let me jump after stepping off a ledge.”** Have the agent confirm those timings, then call `answer` with **“Add jump buffering without coyote time”**, `engine: "godot"` and `bundle: true`. The result includes source, a test runner and integration guidance.
+
+The automatic Codex lookup ranked the expected concept first on [232 of 240 independently written descriptions](docs/quality.md#live-codex-on-new-player-descriptions). This repository includes the gateway software and setup instructions. You supply the host.
+
 ## Start in the field guide
 
 [Download the ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip), extract it and open [index.html](index.html) in a browser. No server or account is needed.
@@ -120,7 +130,7 @@ The glossary contains **120,935 observations across 40,324 game labels**. **5,52
 
 “Make the headlights glow” can mean three different things. An **emissive material** makes the lamp itself bright. **Bloom** adds a halo. **Volumetric lighting** makes the beam visible in mist. An agent can ask which part should change, then suggest a check that isolates it. Try `python vocabulary.py search "visible flashlight beam" --limit 1`.
 
-From the translator folder, try `python vocabulary.py search "feet on stairs"` for names or `python gamedev.py graph "slow down when I land"` for a worked connection between systems. Both run offline with Python 3.10+. Agents without Python can read the tables directly.
+From the translator folder, try `python vocabulary.py search "feet on stairs" --offline` for names or `python gamedev.py graph "slow down when I land"` for a worked connection between systems. Both run offline with Python 3.10+. Agents without Python can read the tables directly.
 
 **For maintainers** · [Run recurring research](docs/research.md) and [review a proposed update](docs/proposals.md). New evidence goes into a private draft. Approved additions become searchable the next time an agent asks.
 
@@ -241,7 +251,7 @@ damage or shaking the camera. Show me what each option would change.
 
 The [optional skill](skills/gamedev-translator/SKILL.md) explains how to compare interpretations and turn a choice into a build brief. If your agent loads skills from a separate directory, copy the [skill folder](skills/gamedev-translator) there and tell the agent where the full checkout lives.
 
-**From a terminal**, run these in the repository with Python 3.10 or newer. No account, network connection or package installation is needed for lookup.
+**From a terminal**, run these in the repository with Python 3.10 or newer. Local lookup requires no account, network connection or package installation. Use `--offline` with vocabulary search if you configured `GAMEDEV_CODEX`.
 
 ```sh
 python gamedev.py search "I slide when I let go" --limit 2

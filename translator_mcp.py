@@ -7,14 +7,20 @@ Optional: gamedev.py works without it. Install requirements-agent.txt first.
     python translator_mcp.py --transport streamable-http --port 8000
 
 The default transport is stdio, where the client starts this script itself. HTTP listens on
-127.0.0.1 only and has no login. See docs/agent-access.md before hosting it.
+127.0.0.1 only. Use --transport online for bearer-protected MCP and JSON access behind
+an HTTPS proxy. Keep the unauthenticated streamable-http mode private.
 
 Published inputs are checked on each call. Validated glossary indexes are shared while the
 public file contents and catalog identities are unchanged.
-No tool takes a path, writes a file or starts a process.
+No tool accepts project paths or edits projects. Enabling Codex lets vocabulary start
+a trusted binary with a temporary directory and send the question and public concepts.
 """
 
 import argparse
+import asyncio
+from kit.bundle import preview
+import os
+import codex_lookup
 import contextlib
 import io
 import json
@@ -53,7 +59,8 @@ except ImportError as error:
 INSTRUCTIONS = """\
 Use answer for a complete first pass on a game idea, including evidence and project-independent checks.
 Use systems for compound goals with rules and exceptions. Use profile for game-specific
-analysis. Use implementation with an exact ID and engine to retrieve tested portable code.
+analysis. For ready-to-test files, use answer with engine and bundle=true after resolving
+conflicts. Use implementation with an exact rule ID, engine and bundle=true to test one rule.
 For graphics, animation authoring, audio, networking and production, use vocabulary for more options.
 Use atlas with the exact name to get relationships, proposed experiments or a path to another term.
 For gameplay, start with search or semantic_search, then pass the chosen term id to graph
@@ -182,14 +189,23 @@ class _GlossaryCache:
 
 
 def build_server(
-    data_dir=gamedev.DATA_DIR, index=None, port=8000, vocabulary_dir=baseline.VOCABULARY_DIR
+    data_dir=gamedev.DATA_DIR, index=None, port=8000, vocabulary_dir=baseline.VOCABULARY_DIR,
+    *, codex_executable=None, online=False
 ):
     data_dir = Path(data_dir)
     cache = _GlossaryCache(vocabulary_dir)
+    codex_slot = threading.BoundedSemaphore(1)
+    lookup_hints = (ToolAnnotations(readOnlyHint=True, destructiveHint=False,
+                                   idempotentHint=False, openWorldHint=True)
+                    if codex_executable else READ_ONLY)
     index = index or semantic.SemanticIndex()
     server = StrictMCP(
         "gamedev-translator",
-        instructions=INSTRUCTIONS,
+        instructions=(INSTRUCTIONS.replace("search or semantic_search", "search or vocabulary")
+                      if online else INSTRUCTIONS) + (
+            " Vocabulary sends the query and public catalog descriptions to ChatGPT via Codex. "
+            "Use offline=true for local search or when handling private queries."
+            if codex_executable else ""),
         host=HOST,
         port=port,
         stateless_http=True,
@@ -224,7 +240,8 @@ def build_server(
 
     @server.tool(annotations=READ_ONLY)
     @_catalog_errors()
-    def answer(query: Query, engine: Engine | None = None) -> dict[str, Any]:
+    def answer(query: Query, engine: Engine | None = None,
+               bundle: Annotated[bool, Field(strict=True)] = False) -> dict[str, Any]:
         """Explain a request with mechanics, direct game evidence, connected systems and tests.
 
         Candidates are tentative. Check status and conflicts before building. For local project
@@ -235,7 +252,13 @@ def build_server(
             glossary = cache.index(data[0])
         except gamedev.DataError:
             glossary = None
-        return translator.answer(query, engine, catalog=data, folder=vocabulary_dir, glossary=glossary)
+        if bundle and not engine:
+            raise ToolError("Choose an engine for a source bundle.")
+        result = translator.answer(query, engine, catalog=data, folder=vocabulary_dir, glossary=glossary)
+        if bundle:
+            ids = [entry["id"] for entry in result.get("implementations", ())]
+            result["bundle"] = preview(ids, engine) if ids and result["status"] == "proposal" else None
+        return result
 
     @server.tool(annotations=READ_ONLY)
     @_catalog_errors()
@@ -259,13 +282,19 @@ def build_server(
 
     @server.tool(annotations=READ_ONLY)
     @_catalog_errors()
-    def implementation(query: Query, engine: Engine | None = None, limit: Limit = 5) -> dict[str, Any]:
+    def implementation(query: Query, engine: Engine | None = None, limit: Limit = 5,
+                       bundle: Annotated[bool, Field(strict=True)] = False) -> dict[str, Any]:
         """Find portable gameplay rules. An exact rule ID and engine also return code and test cases."""
         results = kit.find(query, limit)
         code = None
         if engine and results and gamedev._joined(results[0]["id"]) == gamedev._joined(query):
             code = kit.show(results[0]["id"], engine)
-        return {"query": query, "results": results, "implementation": code}
+        response = {"query": query, "results": results, "implementation": code}
+        if bundle:
+            if not code:
+                raise ToolError("Use an exact rule ID and engine for a bundle.")
+            response["bundle"] = preview([code["id"]], engine)
+        return response
 
     @server.tool(annotations=READ_ONLY)
     @_catalog_errors()
@@ -284,7 +313,6 @@ def build_server(
             ],
         }
 
-    @server.tool(annotations=READ_ONLY)
     @_catalog_errors()
     def semantic_search(query: Query, limit: Limit = 5) -> dict[str, Any]:
         """Find mechanics and games by meaning when the wording shares few words with a term.
@@ -305,6 +333,9 @@ def build_server(
                 "python semantic.py prepare and restart the server if needed. "
                 "The search tool works without it."
             ) from None
+
+    if not online:
+        server.tool(annotations=READ_ONLY)(semantic_search)
 
     @server.tool(annotations=READ_ONLY)
     @_catalog_errors()
@@ -373,16 +404,21 @@ def build_server(
         return {"query": query, "node": baseline.example_page(node, query, example_offset) if node else None,
                 "to": to, "path": index.path(query, to) if to else None}
 
-    @server.tool(annotations=READ_ONLY)
-    @_catalog_errors()
-    def vocabulary(query: Query, limit: Limit = 5,
+    @server.tool(annotations=lookup_hints)
+    async def vocabulary(query: Query, limit: Limit = 5,
+                   offline: Annotated[bool, Field(strict=True)] = False,
                    example_offset: Annotated[int, Field(strict=True, ge=0)] = 0) -> dict[str, Any]:
         """Find technical game development terms or fill gaps in the reviewed search.
 
+        With server-configured Codex, queries go to ChatGPT unless offline=true.
         Try a game title, "god rays" or "visible flashlight beam". Glossary rows include a
         definition, implementation, check and related term. Optional examples include a game,
         observation, kind, source URL, locator and review date. Use next_offset as example_offset for the next page. For connections, use atlas.
         """
+        return await asyncio.to_thread(_lookup, query, limit, offline, example_offset)
+
+    @_catalog_errors()
+    def _lookup(query, limit, offline, example_offset):
         terms, _ = catalog()
         try:
             glossary = cache.index(terms)
@@ -393,6 +429,16 @@ def build_server(
                 f"The baseline vocabulary has {len(error.problems)} problem(s). "
                 "Run: python vocabulary.py check. The other tools work without it."
             ) from None
+        if codex_executable and not offline:
+            if not codex_slot.acquire(blocking=False):
+                raise ToolError("A Codex lookup is already running. Retry or use offline=true.") from codex_lookup.Busy()
+            try:
+                return baseline.codex_search(query, glossary.rows, terms, codex_executable,
+                                             limit, example_offset)
+            except codex_lookup.LookupError as exc:
+                raise ToolError(f"{exc} Use offline=true for local search.") from exc
+            finally:
+                codex_slot.release()
         return glossary.search(query, limit, example_offset=example_offset)
 
     return server
@@ -427,12 +473,32 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="translator_mcp.py", description="Serve the vocabulary as read-only MCP tools."
     )
-    parser.add_argument("--transport", choices=("stdio", "streamable-http"), default="stdio")
+    parser.add_argument("--transport", choices=("stdio", "streamable-http", "online"), default="stdio")
     parser.add_argument(
         "--port", type=_port, default=8000, help=f"HTTP port on {HOST} (default: 8000)"
     )
+    parser.add_argument("--codex-executable", type=Path,
+                        help="stdio or authenticated online, send vocabulary queries to ChatGPT via trusted Codex")
+    parser.add_argument("--offline", action="store_true", help="ignore GAMEDEV_CODEX")
     args = parser.parse_args(argv)
-    build_server(index=_prepared_index(), port=args.port).run(args.transport)
+    if args.codex_executable and (args.offline or args.transport == "streamable-http"):
+        parser.error("--codex-executable requires stdio or online and cannot be used with --offline")
+    executable = None
+    if args.transport != "streamable-http" and not args.offline:
+        executable = args.codex_executable or os.environ.get("GAMEDEV_CODEX")
+    if args.transport == "online":
+        from online import gateway
+        import uvicorn
+        token = os.environ.pop("GAMEDEV_MCP_TOKEN", None)
+        server = build_server(port=args.port, codex_executable=executable, online=True)
+        try:
+            app = gateway(server, args.port, token)
+        except ValueError as exc:
+            parser.error(str(exc))
+        uvicorn.run(app, host=HOST, port=args.port, log_level="warning", access_log=False,
+                    proxy_headers=False)
+    else:
+        build_server(index=_prepared_index(), port=args.port, codex_executable=executable).run(args.transport)
 
 
 if __name__ == "__main__":

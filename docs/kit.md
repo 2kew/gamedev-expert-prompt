@@ -11,6 +11,34 @@ python -m kit export camera-damping --engine godot --out ../MyGame
 
 Export creates the directory if needed and refuses to replace an existing file. Use a scratch directory first if your game automatically imports source. The kit never edits an existing controller or opens your game.
 
+## Bundle source, tests and a guide
+
+Choose one or more distinct rule IDs and one engine. Preview the complete bundle with `--json`, or write it to a **new directory** with `--out`. The two options are mutually exclusive.
+
+```sh
+python -m kit bundle coyote-time jump-buffering --engine threejs --json
+python -m kit bundle coyote-time jump-buffering --engine threejs --out ../jump-kit
+cd ../jump-kit
+node check.mjs
+```
+
+Expect `Passed 7 cases`. The runner imports the two sibling modules directly. Edit one and rerun the command to check your changes. No translator checkout is needed. Keep this directory outside your game and copy only the `gdt_` source files into it after testing. The CLI validates the whole selection before creating directories and refuses an existing destination, even an empty one. A disk error can leave a partial directory.
+
+Read the generated `README.md` for the target's build command, dependencies, startup example, update timing, ordered inputs, units, expected values and tuning notes. For the jump example, queue a press edge until the next physics tick. Initialize buffered age to -1 and grace remaining to 0. Update the two timers with the tick duration in seconds. When age is nonnegative and grace is positive, accept the jump once, apply the launch velocity and clear both timers. Pass the accepted event to the rules as `consumed` and `jumped` to get those cleared values. Test a press just before landing and another just after leaving a ledge in your controller.
+
+Each target includes a native runner. Use the commands below from its bundle directory. In shells without `&&`, run the executable separately after a successful build. The generated guide includes Windows compiler alternatives.
+
+| Engine | Test command |
+| --- | --- |
+| custom | `python -E -S -B check.py` |
+| threejs | `node check.mjs` |
+| godot | `godot --headless --path . --script check.gd` |
+| unity | `dotnet run --project check.csproj` (defaults to .NET 8) |
+| unreal | `c++ -std=c++17 check.cpp -o check.exe && ./check.exe` |
+| bevy | `rustc --edition=2021 check.rs -o check.exe && ./check.exe` |
+
+Python callers can use `kit.bundle.preview(["coyote-time", "jump-buffering"], "threejs")` after importing `kit.bundle`. It returns the same JSON-compatible object as the CLI preview. The `files` mapping contains UTF-8 text keyed by filename. The other fields are `engine`, ordered `rule_ids`, `steps`, `test_command` and `case_count`. Preview uses only the packaged catalog. It never opens your game, fetches data, writes the bundle or runs generated code.
+
 ## What counts as an implementation
 
 The library contains **1,031 gameplay rules** in eleven [packs](../kit/packs), each with six language ports. This yields **6,186 exported implementations**. Each rule has one authored expression tree, input names, a result description, tuning advice and numeric examples. A port is a standalone function compiled from that rule for one target language. The dispatcher, examples and integration notes add nothing to the count. The catalog rejects repeated IDs and identical expression trees after replacing variable names with argument and local slots.
@@ -70,6 +98,7 @@ python -m kit check --id camera-damping --engine threejs
 python -m kit check --pack survival --engine godot
 python -m kit check --engine all
 python -m unittest discover -s tests -p test_kit.py
+python -m unittest discover -s tests -p test_kit_bundle.py
 ```
 
 The default check runs the Python exports. The all-target command requires the following local tools. It aborts on a missing runtime, build failure, missing result, wrong case ID or numeric mismatch. The runner writes files to temporary directories and uses no external packages.

@@ -10,6 +10,10 @@ python systems.py "Show god rays in mist at 60 FPS"
 
 The first command prints a Markdown handoff. Add `--json` for event contracts, dependency IDs, checks by phase and source references. Both modes use the local catalog. They require no project, model download or network connection.
 
+## Test shared resources and exclusions
+
+Try `python systems.py "Sprinting or dodge rolls using stamina, but no cooldown." --json`. Stamina supplies both alternatives. The planner asks which to prototype first. A rejected cooldown should be absent. With a connected agent, `answer` can include an engine and `bundle: true`. Check for a resolved proposal before using the returned files. A bundle implements only the rules named in `rule_ids`. Follow the [agent guide](online.md) to check integration in the game.
+
 ## Follow a clue through the system
 
 For the scent example, first test the weather simulation and the food lure in isolation. Drop one piece of food between two agents. Both should detect the item and at most one should consume it. Under the same storm, compare rain exposure under a roof and beside it.
