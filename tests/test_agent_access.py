@@ -229,6 +229,26 @@ class ToolTests(GraphCase):
             self.data, index, vocabulary_dir=self.vocabulary
         )
 
+    def test_glossary_cache_tracks_local_cue_edits_and_removal(self):
+        folder = write_vocabulary(self.data.parent, GLOSSARY)
+        cache = translator_mcp._GlossaryCache(folder)
+        path = folder / "cues.json"
+        initial = cache.index([])
+        self.assertFalse(initial.search("pebble gravel")["results"])
+        path.write_text(json.dumps({"Foot IK": "pebble gravel ankle climb ground stone slope shoe boot"}))
+        first = cache.index([])
+        self.assertEqual(first.search("pebble gravel")["results"][0]["term"], "Foot IK")
+        path.write_text(json.dumps({"Foot locking": "pebble gravel ankle climb stone slope shoe boot nail"}))
+        second = cache.index([])
+        self.assertEqual(second.search("pebble gravel")["results"][0]["term"], "Foot locking")
+        self.assertIs(second, cache.index([]))
+        self.assertEqual(first.search("pebble gravel")["results"][0]["term"], "Foot IK")
+        path.write_text('{"Foot locking": "bad"}')
+        with self.assertRaises(gamedev.DataError):
+            cache.index([])
+        path.unlink()
+        self.assertFalse(cache.index([]).search("pebble gravel")["results"])
+
     def session(self, use):
         async def run():
             async with create_connected_server_and_client_session(self.server) as client:

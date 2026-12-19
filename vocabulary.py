@@ -13,6 +13,7 @@ Exit codes: 0 success, 1 missing or malformed files, 2 bad usage.
 import argparse
 from collections import defaultdict
 from functools import cached_property, lru_cache
+import math
 import re
 import stat
 import sys
@@ -242,6 +243,14 @@ def _read_file(path, source, problems):
     problems += [f"{where}: the topic has no terms" for where, used in filled.items() if not used]
 
 
+class _GlossaryRows(list):
+    """Carry optional ranking data without adding it to API results or the web catalog."""
+
+    def __init__(self, rows, cues):
+        super().__init__(rows)
+        self.cues = cues
+
+
 def load(folder=VOCABULARY_DIR):
     """Return every baseline row, or raise gamedev.DataError listing every problem."""
     folder = Path(folder)
@@ -271,7 +280,11 @@ def load(folder=VOCABULARY_DIR):
             problems.append(f"{row['source']}: {row['term']}: compare a different glossary entry")
     if problems:
         raise gamedev.DataError(problems)
-    return rows
+    cues = _search_cues(folder)
+    unknown = set(cues) - complete
+    if unknown:
+        raise gamedev.DataError([f"{folder}/cues.json: unknown glossary term {min(unknown)!r}"])
+    return _GlossaryRows(rows, cues)
 
 
 def visible(rows, terms, *, retain_evidence=True):
@@ -302,42 +315,156 @@ def _evidence_words(row):
     for item in row.get("examples", ())[:4]:
         body = item["observation"].removeprefix("The listing for " + item["game"] + " describes ")
         if not body.startswith(("The Steam listing for ", "The listing for ")):
-            words.update(gamedev._stems(body) - gamedev._stems(item["game"]))
+            words.update(set(_tokens(body)) - set(_tokens(item["game"])))
     return frozenset(words)
 
 
-class GlossaryRanking(gamedev.LookupIndex):
-    """Words shared across an entry's meaning and examples strengthen weak matches.
+@lru_cache(maxsize=32768)
+def _root(word):
+    """Extend the shared inflection rules to common plural and derived forms."""
+    if word.endswith(("ches", "shes", "sses", "xes", "zes")):
+        word = word[:-2]
+    elif word.endswith(("ied", "ies")) and len(word) > 4:
+        word = word[:-3] + "y"
+    elif word.endswith("s") and not word.endswith(("ss", "us", "is")) and len(word) > 3:
+        word = word[:-1]
+    for suffix, replacement in (("ization", "ize"), ("ation", "ate"), ("tion", "t"),
+                                ("sion", "s"), ("ment", ""), ("ness", ""), ("ly", "")):
+        if word.endswith(suffix) and len(word) >= len(suffix) + 4:
+            word = word[:-len(suffix)] + replacement
+            break
+    return gamedev._stem(word)
 
-    Technical headings often use entirely different words from player requests.
-    Give concrete actions in implementation and test steps comparable weight,
-    and count each field once so long articles cannot dominate by repetition.
-    """
+
+def _tokens(text):
+    return [_root(w) for w in gamedev._words(text) if w not in gamedev.STOPWORDS]
+
+
+def _search_cues(folder):
+    """Unordered vocabulary written from concept names, topics and meanings alone."""
+    problems = []
+    path = folder / "cues.json"
+    cues = {}
+    if _local_file(path, problems, optional=True):
+        cues = gamedev._read_json(path, str(path), dict, problems)
+        for name, words in cues.items():
+            if (not isinstance(words, str) or not re.fullmatch(r"[a-z0-9]+(?: [a-z0-9]+){8,17}", words)
+                    or len(set(words.split())) != len(words.split())):
+                problems.append(f"{path}: {name!r}: expected 9 to 18 distinct words")
+    if problems:
+        raise gamedev.DataError(problems)
+    return cues
+
+
+class GlossaryRanking(gamedev.LookupIndex):
+    """Score descriptive fields and any phrases supplied by the caller."""
+
+    def __init__(self, terms, games, *, cues=None):
+        super().__init__(terms, games)
+        self.cues = cues or {}
+
     @cached_property
     def _postings(self):
+        # BM25F-style saturation across fields. Count a word only once per
+        # field, keeping its positions for a small within-field proximity bonus.
         postings = defaultdict(dict)
         for pos, record in enumerate(self.terms):
             fields = (
-                (" ".join(gamedev._names(record)), 8),
-                (" ".join(record["phrases"]), 7),
-                (record["definition"], 5),
-                (record["implementation"], 4),
-                (record["tradeoff"], 4),
+                (" ".join(dict.fromkeys(gamedev._names(record))), 1.6),
+                (record.get("topic", ""), .7),
+                (record["definition"], 1.4),
+                (record["implementation"], .8),
+                (record["tradeoff"], .8),
+                (" ".join(record["phrases"]), .8),
             )
-            for text, weight in fields:
-                for word in gamedev._stems(text):
-                    previous = postings[word].get(pos)
-                    rank = weight if previous is None else min(12, previous[0] + weight * .4)
-                    postings[word][pos] = rank, 1.0
-            for word in record["evidence_words"]:
-                previous = postings[word].get(pos)
-                if previous:
-                    postings[word][pos] = min(12, previous[0] + 1.2), 1.0
-                else:
-                    # An observation can support a match, but a single word
-                    # heard in an example must not establish it on its own.
-                    postings[word][pos] = 3, .25
+            for field, (text, weight) in enumerate(fields):
+                locations = defaultdict(list)
+                for index, word in enumerate(_tokens(text)):
+                    locations[word].append((field, index))
+                for word, offsets in locations.items():
+                    previous, positions = postings[word].get(pos, (0, ()))
+                    postings[word][pos] = previous + weight, positions + tuple(offsets)
+            # Unordered associations have no phrase or proximity signal.
+            for word in set(_tokens(self.cues.get(record["term"], ""))):
+                previous, positions = postings[word].get(pos, (0, ()))
+                postings[word][pos] = previous + 1.2, positions
+            for word in record.get("evidence_words", ()):
+                previous, positions = postings[word].get(pos, (0, ()))
+                postings[word][pos] = previous + 2.0, positions
         return postings
+
+    def search(self, query, limit=5, *, exclude=()):
+        whole = gamedev._joined(query)
+        if whole in self._titles:
+            return super().search(query, limit, exclude=exclude)
+
+        runs = gamedev._runs(query) | {whole}
+        named = {pos for run in runs for pos, _ in self._names.get(run, ())}
+        exact = {pos for pos, _ in self._names.get(whole, ())}
+        words = dict.fromkeys(_tokens(query))
+        matches = {word: self._postings.get(word, {}) for word in words}
+        # A complete game mention can scope a longer query. Never index
+        # individual title words as part of every linked term.
+        title_runs = runs & self._titles.keys()
+        if title_runs:
+            raw = gamedev._words(query)
+            title_tokens = defaultdict(set)
+            for run, start, end in gamedev._word_spans(query):
+                if run in title_runs:
+                    title_tokens[run].update(_tokens(" ".join(raw[start:end])))
+        for run in title_runs:
+            for _, key, _ in self._titles[run]:
+                for word in title_tokens[run]:
+                    entries = matches[word] = matches[word].copy()
+                    for pos in self._linked.get(key, ()):
+                        # A synthetic location distinguishes title matches
+                        # from words found solely in observations.
+                        entries[pos] = max(entries.get(pos, (0, ())), (3.0, ((-1, 0),)))
+
+        content = set(words) - gamedev.WEAK_STEMS
+        candidates = named.copy()
+        weights = {}
+        for word, entries in matches.items():
+            if word in content:
+                candidates.update(entries)
+            weights[word] = (math.log1p((len(self.terms) + .5) / (len(entries) + .5))
+                             if entries else gamedev.UNKNOWN_WORD_WEIGHT)
+        candidates.difference_update(exclude)
+        total = sum(weights[w] for w in words if w in content)
+        ranked = []
+        for pos in candidates:
+            score = evidence = 0.0
+            clues = 0
+            previous = ()
+            for word, entries in matches.items():
+                if pos not in entries:
+                    continue
+                frequency, positions = entries[pos]
+                value = weights[word] * 10 * frequency / (frequency + 1.25)
+                if word not in content:
+                    score += .2 * value
+                    continue
+                # Require corroboration for observations and loose associations.
+                clues += 2 if positions else 1
+                evidence += weights[word] * (1 if positions else .5)
+                score += value
+                if previous:
+                    gap = min((abs(i - j) for f, i in previous for g, j in positions if f == g),
+                              default=0)
+                    if gap:
+                        score += .35 * value / gap
+                previous = positions
+
+            if pos in exact:
+                score += 100
+            elif pos in named:
+                score += 8
+            elif clues < 2 or evidence < .2 * total:
+                continue
+            ranked.append((round(score, 2), self.terms[pos]))
+
+        ranked.sort(key=lambda item: (-item[0], item[1]["id"]))
+        return [item for item in ranked[:limit] if item[0] >= ranked[0][0] * .3]
 
 
 class GlossaryIndex:
@@ -369,7 +496,9 @@ class GlossaryIndex:
             self.positions[name] = len(self.records)
             self.records.append({
                 "id": name, "term": name, "aliases": aliases, "phrases": phrases,
-                "definition": row["topic"] + " " + row.get("definition", ""),
+                "topic": row["topic"],
+                # Open candidates have only their request as a description.
+                "definition": row["definition"] if "definition" in row else " ".join(phrases),
                 "implementation": row.get("implementation", ""), "tradeoff": row.get("check", ""),
                 "examples": games, "row": row, "evidence_words": _evidence_words(row),
             })
@@ -377,7 +506,7 @@ class GlossaryIndex:
     @cached_property
     def ranking(self):
         games = {title: {"title": title} for titles in self.titles.values() for title in titles}
-        return GlossaryRanking(self.records, games)
+        return GlossaryRanking(self.records, games, cues=getattr(self.rows, "cues", None))
 
     def title(self, query, canonical=None):
         words = gamedev._stems(query)
@@ -492,6 +621,7 @@ def main(argv=None, folder=VOCABULARY_DIR, data_dir=gamedev.DATA_DIR):
     try:
         rows = load(folder)
         terms, _ = gamedev.load(Path(data_dir))
+        args.run(args, rows, terms)
     except gamedev.DataError as error:
         shown = error.problems if args.command == "check" else error.problems[:5]
         for problem in shown:
@@ -499,7 +629,6 @@ def main(argv=None, folder=VOCABULARY_DIR, data_dir=gamedev.DATA_DIR):
         if args.command != "check":
             print("Fix the files, then run: python vocabulary.py check", file=sys.stderr)
         return 1
-    args.run(args, rows, terms)
     return 0
 
 

@@ -1,11 +1,14 @@
 ﻿"""Run offline retrieval and compound-design evaluations. No player logs or network."""
 import argparse
 from collections import Counter, defaultdict
+import hashlib
 import json
+import random
 from pathlib import Path
 import sys
 
 import answer
+import codex_retrieval
 import gamedev
 import profiles
 import systems
@@ -66,12 +69,29 @@ def scenarios(rows):
     return list(grouped.values())
 
 
+def verify_benchmark(rows):
+    """Pin the complete request-to-concept mapping at e5d15f8, independent of file order."""
+    pairs = sorted([row["request"], row["term"]] for row in rows)
+    encoded = json.dumps(pairs, separators=(",", ":"), ensure_ascii=False).encode("utf8")
+    if (hashlib.sha256(encoded).hexdigest() !=
+            "888b757cfeae39d5fdc70b200976d89b24acefaa020132e768214cfda4abd8e5"
+            or len(scenarios(rows)) != 10919):
+        raise ValueError("Benchmark differs from e5d15f8. Cannot certify the original 10,919 questions.")
+
+
 def blind_index(glossary):
     """Keep definitions and technical names, hide all player phrases and exact query routes."""
-    records = [{**record, "phrases": [], "examples": [],
-                "row": {}}
-               for record in glossary.records]
-    return vocabulary.GlossaryRanking(records, {})
+    records = []
+    for record in glossary.records:
+        records.append({
+            "id": record["id"], "term": record["term"], "aliases": list(record["aliases"]),
+            # The normal index substitutes player phrases for missing definitions.
+            "definition": record["row"].get("definition", ""),
+            "topic": record["topic"], "implementation": record["implementation"],
+            "tradeoff": record["tradeoff"], "evidence_words": record["evidence_words"],
+            "phrases": [], "examples": [], "row": {},
+        })
+    return vocabulary.GlossaryRanking(records, {}, cues=getattr(glossary.rows, "cues", None))
 
 
 def evaluate(rows, terms, *, limit=None, failures=False):
@@ -250,12 +270,53 @@ def integrated(catalog, glossary, profile_rows, tests=ROUTING_CASES):
                 wrong_confident=counts["wrong_confident"], incomplete=counts["incomplete"])
 
 
+def codex_score(rows, directory):
+    """Grade a complete, independent selection run. Never feed decisions back to search."""
+    cases = scenarios(rows)
+    expected = {item["query"]: item["expected"] for item in cases}
+    records = codex_retrieval.catalog(rows)
+
+    def read(name):
+        path = directory / name
+        problems = []
+        if not vocabulary._local_file(path, problems):
+            raise ValueError(problems[0])
+        return path.read_bytes()
+
+    for name, content in codex_retrieval.files(records).items():
+        if read(name).decode("utf-8").replace("\r\n", "\n") != content:
+            raise ValueError(f"{name} differs from the current catalog")
+    questions = read("questions.txt")
+    answers = read("answers.txt")
+    prompts = questions.decode("utf-8").splitlines()
+    decisions = answers.decode("utf-8").splitlines()
+    if not cases or len(prompts) != len(cases) or len(decisions) != len(cases):
+        raise ValueError("Expected one question and one decision for every scenario")
+    hits = 0
+    for i, (prompt, decision) in enumerate(zip(prompts, decisions), 1):
+        number, _, query = prompt.partition(" ")
+        if number != str(i) or query not in expected:
+            raise ValueError(f"Invalid or repeated question at line {i}")
+        index, _, key = decision.partition(" ")
+        if index != str(i) or key not in records:
+            raise ValueError(f"Expected a numbered candidate ID at line {i}")
+        hits += records[key][0] in expected.pop(query)
+    return dict(requests=len(cases), blind_first=hits,
+                questions_sha256=hashlib.sha256(questions).hexdigest(),
+                answers_sha256=hashlib.sha256(answers).hexdigest())
+
+
 def _report(args):
     terms, games = gamedev.load(ROOT / "data")
     graph = gamedev.load_graph(ROOT / "data", terms)
     rows = vocabulary.load(ROOT / "vocabulary")
+    if args.require_blind_90 or args.codex_run:
+        verify_benchmark(rows)
     glossary = vocabulary.GlossaryIndex(rows, terms)
+    selection = codex_score(rows, args.codex_run) if args.codex_run else None
     report = _retrieval(glossary, args.limit, args.failures)
+    if selection:
+        report["codex"] = selection
     if not args.topics:
         del report["topics"]
     designer = systems.SystemDesigner(rows, terms, graph, games)
@@ -271,15 +332,48 @@ def main(argv=None):
     parser.add_argument("--failures", action="store_true", help="include individual ranking misses")
     parser.add_argument("--topics", action="store_true", help="report topic breakdowns")
     parser.add_argument("--strict", action="store_true", help="fail on missed replay, routing or design contracts")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--prepare-codex", type=Path, metavar="NEW_DIR",
+                       help="write a shuffled question set and request-free menu, then exit")
+    group.add_argument("--codex-run", type=Path, metavar="DIR",
+                       help="also score a full set of Codex decisions in answers.txt")
+    parser.add_argument("--require-blind-90", action="store_true",
+                        help="require strict checks and blind top-1 above 90%% on the full benchmark "
+                             "(Codex selections with --codex-run, otherwise offline search)")
     args = parser.parse_args(argv)
+    if args.require_blind_90 and args.limit is not None:
+        parser.error("--require-blind-90 cannot be used with --limit")
     if args.limit is not None and args.limit < 1:
         parser.error("limit must be positive")
-    report = _report(args)
+    if args.limit is not None and args.codex_run:
+        parser.error("--codex-run requires the full benchmark")
+    try:
+        if args.prepare_codex:
+            if args.strict or args.require_blind_90 or args.limit is not None or args.topics or args.failures:
+                parser.error("use --prepare-codex alone")
+            rows = vocabulary.load(ROOT / "vocabulary")
+            verify_benchmark(rows)
+            questions = [c["query"] for c in scenarios(rows)]
+            random.SystemRandom().shuffle(questions)
+            codex_retrieval.export(args.prepare_codex, codex_retrieval.catalog(rows), questions=questions)
+            return 0
+        report = _report(args)
+    except (OSError, ValueError, gamedev.DataError) as error:
+        parser.error(str(error))
     totals = report["total"]
     report["strict_failures"] = (totals["requests"] - totals["replay"] +
                                  len(report["designs"]["failures"]) + len(report["integrated"]["failures"]))
+    if args.require_blind_90:
+        target = report["codex"] if args.codex_run else totals
+        report["blind_gate"] = {
+            "method": "codex" if args.codex_run else "offline",
+            "minimum_correct": 9 * target["requests"] // 10 + 1,
+            "passed": 10 * target["blind_first"] > 9 * target["requests"],
+        }
     print(json.dumps(report, indent=2))
-    return int(args.strict and report["strict_failures"] > 0)
+    if args.require_blind_90 and not report["blind_gate"]["passed"]:
+        return 1
+    return int((args.strict or args.require_blind_90) and report["strict_failures"] > 0)
 
 
 if __name__ == "__main__":

@@ -154,10 +154,10 @@ class _GlossaryCache:
                 getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
             raise gamedev.DataError(["Invalid glossary directory"])
         paths = sorted(folder.glob("*.md")) + baseline.evidence_paths(folder)
-        notes = folder / "notes.json"
         problems = []
-        if baseline._local_file(notes, problems, optional=True):
-            paths.append(notes)
+        for path in (folder / "notes.json", folder / "cues.json"):
+            if baseline._local_file(path, problems, optional=True):
+                paths.append(path)
         fingerprints = []
         for path in paths:
             if baseline._local_file(path, problems):

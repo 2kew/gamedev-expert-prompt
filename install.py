@@ -22,7 +22,7 @@ FILES = """
 gamedev.py answer.py compose.py project.py vocabulary.py semantic.py translator_mcp.py
 atlas.py research/atlas.json research/arcade.py research/storefront.py engines.py intent.py
 designer/index.html designer/designer.js designer/designer.css designer/examples.js designer/model.js
-systems.py quality.py profiles.py profiles/games.json evaluate.py research/design-queries.json research/features.py
+systems.py quality.py profiles.py profiles/games.json evaluate.py codex_retrieval.py research/design-queries.json research/features.py
 kit/__init__.py kit/__main__.py kit/rules.py kit/ports.py kit/check.py
 kit/packs/__init__.py kit/packs/_rounding.py kit/packs/motion.py kit/packs/survival.py kit/packs/systems.py
 kit/packs/vehicles.py kit/packs/flight.py kit/packs/production.py kit/packs/settlement.py kit/packs/rendering.py
@@ -38,7 +38,7 @@ data/terms/progression.json data/terms/world.json
 data/terms/design-action.json data/terms/design-systems.json
 data/terms/design-combat.json data/terms/design-strategy.json
 vocabulary/README.md vocabulary/action.md vocabulary/systems.md vocabulary/technology.md
-vocabulary/platforms.md vocabulary/graphics.md vocabulary/production.md vocabulary/arcade.md vocabulary/specialists.md vocabulary/notes.json
+vocabulary/platforms.md vocabulary/graphics.md vocabulary/production.md vocabulary/arcade.md vocabulary/specialists.md vocabulary/notes.json vocabulary/cues.json
 docs/agent-access.md docs/proposals.md docs/research.md docs/batches.md docs/install.md
 index.html web/catalog.js web/guide.js web/guide.css web/handoff.js labs/surface.js profiles/catalog.js profiles/index.html profiles/app.js profiles/profiles.css
 playground/README.md playground/index.html playground/app.js playground/brief.js

@@ -36,13 +36,14 @@ class InstallTests(unittest.TestCase):
         self.assertEqual((self.tool / ".gdignore").read_bytes(), b"")
         for name in ("index.html", "web/catalog.js", "skills/gamedev-translator/SKILL.md",
                      "playground/index.html", "project.py", "compose.py", "LICENSE",
-                     "vocabulary/patterns.md", "data/terms/design-patterns-36.json",
+                     "vocabulary/patterns.md", "vocabulary/cues.json", "data/terms/design-patterns-36.json",
                      "profiles/catalog.js", "vocabulary/evidence/patterns.json",
                      "vocabulary/evidence/expanded.json", "kit/packs/tabletop.py"):
             self.assertTrue((self.tool / name).is_file(), name)
         self.assertIn(b"landing-recovery", run(install.DEST / "gamedev.py", "graph",
                                               "landing-recovery", "--json"))
         run(install.DEST / "vocabulary.py", "check")
+        self.assertIn(b"Light shafts", run(install.DEST / "codex_retrieval.py", "menu", "shaft"))
         answer = json.loads(run(install.DEST / "answer.py", "coyote time", "--project", ".", "--json"))
         self.assertEqual(answer["engine"], "godot")
         self.assertEqual(answer["reviewed"][0]["examples"][0]["title"], "Celeste")

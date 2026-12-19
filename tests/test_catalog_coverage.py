@@ -17,6 +17,8 @@ class PublishedCoverage(unittest.TestCase):
         rows = vocabulary.load()
         self.assertGreaterEqual(len(rows), 10_000)
         self.assertGreaterEqual(len(evaluate.scenarios(rows)), 10_000)
+        self.assertEqual(set(rows.cues), {row["term"] for row in rows})
+        self.assertEqual(len(set(rows.cues.values())), len(rows))
         fields = ("request", "definition", "implementation", "check", "related", "examples")
         incomplete = [row["term"] for row in rows if not all(row.get(key) for key in fields)]
         self.assertEqual(incomplete, [])

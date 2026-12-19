@@ -1,4 +1,5 @@
 ﻿import unittest
+import hashlib
 import json
 from unittest.mock import patch
 
@@ -8,6 +9,79 @@ import gamedev
 import profiles
 import systems
 import vocabulary
+
+
+class BlindBenchmarkTests(unittest.TestCase):
+    def test_benchmark_matches_e5d15f8(self):
+        rows = vocabulary.load()
+        pairs = sorted([r["request"], r["term"]] for r in rows)
+        encoded = json.dumps(pairs, separators=(",", ":"), ensure_ascii=False).encode("utf8")
+        self.assertEqual(hashlib.sha256(encoded).hexdigest(),
+                         "888b757cfeae39d5fdc70b200976d89b24acefaa020132e768214cfda4abd8e5",
+                         "Review benchmark changes before updating the reference digest")
+        self.assertEqual(len(evaluate.scenarios(rows)), 10919)
+        evaluate.verify_benchmark(list(reversed(rows)))
+        for changed in (rows[:-1], [dict(rows[0], request="Changed"), *rows[1:]],
+                        [dict(rows[0], term="Changed"), *rows[1:]]):
+            with self.assertRaises(ValueError):
+                evaluate.verify_benchmark(changed)
+
+    def test_blind_index_only_exposes_independent_fields(self):
+        rows = [
+            dict(term="Flood", topic="Weather", request="secretrequest", definition="Rising water",
+                 implementation="Raise depth", check="Check drainage",
+                 note=dict(aliases=["Deluge"], phrases=["secretphrase"]),
+                 examples=[dict(game="Secretgame", observation="Secretgame has rainfall")]),
+            dict(term="Frost", topic="Weather", request="secretfallback"),
+        ]
+        glossary = vocabulary.GlossaryIndex(rows, [])
+        glossary.records[0].update(request="secretrequest", future_field={"query": "secretfuture"})
+        index = evaluate.blind_index(glossary)
+        self.assertEqual(index.terms[0], dict(
+            id="Flood", term="Flood", aliases=["Deluge"], definition="Rising water",
+            topic="Weather", implementation="Raise depth", tradeoff="Check drainage",
+            evidence_words=gamedev._stems("rainfall"), phrases=[], examples=[], row={}))
+        self.assertEqual(index.terms[1]["definition"], "")
+        self.assertFalse(index._titles)
+        self.assertFalse(index._linked)
+        for query in ("secretrequest", "secretphrase", "secretfuture", "secretfallback", "Secretgame"):
+            with self.subTest(query=query):
+                self.assertEqual(index.search(query), [])
+        self.assertEqual(glossary.search("secretrequest", limit=1)["results"][0]["term"], "Flood")
+
+    def test_blind_rankings_are_independent_of_query_order(self):
+        glossary = vocabulary.GlossaryIndex([
+            dict(term=name, topic="Weather", request=hidden, definition=description)
+            for name, hidden, description in (("Flood", "freeze water", "rising water"),
+                                              ("Frost", "rising water", "freeze water"))
+        ], [])
+        queries = ["freeze water", "rising water", "water"]
+
+        def rankings(order):
+            index = evaluate.blind_index(glossary)
+            return {q: [(score, r["term"]) for score, r in index.search(q)] for q in order}
+
+        forward = rankings(queries)
+        self.assertEqual(forward["freeze water"][0][1], "Frost")
+        self.assertEqual(forward["rising water"][0][1], "Flood")
+        self.assertEqual(forward, rankings(reversed(queries)))
+
+    def test_require_blind_90_uses_unrounded_top_one_and_implies_strict(self):
+        sample = dict(total=dict(requests=10000, replay=10000, blind_top5=10000),
+                      designs=dict(failures=[]), integrated=dict(failures=[]))
+        with patch.object(evaluate, "_report", return_value=sample), patch("builtins.print") as output:
+            for hits, expected in ((8999, 1), (9000, 1), (9001, 0)):
+                sample["total"]["blind_first"] = hits
+                self.assertEqual(evaluate.main(["--require-blind-90"]), expected)
+                self.assertEqual(json.loads(output.call_args.args[0])["strict_failures"], 0)
+            sample["total"]["replay"] -= 1
+            self.assertEqual(evaluate.main(["--require-blind-90"]), 1)
+
+    def test_require_blind_90_rejects_limit_before_evaluation(self):
+        with patch.object(evaluate, "_report") as report, patch("sys.stderr"), self.assertRaises(SystemExit) as error:
+            evaluate.main(["--require-blind-90", "--limit", "10919"])
+        self.assertEqual(error.exception.code, 2)
+        report.assert_not_called()
 
 
 class EvaluationTests(unittest.TestCase):

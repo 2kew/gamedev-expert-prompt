@@ -48,6 +48,8 @@ The second request finds **Tactical pause**. Look at the linked game observation
 
 Agents can use the [read-only answer tool](docs/agent-access.md#tools) without access to project files. Check proposed rules against the player's exceptions. Glossary entries, nearby game examples and verified observations about the selected term are labeled separately.
 
+For a naming question in Codex, use the [request-free glossary](skills/gamedev-translator/SKILL.md#name-a-behavior-with-codex). For example, try “How do I make a flashlight beam visible in dusty air?” Codex can compare likely concepts by their timing and effects before looking up examples. The [evaluation guide](docs/quality.md#blind-retrieval-with-codex) separates Codex results from offline word matching.
+
 ## Play with the controls in Motion Lab
 
 [Download the ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip), extract it and open [playground/index.html](playground/index.html) in a browser. Keep the folder together. The playground runs offline without an install.
