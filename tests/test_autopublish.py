@@ -8,14 +8,16 @@ from unittest.mock import patch
 
 import autopublish as auto
 import batches
+import evidence
 import gamedev
 import proposals
+import vocabulary
 from test_graph import GraphCase
 from test_proposals import make_proposal
 
 
 @unittest.skipUnless(shutil.which("git"), "needs Git")
-class PublicationTests(GraphCase):
+class RepositoryCase(GraphCase):
     def setUp(self):
         super().setUp()
         # Ignore calling repo environment, global hooks and URL rewrites in this fixture.
@@ -37,7 +39,15 @@ class PublicationTests(GraphCase):
             "import unittest, pathlib\nclass Fixture(unittest.TestCase):\n"
             "    def test_copy(self):\n"
             "        self.assertFalse(pathlib.Path('.local').exists())\n"
-            "        self.assertIn('hollow-knight',pathlib.Path('data/games.json').read_text())\n")
+            "        self.assertTrue('hollow-knight' in pathlib.Path('data/games.json').read_text() or "
+            "any(pathlib.Path('vocabulary/evidence').glob('*.json')))\n")
+        (root / "vocabulary").mkdir()
+        (root / "vocabulary/test.md").write_text("\n".join((
+            "# Vocabulary", vocabulary.GLOSSARY, "## Movement",
+            vocabulary.FULL_HEADER, vocabulary.FULL_DIVIDER,
+            "| Sprint | Run faster. | Run at higher speed. | Increase the speed cap. | Time the same route. | Walk |",
+            "| Walk | Slow me down. | Travel at walking speed. | Lower the speed cap. | Check gentle stick input. | Sprint |",
+        )))
         (root / "gamedev.py").write_text("pass\n")
         (root / "vocabulary.py").write_text("pass\n")
         (root / "build_guide.py").write_text(
@@ -53,6 +63,19 @@ class PublicationTests(GraphCase):
         self.git("push", "origin", "main")
         self.original = self.git("rev-parse", "HEAD")
         self.before = proposals._snapshot(self.data)
+
+    def git(self, *args):
+        return auto.git(self.root, *args)
+
+    def unchanged(self):
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.original)
+        self.assertEqual(proposals._snapshot(self.data), self.before)
+        self.assertEqual((self.root / auto.GUIDE).read_text(), "before\n")
+
+
+class PublicationTests(RepositoryCase):
+    def setUp(self):
+        super().setUp()
         draft = make_proposal()
         draft["extend"]["hitstop"] = {"examples": ["hollow-knight"]}
         game = draft["games"]["hollow-knight"]
@@ -67,14 +90,6 @@ class PublicationTests(GraphCase):
             data_sha256=proposals._data_digest(self.before),
             verdict="approve", reviewed_at="2026-01-01", note="Fixture evidence")))
         self.digest = batches.preview(self.root)["sha256"]
-
-    def git(self, *args):
-        return auto.git(self.root, *args)
-
-    def unchanged(self):
-        self.assertEqual(self.git("rev-parse", "HEAD"), self.original)
-        self.assertEqual(proposals._snapshot(self.data), self.before)
-        self.assertEqual((self.root / auto.GUIDE).read_text(), "before\n")
 
     def test_local_remote_and_replay(self):
         with self.assertRaisesRegex(ValueError, "disabled"):
@@ -232,3 +247,130 @@ class PublicationTests(GraphCase):
         self.interrupted(offline, "Unavailable")
         self.assertNotEqual(self.git("rev-parse", "HEAD"), self.original)
         self.assertRaisesRegex(ValueError, "Remote branch differs", auto.publish, self.root, self.digest)
+
+class EvidenceTests(RepositoryCase):
+    def setUp(self):
+        super().setUp()
+        self.packet = self.root / evidence.QUEUE / "evidence-sprint.json"
+        self.packet.parent.mkdir()
+        self.entry = dict(term="Sprint", game="Test Runner", url="https://example.org/manual#run",
+                          locator="Movement", kind="behavior", reviewed="2025-01-01",
+                          observation="Holding the shoulder button makes the runner sprint.")
+        self.packet.write_bytes(evidence.encode({"records": [self.entry]}))
+        self.sha = evidence.preview(self.root, "sprint", require_review=False)["packet_sha256"]
+        auto.enable(self.root)
+
+    def authorize(self):
+        evidence.main(["enable"], self.root)
+        evidence.review(self.root, "sprint", self.sha, "approve", "Private fixture note")
+        self.batch = evidence.preview(self.root, "sprint")["batch_sha256"]
+
+    def test_verified_evidence_only(self):
+        with self.assertRaisesRegex(ValueError, "disabled"):
+            evidence.publish(self.root, "sprint", self.sha)
+        self.assertRaisesRegex(ValueError, "approval", evidence.preview, self.root, "sprint")
+        self.authorize()
+        self.assertRaisesRegex(ValueError, "verdict", evidence.publish, self.root, "sprint", self.sha)
+        self.unchanged()
+        result = evidence.publish(self.root, "sprint", self.batch)
+        self.assertEqual(self.git("ls-remote", "origin", "refs/heads/main").decode().split()[0], result)
+        self.assertEqual(self.git("status", "--porcelain"), b"")
+        paths = self.git("diff", "--name-only", "HEAD^", "HEAD").decode().splitlines()
+        self.assertEqual(len(paths), 2)
+        self.assertIn(auto.GUIDE, paths)
+        files = vocabulary.evidence_paths(self.root / "vocabulary")
+        self.assertEqual(len(files), 1)
+        self.assertEqual(json.loads(files[0].read_bytes()), [self.entry])
+        self.assertEqual(proposals._snapshot(self.data), self.before)
+        self.assertRaises(gamedev.DataError, evidence.publish, self.root, "sprint", self.batch)
+
+    def test_rejection_survives_reformatting(self):
+        evidence.review(self.root, "sprint", self.sha, "reject", "Wrong edition.")
+        self.packet.write_bytes(self.packet.read_bytes() + b" ")
+        _, changed, _ = evidence.load_packet(self.root, "sprint")
+        self.assertRaisesRegex(ValueError, "rejected", evidence.review, self.root, "sprint",
+                               changed, "approve", "Changed only spaces")
+        self.packet.write_bytes(evidence.encode({"records": [self.entry, dict(self.entry, term="Walk")]}))
+        _, changed, _ = evidence.load_packet(self.root, "sprint")
+        self.assertRaisesRegex(ValueError, "rejected", evidence.review, self.root, "sprint",
+                               changed, "approve", "Added another record")
+
+    def test_clean_merge_in_progress_blocks_local_commit(self):
+        self.authorize()
+        (self.root / ".git/MERGE_HEAD").write_bytes(self.original)
+        self.assertRaisesRegex(ValueError, "Unfinished Git operation", evidence.publish,
+                               self.root, "sprint", self.batch)
+        self.unchanged()
+
+    def test_no_overflow_traversal_or_forged_approval(self):
+        self.assertRaises(ValueError, evidence.load_packet, self.root, "../sprint")
+        self.assertRaises(ValueError, evidence.review, self.root, "sprint", "0"*64, "approve", "Check")
+        self.packet.write_bytes(evidence.encode({"records": [self.entry]*46}))
+        self.assertRaisesRegex(ValueError, "45", evidence.load_packet, self.root, "sprint")
+
+    def test_stale_and_dirty(self):
+        self.authorize()
+        folder = self.root / "vocabulary"
+        (folder / "test.md").write_bytes((folder / "test.md").read_bytes() + b"\n")
+        self.assertRaisesRegex(ValueError, "approval", evidence.preview, self.root, "sprint")
+        self.assertRaisesRegex(ValueError, "clean", evidence.publish, self.root, "sprint", self.batch)
+        self.unchanged()
+
+    def test_revoked_grant_and_changed_verdict(self):
+        self.authorize()
+        def revoke(*args, **kwargs):
+            evidence.main(["disable"], self.root)
+            return b"new\n"
+        with patch.object(auto, "exercise", side_effect=revoke):
+            self.assertRaisesRegex(ValueError, "disabled", evidence.publish, self.root, "sprint", self.batch)
+        self.unchanged()
+        evidence.main(["enable"], self.root)
+        sidecar = evidence.review_file(self.root, self.sha)
+        sidecar.write_bytes(sidecar.read_bytes() + b" ")
+        self.assertRaisesRegex(ValueError, "verdict", evidence.publish, self.root, "sprint", self.batch)
+        self.unchanged()
+
+    def test_veto_preserves_first_review_and_stops_repackaging(self):
+        self.authorize()
+        original = evidence.review_file(self.root, self.sha).read_bytes()
+        evidence.review(self.root, "sprint", self.sha, "reject", "Wrong edition on final check")
+        self.assertEqual(evidence.review_file(self.root, self.sha).read_bytes(), original)
+        self.assertRaisesRegex(ValueError, "rejected", evidence.publish, self.root, "sprint", self.batch)
+        self.packet.write_bytes(evidence.encode({"records": [dict(self.entry, locator="Elsewhere")]}))
+        _, changed, _ = evidence.load_packet(self.root, "sprint")
+        self.assertRaisesRegex(ValueError, "rejected", evidence.review, self.root, "sprint",
+                               changed, "approve", "Same observation")
+        self.unchanged()
+
+    def test_invalid_private_date_does_not_reach_stderr(self):
+        import contextlib
+        import io
+        self.authorize()
+        path = evidence.review_file(self.root, self.sha)
+        record = json.loads(path.read_bytes())
+        record["reviewed"] = "PRIVATE_MARKER"
+        path.write_bytes(evidence.encode(record))
+        log = io.StringIO()
+        with contextlib.redirect_stderr(log), self.assertRaises(SystemExit):
+            evidence.main(["preview", "sprint"], self.root)
+        self.assertNotIn("PRIVATE_MARKER", log.getvalue())
+
+    def test_revocation_inside_last_snapshot(self):
+        self.authorize()
+        snapshot = evidence.snapshot
+        def revoke(root, omit=None):
+            if self.git("rev-parse", "HEAD") != self.original:
+                (root / ".local" / auto.POLICY).unlink()
+            return snapshot(root, omit)
+        with patch.object(auto, "exercise", return_value=b"new\n"), patch.object(
+                evidence, "snapshot", side_effect=revoke):
+            self.assertRaisesRegex(ValueError, "disabled", evidence.publish, self.root, "sprint", self.batch)
+        self.assertEqual(self.git("ls-remote", "origin", "refs/heads/main").split()[0], self.original.strip())
+
+    def test_failed_evidence_install_rolls_back(self):
+        self.authorize()
+        with patch.object(auto, "exercise", return_value=b"new\n"), patch.object(
+                proposals, "_replace", side_effect=OSError("Guide locked")):
+            self.assertRaisesRegex(OSError, "Guide locked", evidence.publish, self.root, "sprint", self.batch)
+        self.unchanged()
+        self.assertEqual(vocabulary.evidence_paths(self.root / "vocabulary"), [])

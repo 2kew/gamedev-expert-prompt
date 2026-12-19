@@ -24,7 +24,7 @@ import gamedev
 import semantic
 from test_gamedev import ROOT, DataCase, make_game, make_term
 from test_graph import GraphCase
-from test_vocabulary import write_vocabulary
+from test_vocabulary import EVIDENCE, GLOSSARY, write_evidence, write_vocabulary
 
 HAS_MCP = importlib.util.find_spec("mcp") is not None
 HAS_FASTEMBED = importlib.util.find_spec("fastembed") is not None
@@ -378,6 +378,19 @@ class ToolTests(GraphCase):
         self.assertEqual(self.call("vocabulary", query="xyzzy plugh")["results"], [])
         # Baseline words stay out of the reviewed tools.
         self.assertEqual(self.call("search", query="Foot IK")["results"], [])
+
+    def test_glossary_game_evidence_is_current_and_separate_from_mechanics(self):
+        write_vocabulary(self.data.parent, GLOSSARY)
+        write_evidence(self.vocabulary, [EVIDENCE])
+        row = self.call("vocabulary", query="Hill Trek")["results"][0]
+        self.assertEqual(row["term"], "Foot IK")
+        self.assertEqual(dict(row["examples"][0], term=row["term"]), EVIDENCE)
+        self.assertEqual(self.call("answer", query="Foot IK")["glossary"], [row])
+        self.assertEqual(self.call("search", query="Hill Trek")["results"], [])
+        write_evidence(self.vocabulary, [dict(EVIDENCE, game="Celeste")])
+        game = self.call("answer", query="Celeste")
+        self.assertEqual(game["status"], "game")
+        self.assertEqual(game["glossary"][0]["examples"][0]["game"], "Celeste")
 
     def test_broken_or_missing_vocabulary_leaves_the_other_tools_working(self):
         path = self.vocabulary / "animation.md"

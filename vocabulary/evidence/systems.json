@@ -1,0 +1,3143 @@
+[
+  {
+    "term": "Patrol route",
+    "game": "Half-Life",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/halflife/master/dlls/monsters.cpp",
+    "locator": "CBaseMonster::FRefreshRoute, MOVEGOAL_PATHCORNER",
+    "kind": "implementation",
+    "observation": "A patrolling monster follows linked path_corner targets and copies their positions into its route.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Behavior tree",
+    "game": "Halo 2",
+    "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
+    "locator": "Damian Isla, Behavior Tagging",
+    "kind": "implementation",
+    "observation": "Taking a passenger seat makes entire branches such as fleeing and searching unavailable in the character's behavior tree.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Utility AI",
+    "game": "The Sims",
+    "url": "https://gmtk.substack.com/p/the-genius-ai-behind-the-sims",
+    "locator": "The Genius AI Behind The Sims, interaction advertisements",
+    "kind": "implementation",
+    "observation": "A tired Sim rates a bed's advertised energy gain more highly, moving sleep up the list of candidate actions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Goal-oriented action planning",
+    "game": "F.E.A.R.",
+    "url": "https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf#page=9",
+    "locator": "Jeff Orkin, Three States and a Plan, p. 9, Cover and KillEnemy goals",
+    "kind": "implementation",
+    "observation": "At runtime a soldier can use GotoNode to reach cover, then AttackFromCover to satisfy the KillEnemy goal.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pathfinding",
+    "game": "The Battle for Wesnoth",
+    "url": "https://www.wesnoth.org/manual/stable/manual.en.html",
+    "locator": "Manual §2.4 Moving",
+    "kind": "behavior",
+    "observation": "The displayed path to a destination accounts for enemy zones of control that restrict movement.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Steering behaviors",
+    "game": "Half-Life",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/halflife/master/dlls/ichthyosaur.cpp",
+    "locator": "CIchthyosaur::Swim, DoProbe calls",
+    "kind": "implementation",
+    "observation": "The swimming predator combines forward and offset obstacle probes to steer its saved velocity.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Flocking",
+    "game": "Half-Life",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/halflife/master/dlls/aflock.cpp",
+    "locator": "CFlockingFlyer::FlockFollowerThink and SpreadFlock2",
+    "kind": "implementation",
+    "observation": "Followers copy their leader's heading. With the leader in view, they aim for higher speed when far away and lower speed when too close. They also steer away from nearby flockmates.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Blackboard",
+    "game": "Half-Life",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/halflife/master/dlls/squadmonster.cpp",
+    "locator": "CSquadMonster::SquadPasteEnemyInfo and SquadCopyEnemyInfo",
+    "kind": "implementation",
+    "observation": "The squad leader's last known enemy position acts as a shared fact that members update and other members read.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Squad tactics",
+    "game": "Half-Life",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/halflife/master/dlls/hgrunt.cpp",
+    "locator": "CHGrunt::GetSchedule, engagement and grenade slots",
+    "kind": "implementation",
+    "observation": "Grunts divide combat duties through squad slots. An available grenadier may throw when other members occupy the firing slots.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Threat table",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Aggro",
+    "locator": "Threat table and Gaining threat",
+    "kind": "behavior",
+    "observation": "Enemies rank potential targets by threat. Toughness, distance and damage can each affect that ranking.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Aggro radius",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Spirit_Vale",
+    "locator": "Vale Guardian, arena entry",
+    "kind": "behavior",
+    "observation": "Approaching the Vale Guardian can start combat before anyone attacks it.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Leashing",
+    "game": "Old School RuneScape",
+    "url": "https://oldschool.runescape.wiki/w/Retreat",
+    "locator": "Retreat, Mechanics",
+    "kind": "behavior",
+    "observation": "Attacking from beyond a monster's roaming area can make it retreat into a limited radius around its spawn point.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Kiting",
+    "game": "League of Legends",
+    "url": "https://www.highgroundgaming.com/how-to-attack-move-orb-walking-kiting-lol/",
+    "locator": "What is Orb Walking/Kiting and How to Attack Move in LoL",
+    "kind": "behavior",
+    "observation": "A ranged champion alternates basic attacks with steps away from a pursuing enemy to keep dealing damage outside its reach.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Attack token",
+    "game": "Half-Life",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/halflife/master/dlls/hgrunt.cpp",
+    "locator": "CHGrunt::GetSchedule, OccupySlot and SCHED_RANGE_ATTACK1",
+    "kind": "implementation",
+    "observation": "A grunt checks for a free engagement slot before firing and can take cover if both firing and grenade slots are unavailable.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Morale system",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Raid",
+    "locator": "“Victory” Conditions",
+    "kind": "behavior",
+    "observation": "Each group of human raiders attempts to flee when the fraction of its own members downed or killed reaches its threshold of 40% to 70%.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Companion AI",
+    "game": "Minecraft",
+    "url": "https://minecraft.wiki/w/Wolf",
+    "locator": "Behavior, Tamed",
+    "kind": "behavior",
+    "observation": "A standing tame wolf can follow its owner and attack an enemy that injures them. Ordering it to sit leaves it behind.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Influence map",
+    "game": "Uncharted 2: Among Thieves",
+    "url": "https://www.gamedeveloper.com/design/the-secrets-of-enemy-ai-in-i-uncharted-2-i-",
+    "locator": "Under The Influence, Combat Behavior and midrange weights",
+    "kind": "implementation",
+    "observation": "Once per second each AI scores grid positions and cover points using weights for target distance, cover and whether it can see the target.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Barks",
+    "game": "Half-Life",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/halflife/master/dlls/hgrunt.cpp",
+    "locator": "CHGrunt::pGruntSentences",
+    "kind": "implementation",
+    "observation": "Grunts have separate voice cues for spotting the player, running to cover and preparing a grenade throw.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Vision cone",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Stealth",
+    "locator": "Stealth, Show Sneak Cones",
+    "kind": "behavior",
+    "observation": "Holding Left Shift by default reveals where non-party creatures are looking. A distraction can turn those cones away.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Line of sight",
+    "game": "Minecraft",
+    "url": "https://minecraft.wiki/w/Creeper",
+    "locator": "Behavior, explosion countdown",
+    "kind": "behavior",
+    "observation": "Breaking a creeper's view of the player during its countdown can prevent detonation.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Detection meter",
+    "game": "Assassin's Creed: Brotherhood",
+    "url": "https://primagames.com/eguides/assassins-creed-brotherhood-eguide/walkthrough/walkthrough/sequence-2",
+    "locator": "Sequence 2, Detection Meters, Stage 1",
+    "kind": "behavior",
+    "observation": "Ezio's yellow gauge fills faster as he approaches an observer or behaves conspicuously. Breaking sight clears it at this stage.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Alert states",
+    "game": "Metal Gear Solid",
+    "url": "https://en.wikipedia.org/wiki/Metal_Gear_Solid_(1998_video_game)",
+    "locator": "Gameplay, alert, evasion and infiltration modes",
+    "kind": "behavior",
+    "observation": "An enemy spotting Snake triggers alert mode and draws other enemies. Hiding starts evasion mode, and the countdown restores infiltration mode when it reaches zero.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Noise propagation",
+    "game": "Doom",
+    "url": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/p_enemy.c",
+    "locator": "P_RecursiveSound, ML_SOUNDBLOCK",
+    "kind": "implementation",
+    "observation": "Noise spreads between connected sectors. A path can cross one sound-blocking boundary before another stops it.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Distraction item",
+    "game": "Hitman (2016)",
+    "url": "https://www.feralinteractive.com/en/manuals/hitman/latest/linux/",
+    "locator": "Manual, Distractions",
+    "kind": "behavior",
+    "observation": "Throwing a coin draws attention to its landing area. A remote audio device can attract people within earshot.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Disguise system",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Disguise_Self",
+    "locator": "Disguise Self, race-specific dialogue",
+    "kind": "behavior",
+    "observation": "Changing apparent race can unlock dialogue options in the antechamber at Crèche Y'llek.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Social stealth",
+    "game": "Assassin's Creed",
+    "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_(video_game)",
+    "locator": "Gameplay, low-profile actions",
+    "kind": "behavior",
+    "observation": "Altaïr can adopt low-profile behavior and disappear into a crowd of citizens.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Body discovery",
+    "game": "Hitman (2016)",
+    "url": "https://en.wikipedia.org/wiki/Hitman_(2016_video_game)",
+    "locator": "Gameplay, NPC reactions and mission rating",
+    "kind": "behavior",
+    "observation": "A discovered victim can alert other characters and affect the mission rating, giving 47 a reason to conceal bodies.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Search pattern",
+    "game": "Alien: Isolation",
+    "url": "https://gamestudies.org/2002/articles/jaroslav_svelch",
+    "locator": "Engineering the Alien, foreground AI and locker searches",
+    "kind": "behavior",
+    "observation": "The Alien hunts for prey on the station and may inspect lockers after Ripley has repeatedly hidden in them.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hiding spot",
+    "game": "Alien: Isolation",
+    "url": "https://en.wikipedia.org/wiki/Alien:_Isolation",
+    "locator": "Gameplay, stealth and hiding",
+    "kind": "behavior",
+    "observation": "Amanda can duck under tables or climb inside empty lockers and cabinets to avoid enemies.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Takedown",
+    "game": "Hitman (2016)",
+    "url": "https://www.feralinteractive.com/en/manuals/hitman/latest/linux/",
+    "locator": "Manual, subduing an enemy from behind",
+    "kind": "behavior",
+    "observation": "Repeatedly pressing the subdue control behind a guard lets 47 render them unconscious.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Restricted area",
+    "game": "Hitman (2016)",
+    "url": "https://en.wikipedia.org/wiki/Hitman_(2016_video_game)",
+    "locator": "Gameplay, trespassing",
+    "kind": "behavior",
+    "observation": "Guards can escort Agent 47 out of a restricted area, while an appropriate disguise may grant access.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Enemy archetype",
+    "game": "Minecraft",
+    "url": "https://minecraft.wiki/w/Creeper",
+    "locator": "Behavior, explosion countdown",
+    "kind": "behavior",
+    "observation": "The creeper threatens players at close range by starting a short countdown to an explosion.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Enemy composition",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Lift_the_Shadow_Curse",
+    "locator": "Portal defense, Wave 1",
+    "kind": "behavior",
+    "observation": "The opening attack mixes three Shadows with a Wraith, two Shadow Mastiffs and cursed Harpers and Pilgrims.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Wave spawning",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Lift_the_Shadow_Curse",
+    "locator": "Portal defense, Waves 1–3",
+    "kind": "behavior",
+    "observation": "The second assault on Halsin's portal introduces eight ravens. The third brings Githyanki warriors.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Spawn point",
+    "game": "Minecraft",
+    "url": "https://minecraft.wiki/w/Monster_Spawner",
+    "locator": "Spawning behavior, vertical range",
+    "kind": "behavior",
+    "observation": "A monster spawner can place mobs at its own elevation or one block above or below.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Spawn trigger",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Lift_the_Shadow_Curse",
+    "locator": "Portal defense, Halsin's departure",
+    "kind": "behavior",
+    "observation": "Enemies begin appearing once Halsin steps through the portal into the Shadowfell.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Boss phase",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Vale_Guardian",
+    "locator": "Mechanics, Guardian Split",
+    "kind": "behavior",
+    "observation": "The boss leaves the arena until the raid defeats all three colored guardians.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Enrage timer",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Spirit_Vale",
+    "locator": "Vale Guardian, Enrage Timer and Enrage Effect",
+    "kind": "behavior",
+    "observation": "After eight minutes the Vale Guardian gains a 200% damage increase.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Miniboss",
+    "game": "New Super Mario Bros. Wii",
+    "url": "https://www.mariowiki.com/New_Super_Mario_Bros._Wii",
+    "locator": "Story, fortress and castle battles",
+    "kind": "behavior",
+    "observation": "The Koopalings first challenge Mario's group in fortresses before the later castle confrontations.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Elite enemy",
+    "game": "Diablo III",
+    "url": "https://www.diablowiki.net/Elite",
+    "locator": "Overview, Special Attributes and Elite Types, Rare",
+    "kind": "behavior",
+    "observation": "A rare elite has more health than its minions and can gain a special ability such as Jailer that its minions lack.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Adds",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Vale_Guardian",
+    "locator": "Spawn Seekers",
+    "kind": "behavior",
+    "observation": "The Vale Guardian periodically summons Seekers into the arena during the fight.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Arena lock",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Spirit_Vale",
+    "locator": "Vale Guardian, arena entry",
+    "kind": "behavior",
+    "observation": "A barrier surrounds the arena shortly after combat starts and players caught outside are defeated.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Encounter table",
+    "game": "Pokémon Red and Blue",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Kanto_Route_1",
+    "locator": "Pokémon, Generation I, grass encounters",
+    "kind": "behavior",
+    "observation": "Route 1's grass encounters split evenly between Pidgey and Rattata in Red and Blue.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Random encounter",
+    "game": "Pokémon Red and Blue",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Wild_Pok%C3%A9mon",
+    "locator": "In the core series games, Generation I",
+    "kind": "behavior",
+    "observation": "Each step in eligible terrain can trigger a wild battle. Tall grass and water have different encounter chances.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Choke point",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Defense_structures",
+    "locator": "Defense structures, Chokepoints",
+    "kind": "behavior",
+    "observation": "Leaving a single gap in the perimeter funnels ordinary raiders toward defenders waiting at the opening.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Environmental hazard",
+    "game": "Minecraft",
+    "url": "https://minecraft.wiki/w/Magma_Block",
+    "locator": "Magma Block, surface damage",
+    "kind": "behavior",
+    "observation": "Standing on a magma block inflicts burning damage unless the player sneaks.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Monster closet",
+    "game": "Doom",
+    "url": "https://www.andrewturnbull.net/doome1.html",
+    "locator": "Andrew Turnbull’s Doom Episode 1 walkthrough, E1M3 Toxin Refinery, blue key platform",
+    "kind": "behavior",
+    "observation": "At the blue key trap the lights go out and imps pour from a previously hidden room.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Optional encounter",
+    "game": "Metroid: Zero Mission",
+    "url": "https://www.metroidwiki.org/wiki/Deorem",
+    "locator": "Deorem, optional Charge Beam encounter",
+    "kind": "behavior",
+    "observation": "Players can skip the early fight against Deorem because finishing the game does not require the Charge Beam.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Horde mode",
+    "game": "Gears of War 2",
+    "url": "https://en.wikipedia.org/wiki/Gears_of_War_2",
+    "locator": "Multiplayer, Horde Mode",
+    "kind": "behavior",
+    "observation": "Up to five players cooperate against increasingly difficult waves of Locust.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Core loop",
+    "game": "Papers, Please",
+    "url": "https://en.wikipedia.org/wiki/Papers,_Please",
+    "locator": "Gameplay, entrant processing and pay",
+    "kind": "behavior",
+    "observation": "Inspect each entrant's documents, decide whether to admit them and repeat. Correct processing supplies the family's daily income.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Compulsion loop",
+    "game": "Cookie Clicker",
+    "url": "https://en.wikipedia.org/wiki/Cookie_Clicker",
+    "locator": "Gameplay, asset purchases and upgrades",
+    "kind": "behavior",
+    "observation": "Each new producer generates cookies that bring the next upgrade within reach, giving players a recurring purchase goal.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Positive feedback loop",
+    "game": "Plants vs. Zombies",
+    "url": "https://en.wikipedia.org/wiki/Plants_vs._Zombies_(video_game)",
+    "locator": "Gameplay, sun and seed packets",
+    "kind": "behavior",
+    "observation": "Spending sun on Sunflowers creates more sources of sun, which can fund still more Sunflowers.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Negative feedback loop",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/AI_Storytellers",
+    "locator": "Adaptation growth rate and Adaptation impact",
+    "kind": "behavior",
+    "observation": "With adaptation enabled, the storyteller increases the challenge as the colony prospers. Taking damage lowers the adaptation score and eases that pressure.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Session length",
+    "game": "Journey",
+    "url": "https://www.shacknews.com/article/72719/journey-dev-considered-forest-city-settings",
+    "locator": "Jenova Chen interview, game length",
+    "kind": "production",
+    "observation": "Chen designed the two-to-three-hour journey so players could experience its full arc in one sitting.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Difficulty curve",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/AI_Storytellers",
+    "locator": "Current AI storytellers, Cassandra Classic",
+    "kind": "behavior",
+    "observation": "Cassandra Classic raises the overall challenge as the colony survives successive dangers.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Difficulty spike",
+    "game": "Dark Souls",
+    "url": "https://electronicbookreview.com/publications/dark-souls-as-networked-hyperlinked-videogame/",
+    "locator": "Dark Souls as Networked Hyperlinked Videogame, Ornstein and Smough",
+    "kind": "behavior",
+    "observation": "Facing Ornstein and Smough together marks an abrupt jump in difficulty compared with the preceding challenges.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Flow state",
+    "game": "flOw",
+    "url": "https://jenovachen.info/implement-flow",
+    "locator": "Jenova Chen, Adjust Flow, Embed DDA Choices into Gameplay and Test Result",
+    "kind": "production",
+    "observation": "In the Flash prototype, Chen embedded difficulty choices in feeding. Players could eat different food to move to easier or harder levels without interrupting play.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Intensity curve",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/AI_Storytellers",
+    "locator": "Current AI storytellers, Cassandra Classic",
+    "kind": "behavior",
+    "observation": "Cassandra alternates dangerous events with intervals in which the colony can recover.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Onboarding",
+    "game": "The Witness",
+    "url": "https://en.wikipedia.org/wiki/The_Witness_(2016_video_game)",
+    "locator": "Development, introductory area",
+    "kind": "behavior",
+    "observation": "The opening area teaches the switch between walking the island and tracing solutions on puzzle panels.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Risk and reward",
+    "game": "Shattered Planet",
+    "url": "https://www.gamedeveloper.com/design/level-design-in-procedural-generation",
+    "locator": "Critical Path, side-room rewards",
+    "kind": "behavior",
+    "observation": "Leaving the route to the teleporter can expose the player to tougher monsters guarding bigger coin piles.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Meaningful choice",
+    "game": "The Walking Dead (Season One)",
+    "url": "https://en.wikipedia.org/wiki/The_Walking_Dead_(video_game)",
+    "locator": "Writing, Choice, Episode 1 rescue statistics",
+    "kind": "behavior",
+    "observation": "When walkers attack Carley and Doug, the player can choose which of the two to save.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Dominant strategy",
+    "game": "Zero Escape: Virtue's Last Reward",
+    "url": "https://www.thonky.com/virtues-last-reward/faq",
+    "locator": "Thonky walkthrough, Ambidex Game, How does the scoring work?",
+    "kind": "behavior",
+    "observation": "For bracelet points in a single Ambidex round, Betray beats Ally against either vote. It earns three points instead of two against Ally and loses none instead of two against Betray.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Press your luck",
+    "game": "Can't Stop",
+    "url": "https://www.ultraboardgames.com/cant-stop/game-rules.php",
+    "locator": "Turn rules, runner example",
+    "kind": "behavior",
+    "observation": "Stopping banks the runners' progress. A roll that leaves no legal move forfeits the whole turn's gains.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Fail state",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Lift_the_Shadow_Curse",
+    "locator": "Portal defense, failure condition",
+    "kind": "behavior",
+    "observation": "Losing the portal before Halsin returns traps him in the Shadowfell and fails the quest.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Win condition",
+    "game": "Teamfight Tactics",
+    "url": "https://en.wikipedia.org/wiki/Teamfight_Tactics",
+    "locator": "Gameplay, eight-player contest",
+    "kind": "behavior",
+    "observation": "Players lose health when defeated in rounds. The last survivor wins the match.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "New game plus",
+    "game": "Chrono Trigger",
+    "url": "https://en.wikipedia.org/wiki/Chrono_Trigger",
+    "locator": "Gameplay, New Game Plus",
+    "kind": "behavior",
+    "observation": "After finishing the story, players can restart with their characters' levels and learned techniques.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Greybox",
+    "game": "Neon White",
+    "url": "https://book.leveldesignbook.com/process/blockout",
+    "locator": "The Level Design Book, Blockout, early Smackdown image and Game Informer excerpt",
+    "kind": "production",
+    "observation": "The early blockout of Smackdown shows the level before its final art pass. The team made more than fifty changes to the level before shipping it.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Critical path",
+    "game": "Shattered Planet",
+    "url": "https://www.gamedeveloper.com/design/level-design-in-procedural-generation",
+    "locator": "Critical Path, room selection",
+    "kind": "implementation",
+    "observation": "The generator marks the starting room, teleporter room and rooms directly between them as the required route.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Breadcrumbing",
+    "game": "The Witness",
+    "url": "https://en.wikipedia.org/wiki/The_Witness_(2016_video_game)",
+    "locator": "Gameplay, panel power cables",
+    "kind": "behavior",
+    "observation": "Solving one panel lights a cable that players can follow to the next unlocked panel.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Leading lines",
+    "game": "The Vanishing of Ethan Carter",
+    "url": "https://www.gamedeveloper.com/design/guiding-the-player-leading-lines-in-quot-the-vanishing-of-ethan-carter-quot-",
+    "locator": "Opening frame, tracks and power line",
+    "kind": "behavior",
+    "observation": "Parallel rails and a nearby power line direct attention toward the bright patch of fog ahead.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Landmark",
+    "game": "Journey",
+    "url": "https://en.wikipedia.org/wiki/Journey_(2012_video_game)",
+    "locator": "Gameplay, opening desert view",
+    "kind": "behavior",
+    "observation": "The opening view shows the traveler seated in the sand and a distant mountain that marks the journey's destination.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Lock and key",
+    "game": "Resident Evil",
+    "url": "https://en.wikipedia.org/wiki/Resident_Evil_(1996_video_game)",
+    "locator": "Gameplay, mansion doors",
+    "kind": "behavior",
+    "observation": "Chris encounters locked mansion doors that require him to search for keys.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Shortcut",
+    "game": "Dark Souls",
+    "url": "https://en.wikipedia.org/wiki/Dark_Souls_(video_game)",
+    "locator": "Gameplay, Lordran's connected regions",
+    "kind": "behavior",
+    "observation": "Unlockable shortcuts connect Lordran's regions and offer alternative routes through previously explored territory.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Soft lock",
+    "game": "Pokémon FireRed and LeafGreen",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Cinnabar_Island",
+    "locator": "Cinnabar Island, Generation III stranding scenario",
+    "kind": "behavior",
+    "observation": "Losing access to Surf and exhausting the remaining ways to acquire a replacement can strand the player on Cinnabar Island.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Point of no return",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Shadowfell",
+    "locator": "Shadowfell entrance in the Gauntlet of Shar",
+    "kind": "behavior",
+    "observation": "Crossing into the Shadowfell cuts off Act One locations and can end unfinished quests.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Safe room",
+    "game": "Resident Evil 2 (2019)",
+    "url": "https://en.wikipedia.org/wiki/Resident_Evil_2_(2019_video_game)",
+    "locator": "Gameplay, item boxes",
+    "kind": "behavior",
+    "observation": "Enemies cannot enter safe rooms, giving players a place to reorganize supplies in item boxes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Vista",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Vista",
+    "locator": "Vista, floating scroll interaction",
+    "kind": "behavior",
+    "observation": "Activating the floating scroll starts a panoramic camera sweep across nearby scenery.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Verticality",
+    "game": "The Legend of Zelda: Breath of the Wild",
+    "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild",
+    "locator": "Gameplay, climbing and gliding",
+    "kind": "behavior",
+    "observation": "Link can climb to higher terrain and glide away on the paraglider, with stamina limiting both actions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Sightline",
+    "game": "Uncharted 2: Among Thieves",
+    "url": "https://www.gamedeveloper.com/design/the-secrets-of-enemy-ai-in-i-uncharted-2-i-",
+    "locator": "Under The Influence, target-visibility-weight",
+    "kind": "implementation",
+    "observation": "The midrange combat behavior favors positions that retain a clear view of the target when choosing between cover spots.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Set piece",
+    "game": "Uncharted 2: Among Thieves",
+    "url": "https://en.wikipedia.org/wiki/Uncharted_2:_Among_Thieves",
+    "locator": "Plot, train derailment",
+    "kind": "behavior",
+    "observation": "A fight aboard a moving train ends with a derailment and an escape from a carriage hanging over a cliff.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hub and spoke",
+    "game": "Super Mario 64",
+    "url": "https://www.mariowiki.com/Super_Mario_64",
+    "locator": "Gameplay, Mushroom Castle",
+    "kind": "behavior",
+    "observation": "Mario returns to the castle hub to enter other courses through paintings and hidden portals.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Kishotenketsu structure",
+    "game": "Super Mario 3D World",
+    "url": "https://www.nintendolife.com/news/2015/03/video_nintendos_four_step_stage_design_is_why_you_love_super_mario_games_so_much",
+    "locator": "Nintendo Life, four-step stage design",
+    "kind": "behavior",
+    "observation": "A stage can introduce a move safely, add danger, combine it with another threat and end with a flagpole test.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Open world",
+    "game": "The Legend of Zelda: Breath of the Wild",
+    "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild",
+    "locator": "Gameplay, exploration of Hyrule",
+    "kind": "behavior",
+    "observation": "Players can explore Hyrule freely, detouring to shrines and side quests while pursuing the main objective.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Biome",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Biomes",
+    "locator": "Wet biomes, Temperate forest",
+    "kind": "behavior",
+    "observation": "Temperate forests mix deciduous woods, fertile clearings and varied wildlife.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Points of interest",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Point_of_interest",
+    "locator": "Point of Interest, first visit",
+    "kind": "behavior",
+    "observation": "Reaching an unnamed map square reveals its name and awards exploration experience.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Fast travel",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Waypoint",
+    "locator": "Waypoint, Watchman Rebec's instructions",
+    "kind": "behavior",
+    "observation": "Clicking a waypoint on the world map teleports the character there.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Day and night cycle",
+    "game": "Minecraft",
+    "url": "https://minecraft.wiki/w/Daylight_cycle",
+    "locator": "Daylight cycle, real-time conversion",
+    "kind": "behavior",
+    "observation": "A full day and night take twenty real minutes at normal game speed.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Dynamic weather",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Weather",
+    "locator": "Weather, Firewatcher",
+    "kind": "behavior",
+    "observation": "Large fires can speed up changes in the weather and make rain more likely.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Level scaling",
+    "game": "The Elder Scrolls IV: Oblivion",
+    "url": "https://en.wikipedia.org/wiki/The_Elder_Scrolls_IV:_Oblivion",
+    "locator": "Gameplay, level scaling",
+    "kind": "behavior",
+    "observation": "Enemies grow stronger as the player gains levels, and recovered weapons and armor become more effective.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Backtracking",
+    "game": "Metroid Dread",
+    "url": "https://metroid.nintendo.com/dread/news/metroid-dread-report-vol-11/",
+    "locator": "Report vol. 11, question about using a new ability",
+    "kind": "behavior",
+    "observation": "Acquiring a new ability can send Samus back to earlier regions, where map highlights help locate newly accessible paths.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Sequence breaking",
+    "game": "Metroid Dread",
+    "url": "https://www.inverse.com/gaming/metroid-dread-kraid-boss-location-guide-quick-kill-sequence-break",
+    "locator": "How to execute a quick kill sequence break on Kraid",
+    "kind": "behavior",
+    "observation": "Obtaining the Morph Ball Bomb early opens a way to damage Kraid from inside during the second phase.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Secret area",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Sharran_Sanctuary",
+    "locator": "Access to the sanctuary",
+    "kind": "behavior",
+    "observation": "Solving a plaque puzzle at Ketheric's statue opens a concealed staircase into the sanctuary.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Collectible",
+    "game": "Super Mario 64",
+    "url": "https://www.mariowiki.com/Super_Mario_64",
+    "locator": "Gameplay, Power Stars",
+    "kind": "behavior",
+    "observation": "The castle and courses contain 120 Power Stars. Each main course hides an extra one for collecting 100 coins.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Environmental storytelling",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Sharran_Sanctuary",
+    "locator": "Ketheric's statue, Reithwin central square",
+    "kind": "behavior",
+    "observation": "The statue preserves evidence of Ketheric's former allegiance by depicting him in Selûnite armor.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "World event",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Dynamic_event",
+    "locator": "Dynamic event, Queensdale example and participation",
+    "kind": "behavior",
+    "observation": "Nearby players can join the defense of Queensdale's water pipes against bandits without forming a party.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Safe zone",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Last_Light_Inn",
+    "locator": "Last Light Inn, Isobel's moonshield",
+    "kind": "behavior",
+    "observation": "Isobel's magical dome protects people inside the inn from the Shadow Curse.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Faction territory",
+    "game": "Grand Theft Auto: San Andreas",
+    "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_San_Andreas",
+    "locator": "Gameplay, gang wars",
+    "kind": "behavior",
+    "observation": "Attacking rival gang members can start a fight for ownership of their neighborhood.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Map reveal",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Area",
+    "locator": "Area, shroud and exploration rewards",
+    "kind": "behavior",
+    "observation": "Entering an area clears its shroud on the main map and grants experience.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Overworld",
+    "game": "Pokémon Red and Blue",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow",
+    "locator": "Gameplay, three screens",
+    "kind": "behavior",
+    "observation": "Players navigate an overhead world map and switch to a side view for battles.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "World seed",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/World_generation",
+    "locator": "World generation screen, Seed",
+    "kind": "behavior",
+    "observation": "Reusing a seed reproduces rivers and mountains even when faction towns vary.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Noise function",
+    "game": "Minecraft",
+    "url": "https://minecraft.wiki/w/World_generation",
+    "locator": "World generation, gradient noise",
+    "kind": "implementation",
+    "observation": "Terrain generation uses gradient noise such as Perlin noise to keep neighboring chunks continuous.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Heightmap",
+    "game": "Minecraft: Java Edition",
+    "url": "https://minecraft.wiki/w/Heightmap",
+    "locator": "introduction and Types, WORLD_SURFACE",
+    "kind": "implementation",
+    "observation": "A chunk’s WORLD_SURFACE heightmap records the highest non-air block’s Y coordinate at each horizontal position.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Cellular automata",
+    "game": "Brogue",
+    "url": "https://brogue.wiki/wiki/Level_generation",
+    "locator": "Lakes, B5678/S45678 rule",
+    "kind": "implementation",
+    "observation": "Five updates of a randomly seeded grid create candidate shapes for lakes and chasms.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Binary space partitioning",
+    "game": "Infinite Trash Fortress of Death",
+    "url": "https://iamhardcode.itch.io/trashfortress",
+    "locator": "Developer feature list, procedural tilemap generation",
+    "kind": "implementation",
+    "observation": "This playable dungeon crawler prototype uses binary space partitioning to generate its tile map.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Wave function collapse",
+    "game": "Townscaper",
+    "url": "https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making",
+    "locator": "How Townscaper Works, garden modules",
+    "kind": "implementation",
+    "observation": "Wave function collapse restricts garden edges to tiles beside walls, allowing a garden only in an enclosed space.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Random walk",
+    "game": "MusaNovus",
+    "url": "https://bjerno.net/musanovus.html",
+    "locator": "Procedural Generation, Random Walk",
+    "kind": "implementation",
+    "observation": "The generator steps in random directions and marks each visited area as walkable ground.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Voronoi diagram",
+    "game": "VoroRogue",
+    "url": "https://martenhilhorst.com/?p=492",
+    "locator": "Responsibilities, Voronoi map and environment meshes",
+    "kind": "implementation",
+    "observation": "The game builds its environment meshes and textures from a generated Voronoi map.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Poisson disk sampling",
+    "game": "Factorio",
+    "url": "https://factorio.com/blog/post/fff-358",
+    "locator": "Friday Facts 358, Biter decoratives",
+    "kind": "implementation",
+    "observation": "Poisson-disc sampling spaces decorative decals around biter nests to prevent excessive overlap.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Prefab room",
+    "game": "Spelunky",
+    "url": "https://tinysubversions.com/spelunkyGen2/",
+    "locator": "Generator Lessons Part 2, Room Templates",
+    "kind": "implementation",
+    "observation": "The generator picks a prepared layout for each room type, mixing fixed tiles with randomized obstacles.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Generation constraint",
+    "game": "Brogue CE",
+    "url": "https://github.com/tmewett/BrogueCE/blob/66231522a04d5fc71f91e338582e295b1c680ab7/src/brogue/Architect.c#L2672-L2699",
+    "locator": "designLakes, k < 20 loop and lakeDisruptsPassability",
+    "kind": "implementation",
+    "observation": "The generator tries up to twenty placements per lake, accepting a position only if the level remains connected.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Shape grammar",
+    "game": "Fortnite (Re: Imagine London)",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/procedural-building-template-in-unreal-editor-for-fortnite",
+    "locator": "Procedural Building template, Shape Grammar",
+    "kind": "implementation",
+    "observation": "The island's building system groups voxels into boxes and applies rules that subdivide them into floors, walls and corners.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Graph grammar",
+    "game": "Unexplored",
+    "url": "https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/",
+    "locator": "Designing the overall layout and ThreeLeverHub",
+    "kind": "implementation",
+    "observation": "Replacement rules develop a simple dungeon loop into structures such as a guarded exit with three scattered keys.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Shuffle bag",
+    "game": "Tetris The Grand Master Ace",
+    "url": "https://tetris.wiki/Random_Generator",
+    "locator": "Random Generator, opening exception",
+    "kind": "behavior",
+    "observation": "The game deals shuffled sets of seven tetrominoes and limits the first piece of the opening bag to I, J, L or T.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Weighted random",
+    "game": "Minecraft: Java Edition",
+    "url": "https://minecraft.wiki/w/Loot_table",
+    "locator": "Pool, entries",
+    "kind": "implementation",
+    "observation": "Each roll independently selects an eligible entry by weight, so the same entry can be drawn again.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Chunk-based world",
+    "game": "Minecraft",
+    "url": "https://minecraft.wiki/w/Chunk",
+    "locator": "Chunk loading",
+    "kind": "implementation",
+    "observation": "Only part of the world stays loaded. Unloaded chunks stop processing game activity.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Daily seed",
+    "game": "Spelunky",
+    "url": "https://blog.playstation.com/2013/11/20/daily-challenges-now-available-in-spelunky-on-ps3-and-ps-vita/",
+    "locator": "Daily Challenge, seed explanation",
+    "kind": "behavior",
+    "observation": "The daily run generates a shared set of levels so competitors face the same layout that day.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Three-act structure",
+    "game": "Dragon Age II",
+    "url": "https://en.wikipedia.org/wiki/Dragon_Age_II",
+    "locator": "Synopsis, Varric's account",
+    "kind": "behavior",
+    "observation": "Hawke's rise unfolds in three acts separated by time jumps of roughly three years.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Inciting incident",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Quests",
+    "locator": "Prologue, Escape the Nautiloid",
+    "kind": "behavior",
+    "observation": "Abduction and infection by mind flayers give the party an immediate reason to escape the ship and seek a cure.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Character arc",
+    "game": "Assassin's Creed II",
+    "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_II",
+    "locator": "Plot, confrontation with Rodrigo",
+    "kind": "behavior",
+    "observation": "Ezio spends years pursuing revenge for his family's murders but ultimately chooses to spare Rodrigo.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Foreshadowing",
+    "game": "BioShock",
+    "url": "https://en.wikipedia.org/wiki/BioShock",
+    "locator": "Plot, encounter in Ryan's office",
+    "kind": "behavior",
+    "observation": "Atlas repeatedly uses a polite request that later proves to be a trigger for Jack's conditioning.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Plot twist",
+    "game": "BioShock",
+    "url": "https://en.wikipedia.org/wiki/BioShock",
+    "locator": "Plot, Atlas's revelation",
+    "kind": "behavior",
+    "observation": "After Ryan dies, the apparent resistance leader Atlas reveals that he is Fontaine.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Multiple endings",
+    "game": "Nine Hours, Nine Persons, Nine Doors",
+    "url": "https://en.wikipedia.org/wiki/Nine_Hours,_Nine_Persons,_Nine_Doors",
+    "locator": "Overview, story choices",
+    "kind": "behavior",
+    "observation": "Choices during the story lead toward six possible endings.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Narrative foldback",
+    "game": "The Walking Dead (Season One)",
+    "url": "https://www.gamepressure.com/thewalkingdead/chapter-3-hit-the-road/z44196",
+    "locator": "Gamepressure, Episode III, Hit the Road, final skirmish and RV conversation",
+    "kind": "behavior",
+    "observation": "In Episode III, Carley covers the left side against walkers if Lee saved her. If he saved Doug, Lee covers both sides. Either way, the group escapes in the RV.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Illusion of choice",
+    "game": "BioShock Infinite",
+    "url": "https://the-artifice.com/bioshock-and-the-illusion-of-choice-in-gaming/",
+    "locator": "The Artifice, BioShock and the Illusion of Choice in Gaming, Booker and Elizabeth’s pendant choice",
+    "kind": "behavior",
+    "observation": "Choosing the bird or cage pendant changes the keepsake but leaves subsequent gameplay unchanged.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Player agency",
+    "game": "The Stanley Parable",
+    "url": "https://en.wikipedia.org/wiki/The_Stanley_Parable",
+    "locator": "Development, two-door choice",
+    "kind": "behavior",
+    "observation": "When the narrator announces that Stanley took the left door, the player can contradict him by taking the right one.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Ludonarrative dissonance",
+    "game": "BioShock",
+    "url": "https://en.wikipedia.org/wiki/BioShock",
+    "locator": "Legacy, Analysis, Clint Hocking's critique",
+    "kind": "behavior",
+    "observation": "In Hocking's reading, players can pursue their own interests through play while the story requires Jack to help Atlas.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Silent protagonist",
+    "game": "Portal",
+    "url": "https://en.wikipedia.org/wiki/Portal_(video_game)",
+    "locator": "Synopsis, Chell and GLaDOS",
+    "kind": "behavior",
+    "observation": "Chell works through the test chambers silently while GLaDOS delivers spoken instructions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Unreliable narrator",
+    "game": "Dragon Age II",
+    "url": "https://en.wikipedia.org/wiki/Dragon_Age_II",
+    "locator": "Synopsis, Varric as narrator",
+    "kind": "behavior",
+    "observation": "The player experiences Hawke's exploits through Varric's questionable account of his companion's rise.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Frame story",
+    "game": "Dragon Age II",
+    "url": "https://en.wikipedia.org/wiki/Dragon_Age_II",
+    "locator": "Synopsis, interrogation by Cassandra",
+    "kind": "behavior",
+    "observation": "Cassandra's questioning of Varric frames the playable story of Hawke's years in Kirkwall.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Codex",
+    "game": "Mass Effect",
+    "url": "https://en.wikipedia.org/wiki/Mass_Effect_(video_game)",
+    "locator": "References, in-game Codex entry on Mass Relays",
+    "kind": "behavior",
+    "observation": "The Mass Relays entry supplies background on the engineering attributed to the Protheans.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Audio log",
+    "game": "BioShock Infinite",
+    "url": "https://en.wikipedia.org/wiki/BioShock_Infinite",
+    "locator": "Gameplay, Voxophones and Kinetoscopes",
+    "kind": "behavior",
+    "observation": "Voxophone recordings scattered around Columbia provide extra background on its characters.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Cold open",
+    "game": "Uncharted 2: Among Thieves",
+    "url": "https://en.wikipedia.org/wiki/Uncharted_2:_Among_Thieves",
+    "locator": "Development, opening in medias res",
+    "kind": "behavior",
+    "observation": "The story opens with Drake hanging over a cliff before explaining how the train got there.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Epilogue",
+    "game": "Hades",
+    "url": "https://en.wikipedia.org/wiki/Hades_(video_game)",
+    "locator": "Plot, Olympian reconciliation",
+    "kind": "behavior",
+    "observation": "After the main reunion, Persephone proposes a gathering to repair relations with the Olympians.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Story beat",
+    "game": "Portal",
+    "url": "https://en.wikipedia.org/wiki/Portal_(video_game)",
+    "locator": "Plot, Weighted Companion Cube",
+    "kind": "behavior",
+    "observation": "After Chell relies on the Companion Cube to solve a chamber, GLaDOS orders her to incinerate it.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Main quest",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Quests",
+    "locator": "Multi-act main quests, Find a Cure",
+    "kind": "behavior",
+    "observation": "The search for a cure spans acts and sends the party toward possible healers including Nettie and Auntie Ethel.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Side quest",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Free_the_Artist",
+    "locator": "Free the Artist, quest start and resumption",
+    "kind": "behavior",
+    "observation": "Players can take on Oskar's predicament in the Zhentarim Basement and revisit his story in Baldur's Gate two acts later.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Fetch quest",
+    "game": "Old School RuneScape",
+    "url": "https://oldschool.runescape.wiki/w/Cook%27s_Assistant",
+    "locator": "Cook's Assistant, A feast for a Duke",
+    "kind": "behavior",
+    "observation": "The Lumbridge cook asks for an egg, a bucket of milk and a pot of flour for the Duke's birthday cake.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Escort quest",
+    "game": "Old School RuneScape",
+    "url": "https://oldschool.runescape.wiki/w/Sins_of_the_Father",
+    "locator": "OSRS Wiki, Sins of the Father, Ivan Strom trek and Vampyre Juvinates",
+    "kind": "behavior",
+    "observation": "On the trek to Burgh de Rott, the player must protect Ivan from attacking vampyres and can feed him to restore his health.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Quest chain",
+    "game": "Old School RuneScape",
+    "url": "https://oldschool.runescape.wiki/w/Dragon_Slayer_II",
+    "locator": "Dragon Slayer II, background and quest requirements",
+    "kind": "behavior",
+    "observation": "Defeating Elvarg in Dragon Slayer I opens the way to a later investigation of Crandor in Dragon Slayer II.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Quest giver",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Save_the_Refugees",
+    "locator": "Objectives, Zevlor's request",
+    "kind": "behavior",
+    "observation": "Zevlor asks the party to intervene when the druids order the tieflings to leave the grove.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Bounty board",
+    "game": "Fallen Sword",
+    "url": "https://wiki.fallensword.com/index.php/Bounty_Board",
+    "locator": "Fallen Sword Wiki, Bounty Board and Taking on a Bounty",
+    "kind": "behavior",
+    "observation": "Players accept bounties posted by other players. The first hunter to defeat the target the requested number of times earns the reward set by the poster.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Timed quest",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Quests",
+    "locator": "Quests UI, second timer",
+    "kind": "behavior",
+    "observation": "A quest can give the colony one deadline to accept the offer and another to complete the job.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Quest prerequisite",
+    "game": "Old School RuneScape",
+    "url": "https://oldschool.runescape.wiki/w/Dragon_Slayer_I",
+    "locator": "Dragon Slayer I, Requirements",
+    "kind": "behavior",
+    "observation": "The adventurer needs 32 quest points to enter the Champions' Guild for Dragon Slayer I.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Dialogue tree",
+    "game": "Mass Effect",
+    "url": "https://en.wikipedia.org/wiki/Mass_Effect_(video_game)",
+    "locator": "Dialogue and morality, Dialogue Wheel",
+    "kind": "behavior",
+    "observation": "Shepard's response choices affect reactions and morality, which can unlock further Paragon or Renegade lines.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hub dialogue",
+    "game": "Old School RuneScape",
+    "url": "https://oldschool.runescape.wiki/w/Transcript:Dragon_Slayer_I",
+    "locator": "Old School RuneScape Wiki, Dragon Slayer I transcript, Guildmaster’s ship and shield questions",
+    "kind": "behavior",
+    "observation": "After the Guildmaster discusses the ship, the conversation returns to the remaining questions about the dragon and protection.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Skill check",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Sharran_Sanctuary",
+    "locator": "Access to the sanctuary, plaque checks",
+    "kind": "behavior",
+    "observation": "Three difficulty 10 Perception checks can reveal separate plaques around the statue.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Karma system",
+    "game": "Fallout 3",
+    "url": "https://en.wikipedia.org/wiki/Fallout_3",
+    "locator": "Gameplay, karma examples",
+    "kind": "behavior",
+    "observation": "Giving water to a beggar raises karma while breaking into a home lowers it.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Reputation system",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Factions",
+    "locator": "Relationship status, goodwill thresholds",
+    "kind": "behavior",
+    "observation": "A neutral faction becomes an ally at 75 goodwill and remains allied until goodwill falls to zero.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Interrogation",
+    "game": "L.A. Noire",
+    "url": "https://en.wikipedia.org/wiki/L.A._Noire",
+    "locator": "Gameplay, interrogations and note c on the original versions",
+    "kind": "behavior",
+    "observation": "In the original PlayStation 3, Xbox 360 and Windows versions, an interviewer can choose Truth, Doubt or Lie. Accusing a witness of lying requires supporting evidence.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Evidence board",
+    "game": "Alan Wake 2",
+    "url": "https://en.wikipedia.org/wiki/Alan_Wake_2",
+    "locator": "Gameplay, Mind Place",
+    "kind": "behavior",
+    "observation": "Saga connects clues on a pinboard in her Mind Place to reconstruct the central mystery.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Experience points",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Experience",
+    "locator": "Experience, character progression",
+    "kind": "behavior",
+    "observation": "Objectives grant experience that raises a character's level and unlocks skills.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Level cap",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Level",
+    "locator": "Level, player and NPC limits",
+    "kind": "behavior",
+    "observation": "Player characters stop at level 80 even though some NPCs can scale higher.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Skill tree",
+    "game": "Borderlands 2",
+    "url": "https://en.wikipedia.org/wiki/Borderlands_2",
+    "locator": "Gameplay, Vault Hunter progression",
+    "kind": "behavior",
+    "observation": "Unlocking a Vault Hunter's Action Skill opens three different skill trees for further specialization.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Tech tree",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Research",
+    "locator": "Research bench and project prerequisites",
+    "kind": "behavior",
+    "observation": "Later projects sit farther right on the research tree and often require earlier discoveries.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Milestone leveling",
+    "game": "Chrono Cross",
+    "url": "https://en.wikipedia.org/wiki/Chrono_Cross",
+    "locator": "Wikipedia, Chrono Cross, Battle and Elements, boss stars",
+    "kind": "behavior",
+    "observation": "Defeating a boss awards a star and opens another round of stat growth without accumulating experience points.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Unlockable",
+    "game": "Mario Tennis Open",
+    "url": "https://www.mariowiki.com/Tanooki_Mario",
+    "locator": "Tanooki Mario, Mario Tennis Open",
+    "kind": "behavior",
+    "observation": "Making fifteen characters into star characters unlocks the Tanooki Mario outfit for a Mii.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Achievement",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Achievement",
+    "locator": "Achievement, character selection tooltip",
+    "kind": "behavior",
+    "observation": "Achievements across PvE, PvP and World versus World contribute points toward account rewards.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Prestige system",
+    "game": "Cookie Clicker",
+    "url": "https://cookieclicker.wiki.gg/wiki/Ascension",
+    "locator": "Cookie Clicker Wiki, Ascension and Heavenly Chips",
+    "kind": "behavior",
+    "observation": "Ascending resets progress and can earn heavenly chips. The player can spend those chips on upgrades that survive later ascensions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Catch-up mechanic",
+    "game": "Teamfight Tactics",
+    "url": "https://en.wikipedia.org/wiki/Teamfight_Tactics",
+    "locator": "Gameplay, Carousel",
+    "kind": "behavior",
+    "observation": "Lower-health players pick earlier from the shared carousel of equipped units.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Diminishing returns",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Diminishing_returns",
+    "locator": "Guild Wars 2 Wiki, Dungeon DR",
+    "kind": "behavior",
+    "observation": "Consecutive clears of the same dungeon path halve its base reward until it reaches a minimum. The reduction applies across the account.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Power creep",
+    "game": "Hearthstone",
+    "url": "https://blizzardwatch.com/2015/09/10/hearthstones-ben-brode-player-accessibility-power-creep/",
+    "locator": "Ben Brode discussion, Magma Rager versus Ice Rager",
+    "kind": "behavior",
+    "observation": "The addition of Ice Rager gave players a stronger counterpart to the older Magma Rager.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Respec",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Withers",
+    "locator": "Withers, respeccing party members",
+    "kind": "behavior",
+    "observation": "Paying Withers 100 gold lets a party member rebuild from level one and change class, scores and feats.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Soft cap",
+    "game": "Elden Ring",
+    "url": "https://eldenring.wiki.gg/wiki/Vig",
+    "locator": "Vigor, soft caps at 40 and 60",
+    "kind": "behavior",
+    "observation": "Investing more points in Vigor continues to increase health, but the gains taper sharply after 40 and again after 60.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Grind",
+    "game": "Old School RuneScape",
+    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Firemaking_training",
+    "locator": "Firemaking training, rosewood log alternative",
+    "kind": "behavior",
+    "observation": "One route from Firemaking level 92 to 99 requires repeatedly burning more than 24,000 rosewood logs.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Star rating",
+    "game": "Candy Crush Saga",
+    "url": "https://en.wikipedia.org/wiki/Candy_Crush_Saga",
+    "locator": "Gameplay, level completion",
+    "kind": "behavior",
+    "observation": "Meeting the level objective advances the player, while the score determines the stars awarded.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Attribute",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Abilities",
+    "locator": "Strength, jumping and carrying capacity",
+    "kind": "behavior",
+    "observation": "Strength affects how far a character can jump and how much weight they can carry.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Derived stat",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Armour_Class",
+    "locator": "Armour Class, default formula",
+    "kind": "behavior",
+    "observation": "Dexterity normally contributes to Armour Class. Medium armor caps that contribution and heavy armor removes it.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Character class",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Level",
+    "locator": "Classes, class-specific dialogue",
+    "kind": "behavior",
+    "observation": "A character's class opens special dialogue choices as well as determining class abilities.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Multiclassing",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Classes",
+    "locator": "Multiclassing, Add Class",
+    "kind": "behavior",
+    "observation": "Outside Explorer difficulty, a character can spend a level-up on a new class while keeping earlier class levels.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Perk",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Feats",
+    "locator": "Feats, class levels",
+    "kind": "behavior",
+    "observation": "All classes choose feats at class levels four, eight and twelve. Fighters get an extra choice at six.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Trait",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Traits",
+    "locator": "Traits, Bloodlust",
+    "kind": "behavior",
+    "observation": "Bloodlust spares a colonist the usual mood penalty from seeing a corpse.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Passive ability",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Alert",
+    "locator": "Alert, Description",
+    "kind": "behavior",
+    "observation": "The Alert feat automatically grants five extra initiative and prevents surprise.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Status effect",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Prone_(Condition)",
+    "locator": "Prone, condition effects",
+    "kind": "behavior",
+    "observation": "A prone creature cannot take reactions and rolls Strength and Dexterity saves at disadvantage.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Buff",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Might",
+    "locator": "Might, stacking and attributes",
+    "kind": "behavior",
+    "observation": "Each stack of Might boosts Power and Condition Damage, up to 25 stacks.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Debuff",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Chilled",
+    "locator": "Chilled, movement and recharge",
+    "kind": "behavior",
+    "observation": "Chilled slows both movement and skill recharge. Further applications extend the duration.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Elemental affinity",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Resistances",
+    "locator": "Vulnerability, fire example",
+    "kind": "behavior",
+    "observation": "Fire vulnerability doubles incoming fire damage and appears as a red arrow beside the element.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Damage resistance",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Resistances",
+    "locator": "Resistance, magical and non-magical sources",
+    "kind": "behavior",
+    "observation": "Fire resistance halves applicable damage and can distinguish magical from ordinary fire.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Saving throw",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Saving_throws",
+    "locator": "Saving throws, triggering effect and Difficulty Class",
+    "kind": "behavior",
+    "observation": "The harmful effect sets the ability and target number for a save that can reduce or prevent its consequences.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Dice pool",
+    "game": "King of Tokyo",
+    "url": "https://www.ultraboardgames.com/king-of-tokyo/game-rules.php",
+    "locator": "I. Roll Dice",
+    "kind": "behavior",
+    "observation": "Each monster starts a turn by rolling six black dice together and may keep selected results through two rerolls.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Point buy",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Point_Buy",
+    "locator": "Point Buy, allocation rules",
+    "kind": "behavior",
+    "observation": "Players spend 27 points on starting abilities. Raising a score to 14 or 15 costs two points per step.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Min-maxing",
+    "game": "Old School RuneScape",
+    "url": "https://oldschool.runescape.wiki/w/One-defence_pure",
+    "locator": "One-defence pure, combat build",
+    "kind": "behavior",
+    "observation": "A one-defence pure leaves Defence untrained to maximize offensive output at a lower combat level.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Glass cannon",
+    "game": "Diablo III",
+    "url": "https://us.diablo3.blizzard.com/en-us/class/wizard/passive/glass-cannon",
+    "locator": "Wizard, Glass Cannon passive",
+    "kind": "behavior",
+    "observation": "The Wizard can gain 15% more damage in exchange for 10% less armor and resistance.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Party composition",
+    "game": "XCOM: Enemy Unknown",
+    "url": "https://en.wikipedia.org/wiki/XCOM:_Enemy_Unknown",
+    "locator": "Gameplay, soldier classes",
+    "kind": "behavior",
+    "observation": "A squad can combine a Support soldier's improved healing with a Sniper's long-range fire and a Heavy's rockets.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Resource faucet",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Gold",
+    "locator": "Acquisition",
+    "kind": "behavior",
+    "observation": "Defeating enemies and completing events can introduce coin into a player's wallet.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Soft currency",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Gold",
+    "locator": "Coin, denominations and uses",
+    "kind": "behavior",
+    "observation": "Players earn copper, silver and gold through play and spend coin on goods and waypoint travel.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hard currency",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Gem",
+    "locator": "Acquisition, Using real-world money",
+    "kind": "behavior",
+    "observation": "Players can buy gems with money and spend them on cosmetics or account services in the Gem Store.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Inflation",
+    "game": "EVE Online",
+    "url": "https://www.eveonline.com/news/view/eve-economy-update-eve-vegas-2015-report",
+    "locator": "EVE Vegas 2015 report, Mineral Price Index",
+    "kind": "production",
+    "observation": "CCP documented sustained price rises across low-end minerals before Escalation, reducing how much ore-derived material a given ISK budget bought.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Supply and demand",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Trading_Post",
+    "locator": "Buying and Selling items",
+    "kind": "behavior",
+    "observation": "Buyers and sellers set unit prices. An immediate purchase draws on the available volume of existing sell orders.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Vendor",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Vendor",
+    "locator": "Mechanics, Sell",
+    "kind": "behavior",
+    "observation": "A merchant can buy all the junk in a character's bags in one transaction.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Buyback",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Vendor",
+    "locator": "Mechanics, Buyback",
+    "kind": "behavior",
+    "observation": "Another vendor can return an item at its sale price until the player leaves the zone or logs out.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Bartering",
+    "game": "Catan",
+    "url": "https://www.ultraboardgames.com/catan/game-rules.php",
+    "locator": "Domestic Trade",
+    "kind": "behavior",
+    "observation": "The active player can offer resource cards to other players in exchange for resources they need.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Upkeep cost",
+    "game": "The Battle for Wesnoth",
+    "url": "https://www.wesnoth.org/manual/stable/manual.en.html",
+    "locator": "Manual §2.2.2 Upkeep",
+    "kind": "behavior",
+    "observation": "Controlled villages offset the army's recurring cost, which normally rises with unit level.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Opportunity cost",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Alchemy",
+    "locator": "Basic process, Crafting",
+    "kind": "behavior",
+    "observation": "Using a scarce extract in a flexible recipe slot can leave the party short for a recipe that specifically requires it.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Price scaling",
+    "game": "Cookie Clicker",
+    "url": "https://en.wikipedia.org/wiki/Cookie_Clicker",
+    "locator": "Gameplay, production asset costs",
+    "kind": "behavior",
+    "observation": "Buying another asset of the same type raises its base purchase price by 15% each time.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Interest",
+    "game": "Teamfight Tactics",
+    "url": "https://en.wikipedia.org/wiki/Teamfight_Tactics",
+    "locator": "Gameplay, gold and streak bonuses",
+    "kind": "behavior",
+    "observation": "Holding gold between rounds earns interest, creating a reason to delay a shop purchase.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Debt",
+    "game": "Monopoly",
+    "url": "https://www.ultraboardgames.com/monopoly/game-rules.php",
+    "locator": "Mortgages",
+    "kind": "behavior",
+    "observation": "An owner can borrow against an undeveloped property. Clearing the mortgage costs the principal plus 10% interest.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Wallet cap",
+    "game": "Pokémon Brilliant Diamond and Shining Pearl",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Dollar",
+    "locator": "Pokémon Dollar, core series wallet limits",
+    "kind": "behavior",
+    "observation": "The wallet holds at most 999,999 Pokémon Dollars in these remakes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Trade route",
+    "game": "Age of Empires II: The Age of Kings",
+    "url": "https://en.wikipedia.org/wiki/Age_of_Empires_II",
+    "locator": "Gameplay, market and dock trade",
+    "kind": "behavior",
+    "observation": "Trade carts visit foreign markets and trade cogs sail to foreign ports to generate gold.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Loot table",
+    "game": "Minecraft: Java Edition",
+    "url": "https://minecraft.wiki/w/Loot_table",
+    "locator": "Vanilla usages, chests and Pool, rolls",
+    "kind": "implementation",
+    "observation": "Loot tables for structure chests and barrels specify how many times to draw from each pool.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Drop rate",
+    "game": "Minecraft",
+    "url": "https://minecraft.wiki/w/Fishing",
+    "locator": "Fishing, junk and treasure",
+    "kind": "behavior",
+    "observation": "An ordinary rod has a listed 5% treasure chance under eligible conditions. Luck of the Sea increases that chance.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Rarity tier",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Item_rarity",
+    "locator": "Rarity, relative stats table",
+    "kind": "behavior",
+    "observation": "Exotic equipment ranks above Rare and grants larger attribute bonuses. Tooltip colors identify the tier.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pity timer",
+    "game": "Genshin Impact",
+    "url": "https://en.wikipedia.org/wiki/Genshin_Impact",
+    "locator": "Gameplay, banner pulls",
+    "kind": "behavior",
+    "observation": "Repeated banner pulls eventually guarantee a rare reward once the pity threshold is reached.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Random affix",
+    "game": "Path of Exile",
+    "url": "https://poedb.tw/us/Rarity",
+    "locator": "PoEDB community wiki, Rarity, Magic",
+    "kind": "behavior",
+    "observation": "An Orb of Alteration rerolls a magic item's affixes. Its base type and item level help determine which prefix and suffix it can receive.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Item set bonus",
+    "game": "Diablo III",
+    "url": "https://us.diablo3.blizzard.com/en-us/item/tal-rashas-brace-Unique_Belt_006_x1",
+    "locator": "Tal Rasha's Brace, four-piece set bonus",
+    "kind": "behavior",
+    "observation": "Wearing four pieces of Tal Rasha's set lets elemental attacks temporarily boost all resistances.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Unique item",
+    "game": "Path of Exile",
+    "url": "https://poedb.tw/us/Goldrim",
+    "locator": "PoEDB, Goldrim Unique, standard Leather Cap modifiers",
+    "kind": "behavior",
+    "observation": "Goldrim is a unique Leather Cap that grants a bonus of 30% to 40% to all elemental resistances and reflects 4 physical damage to melee attackers.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Item level",
+    "game": "Path of Exile",
+    "url": "https://poedb.tw/us/Item_level",
+    "locator": "PoEDB community wiki, What item level affects, Affixes",
+    "kind": "behavior",
+    "observation": "A magic or rare weapon can roll only affixes whose required level is at most the weapon's item level.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Smart loot",
+    "game": "Diablo III",
+    "url": "https://news.blizzard.com/en-us/article/12671560/patch-2-0-1-now-live",
+    "locator": "Patch 2.0.1, Itemization (Loot 2.0), Smart Drop",
+    "kind": "behavior",
+    "observation": "A Wizard is more likely than a Barbarian to find Intelligence or Wizard skill bonuses on smart drops.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Treasure chest",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Chest",
+    "locator": "Chest, contents",
+    "kind": "behavior",
+    "observation": "Chests scattered across Tyria can yield coin, equipment and crafting materials.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Boss key",
+    "game": "The Legend of Zelda: Ocarina of Time",
+    "url": "https://www.zeldadungeon.net/wiki/Walkthrough%3AForest_Temple_%28Ocarina_of_Time%29",
+    "locator": "Forest Temple walkthrough, Boss Key and final locked door",
+    "kind": "behavior",
+    "observation": "Link retrieves the Boss Key from a chest and uses it on the locked door leading to the temple boss.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Consumable",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Consumable",
+    "locator": "Consumable, single-use items",
+    "kind": "behavior",
+    "observation": "Using a single-use recipe item teaches the recipe and removes the item from inventory.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Socketing",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Upgrade_component",
+    "locator": "Upgrade component, Upgrades instructions",
+    "kind": "behavior",
+    "observation": "A player can insert an upgrade into an unused gear slot for an attribute bonus.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Item identification",
+    "game": "NetHack",
+    "url": "https://nethackwiki.com/wiki/Identification",
+    "locator": "Straightforward identification, Scroll of identify",
+    "kind": "behavior",
+    "observation": "A scroll reveals the identity of one or more possessions, with the number affected depending on its blessing or curse.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Cursed item",
+    "game": "NetHack",
+    "url": "https://nethackwiki.com/wiki/Curse",
+    "locator": "BUC, cursed loadstone",
+    "kind": "behavior",
+    "observation": "A cursed loadstone stays in the adventurer's possession because attempts to drop or throw it fail.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Salvage",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Salvage",
+    "locator": "Salvage, kits and rewards",
+    "kind": "behavior",
+    "observation": "A salvage kit breaks unwanted equipment down into crafting materials or upgrade components.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Crafting recipe",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Alchemy",
+    "locator": "Crafting, Potion of Healing",
+    "kind": "behavior",
+    "observation": "A Potion of Healing combines Salts of Rogue's Morsel with any suspension.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Crafting station",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Crafting",
+    "locator": "Crafting stations",
+    "kind": "behavior",
+    "observation": "Characters must visit a designated station in a city or another equipped zone to craft.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Crafting queue",
+    "game": "Factorio",
+    "url": "https://wiki.factorio.com/Crafting",
+    "locator": "Manual crafting, cancellation controls",
+    "kind": "behavior",
+    "observation": "The lower-left queue lets players cancel one pending craft with a left click or five with a right click.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Resource node",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Gathering",
+    "locator": "Gathering, tools and resource nodes",
+    "kind": "behavior",
+    "observation": "Ore veins appear on the compass until harvested with a mining pick.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Node respawn",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Gathering",
+    "locator": "Resource nodes, Respawn rate",
+    "kind": "behavior",
+    "observation": "Most nodes reset for each character after a few hours. Permanent rich metal veins take about 23 hours.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Tool tier",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Gathering",
+    "locator": "Gathering, tool levels",
+    "kind": "behavior",
+    "observation": "Gathering requirements range from copper tools at tier one to orichalcum tools at tier six.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Refining",
+    "game": "Factorio",
+    "url": "https://wiki.factorio.com/Oil_processing",
+    "locator": "Oil processing, refinery outputs",
+    "kind": "behavior",
+    "observation": "Advanced processing separates crude oil into heavy oil, light oil and petroleum gas.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Blueprint",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Crafting",
+    "locator": "Recipes, recipe sheets",
+    "kind": "behavior",
+    "observation": "Certain crafting instructions unlock only when the character uses the corresponding recipe sheet.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Enchanting",
+    "game": "Minecraft",
+    "url": "https://minecraft.wiki/w/Enchanting_Table",
+    "locator": "Enchanting Table, experience and lapis lazuli",
+    "kind": "behavior",
+    "observation": "The table consumes experience levels and lapis lazuli to enchant equipment or books.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Item upgrade",
+    "game": "Minecraft",
+    "url": "https://minecraft.wiki/w/Smithing_Table",
+    "locator": "Smithing Table, upgrading equipment",
+    "kind": "behavior",
+    "observation": "Players use a smithing table to turn diamond equipment into netherite gear.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Alchemy",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Alchemy",
+    "locator": "Basic process, Crafting",
+    "kind": "behavior",
+    "observation": "Three pieces of Mugwort make Salt of Mugwort, one of the extracts used to brew consumables.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Cooking system",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Chef",
+    "locator": "Chef, discipline overview",
+    "kind": "behavior",
+    "observation": "The Chef discipline lets characters prepare food at a crafting station for use by any profession.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Fishing minigame",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Fishing",
+    "locator": "Fishing, Set Hook and Reel In",
+    "kind": "behavior",
+    "observation": "After hooking a fish, the player moves an orange bracket to follow a green marker until the progress bar fills.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Foraging",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Gathering",
+    "locator": "Resource nodes, Harvesting",
+    "kind": "behavior",
+    "observation": "Players can collect blueberries from bushes and mushrooms from patches of Button Mushrooms.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hunger meter",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Needs",
+    "locator": "List of basic pawn needs, Food",
+    "kind": "behavior",
+    "observation": "An empty food bar starts starvation and progressively worse malnutrition.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Fatigue",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Needs",
+    "locator": "List of basic pawn needs, Rest",
+    "kind": "behavior",
+    "observation": "When rest runs out, exhaustion builds until the colonist falls asleep on the spot.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Exposure",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Hypothermia",
+    "locator": "Hypothermia, comfortable temperature",
+    "kind": "behavior",
+    "observation": "Prolonged exposure ten degrees Celsius below a pawn's minimum comfortable temperature causes hypothermia.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Sanity meter",
+    "game": "Don't Starve",
+    "url": "https://en.wikipedia.org/wiki/Don%27t_Starve",
+    "locator": "Gameplay, three status gauges",
+    "kind": "behavior",
+    "observation": "Sanity falls at dusk and night, and eating spoiled food can drain it further.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Item durability",
+    "game": "Minecraft",
+    "url": "https://minecraft.wiki/w/Durability",
+    "locator": "Durability bar",
+    "kind": "behavior",
+    "observation": "The bar beneath a used tool shortens and shifts from green toward red as the tool approaches breaking.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Food spoilage",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Food",
+    "locator": "Food comparison, Days to rot",
+    "kind": "behavior",
+    "observation": "A carnivore lavish meal has a listed shelf life of four days before it rots.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Encumbrance",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Carrying_capacity",
+    "locator": "Carrying capacity, thresholds",
+    "kind": "behavior",
+    "observation": "Crossing 80% of capacity encumbers a character. Heavier loads can apply a second, harsher penalty.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Inventory management",
+    "game": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Inventory",
+    "locator": "Inventory, Starter Backpack",
+    "kind": "behavior",
+    "observation": "Characters start with twenty backpack slots and can equip bags to expand carrying space.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Resource scarcity",
+    "game": "Five Nights at Freddy's",
+    "url": "https://en.wikipedia.org/wiki/Five_Nights_at_Freddy%27s_(video_game)",
+    "locator": "Gameplay, electricity",
+    "kind": "behavior",
+    "observation": "Cameras and security doors draw on the same limited power supply. Running out disables both defenses.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Base building",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Base",
+    "locator": "Colony, base functions",
+    "kind": "behavior",
+    "observation": "Players design a settlement to house colonists, grow food, store supplies and withstand raids.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Structural integrity",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Roof",
+    "locator": "Occurrence and Roof collapse",
+    "kind": "behavior",
+    "observation": "Removing the last support beneath a roof can bring it down.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Infection",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Infection",
+    "locator": "Infection, disease description",
+    "kind": "behavior",
+    "observation": "An open wound can develop a bacterial infection that threatens the injured colonist's life.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Injury system",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Injury",
+    "locator": "Summary, Bleeding",
+    "kind": "behavior",
+    "observation": "Injury location changes blood loss. Heart wounds bleed more heavily than limb wounds.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Bottleneck",
+    "game": "Factorio",
+    "url": "https://wiki.factorio.com/Oil_processing",
+    "locator": "Oil processing, refinery output blockage",
+    "kind": "behavior",
+    "observation": "A full heavy oil output can halt petroleum gas production in the same refinery. Storage or cracking relieves the blockage.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Logistics network",
+    "game": "Factorio",
+    "url": "https://wiki.factorio.com/Logistic_network",
+    "locator": "Logistic network, roboports and chest types",
+    "kind": "behavior",
+    "observation": "Connected roboports let robots move train deliveries from active provider chests into requester chests.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Power grid",
+    "game": "Factorio",
+    "url": "https://wiki.factorio.com/Electric_system",
+    "locator": "Distribution, power poles",
+    "kind": "behavior",
+    "observation": "Power poles transmit electricity across the factory. Four pole types have different distribution properties.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Worker assignment",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Work",
+    "locator": "Assigning work",
+    "kind": "behavior",
+    "observation": "Players assign jobs through individual checkboxes whose outlines show each colonist's proficiency.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Job priority",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Work",
+    "locator": "Manual priorities",
+    "kind": "behavior",
+    "observation": "A colonist with hauling alone at priority one tries to move every eligible object before starting lower-ranked work.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Storage capacity",
+    "game": "Factorio",
+    "url": "https://wiki.factorio.com/Steel_chest",
+    "locator": "Steel chest, Storage size",
+    "kind": "behavior",
+    "observation": "A normal-quality steel chest provides 48 storage slots, with higher qualities increasing capacity.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Stockpile",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Stockpile_zone",
+    "locator": "Stockpile zone, hauling",
+    "kind": "behavior",
+    "observation": "Haulers move goods into designated zones according to each zone's item filters.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Maintenance",
+    "game": "Factorio",
+    "url": "https://wiki.factorio.com/Repair_pack",
+    "locator": "Repair pack, construction robots",
+    "kind": "behavior",
+    "observation": "Construction robots can spend repair packs on damaged buildings already placed in the world.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Research queue",
+    "game": "Factorio",
+    "url": "https://wiki.factorio.com/Research",
+    "locator": "Research queue",
+    "kind": "behavior",
+    "observation": "Labs automatically move to the next queued technology when the current research finishes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Zoning (city building)",
+    "game": "SimCity (1989)",
+    "url": "https://en.wikipedia.org/wiki/SimCity_(1989_video_game)",
+    "locator": "Gameplay, land use",
+    "kind": "behavior",
+    "observation": "Players designate land for residential, commercial or industrial development while planning transport and power.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Adjacency bonus",
+    "game": "Sid Meier's Civilization VI",
+    "url": "https://www.civilopedia.net/en-US/standard-rules/districts/district_campus/",
+    "locator": "Civilopedia, Standard Rules, Campus, Adjacency Bonus",
+    "kind": "behavior",
+    "observation": "A Campus gains 1 Science for each adjacent mountain and 1 Science for every two adjacent rainforest tiles.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Idle progression",
+    "game": "Cookie Clicker",
+    "url": "https://en.wikipedia.org/wiki/Cookie_Clicker",
+    "locator": "Gameplay, cursors and grandmas",
+    "kind": "behavior",
+    "observation": "Buying cursors and grandmas keeps cookies accumulating without further clicks.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Offline earnings",
+    "game": "AdVenture Capitalist",
+    "url": "https://en.wikipedia.org/wiki/AdVenture_Capitalist",
+    "locator": "Gameplay, investment managers",
+    "kind": "behavior",
+    "observation": "Hiring managers automates investments so they continue producing income while the player is offline.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Needs system",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Needs",
+    "locator": "Human only, Recreation and Beauty",
+    "kind": "behavior",
+    "observation": "Colonists need varied recreation as well as food and rest. Neglecting recreation hurts mood.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Mood system",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Mood",
+    "locator": "Mood, Needs tab",
+    "kind": "behavior",
+    "observation": "The mood bar responds to working conditions and traits. Low mood can trigger a mental break.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Agent-based simulation",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Animals",
+    "locator": "Mating, individual search radius",
+    "kind": "behavior",
+    "observation": "Each eligible male animal searches locally for mates, so pen layout and herd composition shape reproduction across the herd.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Time controls",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Time",
+    "locator": "Game speed multiplier table",
+    "kind": "behavior",
+    "observation": "Space pauses the colony and the third speed setting targets six times normal speed.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Crop growth",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Plants",
+    "locator": "Growth, fertility",
+    "kind": "behavior",
+    "observation": "Fertile ground shortens the wait for plants to mature without increasing the yield per plant.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Seasons",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Growing_zone",
+    "locator": "Growing period, Aprimay and Septober",
+    "kind": "behavior",
+    "observation": "Northern farms typically resume sowing in spring and stop in autumn, with the exact window varying by location.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Animal husbandry",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Animals",
+    "locator": "Mating, herd composition",
+    "kind": "behavior",
+    "observation": "Players can keep extra females in a herd to collect milk or unfertilized eggs alongside raising offspring.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Breeding system",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Animals",
+    "locator": "Mating, eligibility",
+    "kind": "behavior",
+    "observation": "Keeping compatible animals in the same assigned area lets nearby members of the same species mate.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Genetic inheritance",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Reproduction",
+    "locator": "Reproduction, germline genes",
+    "kind": "behavior",
+    "observation": "In Biotech, embryos inherit germline genes from their parents. Players can inspect the child's genes during pregnancy.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Gift giving",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Trading",
+    "locator": "Trading, Attitude meter",
+    "kind": "behavior",
+    "observation": "Giving a trader gold or goods through Barter improves that trader's attitude toward the individual donor.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Romance option",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Romance",
+    "locator": "Romance controls",
+    "kind": "behavior",
+    "observation": "Biotech adds a Romance button to the Social tab for attempting a relationship between eligible colonists.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Rumor system",
+    "game": "Minecraft",
+    "url": "https://minecraft.wiki/w/Gossip",
+    "locator": "Villager, Gossiping",
+    "kind": "behavior",
+    "observation": "Villagers share memories of player actions, spreading a reputation that affects trade prices.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Ecosystem simulation",
+    "game": "Rain World",
+    "url": "https://en.wikipedia.org/wiki/Rain_World",
+    "locator": "Gameplay, predator behavior",
+    "kind": "behavior",
+    "observation": "Creatures roam and hunt each other independently of the slugcat, making predator encounters unpredictable.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Population dynamics",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Animals",
+    "locator": "Mating, offspring rate",
+    "kind": "behavior",
+    "observation": "A herd's ratio of males to females influences how quickly it grows as pregnancies occupy breeding females.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pet care",
+    "game": "Minecraft",
+    "url": "https://minecraft.wiki/w/Wolf",
+    "locator": "Taming, health, and feeding",
+    "kind": "behavior",
+    "observation": "A tame wolf's lowered tail signals lost health. Feeding suitable meat or fish helps it recover.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Generational play",
+    "game": "Crusader Kings III",
+    "url": "https://en.wikipedia.org/wiki/Crusader_Kings_III",
+    "locator": "Gameplay, succession",
+    "kind": "behavior",
+    "observation": "When a ruler dies or is deposed, play continues as the heir if the dynasty has an eligible successor.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Turn-based",
+    "game": "Pokémon Red and Blue",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow",
+    "locator": "Gameplay, battle screen",
+    "kind": "behavior",
+    "observation": "Battles switch from overhead exploration to a side view where opponents take turns attacking.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Simultaneous turns",
+    "game": "Sushi Go!",
+    "url": "https://www.ultraboardgames.com/sushi-go/game-rules.php",
+    "locator": "Game play, simultaneous selection",
+    "kind": "behavior",
+    "observation": "Everyone chooses a card face down before the table reveals its choices together.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Initiative order",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Initiative",
+    "locator": "Rolling Initiative",
+    "kind": "behavior",
+    "observation": "Combatants act from highest to lowest after adding their Dexterity modifier to a four-sided die roll.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Build order",
+    "game": "Age of Empires II: Definitive Edition",
+    "url": "https://www.ageofempires.com/news/mods-122020/",
+    "locator": "Interactive Build Order Guide by Cicero",
+    "kind": "behavior",
+    "observation": "Cicero's tutorial mod walks players through competitive opening sequences and ranks how well they execute each one.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Unit counter",
+    "game": "Age of Empires II: The Age of Kings",
+    "url": "https://en.wikipedia.org/wiki/Age_of_Empires_II",
+    "locator": "Gameplay, infantry counters",
+    "kind": "behavior",
+    "observation": "Spearmen and pikemen receive attack bonuses against cavalry.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Army supply limit",
+    "game": "Age of Empires II: The Age of Kings",
+    "url": "https://en.wikipedia.org/wiki/Age_of_Empires_II",
+    "locator": "Gameplay, population capacity",
+    "kind": "behavior",
+    "observation": "Houses, castles and town centers increase the number of units a player can field up to the match cap.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Rally point",
+    "game": "OpenRA",
+    "url": "https://raw.githubusercontent.com/OpenRA/OpenRA/bleed/OpenRA.Mods.Common/Traits/Production.cs",
+    "locator": "OpenRA bleed branch, Production.DoProduction, RallyPointInit",
+    "kind": "implementation",
+    "observation": "When a building with a defined exit produces a unit that occupies space, it passes the rally path to the unit. An empty or missing path defaults to the exit cell.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Territory control",
+    "game": "The Battle for Wesnoth",
+    "url": "https://www.wesnoth.org/manual/stable/manual.en.html",
+    "locator": "Manual §2.4 Moving",
+    "kind": "behavior",
+    "observation": "Moving onto an enemy or neutral village transfers ownership and ends that unit's movement.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Zone of control",
+    "game": "The Battle for Wesnoth",
+    "url": "https://www.wesnoth.org/manual/stable/manual.en.html",
+    "locator": "Manual §2.4.1 Zone of Control",
+    "kind": "behavior",
+    "observation": "Entering a hex next to an enemy normally stops movement. Skirmishers can pass through.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Terrain modifier",
+    "game": "The Battle for Wesnoth",
+    "url": "https://www.wesnoth.org/manual/stable/manual.en.html",
+    "locator": "Manual §2.5 Fighting, defense rating",
+    "kind": "behavior",
+    "observation": "Elves in forests are especially hard to hit, making the defensive value of a hex depend on its occupant.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "High ground advantage",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/High_Ground_Rules",
+    "locator": "Attack roll modifiers",
+    "kind": "behavior",
+    "observation": "Attacking from at least 2.5 meters above a target grants a +2 high ground bonus to the attack roll.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Cover bonus",
+    "game": "XCOM: Enemy Unknown",
+    "url": "https://en.wikipedia.org/wiki/XCOM:_Enemy_Unknown",
+    "locator": "Gameplay, tactical combat",
+    "kind": "behavior",
+    "observation": "Putting a soldier behind an object reduces the enemy's chance of hitting that soldier.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hit chance",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Attack_roll",
+    "locator": "Armour Class",
+    "kind": "behavior",
+    "observation": "An ordinary attack must meet or beat the target's Armour Class, so equipping a shield makes a hit less likely.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Overwatch",
+    "game": "XCOM: Enemy Unknown",
+    "url": "https://en.wikipedia.org/wiki/XCOM:_Enemy_Unknown",
+    "locator": "Gameplay, action points",
+    "kind": "behavior",
+    "observation": "Spending an action on Overwatch lets a soldier fire when an enemy moves through their line of sight.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Opportunity attack",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Opportunity_Attack",
+    "locator": "Reaction, Opportunity Attack",
+    "kind": "behavior",
+    "observation": "Leaving a foe's reach can trigger a retaliatory attack as a reaction.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Diplomacy",
+    "game": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Factions",
+    "locator": "Relationship status, comms console",
+    "kind": "behavior",
+    "observation": "An alliance opens requests for specific trade caravans and, with eligible allies, emergency military assistance.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Attrition",
+    "game": "Napoleon: Total War",
+    "url": "https://wiki.totalwar.com/w/Loading_Screen_Advice_%28NTW%29.html",
+    "locator": "Loading Screen Advice, attrition and seasonal conditions",
+    "kind": "behavior",
+    "observation": "Ordinary troops can lose men after ending a turn exposed to winter or desert conditions. Local armies have regional exemptions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Tower placement",
+    "game": "Plants vs. Zombies",
+    "url": "https://en.wikipedia.org/wiki/Plants_vs._Zombies_(video_game)",
+    "locator": "Gameplay, lawn grid",
+    "kind": "behavior",
+    "observation": "Each square can serve a defensive role as the player positions plants that shoot, explode or block attackers.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Siege",
+    "game": "Civilization VI (Standard Rules)",
+    "url": "https://civilopedia.app/civilization/6/standard/en-US/concepts/combat-9/",
+    "locator": "City Combat, final paragraph",
+    "kind": "behavior",
+    "observation": "When attackers occupy or control all six tiles around a city center, the siege prevents the city center from recovering health each turn.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Match-three",
+    "game": "Candy Crush Saga",
+    "url": "https://en.wikipedia.org/wiki/Candy_Crush_Saga",
+    "locator": "Gameplay, candy swaps",
+    "kind": "behavior",
+    "observation": "Swapping candies to line up at least three of one color clears those pieces.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Block pushing",
+    "game": "Sokoban",
+    "url": "https://en.wikipedia.org/wiki/Sokoban",
+    "locator": "Gameplay, box movement",
+    "kind": "behavior",
+    "observation": "The warehouse worker can push boxes but cannot pull them back out of dead ends.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pressure plate",
+    "game": "Portal",
+    "url": "https://en.wikipedia.org/wiki/Portal_(video_game)",
+    "locator": "Gameplay, Weighted Storage Cubes",
+    "kind": "behavior",
+    "observation": "Chell can leave a cube on a floor button to keep a door mechanism active.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Sliding puzzle",
+    "game": "Fifteen (Simon Tatham's Portable Puzzle Collection)",
+    "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/fifteen.html",
+    "locator": "Chapter 5, Fifteen",
+    "kind": "behavior",
+    "observation": "A four-by-four grid leaves one square vacant. An adjacent numbered tile can slide into that space.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Logic grid",
+    "game": "Murdle",
+    "url": "https://vaultdle.com/games/murdle",
+    "locator": "Start a Murdle case with the categories and Turn Murdle clues into grid marks",
+    "kind": "behavior",
+    "observation": "Players cross out impossible suspect, weapon and location pairings on a grid until the remaining matches identify the murder.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Sequence puzzle",
+    "game": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Sharran_Sanctuary",
+    "locator": "Access to the sanctuary, plaque order",
+    "kind": "behavior",
+    "observation": "Reading the north, west and east plaques in that order turns fragments into a stanza and opens the way down.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pattern recognition",
+    "game": "The Witness",
+    "url": "https://en.wikipedia.org/wiki/The_Witness_(2016_video_game)",
+    "locator": "Gameplay, black and white squares",
+    "kind": "behavior",
+    "observation": "Players infer from successive panels that a traced path must separate black squares from white ones.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Cipher",
+    "game": "Old School RuneScape",
+    "url": "https://oldschool.runescape.wiki/w/Treasure_Trails/Guide/Ciphers",
+    "locator": "Treasure Trails, Ciphers",
+    "kind": "behavior",
+    "observation": "A Treasure Trail clue can conceal the name of the next character behind a shifted alphabet.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Light beam puzzle",
+    "game": "Portal 2",
+    "url": "https://en.wikipedia.org/wiki/Portal_2",
+    "locator": "Gameplay, Redirection Cubes",
+    "kind": "behavior",
+    "observation": "A cube with a prismatic lens lets players turn a laser beam toward a new destination.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pipe puzzle",
+    "game": "Pipe Mania (1990 arcade version)",
+    "url": "https://en.wikipedia.org/wiki/Pipe_Mania",
+    "locator": "introduction, Video System arcade adaptation",
+    "kind": "behavior",
+    "observation": "Players connect a source to a drain using randomly supplied pipe pieces.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Physics puzzle",
+    "game": "Portal",
+    "url": "https://en.wikipedia.org/wiki/Portal_(video_game)",
+    "locator": "Gameplay, momentum diagram",
+    "kind": "behavior",
+    "observation": "Falling into a portal can launch Chell sideways because the exit redirects her motion while preserving speed.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Inventory puzzle",
+    "game": "Nine Hours, Nine Persons, Nine Doors",
+    "url": "https://en.wikipedia.org/wiki/Nine_Hours,_Nine_Persons,_Nine_Doors",
+    "locator": "Gameplay, Escape sections",
+    "kind": "behavior",
+    "observation": "Players combine collected items into tools, using only what the current Escape section provides.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hidden object",
+    "game": "Mystery Case Files: Huntsville",
+    "url": "https://en.wikipedia.org/wiki/Mystery_Case_Files:_Huntsville",
+    "locator": "Gameplay, introduction of Huntsville",
+    "kind": "behavior",
+    "observation": "Players search a cluttered scene for listed objects and advance once they find the entire list.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Escape room",
+    "game": "Nine Hours, Nine Persons, Nine Doors",
+    "url": "https://en.wikipedia.org/wiki/Nine_Hours,_Nine_Persons,_Nine_Doors",
+    "locator": "Gameplay, Escape sections",
+    "kind": "behavior",
+    "observation": "Each Escape section confines the player to a room with its own clues, objects and exit puzzles.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Red herring",
+    "game": "Braid",
+    "url": "https://en.wikipedia.org/wiki/Braid_(video_game)",
+    "locator": "Plot, final level in reverse",
+    "kind": "behavior",
+    "observation": "The princess seems to be escaping a knight alongside Tim until forward playback reveals whom she was fleeing.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Aha moment",
+    "game": "The Witness",
+    "url": "https://en.wikipedia.org/wiki/The_Witness_(2016_video_game)",
+    "locator": "Gameplay, environmental puzzles",
+    "kind": "behavior",
+    "observation": "Finding the viewpoint where disconnected scenery forms one traceable line reveals that the landscape itself is a puzzle.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hint system",
+    "game": "Professor Layton and the Curious Village",
+    "url": "https://en.wikipedia.org/wiki/Professor_Layton_and_the_Curious_Village",
+    "locator": "Gameplay, hint coins",
+    "kind": "behavior",
+    "observation": "Each puzzle has three hints, and revealing each one costs a scarce hint coin.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Undo button",
+    "game": "Fifteen (Simon Tatham's Portable Puzzle Collection)",
+    "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/common.html",
+    "locator": "Chapter 2, Common features, Undo",
+    "kind": "behavior",
+    "observation": "The U command reverses one move at a time and can return the puzzle to the start of the session.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Card draw",
+    "game": "Pandemic",
+    "url": "https://www.ultraboardgames.com/pandemic/game-rules.php",
+    "locator": "Turn sequence, Draw 2 cards",
+    "kind": "behavior",
+    "observation": "After taking actions, the active player draws two cards before the infection step.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hand limit",
+    "game": "Pandemic",
+    "url": "https://www.ultraboardgames.com/pandemic/game-rules.php",
+    "locator": "Share Knowledge and Hand Limit",
+    "kind": "behavior",
+    "observation": "A transfer that takes a hand above seven cards requires immediate reduction to seven. Players can discard cards or play Special Events to reach the limit.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Mulligan",
+    "game": "Magic: The Gathering",
+    "url": "https://en.wikipedia.org/wiki/Magic:_The_Gathering_rules",
+    "locator": "Beginning and ending the game, London Mulligan",
+    "kind": "behavior",
+    "observation": "Players may redraw seven, then put one card on the bottom of their library for each mulligan taken.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Discard pile",
+    "game": "Dominion",
+    "url": "https://www.ultraboardgames.com/dominion/game-rules.php",
+    "locator": "Cleanup",
+    "kind": "behavior",
+    "observation": "Played cards and unplayed cards from the hand go into the discard pile before the next five-card hand is drawn.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Mana curve",
+    "game": "Magic: The Gathering",
+    "url": "https://magic.wizards.com/en/news/feature/how-build-mana-curve-2017-05-18",
+    "locator": "How to Build a Mana Curve, Limited two-drops",
+    "kind": "behavior",
+    "observation": "Two-mana cards offer early plays and can pair with a three-mana spell on turn five.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Card drafting",
+    "game": "Sushi Go!",
+    "url": "https://www.ultraboardgames.com/sushi-go/game-rules.php",
+    "locator": "Game play, passing hands",
+    "kind": "behavior",
+    "observation": "After keeping one card, each player passes the remaining hand to the left and picks again from a smaller hand.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Trick-taking",
+    "game": "Spades",
+    "url": "https://www.pagat.com/auctionwhist/spades.html",
+    "locator": "The Play of the Hand, following suit and leading",
+    "kind": "behavior",
+    "observation": "Each player must follow the led suit if able. The winner of the trick leads the next one.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Trump suit",
+    "game": "Spades",
+    "url": "https://www.pagat.com/auctionwhist/spades.html",
+    "locator": "Play, suit ranking",
+    "kind": "behavior",
+    "observation": "The highest spade wins a trick even when another suit led. Without a spade, the highest card of the led suit wins.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Set collection",
+    "game": "Sushi Go!",
+    "url": "https://www.ultraboardgames.com/sushi-go/game-rules.php",
+    "locator": "Scoring, Sashimi",
+    "kind": "behavior",
+    "observation": "Three sashimi cards score ten points together. A pair alone scores nothing.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Worker placement",
+    "game": "Agricola",
+    "url": "https://www.ultraboardgames.com/agricola/game-rules.php",
+    "locator": "Work phase, unoccupied spaces",
+    "kind": "behavior",
+    "observation": "Placing a family member on an open action space performs the action and blocks that space for later workers.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Engine building",
+    "game": "Wingspan",
+    "url": "https://www.ultraboardgames.com/wingspan/game-rules.php",
+    "locator": "Habitat actions, brown bird powers",
+    "kind": "behavior",
+    "observation": "One habitat action can trigger a whole row of acquired birds from right to left, combining their optional powers.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Area majority",
+    "game": "Carcassonne",
+    "url": "https://www.ultraboardgames.com/carcassonne/game-rules.php",
+    "locator": "Scoring completed roads and cities",
+    "kind": "behavior",
+    "observation": "The player with the most knights in a completed city scores it. Tied leaders each receive the points.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Tile placement",
+    "game": "Carcassonne",
+    "url": "https://www.ultraboardgames.com/carcassonne/game-rules.php",
+    "locator": "Placing land tiles",
+    "kind": "behavior",
+    "observation": "Each new tile must share an edge with the map and match every adjoining road, city and field.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Auction",
+    "game": "Monopoly",
+    "url": "https://www.ultraboardgames.com/monopoly/game-rules.php",
+    "locator": "Buying Property, declined purchase",
+    "kind": "behavior",
+    "observation": "Declining a property sends it to auction, where even the player who declined may bid.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Roll and move",
+    "game": "Monopoly",
+    "url": "https://www.ultraboardgames.com/monopoly/game-rules.php",
+    "locator": "Game play, leaving GO",
+    "kind": "behavior",
+    "observation": "Players roll two dice and advance their token by the total shown.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hidden role",
+    "game": "Secret Hitler",
+    "url": "https://www.ultraboardgames.com/secret-hitler/game-rules.php",
+    "locator": "Overview, secret roles",
+    "kind": "behavior",
+    "observation": "Each player privately receives one of three roles. Hitler belongs to the fascist team.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Bluffing",
+    "game": "Coup",
+    "url": "https://www.ultraboardgames.com/coup/game-rules.php",
+    "locator": "Character Actions, claims and challenges",
+    "kind": "behavior",
+    "observation": "A player can claim a character action without holding that card, risking a challenge from another player.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Victory points",
+    "game": "Catan",
+    "url": "https://www.ultraboardgames.com/catan/game-rules.php",
+    "locator": "Building, Settlements and Cities",
+    "kind": "behavior",
+    "observation": "Upgrading a settlement to a city increases its value from one victory point to two toward the ten-point target.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Kingmaking",
+    "game": "Catan",
+    "url": "https://en.wikipedia.org/wiki/Kingmaker_scenario",
+    "locator": "Kingmaker scenario, Catan example and cited 2021 National Tournament rules, section 1.1.5",
+    "kind": "behavior",
+    "observation": "A player who can no longer win can trade a rival the cards needed to win immediately. The cited Catan National Tournament rules prohibit deliberately giving another player victory.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Note chart",
+    "game": "osu!",
+    "url": "https://osu.ppy.sh/wiki/en/Beatmap",
+    "locator": "Beatmap, difficulties and hit objects",
+    "kind": "behavior",
+    "observation": "One song can have multiple difficulty arrangements, each with its own set of hit objects.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Timing window",
+    "game": "osu!",
+    "url": "https://osu.ppy.sh/wiki/en/Beatmap/Overall_difficulty",
+    "locator": "Timing",
+    "kind": "behavior",
+    "observation": "Increasing Overall Difficulty shortens the interval in which a hit object can earn a high score.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Judgment tier",
+    "game": "osu!",
+    "url": "https://osu.ppy.sh/wiki/en/Accuracy",
+    "locator": "Accuracy, osu! hit circle example",
+    "kind": "behavior",
+    "observation": "A circle judged 300 earns full accuracy credit. A 100 earns one third and a 50 earns one sixth.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hold note",
+    "game": "DDRMAX Dance Dance Revolution 6thMix",
+    "url": "https://en.wikipedia.org/wiki/Dance_Dance_Revolution",
+    "locator": "Gameplay, Freeze Arrows and arcade releases, 2001",
+    "kind": "behavior",
+    "observation": "A long green Freeze Arrow requires the player to keep the corresponding floor panel pressed through its tail.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Note density",
+    "game": "Dance Dance Revolution",
+    "url": "https://en.wikipedia.org/wiki/Dance_Dance_Revolution",
+    "locator": "Groove Radar, Stream and Voltage",
+    "kind": "behavior",
+    "observation": "Stream reports overall step density while Voltage captures the busiest burst of arrows.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Syncopation",
+    "game": "Dance Dance Revolution",
+    "url": "https://en.wikipedia.org/wiki/Dance_Dance_Revolution",
+    "locator": "Groove Radar, Chaos",
+    "kind": "behavior",
+    "observation": "The Chaos rating flags steps falling outside the regular quarter- and eighth-note pulse.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Combo counter",
+    "game": "osu!",
+    "url": "https://osu.ppy.sh/wiki/en/Gameplay/Combo_(score_multiplier)",
+    "locator": "Combo, display by game mode",
+    "kind": "behavior",
+    "observation": "The lower-left counter in standard play tracks consecutive hits until a miss or slider break interrupts the run.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Score multiplier",
+    "game": "Guitar Hero",
+    "url": "https://en.wikipedia.org/wiki/Guitar_Hero_(video_game)",
+    "locator": "Gameplay, Star Power",
+    "kind": "behavior",
+    "observation": "Consecutive successful notes raise the score multiplier. Activating Star Power doubles it.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Full combo",
+    "game": "osu!",
+    "url": "https://osu.ppy.sh/wiki/en/Full_combo",
+    "locator": "Full combo, client and website criteria",
+    "kind": "behavior",
+    "observation": "Reaching the chart's maximum combo requires avoiding misses, slider breaks and dropped slider ends.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Life gauge",
+    "game": "Guitar Hero",
+    "url": "https://en.wikipedia.org/wiki/Guitar_Hero_(video_game)",
+    "locator": "Gameplay, Rock Meter",
+    "kind": "behavior",
+    "observation": "Missing notes drains the Rock Meter. A low enough reading ends the performance before the song finishes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Call and response",
+    "game": "PaRappa the Rapper",
+    "url": "https://en.wikipedia.org/wiki/PaRappa_the_Rapper",
+    "locator": "Gameplay, teacher phrases",
+    "kind": "behavior",
+    "observation": "The teacher raps a line first, then the player presses the matching buttons to rap a response.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Lap system",
+    "game": "Mario Kart 64",
+    "url": "https://www.mariowiki.com/Mario_Kart_64",
+    "locator": "Super Mario Wiki, Gameplay, lap signals",
+    "kind": "behavior",
+    "observation": "A standard race lasts three laps. Lakitu shows a green sign as the player begins lap two and a blue sign at the start of the final lap.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Qualifying round",
+    "game": "Gran Turismo 7",
+    "url": "https://www.gran-turismo.com/gb/gt7/manual/powerpack/02",
+    "locator": "Power Pack manual, Qualifier",
+    "kind": "behavior",
+    "observation": "After practice, a timed qualifying session sets each driver's starting grid position for the race.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Salary cap",
+    "game": "Basketball GM",
+    "url": "https://basketball-gm.com/manual/",
+    "locator": "Manual, Salary cap",
+    "kind": "behavior",
+    "observation": "Teams over the salary cap can still draft players, re-sign their own players and offer minimum contracts.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Player scouting",
+    "game": "Basketball GM",
+    "url": "https://basketball-gm.com/manual/",
+    "locator": "Manual, player ratings and scouting expenses",
+    "kind": "behavior",
+    "observation": "Scouts estimate player ratings. Higher scouting spending improves the accuracy of those estimates over three seasons.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Season mode",
+    "game": "Basketball GM",
+    "url": "https://basketball-gm.com/manual/",
+    "locator": "Gameplay Overview, season phases",
+    "kind": "behavior",
+    "observation": "A regular season determines who reaches the playoff bracket, which produces a champion before the draft lottery.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Stalker enemy",
+    "game": "Resident Evil 2 (2019)",
+    "url": "https://en.wikipedia.org/wiki/Resident_Evil_2_(2019_video_game)",
+    "locator": "Gameplay, Tyrant",
+    "kind": "behavior",
+    "observation": "The Tyrant follows the player through the environment and can only be stunned or brought down temporarily during pursuit.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Jump scare",
+    "game": "Five Nights at Freddy's",
+    "url": "https://en.wikipedia.org/wiki/Five_Nights_at_Freddy%27s_(video_game)",
+    "locator": "Gameplay, office intrusion",
+    "kind": "behavior",
+    "observation": "An animatronic that gets past the defenses delivers a sudden scare and ends the attempt.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Lane defense",
+    "game": "Plants vs. Zombies",
+    "url": "https://en.wikipedia.org/wiki/Plants_vs._Zombies_(video_game)",
+    "locator": "Gameplay, single-use lawnmowers",
+    "kind": "behavior",
+    "observation": "Each lane has its own last defense. A lawnmower clears that lane once, leaving the house vulnerable to the next breach.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Auto-battler",
+    "game": "Teamfight Tactics",
+    "url": "https://teamfighttactics.leagueoflegends.com/en-us/",
+    "locator": "Battle for the Convergence",
+    "kind": "behavior",
+    "observation": "Players draft and deploy League of Legends champions for rounds of automatic team combat.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Monster collecting",
+    "game": "Pokémon Red and Blue",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow",
+    "locator": "Gameplay, catching Pokémon",
+    "kind": "behavior",
+    "observation": "Weakened wild Pokémon are easier to capture. Catching, evolving and trading fill out the Pokédex.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Endless runner",
+    "game": "Jetpack Joyride",
+    "url": "https://en.wikipedia.org/wiki/Jetpack_Joyride",
+    "locator": "Gameplay, one-touch flight",
+    "kind": "behavior",
+    "observation": "Barry keeps moving forward while the player alternates jetpack thrust and falling to avoid hazards.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Time trial",
+    "game": "Mario Kart 8 Deluxe",
+    "url": "https://www.mariowiki.com/Mario_Kart_8_Deluxe",
+    "locator": "Differences from Mario Kart 8, 200cc Time Trials",
+    "kind": "behavior",
+    "observation": "The game records 200cc times separately from 150cc and provides new staff ghosts for that speed.",
+    "reviewed": "2026-12-18"
+  }
+]

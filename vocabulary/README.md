@@ -1,6 +1,6 @@
 # Game development vocabulary
 
-These tables cover **1,198 terms across 80 topics**. Each includes an everyday request, a plain definition, a way to build it, a concrete test and a comparison. Codex drafted the entries and separate Codex reviewers checked them for meaning and fit. This editorial review did not independently source every definition or playtest the suggestions. Browse by subject or search from the translator folder. Agents with MCP can call `vocabulary` with the same query.
+These tables cover **1,198 terms across 80 topics**. Each includes an everyday request, a plain definition, a way to build it, a concrete test and a comparison. Codex drafted the entries and separate Codex reviewers checked them for meaning and fit. Each [game example](evidence/) has a separate source and locator. A reviewer checked its particular claim. Proposed implementation steps and tests still need to be tried in your project. Browse by subject or search from the translator folder. Agents with MCP can call `vocabulary` with the same query.
 
 | Table | Topics | Terms | What you can look up |
 | --- | ---: | ---: | --- |
@@ -21,7 +21,7 @@ python vocabulary.py check
 
 ## How to read a result
 
-A request illustrates **one possible meaning**. These are leads for a conversation. Terms vary across games, studios and engines. Check the reviewed catalog first with `python gamedev.py search "coyote time"`. Glossary search excludes terms with a full mechanics entry and may suggest unrelated rows that share a word like “time.” It cannot reliably interpret exceptions or distinguish an unwanted effect from a request to add it. Try a shorter phrase and check the proposed behavior.
+A request illustrates **one possible meaning**. These are leads for a conversation. Terms vary across games, studios and engines. Check the reviewed catalog first with `python gamedev.py search "coyote time"`. Glossary search keeps independently sourced examples visible when a term also has a mechanics entry and may suggest unrelated rows that share a word like “time.” It cannot reliably interpret exceptions or distinguish an unwanted effect from a request to add it. Try a shorter phrase and check the proposed behavior.
 
 For example, **rubber-banding** could mean trailing racers getting a speed boost or an online player snapping back after a correction. Ask which moment the player saw. A racing designer might tune the catch-up rule. A network programmer might inspect the difference between the local and server positions.
 
@@ -39,4 +39,4 @@ For example, search **reflections disappear at screen edges**. The note for **Sc
 2. Look up [impact speed](action.md#landing-measurements-and-movement-rules) and [blend duration](action.md#animation-transitions-and-state-changes). A possible rule is to sample the downward speed relative to the floor just before contact and blend into a deeper knee bend on harder impacts. Leave horizontal velocity alone.
 3. Check the previous jump state before the grounded transition. Skip wall jumps and let a valid queued jump take priority. Compare two landings with the same running speed and different fall speeds. The pose should differ, and both should preserve speed. A jump on contact should play immediately.
 
-The second and third steps are design suggestions for this request. The glossary supplies design guidance. A claim about a particular game needs its own source. Use the [reviewed catalog](../README.md#browse-the-database) for richer entries, the [agent setup](../docs/agent-access.md) to use both layers in a game, and the [contribution guide](../CONTRIBUTING.md) to add or promote terms.
+The second and third steps are design suggestions for this request. Cite only the specific observations in the term's `examples` array. See [how evidence is reviewed](../docs/evidence.md). Use the [reviewed catalog](../README.md#browse-the-database) for richer entries, the [agent setup](../docs/agent-access.md) to use both layers in a game, and the [contribution guide](../CONTRIBUTING.md) to add or promote terms.

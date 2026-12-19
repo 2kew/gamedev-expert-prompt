@@ -10,7 +10,7 @@ The default transport is stdio, where the client starts this script itself. HTTP
 127.0.0.1 only and has no login. See docs/agent-access.md before hosting it.
 
 Every call reads data/games.json, data/terms/*.json and data/graph.json again, so published
-edits show up without a restart. The vocabulary tool also reads vocabulary tables and notes.
+edits show up without a restart. Vocabulary and answer also read glossary tables, notes and evidence.
 No tool takes a path, writes a file or starts a process.
 """
 
@@ -49,8 +49,9 @@ Use answer for a complete first pass on a game idea, including evidence and proj
 For graphics, animation authoring, audio, networking and production, use vocabulary for more options.
 For gameplay, start with search or semantic_search, then pass the chosen term id to graph
 or plan. If those miss, try vocabulary. Glossary entries include implementation ideas,
-checks and related terms. Some include an engine reference. The reference
-explains a technique and supplies no game evidence.
+checks and related terms. Glossary examples cite a specific game, source and locator.
+Use kind to distinguish observed behavior from implementation or production evidence.
+An engine reference explains a technique and supplies no game evidence.
 Matches are suggestions: compare the definition with the request. Keep "don't", "unless" and
 "only" as separate constraints. Use compose for multiple mechanics and check its interpretation
 of exclusions against the request. A game observation supports
@@ -274,8 +275,9 @@ def build_server(
     def vocabulary(query: Query, limit: Limit = 5) -> dict[str, Any]:
         """Find technical game development terms or fill gaps in the reviewed search.
 
-        Try "god rays" or "visible flashlight beam". Glossary rows include a definition,
-        implementation, check and related term. Rows have no id for graph or plan.
+        Try a game title, "god rays" or "visible flashlight beam". Glossary rows include a
+        definition, implementation, check and related term. Optional examples include a game,
+        observation, kind, source URL, locator and review date. Rows have no id for graph or plan.
         """
         terms, _ = catalog()
         try:

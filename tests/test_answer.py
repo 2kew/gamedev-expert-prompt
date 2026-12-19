@@ -3,9 +3,93 @@ import unittest
 from pathlib import Path
 
 import answer
+from test_vocabulary import EVIDENCE, GLOSSARY, write_evidence, write_vocabulary
 
 
 class AnswerTests(unittest.TestCase):
+    def test_sequels_and_promoted_names(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = write_vocabulary(Path(tmp), GLOSSARY.replace("Foot IK", "Coyote time"))
+            write_evidence(folder, [dict(EVIDENCE, term="Coyote time", game="Portal")])
+            second = answer.answer("Portal 2", folder=folder)
+            self.assertEqual(second["game"]["title"], "Portal 2")
+            self.assertFalse(second["glossary"])
+            first = answer.answer("Portal", folder=folder)
+            self.assertIsNone(first["game"])
+            self.assertFalse(first["choices"])
+            self.assertEqual(first["glossary"][0]["examples"][0]["game"], "Portal")
+            promoted = answer.answer("Coyote time", folder=folder)
+            self.assertEqual(promoted["reviewed"][0]["id"], "coyote-time")
+            self.assertEqual(promoted["glossary"][0]["examples"][0]["game"], "Portal")
+
+    def test_conversational_titles_preserve_the_edition(self):
+        for title in ("Portal", "Portal 2", "The Last of Us", "The Last of Us Part II"):
+            direct = answer.answer(title)
+            self.assertTrue(direct["glossary"])
+            if title in ("Portal", "The Last of Us"):
+                self.assertEqual(direct["status"], "glossary")
+                self.assertIsNone(direct["game"])
+                self.assertFalse(direct["choices"])
+            else:
+                self.assertEqual(direct["status"], "game")
+                self.assertEqual(direct["game"]["title"], title)
+            for prefix in ("like ", "the game ", "in "):
+                with self.subTest(title=title, prefix=prefix):
+                    result = answer.answer(prefix + title)
+                    self.assertEqual(result["game"], direct["game"])
+                    self.assertEqual(result["glossary"], direct["glossary"])
+                    for row in result["glossary"]:
+                        self.assertIn(title, [e["game"] for e in row["examples"]])
+
+    def test_title_results_are_not_limited_to_suggestions(self):
+        kart = answer.answer("SuperTuxKart", "godot")
+        self.assertTrue(any("Unreal documentation" in note for note in kart["warnings"]))
+        rows = answer.vocabulary.load()
+        for title in ("BeamNG.drive", "Fallout 4"):
+            expected = {r["term"] for r in rows
+                        if any(e["game"] == title for e in r.get("examples", []))}
+            self.assertGreater(len(expected), 20 if title == "BeamNG.drive" else 3)
+            self.assertEqual({r["term"] for r in answer.answer(title)["glossary"]}, expected)
+
+    def test_graphics_phrases_keep_sourced_glossary_matches(self):
+        for query, term in (("How do I add god rays in my forest?", "Light shafts"),
+                            ("god rays in my forest", "Light shafts"),
+                            ("sunlight through trees", "Light shafts"),
+                            ("background blur", "Depth of field"),
+                            ("blur the background", "Depth of field")):
+            with self.subTest(query=query):
+                result = answer.answer(query)
+                self.assertFalse(result["choices"])
+                self.assertFalse(result["reviewed"])
+                self.assertIsNone(result["game"])
+                self.assertEqual(result["status"], "glossary")
+                self.assertEqual([r["term"] for r in result["glossary"]], [term])
+                self.assertTrue(result["glossary"][0]["examples"])
+
+    def test_glossary_evidence_in_term_and_game_answers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = write_vocabulary(Path(tmp), GLOSSARY)
+            write_evidence(folder, [EVIDENCE, dict(EVIDENCE, game="Celeste")])
+            for query in ("Foot IK", "hill trek", "Celeste"):
+                with self.subTest(query=query):
+                    result = answer.answer(query, folder=folder)
+                    self.assertEqual(result["status"], "game" if query == "Celeste" else "glossary")
+                    self.assertEqual(result["glossary"][0]["term"], "Foot IK")
+                    self.assertEqual(len(result["glossary"][0]["examples"]), 2)
+                    self.assertFalse(result["reviewed"])
+                    if query == "Celeste":
+                        self.assertIn("coyote-time", [r["id"] for r in result["choices"]])
+                    for value in EVIDENCE.values():
+                        self.assertIn(value, answer.markdown(result))
+            blank = answer.answer("Foot locking", folder=folder)
+            self.assertNotIn("examples", blank["glossary"][0])
+            self.assertNotIn(EVIDENCE["game"], answer.markdown(blank))
+            write_evidence(folder, [dict(EVIDENCE, url="https://localhost")])
+            game = answer.answer("Celeste", folder=folder)
+            self.assertEqual(game["status"], "game")
+            self.assertEqual(game["glossary"], [])
+            self.assertTrue(game["warnings"])
+
     def test_glossary_needs_no_fabricated_game(self):
         result = answer.answer("My feet float on uneven stairs")
         self.assertEqual(result["glossary"][0]["term"], "Foot IK")

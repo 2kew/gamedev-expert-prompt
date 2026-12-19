@@ -10,10 +10,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+import gamedev
+import vocabulary
+
 ROOT = Path(__file__).resolve().parent
 DEST = Path("tools/game-dev-translator")
 MANIFEST = ".translator-install.json"
-# List public files individually. Even data/ and docs/ can contain local drafts.
+# List public files individually except for the validated, public evidence directory.
 FILES = """
 .gitignore LICENSE README.md CONTRIBUTING.md PROMPT.md assets/icon.svg
 gamedev.py answer.py compose.py project.py vocabulary.py semantic.py translator_mcp.py
@@ -30,7 +33,7 @@ index.html web/catalog.js web/guide.js web/guide.css
 playground/README.md playground/index.html playground/app.js playground/brief.js
 playground/physics.js playground/scene.js playground/style.css
 """.split()
-OPTIONAL = ("docs/compose.md", "docs/project.md", "docs/guide.md")
+OPTIONAL = ("docs/compose.md", "docs/project.md", "docs/guide.md", "docs/evidence.md")
 LEGACY_BLOCK = b"""<!-- game-dev-translator:start -->
 For game design and gameplay requests, read
 tools/game-dev-translator/skills/gamedev-translator/SKILL.md.
@@ -127,6 +130,19 @@ def check_imports(target):
                     raise ValueError(f"Unmanaged Python package in translator folder: {path}")
 
 
+def evidence_files():
+    folder = ROOT / "vocabulary"
+    if checked(folder) is None:
+        return []
+    try:
+        paths = vocabulary.evidence_paths(folder)
+        if paths:
+            vocabulary.load(folder)
+    except gamedev.DataError as error:
+        raise ValueError(f"Invalid vocabulary evidence: {error}") from error
+    return [path.relative_to(ROOT).as_posix() for path in paths]
+
+
 def plan(game):
     directory(game)
     target = game / DEST
@@ -146,7 +162,7 @@ def plan(game):
 
     changes = {}
     hashes = {}
-    for name in (".gdignore", *FILES, *OPTIONAL):
+    for name in (".gdignore", *FILES, *OPTIONAL, *evidence_files()):
         data = b"" if name == ".gdignore" else read(ROOT, name)
         if data is None:
             if name in OPTIONAL:
@@ -161,6 +177,17 @@ def plan(game):
                 raise ValueError(f"Preserving local changes in {target / name}. "
                                  "Back up and move the file before retrying.")
         changes[DEST / name] = (current, data)
+    # Withdraw only unchanged files we installed. Use directory entries, never
+    # prior manifest keys, as paths. Keep backups outside the *.json lookup.
+    if checked(target / "vocabulary") is not None:
+        for path in vocabulary.evidence_paths(target / "vocabulary"):
+            name = path.relative_to(target).as_posix()
+            if name in hashes or name not in prior:
+                continue
+            current = read(game, DEST / name)
+            if current is None or digest(current) != prior[name]:
+                raise ValueError(f"Preserving local changes in {path}. Move the file before retrying.")
+            changes[DEST / name] = (current, None)
     updated = (json.dumps({"translator_v1": hashes}, indent=2, sort_keys=True) + "\n").encode()
     if manifest is None or digest(manifest) != digest(updated):
         changes[DEST / MANIFEST] = (manifest, updated)
@@ -178,6 +205,14 @@ def write(game, name, old, new):
         raise ValueError(f"Changed during installation: {path}")
     path.parent.mkdir(parents=True, exist_ok=True)
     directory(path.parent)
+    if new is None:
+        with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name + ".", suffix=".retired",
+                                         delete=False) as backup:
+            saved = Path(backup.name)
+        if read(game, name) != old:
+            raise ValueError(f"Changed during installation: {path}")
+        path.replace(saved)
+        return
     stream = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
     temp = Path(stream.name)
     try:
@@ -205,7 +240,7 @@ def main(argv=None):
         changes = plan(game)
         for name, (old, new) in changes.items():
             if args.dry_run:
-                print("Create" if old is None else "Update", name)
+                print("Create" if old is None else "Retire" if new is None else "Update", name)
             else:
                 write(game, name, old, new)
         if args.dry_run:
@@ -213,7 +248,7 @@ def main(argv=None):
         else:
             print(f"Game Dev Translator ready in {game / DEST}. {len(changes)} file(s) changed.")
             print("Start a new agent session in your game, or open tools/game-dev-translator/index.html.")
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, gamedev.DataError) as exc:
         print(f"Install stopped: {exc}", file=sys.stderr)
         return 1
     return 0

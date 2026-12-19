@@ -4,7 +4,9 @@ import contextlib
 import io
 import json
 import unittest
+from unittest import mock
 
+import build_guide
 import gamedev
 import vocabulary
 from test_gamedev import DataCase
@@ -40,6 +42,29 @@ NOTE = {
     "url": "https://example.com/foot-ik",
 }
 
+GLOSSARY = f"""# Animation
+{vocabulary.GLOSSARY}
+## Terrain
+{vocabulary.FULL_HEADER}
+{vocabulary.FULL_DIVIDER}
+| Foot IK | Plant both feet | Adjust feet on steps. | Trace below each foot. | Check for sole gaps. | Foot locking |
+| Foot locking | Stop foot sliding | Hold a planted foot still. | Cache the contact position. | Watch for drifting toes. | Foot IK |
+"""
+EVIDENCE = {
+    "term": "Foot IK", "game": "Hill Trek",
+    "url": "https://wiki.example.com/index.php?title=Foot%20placement&oldid=3#L4-L25",
+    "locator": "Foot placement, lines 4–25", "kind": "implementation",
+    "observation": "The hiker adjusts each boot to the slope.", "reviewed": "2024-02-29",
+}
+
+
+def write_evidence(folder, records, filename="terrain.json"):
+    directory = folder / "evidence"
+    directory.mkdir(exist_ok=True)
+    path = directory / filename
+    path.write_text(json.dumps(records), encoding="utf-8")
+    return path
+
 
 def write_vocabulary(parent, text=ANIMATION):
     folder = parent / "vocabulary"
@@ -50,6 +75,22 @@ def write_vocabulary(parent, text=ANIMATION):
 
 
 class VocabularyTests(DataCase):
+    def test_citation_anchors_are_not_new_claims(self):
+        rows = vocabulary.load(write_vocabulary(self.data.parent, GLOSSARY))
+        with self.assertRaises(gamedev.DataError):
+            vocabulary.attach_examples(rows, [
+                dict(EVIDENCE, url="https://Wiki.example.com#one"),
+                dict(EVIDENCE, url="https://wiki.example.com/#two")])
+
+    def test_reject_linked_glossary_root(self):
+        link = self.data.parent / "linked"
+        try:
+            link.symlink_to(self.folder, target_is_directory=True)
+        except OSError:
+            self.skipTest("Directory symlinks unavailable")
+        with self.assertRaisesRegex(gamedev.DataError, "without links"):
+            vocabulary.load(link)
+
     def setUp(self):
         super().setUp()
         self.folder = write_vocabulary(self.data.parent)
@@ -70,6 +111,98 @@ class VocabularyTests(DataCase):
 
     def write_notes(self, notes):
         (self.folder / "notes.json").write_text(json.dumps(notes), encoding="utf-8")
+
+    def test_multiple_games_terms_and_sources_in_files_and_search(self):
+        write_vocabulary(self.data.parent, GLOSSARY)
+        original = vocabulary.load(self.folder)
+        self.assertNotIn("examples", original[0])
+        second = dict(EVIDENCE, url="https://example.org/source#L8", kind="behavior")
+        other = dict(EVIDENCE, game="Hiking Trip", kind="production")
+        locked = dict(EVIDENCE, term="Foot locking", observation="The rear boot stays still.")
+        write_evidence(self.folder, [second, other], "z.json")
+        write_evidence(self.folder, [EVIDENCE, locked])
+        write_evidence(self.folder, {"draft": True}, "draft.txt")
+        (self.folder / "evidence" / "nested").mkdir()
+        write_evidence(self.folder, None, "nested/invalid.json")
+        rows = vocabulary.load(self.folder)
+        vocabulary.attach_examples(original, [EVIDENCE, locked, second, other])
+        self.assertEqual(rows, original)
+        self.assertEqual([e["game"] for e in rows[0]["examples"]], ["Hill Trek", "Hill Trek", "Hiking Trip"])
+        self.assertEqual({"term": "Foot IK", **rows[0]["examples"][0]}, EVIDENCE)
+        self.assertNotIn("term", rows[0]["examples"][0])
+        self.assertEqual(self.names("hill-trek"), ["Foot IK", "Foot locking"])
+        self.assertEqual(self.names("Hiking Trip"), ["Foot IK"])
+        self.assertEqual(self.names("Hill Trek", "--limit", "1"), ["Foot IK"])
+        self.assertIn("4 game observations across 2 glossary entries", self.run_vocabulary("check")[1])
+        code, out, err = self.run_vocabulary("search", "Foot IK", "--limit", "1")
+        self.assertEqual((code, err), (0, ""))
+        for key in ("game", "locator", "url", "kind", "observation", "reviewed"):
+            self.assertIn(EVIDENCE[key], out)
+        with mock.patch.object(vocabulary, "load", return_value=rows):
+            source = build_guide.generate()
+        self.assertIn(json.dumps(rows[0], ensure_ascii=True, separators=(",", ":")), source)
+
+    def test_evidence_must_be_exact_and_valid_before_any_rows_change(self):
+        with self.assertRaises(gamedev.DataError):  # A tentative candidate has no reviewed meaning.
+            vocabulary.attach_examples(vocabulary.load(self.folder), [EVIDENCE])
+        write_vocabulary(self.data.parent, GLOSSARY)
+        rows = vocabulary.load(self.folder)
+        invalid = [
+            None, {}, dict(EVIDENCE, extra=True), dict(EVIDENCE, game=42),
+            dict(EVIDENCE, term="foot ik"), dict(EVIDENCE, term="Unknown"),
+            dict(EVIDENCE, reviewed="2023-02-29"), dict(EVIDENCE, reviewed="20240229"),
+            dict(EVIDENCE, reviewed="9999-12-31"), dict(EVIDENCE, kind="opinion"),
+            dict(EVIDENCE, observation="**Not plain**"), dict(EVIDENCE, locator="   "),
+            dict(EVIDENCE, observation="Invisible\u200b"), dict(EVIDENCE, game="A\u202eB"),
+            dict(EVIDENCE, game="A\u3164B"), dict(EVIDENCE, locator="Chapter\ufe0f"),
+            dict(EVIDENCE, locator="A\nB"), dict(EVIDENCE, observation="..."),
+            *[{k: v for k, v in EVIDENCE.items() if k != missing} for missing in EVIDENCE],
+        ]
+        for item in invalid:
+            with self.subTest(item=item), self.assertRaises(gamedev.DataError):
+                vocabulary.attach_examples(rows, [dict(EVIDENCE, game="Summit Trail"), item])
+            self.assertNotIn("examples", rows[0])
+        with self.assertRaises(gamedev.DataError):
+            vocabulary.attach_examples(rows, EVIDENCE)
+        vocabulary.attach_examples(rows, [EVIDENCE])
+        with self.assertRaisesRegex(gamedev.DataError, "duplicate"):
+            vocabulary.attach_examples(rows, [dict(EVIDENCE, game="hill trek", reviewed="2024-03-01",
+                                                   url=EVIDENCE["url"].replace("wiki", "WIKI"))])
+        self.assertEqual(len(rows[0]["examples"]), 1)
+        self.assertNotIn("examples", rows[1])
+
+    def test_evidence_rejects_unsafe_or_malformed_sources(self):
+        write_vocabulary(self.data.parent, GLOSSARY)
+        rows = vocabulary.load(self.folder)
+        for url in (
+            "http://example.com", "https:///missing", "https://[::1]", "https://[bad",
+            "https://user:pass@example.com", "https://example.com:443", "https://example.com:",
+            "https://localhost", "https://foo.local", "https://dev.internal", "https://127.1",
+            "https://10.1.2.3", "https://0x7f.0x01", "https://bad..example.com", "https://-bad.com",
+            "https://example.com/?access_token=abc", "https://example.com/#api_key=abc",
+            "https://example.com/?title=Walk&%73ecret=abc", "https://example.com/?X-Amz-Signature=abc",
+            "https://example.com/?session_id=abc", "https://example.com/?AWSAccessKeyId=abc",
+            "https://example.com/?next=https%3A%2F%2Fa%3Ab%40example.org",
+            "https://example.com/space here", "https://example.com/%0A", "https://example.com/%XZ",
+            "https://example.com/\\other", "https://example.com/\u200b",
+        ):
+            with self.subTest(url=url), self.assertRaises(gamedev.DataError):
+                vocabulary.attach_examples(rows, [dict(EVIDENCE, url=url)])
+
+    def test_evidence_files_report_duplicate_keys_and_cross_file_claims(self):
+        write_vocabulary(self.data.parent, GLOSSARY)
+        write_evidence(self.folder, [EVIDENCE])
+        path = write_evidence(self.folder, [EVIDENCE], "zz.json")
+        self.assertIn("vocabulary/evidence/zz.json #1: duplicate claim", self.run_vocabulary("check")[2])
+        for raw, message in (("{}", "top level"), ("[", "invalid JSON"),
+                             ('[{"game":1,"game":2}]', "duplicate key")):
+            path.write_text(raw, encoding="utf-8")
+            self.assertIn(message, self.run_vocabulary("check")[2])
+        path.unlink()
+        outside = self.folder.parent / "private.json"
+        outside.write_text("[]", encoding="utf-8")
+        path.hardlink_to(outside)
+        self.assertIn("without links", self.run_vocabulary("check")[2])
 
     def test_optional_notes_belong_to_exact_rows_and_remain_baseline(self):
         original = vocabulary.load(self.folder)
@@ -269,6 +402,7 @@ class VocabularyTests(DataCase):
         rows = vocabulary.load()
         complete = [r for r in rows if "definition" in r]
         self.assertGreaterEqual(len(complete), 1198)
+        self.assertGreaterEqual(len({r["term"] for r in complete if r.get("examples")}), 1198)
         names = {r["term"] for r in complete}
         for r in complete:
             self.assertIn(r["related"], names)

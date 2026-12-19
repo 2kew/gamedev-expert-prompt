@@ -32,7 +32,7 @@ You can also open `tools/game-dev-translator/index.html` in a browser.
 
 ## Update or remove
 
-Run the same command from a newer download or checkout. The installer restores missing files and updates unchanged copies. It checks for conflicts before writing, leaves other files alone and never deletes retired files. If interrupted during a write, rerun the command from the same checkout.
+Run the same command from a newer download or checkout. The installer restores missing files and updates unchanged copies. It checks for conflicts before writing, leaves other files alone and never deletes retired files. Unchanged game evidence withdrawn from the source is renamed with a `.retired` extension so it stops appearing in search. Edited files are preserved and reported. If interrupted during a write, rerun the command from the same checkout.
 
 Keep extra Python modules, packages and links out of the translator's top-level folder. They can change which code runs during an import, so the installer stops if it finds them. Ordinary notes such as `notes.md` can stay. If the installer rejects a damaged checksum file, restore it from a trusted backup or move the tool folder aside and install a clean copy.
 

@@ -7,8 +7,32 @@
   const {mechanics, names, games, cases} = guideData;
   const families = {mechanics, names, games};
   const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-  const norm = s => s.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const norm = s => s.toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replace(/['’]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  // Keep existing bookmarks and saved drafts stable as search normalization evolves.
+  const slug = s => s.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replaceAll(' ','-');
   const byKey = new Map(), linkedGames = new Map();
+  const evidence = $('#evidence'), termsByGame = new Map();
+  const gameKey = title => norm(title).replaceAll(' ','');
+  const count = n => n.toLocaleString('en-US');
+  // A glossary example belongs to one term. Mechanics use separate game IDs.
+  const glossary=names.filter(row=>row.definition);
+  let covered=0, exampleCount=0;
+  for(const row of glossary) {
+    if(!row.examples?.length) continue;
+    covered++;
+    exampleCount+=row.examples.length;
+    row.gameTitles=[...new Set(row.examples.map(e=>e.game))];
+    for(const game of row.gameTitles) {
+      const key=gameKey(game);
+      if(!termsByGame.has(key)) termsByGame.set(key,new Set());
+      termsByGame.get(key).add(row);
+    }
+  }
+  $('#covered').textContent=count(covered)+' of '+count(glossary.length)+' glossary terms covered';
+  $('#coverage progress').max=glossary.length || 1;
+  $('#coverage progress').value=covered;
+  $('#totals').textContent=count(glossary.length-covered)+' missing · '+count(exampleCount)+
+    (exampleCount===1?' example':' examples')+' · '+count(termsByGame.size)+(termsByGame.size===1?' game':' games');
   const lab = {
     Jump:'coyote-time jump-buffering variable-jump-height apex-gravity',
     Move:'acceleration deceleration air-control planar-speed',
@@ -33,7 +57,7 @@
     for (const row of rows) {
       row.kind = kind;
       row.name = row.term || row.title;
-      row.key = kind+'/'+(row.id || norm(row.name).replaceAll(' ','-'));
+      row.key = kind+'/'+(row.id || slug(row.name));
       row.hint = row.phrases?.[0] || row.request || row.observation;
       row.family = kind === 'mechanics' ? row.topic : kind;
       row.labels = [row.name, row.id || row.name, ...(row.aliases || []), ...(row.note?.aliases || [])].map(norm);
@@ -43,7 +67,7 @@
       }
       const hints = [...(row.phrases || [row.hint]),row.topic || '',row.definition || '',
         ...(row.note?.phrases || []),
-        ...(row.examples || []).flatMap(id=>games.filter(g=>g.id===id).map(g=>g.title)),
+        ...(kind==='mechanics' ? row.examples.flatMap(id=>games.filter(g=>g.id===id).map(g=>g.title)) : row.gameTitles || []),
         ...(row.linked || []).map(t=>t.term)];
       row.terms = new Set(tokens([...row.labels,...hints].join(' ')));
       row.examplesText = hints.map(norm);
@@ -55,10 +79,11 @@
   }
   const mechanic = id => byKey.get('mechanics/'+id);
   const byTerm = new Map([...names,...mechanics].map(r=>[r.term,r]));
-  function rank(row,q,words) {
+  function rank(row,q,words,gameTerms) {
     if (!q) return 1;
     if (row.labels.includes(q)) return 10000;
     if (row.labels.some(label=>label.replaceAll(' ','')===q.replaceAll(' ',''))) return 9000;
+    if (gameTerms?.has(row)) return 8000;
     if (row.examplesText.includes(q)) return 8000;
     if (row.labels.some(s=>s.startsWith(q))) return 3000;
     if (row.labels.some(s=>s.includes(q))) return 1500;
@@ -98,33 +123,46 @@
       b.dataset.key=r.key;
       b.setAttribute('aria-current',r===selected);
       b.innerHTML='<i data-family="'+esc(family)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(glyphs[family]||glyphs.other)+'"/></svg></i>'+
-        '<span><strong>'+esc(r.name)+'</strong><small>'+esc(r.hint)+'</small></span>';
+        '<span><strong>'+esc(r.name)+'</strong><small>'+esc(r.hint)+'</small>'+
+        (r.gameTitles?'<small class="titles">'+esc(r.gameTitles.join(' · '))+'</small>':'')+'</span>';
       list.append(b);
     }
     shown+=40;
     if (shown<results[tab].length) list.insertAdjacentHTML('beforeend','<button id="more">Show more</button>');
   }
+  function matchesFilter(row) {
+    if(evidence.value==='all') return true;
+    if(!row.definition) return false;
+    return evidence.value==='with' ? row.examples?.length : !row.examples?.length;
+  }
   function render(auto=false, target=null) {
     const q=norm(input.value), words=new Set(tokens(q));
+    const gameTerms=termsByGame.get(q.replaceAll(' ',''));
+    const score=row=>rank(row,q,words,gameTerms);
+    if(tab!=='names' || (target && !matchesFilter(target))) evidence.value='all';
     results={};
     for(const [kind,rows] of Object.entries(families)) {
-      results[kind]=rows.map(r=>[r,rank(r,q,words)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+      const filtered=kind==='names' ? rows.filter(matchesFilter) : rows;
+      results[kind]=filtered.map(r=>[r,score(r)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
     }
-    if(auto && q) {
+    if(auto && q && evidence.value==='all') {
       const best=Object.keys(families).map(k=>results[k][0]).filter(Boolean)
-        .sort((a,b)=>rank(b,q,words)-rank(a,q,words))[0];
+        .sort((a,b)=>score(b)-score(a))[0];
       if(best) tab=best.kind;
     }
+    $('#coverage').hidden=tab!=='names';
     for (const b of document.querySelectorAll('#tabs button')) {
       b.setAttribute('aria-pressed',b.dataset.tab===tab);
-      b.querySelector('b').textContent=results[b.dataset.tab].length.toLocaleString('en-US');
+      b.querySelector('b').textContent=count(results[b.dataset.tab].length);
     }
     selected=target || results[tab][0];
-    $('#status').textContent=results[tab].length+' results in '+tab;
+    $('#status').textContent=results[tab].length+' results in '+(tab==='names'?'glossary':tab);
     list.replaceChildren();
     shown=0;
     if (!selected) {
-      list.innerHTML='<p>No results in this section. Try another tab or a shorter phrase.</p><button id="clear">Clear search</button>';
+      list.innerHTML=evidence.value!=='all' ?
+        '<p>No terms match this filter and search.</p><button id="reset">Show all glossary terms</button>' :
+        '<p>No results in this section. Try another tab or a shorter phrase.</p><button id="clear">Clear search</button>';
     } else {
       visibleRows();
       const index=results[tab].indexOf(selected);
@@ -143,6 +181,12 @@
   function observation(game) {
     return '<p>'+esc(game.observation)+'</p><a href="'+esc(game.url)+'" target="_blank" rel="noreferrer">View source ↗</a> <small> · Checked '+esc(game.reviewed)+'</small>';
   }
+  function gameExamples(row) {
+    if(!row.examples?.length) return '<p>No verified game example yet.</p>';
+    return row.examples.map(e=>'<div class="example"><strong>'+esc(e.game)+'</strong> <small>'+esc(e.kind)+'</small>'+
+      '<p>'+esc(e.observation)+'</p><a href="'+esc(e.url)+'" target="_blank" rel="noreferrer">'+
+      'Source · '+esc(e.locator)+' ↗</a> <small> · Checked '+esc(e.reviewed)+'</small></div>').join('');
+  }
   function showDetail() {
     const r=selected;
     detail.replaceChildren();
@@ -154,6 +198,8 @@
       '<h2 tabindex="-1">'+esc(r.name)+'</h2>';
     if (isGame) {
       html+=section('Observed behavior',observation(r))+section('Explore mechanics',bullets(r.linked.map(m=>jump(m)+' — '+esc(m.definition))));
+      const terms=termsByGame.get(gameKey(r.name));
+      if(terms) html+=section('Glossary examples',bullets([...terms].map(jump)));
     } else {
       html+='<p class="lead">'+esc(r.definition||r.request)+'</p>';
     }
@@ -161,6 +207,7 @@
     if(area) html+='<a class="btn" href="playground/index.html#'+area+'" title="Opens the tuning tab without changing either profile">Open '+area+' in Motion Lab ↗</a>';
     html+='</div>';
     if(isName && r.definition) {
+      html+=section('Game examples',gameExamples(r));
       html+=section('Example request','<p>'+esc(r.request)+'</p>');
       const other=byTerm.get(r.related);
       html+=section('Try this','<p>'+esc(r.implementation)+'</p>')+
@@ -224,6 +271,7 @@
     render(auto);
   }
   input.oninput=()=>search();
+  evidence.onchange=()=>search(false);
   input.onkeydown=e=>{if(e.key==='Enter' && selected) openRow(selected);};
   document.addEventListener('keydown',e=>{
     if(dialog.open || e.target===input || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -234,7 +282,7 @@
     } else if(e.key==='Escape' && document.body.classList.contains('reading')) back();
   });
   $('#samples').onclick=e=>{
-    if(e.target.matches('button')) {input.value=e.target.textContent; search(); input.focus();}
+    if(e.target.matches('button')) {evidence.value='all'; input.value=e.target.textContent; search(); input.focus();}
   };
   $('#tabs').onclick=e=>{
     const button=e.target.closest('button');
@@ -245,6 +293,7 @@
     if(!b) return;
     if(b.dataset.key) openRow(byKey.get(b.dataset.key),detail.contains(b));
     if(b.id==='clear') {input.value=''; search(); input.focus();}
+    if(b.id==='reset') {input.value=''; evidence.value='all'; search(false); input.focus();}
     if(b.id==='more') {const prev=b.previousElementSibling; b.remove(); visibleRows(); prev.nextElementSibling.focus();}
     if(b.id==='back') back();
     if(b.id==='pick') {
@@ -349,6 +398,11 @@
           lines.push(r.note.definition,'- Try — '+r.note.try,'- Check — '+r.note.check);
           if(r.note.compare.length) lines.push('- Compare — '+r.note.compare.join(', '));
           lines.push('- Engine reference — '+r.note.url);
+        }
+        if(r.examples?.length) {
+          lines.push('','Game examples');
+          for(const e of r.examples) lines.push('- '+e.game+' ('+e.kind+') — '+e.observation,
+            '  Source — '+e.locator+' · Checked '+e.reviewed+' · '+e.url);
         }
       }
       if(r.kind==='games') lines.push('','Observed in '+r.name+' — '+r.observation,r.url);

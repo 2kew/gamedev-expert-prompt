@@ -80,11 +80,26 @@ def active(root, expected=None):
             and policy == {**identity(root), "grant": grant},
             "Checkout, branch or origin changed. Standing approval does not apply.")
     require(expected is None or policy == expected, "Standing approval changed during publication.")
+    confirm_grant(root, policy)
     return policy
+
+
+def confirm_grant(root, policy):
+    path = root / ".local" / POLICY
+    require(path.exists() and proposals._parse(proposals._read_local(path), POLICY) == policy,
+            "Standing approval disabled or changed.")
+
+
+def check_operation(root):
+    gitdir = Path(git(root, "rev-parse", "--absolute-git-dir").decode().strip())
+    blockers = ("MERGE_HEAD", "REVERT_HEAD", "CHERRY_PICK_HEAD", "rebase-merge", "rebase-apply",
+                "sequencer", "BISECT_LOG", "index.lock")
+    require(not any((gitdir / name).exists() for name in blockers), "Unfinished Git operation.")
 
 
 def preflight(root, base, policy):
     active(root, policy)
+    check_operation(root)
     ref = "refs/heads/" + policy["branch"]
     require(not git(root, "status", "--porcelain", "--untracked-files=normal"),
             "Working tree or index is not clean.")
@@ -149,7 +164,7 @@ def prepare(root, digest):
     return before, changes, selected
 
 
-def exercise(root, base, before, changes):
+def exercise(root, base, before, changes, *, supplement=None):
     """Use only tracked code and a temporary candidate catalog. No drafts or personal files."""
     with tempfile.TemporaryDirectory() as temp:
         copy = Path(temp).resolve()
@@ -161,6 +176,8 @@ def exercise(root, base, before, changes):
             for key, raw in before.items()), "Local catalog differs from the committed files.")
         for path, raw in changes.items():
             (copy / "data" / path).write_bytes(raw)
+        if supplement:
+            supplement(copy)
         for args in (("gamedev.py", "check"), ("vocabulary.py", "check"),
                      ("build_guide.py",), ("build_guide.py", "--check"),
                      ("-m", "unittest", "discover", "-s", "tests")):
@@ -169,12 +186,17 @@ def exercise(root, base, before, changes):
         return (copy / GUIDE).read_bytes()
 
 
-def publish(root, digest):
-    base = git(root, "rev-parse", "HEAD").decode().strip()
-    policy = active(root)
+def destination_for(root, policy):
     destination = git(root, "remote", "get-url", "--push", "--all", "origin").strip()
     require(proposals._sha256(destination) == policy["origin"] and not destination.startswith(b"-"),
             "Push destination changed.")
+    return destination.decode()
+
+
+def publish(root, digest):
+    base = git(root, "rev-parse", "HEAD").decode().strip()
+    policy = active(root)
+    destination = destination_for(root, policy)
     ref = preflight(root, base, policy)
     with proposals._locked(root / ".local", "catalog-publication.lock"):
         before, changes, selected = prepare(root, digest)
@@ -188,16 +210,16 @@ def publish(root, digest):
         expected[GUIDE] = built
         preflight(root, base, policy)
         with proposals._locked(root / batches.QUEUE, ".reviews.lock"), proposals._locked(root / "data"):
-            return commit_and_push(root, policy, base, ref, destination.decode(), digest, before, changes, selected,
+            return commit_and_push(root, policy, base, ref, destination, digest, before, changes, selected,
                                    guide, old, built, expected)
 
 
 def commit_and_push(root, policy, base, ref, destination, digest, before, changes, selected,
                     guide, old, built, expected):
     def verify():
-        active(root, policy)
         require(batches._select(root, set(), proposals._data_digest(before))[0] == selected,
                 "Batch membership or reviews changed. Publication stopped.")
+        active(root, policy)
 
     verify()
     require(batches._snapshot(root) == before, "Catalog changed during testing.")
@@ -214,10 +236,16 @@ def commit_and_push(root, policy, base, ref, destination, digest, before, change
     finally:
         proposals._staged(guide).unlink(missing_ok=True)
 
+    return ship(root, base, ref, destination, digest, expected, verify)
+
+
+def ship(root, base, ref, destination, digest, expected, verify):
+    """Publish only the tested tree, including any newly created evidence file."""
     # Leave any concurrent changes untouched. Never reset, stash or force a push.
     require(all((root / p).read_bytes() == b for p, b in expected.items()),
             "Output changed. Inspect the local files.")
-    paths = set(git(root, "diff", "--name-only", "-z").decode().rstrip("\0").split("\0"))
+    paths = set(git(root, "diff", "--name-only", "-z").decode().split("\0")[:-1])
+    paths.update(git(root, "ls-files", "--others", "--exclude-standard", "-z").decode().split("\0")[:-1])
     require(paths == set(expected) and not git(root, "diff", "--cached", "--name-only"),
             "Unexpected pending changes. Inspect the local files.")
     git(root, "diff", "--check")
@@ -234,6 +262,7 @@ def commit_and_push(root, policy, base, ref, destination, digest, before, change
             require(git(root, "show", tree + ":" + path).replace(b"\r\n", b"\n")
                     == raw.replace(b"\r\n", b"\n"), "Staged bytes differ from the tested batch.")
         verify()
+        check_operation(root)
         require(git(root, "rev-parse", "HEAD").decode().strip() == base, "Local branch advanced.")
         git(root, "commit", "-m", "Publish verified game catalog additions",
             "-m", "Reviewed batch " + digest, index=index)
@@ -247,9 +276,10 @@ def commit_and_push(root, policy, base, ref, destination, digest, before, change
     git(root, "read-tree", "-m", "-i", base, commit)
     require(git(root, "ls-remote", "--exit-code", destination, ref).decode().split() == [base, ref],
             "Remote changed during publication. Push stopped.")
-    verify()
     require(not git(root, "status", "--porcelain") and
             git(root, "rev-parse", "HEAD").decode().strip() == commit, "Checkout changed before push.")
+    check_operation(root)
+    verify()
     git(root, "push", "--no-follow-tags", destination, commit + ":" + ref)
     require(git(root, "ls-remote", "--exit-code", destination, ref).decode().split() == [commit, ref],
             "Could not confirm the published revision.")
@@ -275,8 +305,8 @@ def main(argv=None, root=ROOT):
         else:
             policy = enable(root) if args.command == "enable" else active(root)
             print("Standing approval enabled for verified game additions on origin/" + policy["branch"])
-    except (OSError, ValueError, gamedev.DataError, subprocess.SubprocessError) as exc:
-        parser.exit(1, f"Publication stopped. Check local and remote state before retrying. {exc}\n")
+    except (OSError, ValueError, gamedev.DataError, subprocess.SubprocessError):
+        parser.exit(1, "Publication stopped. Check grants, preview, locks and Git state before retrying.\n")
 
 
 if __name__ == "__main__":

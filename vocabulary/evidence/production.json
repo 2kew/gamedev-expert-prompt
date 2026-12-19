@@ -1,0 +1,740 @@
+[
+  {
+    "term": "Dope sheet",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://www.blockbench.net/wiki/guides/blockbench-overview-tips/",
+    "locator": "Blockbench, Animate Mode, Panels and Timeline Main View",
+    "kind": "production",
+    "observation": "When editing a Bedrock mob in Blockbench, an animator can drag across rows of bone channels in Keyframe View to select keys under a shared time ruler.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Graph editor",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://raw.githubusercontent.com/JannisX11/blockbench/master/js/animations/timeline.js",
+    "locator": "Blockbench timeline.js, graphs and graph_editor_axis",
+    "kind": "production",
+    "observation": "For a Bedrock mob's rotation channel, Blockbench can plot one axis over time or show all three interpolated curves together.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Stepped interpolation",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://raw.githubusercontent.com/JannisX11/blockbench/master/js/formats/bedrock/bedrock_animation.js",
+    "locator": "Blockbench bedrock_animation.js, loadFile, getKeyframeDataPoints and Set step interpolation, lines 207-212 and 253-261",
+    "kind": "production",
+    "observation": "When importing a Bedrock bone animation, Blockbench marks a key as Step if the next key has separate pre and post values and its pre value matches the current key's outgoing value.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Broken tangents",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://raw.githubusercontent.com/JannisX11/blockbench/master/js/animations/timeline.js",
+    "locator": "Blockbench timeline.js, dragBezierHandle",
+    "kind": "production",
+    "observation": "When editing a Bedrock mob in Blockbench, unlinking a Bézier key's handles lets the animator adjust the outgoing slope without moving the incoming handle.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Auto keying",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://learn.microsoft.com/en-us/minecraft/creator/documents/entitymodelingandanimation?view=minecraft-bedrock-stable",
+    "locator": "Entity Modeling and Animation, Creating an animation, animation.robot.sway",
+    "kind": "production",
+    "observation": "In the Bedrock robot tutorial, an animator adds a rotation key at zero, then rotates the root at about 0.2 seconds. Blockbench creates the next key automatically.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Onion skinning",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://raw.githubusercontent.com/JannisX11/blockbench/master/js/animations/animation_mode.js",
+    "locator": "Blockbench animation_mode.js, updateOnionSkin",
+    "kind": "production",
+    "observation": "Blockbench overlays outlines from earlier and later mob poses using separate materials. Animators can restrict the ghosts to selected model parts.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Motion path",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://raw.githubusercontent.com/JannisX11/blockbench/master/js/animations/animation_mode.js",
+    "locator": "Blockbench animation_mode.js, showMotionTrail",
+    "kind": "production",
+    "observation": "Blockbench evaluates a selected bone and its parents over time, then draws a world-space trail with separate markers for keys and intermediate samples.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Time remapping",
+    "game": "Minecraft: Java Edition",
+    "url": "https://www.replaymod.com/docs/",
+    "locator": "Replay Mod, 3.3.4 Time Keyframes",
+    "kind": "production",
+    "observation": "In Replay Mod, giving two Time Keyframes the same replay timestamp freezes the recorded action while the camera path continues.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Animation baking",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://raw.githubusercontent.com/JannisX11/blockbench/master/js/formats/bedrock/bedrock_animation.js",
+    "locator": "Blockbench bedrock_animation.js, compileAnimation, Bake bezier keyframe curve",
+    "kind": "production",
+    "observation": "Blockbench samples each axis of a Bézier segment at the animation's frame interval and writes timed values into the Bedrock bone channel.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Keyframe reduction",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://raw.githubusercontent.com/JannisX11/blockbench/master/js/formats/bedrock/bedrock_animation.js",
+    "locator": "Blockbench bedrock_animation.js, compileAnimation, Optimize data",
+    "kind": "production",
+    "observation": "The Bedrock exporter skips nearly linear runs of sampled keys using separate tolerances for scale, rotation and position, with a cap on consecutive omissions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Bind pose",
+    "game": "Doom 3",
+    "url": "https://raw.githubusercontent.com/id-Software/DOOM-3/master/neo/renderer/Model_md5.cpp",
+    "locator": "Model_md5.cpp, idRenderModelMD5::LoadModel and idMD5Mesh::ParseMesh",
+    "kind": "implementation",
+    "observation": "The MD5 loader uses the mesh file's initial joint transforms to place weighted vertices and build deformation data shared by every animation.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Forward kinematics",
+    "game": "Doom 3",
+    "url": "https://raw.githubusercontent.com/id-Software/DOOM-3/master/neo/game/anim/Anim_Blend.cpp",
+    "locator": "Anim_Blend.cpp, idAnimator::CreateFrame, JOINTMOD_NONE",
+    "kind": "implementation",
+    "observation": "The animator rotates a child's local offset by its parent's orientation and adds the parent's position, so turning a joint carries its descendants along.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "IK/FK matching",
+    "game": "s&box",
+    "url": "https://raw.githubusercontent.com/Ali3nSystems/Ecodelia-Tools-for-Facepunch-Assets/main/MDL-first_person_arms/README.md",
+    "locator": "Ecodelia First Person Arms Control Rig v0.4, Features",
+    "kind": "production",
+    "observation": "The Blender rig for Facepunch's first_person_arms model includes snapping in both directions so an animator can match the arm pose when changing between IK and FK.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Space switching",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://raw.githubusercontent.com/JannisX11/blockbench/master/js/formats/bedrock/bedrock_animation.js",
+    "locator": "Blockbench bedrock_animation.js, loadFile and compileAnimation, relative_to.rotation",
+    "kind": "production",
+    "observation": "Switching a bone to global rotation in Blockbench makes its exported rotation relative to the whole entity instead of its immediate parent.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Twist bone",
+    "game": "Tower Unite",
+    "url": "https://www.towerunite.com/guides/wk_creatingcharacters_v3.html",
+    "locator": "Creating Characters v3.0, Twist Bones",
+    "kind": "production",
+    "observation": "The avatar guide splits lower-arm weights between two twist bones to reduce pinching during forearm rotation, especially in first-person view.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Joint limits",
+    "game": "Doom 3",
+    "url": "https://raw.githubusercontent.com/id-Software/DOOM-3/master/neo/game/physics/Physics_AF.cpp",
+    "locator": "Physics_AF.cpp, idAFConstraint_BallAndSocketJoint::SetConeLimit",
+    "kind": "implementation",
+    "observation": "A ball-and-socket constraint can restrict swing to a cone, with its axis expressed relative to the attached body and its angle setting the allowed range.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Driven keys",
+    "game": "Final Fantasy XVI",
+    "url": "https://80.lv/articles/final-fantasy-16-team-on-creating-smooth-animations-with-maya-s-set-driven-key",
+    "locator": "80 Level, facial animation discussion of FACS and Set Driven Keys",
+    "kind": "production",
+    "observation": "The cutscene team keyed intermediate facial shapes in Maya to shape how muscle poses blend between their endpoints.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pose library",
+    "game": "Final Fantasy XIV",
+    "url": "https://raw.githubusercontent.com/wiki/imchillin/Anamnesis/Loading-and-Saving-Pose-Files.md",
+    "locator": "Anamnesis, Loading a Pose File, built-in poses folder",
+    "kind": "production",
+    "observation": "Anamnesis includes reusable poses based on in-game emotes that players can load as starting points for their own group photos.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pose mirroring",
+    "game": "Final Fantasy XIV",
+    "url": "https://raw.githubusercontent.com/imchillin/Anamnesis/master/Anamnesis/Actor/Pages/PosePage.xaml.cs",
+    "locator": "Anamnesis, PosePage.xaml.cs, FlipBoneInternal",
+    "kind": "implementation",
+    "observation": "The pose tool pairs bones by their left and right suffixes, exchanges their mirrored rotations and reflects center bones in place.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Viseme",
+    "game": "VRChat",
+    "url": "https://creators.vrchat.com/avatars/creating-your-first-avatar/",
+    "locator": "Creating Your First Avatar, Viseme Blend Shape",
+    "kind": "production",
+    "observation": "VRChat detects speech shapes with the Oculus Audio library and lets avatar creators assign the corresponding mouth blend shapes manually if automatic matching misses them.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Noise gate",
+    "game": "Minecraft: Java Edition",
+    "url": "https://raw.githubusercontent.com/henkelmax/simple-voice-chat/1.21.1/common-client/src/main/java/de/maxhenkel/voicechat/voice/client/VoiceMicrophoneProcessor.java",
+    "locator": "Simple Voice Chat mod, 1.21.1 branch, VoiceMicrophoneProcessor.processInternal",
+    "kind": "implementation",
+    "observation": "In level-based mode, Simple Voice Chat activates when the microphone level exceeds the configured threshold.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "High-pass filter",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/using-patchwork-filter-devices-in-fortnite-creative",
+    "locator": "Patchwork Filter, High-Pass and Cutoff",
+    "kind": "production",
+    "observation": "In High-Pass mode, a Patchwork filter attenuates sounds below its cutoff. Connecting an LFO to Cutoff sweeps that boundary through the music.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Parametric equalizer",
+    "game": "BeamNG.drive",
+    "url": "https://docs.beamng.com/modding/vehicle/sections/sounds/engine_audio/",
+    "locator": "Engine Sound Tuning, EQ and tone shaping",
+    "kind": "production",
+    "observation": "A vehicle modder can change engine brightness by choosing the high band's center frequency, gain and width independently.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Peak limiter",
+    "game": "The Midnight Walk",
+    "url": "https://www.asoundeffect.com/the-midnight-walk-game-audio/",
+    "locator": "A Sound Effect interview, question on mixing The Midnight Walk",
+    "kind": "production",
+    "observation": "Before release, the team put a limiter alongside light compression on the master output to control peaks across the full mix.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Audio clipping",
+    "game": "Quake",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake/master/WinQuake/snd_mix.c",
+    "locator": "WinQuake/snd_mix.c, Snd_WriteLinearBlastStereo16",
+    "kind": "implementation",
+    "observation": "Quake's C stereo mixer clamps samples above 32,767 or below -32,768 to those limits, flattening peaks that exceed the 16-bit range.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Phase cancellation",
+    "game": "Super Mario 64",
+    "url": "https://raw.githubusercontent.com/n64decomp/sm64/master/src/audio/synthesis.c",
+    "locator": "n64decomp reconstruction, synthesis.c, process_envelope_inner and SOUND_MODE_STEREO, lines 1273-1279 and 1455-1474",
+    "kind": "implementation",
+    "observation": "In the US N64 stereo mix, a strong-right note is subtracted from the left channel. Summing that stereo output externally can partially cancel the note.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Reverb send",
+    "game": "The Elder Scrolls III: Morrowind",
+    "url": "https://raw.githubusercontent.com/OpenMW/openmw/openmw-0.48.0/apps/openmw/mwsound/openal_output.cpp",
+    "locator": "OpenMW 0.48, openal_output.cpp, initCommon3D",
+    "kind": "implementation",
+    "observation": "OpenMW routes environment-enabled 3D sounds to a shared auxiliary effect slot for effects such as underwater reverb. Other sources have that send disconnected.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Wet/dry mix",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/using-patchwork-echo-effect-devices-in-fortnite-creative",
+    "locator": "Patchwork Echo Effect, 5. Mix Knob",
+    "kind": "production",
+    "observation": "At minimum the knob passes the original sound alone. At maximum the echo joins it at full strength while the original stays at full level.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Mix snapshot",
+    "game": "Chop Chop (Unity Open Project #1)",
+    "url": "https://raw.githubusercontent.com/UnityTechnologies/open-project-1/main/UOP1_Project/Assets/Settings/Audio/DefaultAudioMixer.mixer",
+    "locator": "DefaultAudioMixer.mixer, m_StartSnapshot, m_ExposedParameters and AudioMixerSnapshotController",
+    "kind": "implementation",
+    "observation": "The startup snapshot stores the master level at 0 dB and music at approximately -0.27 dB, recalling both settings together.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Voice virtualization",
+    "game": "Doom 3",
+    "url": "https://raw.githubusercontent.com/id-Software/DOOM-3/master/neo/sound/snd_world.cpp",
+    "locator": "snd_world.cpp, idSoundWorldLocal::AddChannelContribution",
+    "kind": "implementation",
+    "observation": "The software mixer skips a channel after two very quiet readings. When audible again, its sample offset comes from elapsed time since the original trigger.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Audio buffer underrun",
+    "game": "StepMania",
+    "url": "https://raw.githubusercontent.com/stepmania/stepmania/5_1-new/src/arch/Sound/RageSoundDriver_Generic_Software.cpp",
+    "locator": "RageSoundDriver_Generic_Software.cpp, MixIntoBuffer, underruns",
+    "kind": "implementation",
+    "observation": "The mixer counts an underrun when a still-playing sound supplies fewer audio frames than the output buffer needs.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Loop points",
+    "game": "StepMania",
+    "url": "https://raw.githubusercontent.com/stepmania/stepmania/5_1-new/src/RageSoundReader_Extend.cpp",
+    "locator": "RageSoundReader_Extend.cpp, GetEndFrame and Read",
+    "kind": "implementation",
+    "observation": "For a fixed-length loop, the reader computes the end from the start frame plus the length, then seeks back to that start on reaching the end.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pre-roll",
+    "game": "StepMania",
+    "url": "https://raw.githubusercontent.com/stepmania/stepmania/5_1-new/src/ScreenEdit.cpp",
+    "locator": "ScreenEdit.cpp, TransitionEditState, EditRecordModeLeadIn",
+    "kind": "implementation",
+    "observation": "The chart editor subtracts its lead-in setting from the selected note row's song time so playback can begin before that row.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pickup notes",
+    "game": "Kingdom Hearts",
+    "url": "https://www.khwiki.com/Hollow_Bastion_%28track%29",
+    "locator": "Kingdom Hearts Wiki (community), Hollow Bastion (track), Composition, section B, pickup to measure fifteen",
+    "kind": "behavior",
+    "observation": "The oboe enters just before measure 15 of Hollow Bastion, leading into a passage that briefly breaks the dance rhythm.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Exit cue",
+    "game": "The Curse of Monkey Island",
+    "url": "https://raw.githubusercontent.com/scummvm/scummvm/master/engines/scumm/imuse_digi/dimuse_scripts.cpp",
+    "locator": "ScummVM, dimuse_scripts.cpp, playComiMusic, transition type 12",
+    "kind": "implementation",
+    "observation": "ScummVM's type 12 exit-trigger branch schedules both a stream switch and the incoming volume change at the old track's exit marker.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Reverb tail",
+    "game": "The Elder Scrolls III: Morrowind",
+    "url": "https://raw.githubusercontent.com/OpenMW/openmw/openmw-0.48.0/apps/openmw/mwsound/openal_output.cpp",
+    "locator": "OpenMW 0.48, openal_output.cpp, LoadEffect and mWaterEffect",
+    "kind": "implementation",
+    "observation": "OpenMW loads an underwater reverb preset whose decay time and frequency-dependent decay ratios shape how the reflections fade.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Sample-accurate scheduling",
+    "game": "StepMania",
+    "url": "https://raw.githubusercontent.com/stepmania/stepmania/5_1-new/src/arch/Sound/RageSoundDriver_Generic_Software.cpp",
+    "locator": "RageSoundDriver_Generic_Software.cpp, MixIntoBuffer, iSilentFramesInThisBuffer",
+    "kind": "implementation",
+    "observation": "StepMania calculates how many silent sample frames to insert before a sound starts, accounting for audio already queued for playback.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Time stretching",
+    "game": "StepMania",
+    "url": "https://raw.githubusercontent.com/stepmania/stepmania/5_1-new/src/RageSoundReader_PitchChange.cpp",
+    "locator": "RageSoundReader_PitchChange.cpp, Read, bPreservePitch",
+    "kind": "implementation",
+    "observation": "With pitch preservation enabled, StepMania passes the requested speed divided by the actual pitch ratio to its time-stretch stage.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pitch shifting",
+    "game": "StepMania",
+    "url": "https://raw.githubusercontent.com/stepmania/stepmania/5_1-new/src/RageSoundReader_PitchChange.cpp",
+    "locator": "RageSoundReader_PitchChange.cpp, Read, m_pResample",
+    "kind": "implementation",
+    "observation": "With pitch preservation enabled, the reader resamples at the requested pitch ratio and compensates for the resulting tempo change in a separate stage.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Server tick rate",
+    "game": "Quake III Arena",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/server/sv_main.c",
+    "locator": "sv_main.c, SV_Frame",
+    "kind": "implementation",
+    "observation": "The server divides 1,000 milliseconds by sv_fps and runs GAME_RUN_FRAME once per accumulated step.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Snapshot rate",
+    "game": "Quake III Arena",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/server/sv_snapshot.c",
+    "locator": "sv_snapshot.c, SV_SendMessageToClient",
+    "kind": "implementation",
+    "observation": "For internet clients, the server waits at least snapshotMsec between snapshots and can stretch that interval to respect the data rate.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Round-trip time",
+    "game": "Quake III Arena",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/server/sv_main.c",
+    "locator": "sv_main.c, SV_CalcPings",
+    "kind": "implementation",
+    "observation": "The server averages the time from sending each frame to receiving its acknowledgment, skipping frames still awaiting replies.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Packet loss",
+    "game": "Quake III Arena",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/qcommon/net_chan.c",
+    "locator": "net_chan.c, Netchan_Process, dropped count",
+    "kind": "implementation",
+    "observation": "Quake III sets the dropped count to the number of skipped sequence numbers and can still process the newer message.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Packet reordering",
+    "game": "Quake III Arena",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/qcommon/net_chan.c",
+    "locator": "net_chan.c, Netchan_Process, incomingSequence check",
+    "kind": "implementation",
+    "observation": "When a late packet trails one already accepted, the channel rejects it along with any duplicates.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Sequence number",
+    "game": "Teeworlds",
+    "url": "https://raw.githubusercontent.com/teeworlds/teeworlds/master/src/engine/shared/network_conn.cpp",
+    "locator": "network_conn.cpp, CNetConnection::QueueChunk",
+    "kind": "implementation",
+    "observation": "Each new vital chunk advances the connection's sequence counter, which wraps at NET_MAX_SEQUENCE.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Acknowledgment",
+    "game": "Teeworlds",
+    "url": "https://raw.githubusercontent.com/teeworlds/teeworlds/master/src/engine/shared/network_conn.cpp",
+    "locator": "network_conn.cpp, CNetConnection::AckChunks",
+    "kind": "implementation",
+    "observation": "A peer's acknowledgment lets the sender remove covered chunks from the front of its resend buffer.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Reliable ordered delivery",
+    "game": "Teeworlds",
+    "url": "https://raw.githubusercontent.com/teeworlds/teeworlds/master/src/engine/shared/network.cpp",
+    "locator": "network.cpp, CNetRecvUnpacker::FetchChunk, vital chunks",
+    "kind": "implementation",
+    "observation": "The receiver accepts the next expected vital chunk, skips duplicates and requests a resend when a newer chunk reveals a gap.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Head-of-line blocking",
+    "game": "Teeworlds",
+    "url": "https://raw.githubusercontent.com/teeworlds/teeworlds/master/src/engine/shared/network.cpp",
+    "locator": "network.cpp, CNetRecvUnpacker::FetchChunk, SignalResend branch",
+    "kind": "implementation",
+    "observation": "A later vital chunk can arrive intact and still miss delivery until the gap is filled. Non-vital chunks bypass that ordering check.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Network dormancy",
+    "game": "Fortnite",
+    "url": "https://forums.unrealengine.com/t/net-dormancy-and-net-relevancy/351941",
+    "locator": "Epic Developer Community, Net dormancy and Net relevancy, archived reply 2, March 2016",
+    "kind": "implementation",
+    "observation": "In the 2016 Fortnite setup, building actors started dormant. The team let clients compute some initial values locally so setup could leave buildings dormant.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Position quantization",
+    "game": "Quake",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake/master/WinQuake/common.c",
+    "locator": "WinQuake/common.c, MSG_WriteCoord and MSG_ReadCoord",
+    "kind": "implementation",
+    "observation": "Quake multiplies each coordinate by eight and casts to an integer for transmission as a short, giving one-eighth-unit steps on receipt.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Clock synchronization",
+    "game": "Quake III Arena",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/client/cl_cgame.c",
+    "locator": "cl_cgame.c, CL_AdjustTimeDelta",
+    "kind": "implementation",
+    "observation": "The client compares snapshot time with its local clock and nudges the offset for small discrepancies, resetting it after large jumps.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Relay server",
+    "game": "OpenTTD",
+    "url": "https://raw.githubusercontent.com/OpenTTD/OpenTTD/master/src/network/network_coordinator.cpp",
+    "locator": "network_coordinator.cpp, ReceiveGameCoordinatorTurnConnect",
+    "kind": "implementation",
+    "observation": "When the coordinator offers a TURN relay, the client's network setting determines whether to decline, ask the player or connect.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Transform gizmo",
+    "game": "BeamNG.drive",
+    "url": "https://docs.beamng.com/world_editor/tools/edit_object/",
+    "locator": "World Editor, Edit Object, Basics",
+    "kind": "production",
+    "observation": "In Edit Object mode, keys 1 through 3 switch between moving, rotating and scaling a prop. Key 4 switches the axes between world and local space.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Vertex snapping",
+    "game": "s&box",
+    "url": "https://sbox.game/news/update-26-02-04",
+    "locator": "Mapping Snapping, February 4 update",
+    "kind": "production",
+    "observation": "In the mapping tools, enabling Vertex Snapping lets a map maker align the current selection to a vertex.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Surface snapping",
+    "game": "BeamNG.drive",
+    "url": "https://docs.beamng.com/world_editor/tools/edit_object/",
+    "locator": "World Editor, Edit Object, Snapping",
+    "kind": "production",
+    "observation": "Terrain Snap follows the ground as a prop moves. Enabling Use raycast lets the prop snap to meshes too.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pivot editing",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/modeling-mode-in-unreal-editor-for-fortnite",
+    "locator": "Modeling Mode, Edit Pivot and Pivot Actor",
+    "kind": "production",
+    "observation": "UEFN can move the pivot on a selected mesh or add an actor that serves as a pivot for its child components.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Selection lock",
+    "game": "BeamNG.drive",
+    "url": "https://docs.beamng.com/world_editor/windows/inspector/",
+    "locator": "World Editor, Lock inspector to selected object",
+    "kind": "production",
+    "observation": "A locked Inspector keeps showing the original object's properties even when the level designer selects a different object in the scene.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Multi-object editing",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/bulk-entity-editor-in-fortnite",
+    "locator": "Bulk Entity Editor, Features, Bulk Entity Editing",
+    "kind": "production",
+    "observation": "UEFN's experimental editor puts Scene Graph entities in rows so an island creator can set a property across several entities at once.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Prefab override",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/prefabs-and-prefab-instances-in-unreal-editor-for-fortnite",
+    "locator": "Overriding Prefab Instances, wooden houses",
+    "kind": "production",
+    "observation": "Two houses share one prefab, but component overrides let the second house use different meshes and turn individual parts around.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Spline editor",
+    "game": "BeamNG.drive",
+    "url": "https://docs.beamng.com/world_editor/tools/road_spline_tool/",
+    "locator": "Road Spline Tool, Quick Start",
+    "kind": "production",
+    "observation": "Map authors click out a road path and layer asphalt, lane markings and surface detail along the spline.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Play in editor",
+    "game": "ARK: Survival Ascended",
+    "url": "https://devkit.studiowildcard.com/systems-tools/ground-conform/setting-up-ground-conform",
+    "locator": "Setting Up Ground Conform, Wrapping Up, step 6",
+    "kind": "production",
+    "observation": "The DevKit guide tests ground contact by spawning a dinosaur in editor play and checking how its body settles after death or unconsciousness.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Import preset",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/interchange-import-system-in-fortnite",
+    "locator": "Advanced Settings, Pipeline Stack Preset",
+    "kind": "production",
+    "observation": "UEFN's Interchange importer offers Assets, Materials and Textures presets. The chosen stack determines which import settings appear.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Asset reimport",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/textures-best-practices-in-fortnite",
+    "locator": "Using the Texture Editor, 500x500 to 512x512 example and Content Browser > Reimport",
+    "kind": "production",
+    "observation": "An island creator can resize a 500-pixel-square source texture to 512 pixels square and reimport it through the existing Content Browser entry.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Reference viewer",
+    "game": "Conan Exiles",
+    "url": "https://www.conanexiles.com/wp-content/wiki/3809968188.html",
+    "locator": "Editor Tips and Tricks, Using the Reference viewer",
+    "kind": "production",
+    "observation": "Modders trace references from a mesh back to a level or item table to check whether the base game loads it. Isle of Siptah links can be absent.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Circular dependency",
+    "game": "Factorio",
+    "url": "https://wiki.factorio.com/Tutorial%3AModding_FAQ",
+    "locator": "Modding FAQ, How do I declare a dependency of my mod?",
+    "kind": "production",
+    "observation": "If one mod requires another in info.json, the second cannot require the first in return because neither could load first.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Asset cooking",
+    "game": "ARK: Survival Ascended",
+    "url": "https://devkit.studiowildcard.com/getting-started/cooking-publishing",
+    "locator": "Cloud Cooking, cross-platform package status",
+    "kind": "production",
+    "observation": "CurseForge prepares Windows and WindowsServer packages for PC mods and adds Xbox Series X and PS5 packages for cross-platform releases.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Incremental build",
+    "game": "Pokémon Emerald",
+    "url": "https://raw.githubusercontent.com/pret/pokeemerald/master/Makefile",
+    "locator": "pret reconstruction, Makefile, PNG rules and C_BUILDDIR dependency files",
+    "kind": "production",
+    "observation": "The reconstruction builds 4bpp graphics from PNG prerequisites and includes generated dependency lists so Make can identify which outputs need rebuilding.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Derived data cache",
+    "game": "Factorio",
+    "url": "https://www.factorio.com/blog/post/fff-326",
+    "locator": "Friday Facts #326, Startup time - Data Cache",
+    "kind": "production",
+    "observation": "Factorio's experimental sprite cache let the game reuse processed sprites on subsequent launches whenever their inputs stayed the same.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Asset bundle",
+    "game": "Unturned",
+    "url": "https://docs.smartlydressedgames.com/en/stable/assets/asset-bundles.html",
+    "locator": "Master Bundles, File Setup",
+    "kind": "production",
+    "observation": "Unturned checks directories for MasterBundle.dat and normally resolves assets against the nearest bundle, such as core.masterbundle in the Bundles folder.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Build manifest",
+    "game": "DDraceNetwork",
+    "url": "https://raw.githubusercontent.com/ddnet/ddnet/master/src/engine/client/updater.cpp",
+    "locator": "updater.cpp, CUpdater::ParseUpdate",
+    "kind": "implementation",
+    "observation": "The updater reads release entries in update.json until it reaches the installed version, collecting files to download or remove.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Delta patch",
+    "game": "The Battle for Wesnoth",
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/master/src/addon/client.cpp",
+    "locator": "addon/client.cpp, from_version and addons_client::install_addon",
+    "kind": "implementation",
+    "observation": "The add-on client reports its installed version and can apply a pack of file removals and additions in place of a complete archive.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Conditional breakpoint",
+    "game": "Farming Simulator 25",
+    "url": "https://gdn.giants-software.com/vscode.php",
+    "locator": "Farming Simulator IDE Support for VS Code (Windows), Lua debugger, Breakpoints",
+    "kind": "production",
+    "observation": "A mod author can press F10 in the running game to attach the Lua debugger and have it stop only when a breakpoint expression is true.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Watchpoint",
+    "game": "Pokémon Mystery Dungeon: Red Rescue Team",
+    "url": "https://www.starcubelabs.com/reverse-engineering-gba/",
+    "locator": "Starcube Labs, USA/NTSC GBA version, Watchpoints, HP restoration demonstration",
+    "kind": "production",
+    "observation": "A change watchpoint skips repeated writes of the same HP value and pauses when natural recovery raises the player's HP from 8 to 9.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Call stack",
+    "game": "OpenTTD",
+    "url": "https://raw.githubusercontent.com/OpenTTD/OpenTTD/master/src/os/windows/crashlog_win.cpp",
+    "locator": "crashlog_win.cpp, CrashLogWindows::SurveyStacktrace",
+    "kind": "implementation",
+    "observation": "In the MSVC build, OpenTTD's Windows crash logger walks at most 64 frames in case the stack is corrupt.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Symbolication",
+    "game": "OpenTTD",
+    "url": "https://raw.githubusercontent.com/OpenTTD/OpenTTD/master/src/os/windows/crashlog_win.cpp",
+    "locator": "crashlog_win.cpp, SurveyStacktrace, SymGetSymFromAddr64",
+    "kind": "implementation",
+    "observation": "In the MSVC build, OpenTTD's Windows crash logger uses each frame's program counter to look up a symbol and, when available, a source line.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Crash dump",
+    "game": "OpenTTD",
+    "url": "https://raw.githubusercontent.com/OpenTTD/OpenTTD/master/src/os/windows/crashlog_win.cpp",
+    "locator": "crashlog_win.cpp, WriteCrashDump and MinidumpCallback",
+    "kind": "implementation",
+    "observation": "In Windows builds with Breakpad enabled, OpenTTD writes a minidump and renames the resulting .dmp file for the crash report.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Assertion",
+    "game": "Teeworlds",
+    "url": "https://raw.githubusercontent.com/teeworlds/teeworlds/master/src/engine/shared/network.cpp",
+    "locator": "network.cpp, CNetBase::SendPacketConnless",
+    "kind": "implementation",
+    "observation": "The connectionless packet sender asserts that the outgoing payload fits within NET_MAX_PAYLOAD.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Memory snapshot",
+    "game": "Doom 3",
+    "url": "https://raw.githubusercontent.com/id-Software/DOOM-3/master/neo/idlib/Heap.cpp",
+    "locator": "idlib/Heap.cpp, debug implementation of Mem_Dump",
+    "kind": "implementation",
+    "observation": "The debug allocator walks its live blocks and records each allocation's size, source location and call stack in a file.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Race condition",
+    "game": "OpenTTD",
+    "url": "https://raw.githubusercontent.com/OpenTTD/OpenTTD/master/changelog.md",
+    "locator": "Changelog, FS#5571, r25550",
+    "kind": "production",
+    "observation": "OpenTTD fixed a Windows crash that depended on the timing of two drawing threads.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Deadlock",
+    "game": "OpenTTD",
+    "url": "https://raw.githubusercontent.com/OpenTTD/OpenTTD/master/changelog.md",
+    "locator": "Changelog, FS#4596, r22371",
+    "kind": "production",
+    "observation": "An earlier save could mark its successor complete and allow a third save to start, risking deadlock. The fix made each save finish before the next began.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Off-by-one error",
+    "game": "OpenTTD",
+    "url": "https://raw.githubusercontent.com/OpenTTD/OpenTTD/master/changelog.md",
+    "locator": "Changelog, FS#4407, r21791",
+    "kind": "production",
+    "observation": "OpenTTD fixed an off-by-one limit when terraforming a single tile height.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Frame advance",
+    "game": "The Legend of Zelda: Ocarina of Time",
+    "url": "https://raw.githubusercontent.com/zeldaret/oot/main/src/code/z_frame_advance.c",
+    "locator": "zeldaret reconstruction, z_frame_advance.c, FrameAdvance_Update",
+    "kind": "implementation",
+    "observation": "The debug routine toggles frame advance with R and D-pad Down. Holding Z and tapping R then permits a single update.",
+    "reviewed": "2026-12-18"
+  }
+]

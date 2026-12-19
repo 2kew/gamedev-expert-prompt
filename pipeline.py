@@ -41,12 +41,53 @@ def read_leads(path, header="title\tfocus"):
         yield fields
 
 
+def _evidence_counts(rows):
+    """Count only the published observations attached to these glossary entries."""
+    games, sources = set(), set()
+    missing = []
+    links = pairs = multiple = 0
+    for row in rows:
+        examples = row.get("examples", [])
+        if not examples:
+            missing.append(row["term"])
+            continue
+        titles = {gamedev._joined(e["game"]) for e in examples}
+        games.update(titles)
+        sources.update(vocabulary.source_key(e["url"]) for e in examples)
+        links += len(examples)
+        pairs += len(titles)
+        multiple += len(titles) >= 2
+    return {"total": len(rows), "verified": len(rows) - len(missing),
+            "missing": len(missing), "missing_terms": missing,
+            "distinct_games": len(games), "distinct_sources": len(sources),
+            "links": links, "term_game_pairs": pairs, "with_two_or_more_games": multiple}
+
+
+def _interleave(items):
+    """Take one lead per topic before taking a second from any topic."""
+    counts = Counter()
+
+    def rank(item):
+        counts[item[1]] += 1
+        return counts[item[1]], item[1]
+
+    return sorted(items, key=rank)
+
+
 def pool(root, today):
     terms, games = gamedev.load(root / "data")
     graph = gamedev.load_graph(root / "data", terms)
     if graph is None:
         raise ValueError("Missing data/graph.json. Restore the complete catalog before research.")
-    rows = vocabulary.visible(vocabulary.load(root / "vocabulary"), terms)
+    original = vocabulary.load(root / "vocabulary")
+    # A promotion hides duplicate search results, but does not supply glossary evidence.
+    glossary = [r for r in original if "definition" in r]
+    topics = {}
+    for row in glossary:
+        topics.setdefault(row["topic"], []).append(row)
+    evidence = _evidence_counts(glossary)
+    evidence["by_topic"] = {topic: _evidence_counts(group) for topic, group in topics.items()}
+    rows = vocabulary.visible(original, terms, retain_evidence=False)
     complete = sum("definition" in r for r in rows)
     warnings = []
     known = {gamedev._joined(name) for key, game in games.items()
@@ -57,7 +98,7 @@ def pool(root, today):
     folder = research._folder(root, "runs")
     titles = {gamedev._joined(name) for name, _ in leads}
     names = {gamedev._joined(name) for t in terms for name in gamedev._names(t)}
-    names.update(gamedev._joined(name) for r in rows for name in
+    names.update(gamedev._joined(name) for r in original for name in
                  [r["term"], *r.get("note", {}).get("aliases", [])])
     for path in sorted(folder.glob("games-*.tsv")):
         for name, focus in read_leads(path):
@@ -69,19 +110,20 @@ def pool(root, today):
             if gamedev._joined(name) not in names:
                 rows.append({"term": name, "topic": focus, "request": ""})
                 names.add(gamedev._joined(name))
+
+    def concepts(group):
+        return _interleave((r["term"], r["topic"], r["request"]) for r in group
+                           if gamedev._joined(r["term"]) not in covered
+                           and all(gamedev._joined(a) not in covered
+                                   for a in r.get("note", {}).get("aliases", [])))
+
+    # Include promoted gaps, then fall back to visible enrichment and discovery.
     available = {
-        "game": [(title, focus, "") for title, focus in leads if gamedev._joined(title) not in known],
-        "concept": [(r["term"], r["topic"], r["request"]) for r in rows
-                    if gamedev._joined(r["term"]) not in covered
-                    and all(gamedev._joined(a) not in covered for a in r.get("note", {}).get("aliases", []))],
+        "game": _interleave((title, focus, "") for title, focus in leads
+                            if gamedev._joined(title) not in known),
+        "concept": concepts(r for r in glossary if not r.get("examples"))
+                   + concepts(r for r in rows if "definition" not in r or r.get("examples")),
     }
-    # Interleave topics instead of exhausting the first file before the next genre.
-    for kind, items in available.items():
-        counts = Counter()
-        def rank(item):
-            counts[item[1]] += 1
-            return counts[item[1]], item[1]
-        items.sort(key=rank)
     missing = [t["id"] for t in terms if not t["examples"]]
     no_plan = [t["id"] for t in terms if "plan" not in t]
     report = {
@@ -92,7 +134,8 @@ def pool(root, today):
                       "graph_links": sum(len(n["links"]) for n in graph["nodes"].values())},
         "gaps": {"without_game_evidence": missing, "without_plan": no_plan,
                  "due": research._overdue(terms, games, graph, today)},
-        "glossary": {"by_topic": dict(Counter(r["topic"] for r in rows if "definition" in r)),
+        "glossary": {"game_evidence": evidence,
+                     "by_topic": dict(Counter(r["topic"] for r in rows if "definition" in r)),
                      "technical_notes": sum("note" in r and "definition" in r for r in rows)},
         "candidates": {"game_leads": len(leads), "concepts": len(rows) - complete,
                        "by_topic": dict(Counter(r["topic"] for r in rows if "definition" not in r))},
@@ -200,6 +243,9 @@ def dashboard(report):
               "{games} published games | {reviewed} reviewed terms | {with_game_evidence} linked to games | "
               "{plans} worked plans | {graph_links} graph links".format(**published),
               "{glossary} glossary entries | {total_terms} total terms".format(**published),
+              "Original glossary game evidence: {verified}/{total} verified | {missing} missing | "
+              "{with_two_or_more_games} with 2+ games | {distinct_games} games | "
+              "{distinct_sources} sources | {links} links".format(**report["glossary"]["game_evidence"]),
               "{game_leads} game leads | {concepts} candidate concepts"
               .format(**report["candidates"]), "", "Today's research (leads only)"]
     for k, stats in report["today"].items():

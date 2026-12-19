@@ -17,6 +17,7 @@ Try **God rays** to find **Light shafts**. Follow **Volumetric lighting** under 
 From this folder, try a request or a game title. Python 3.10+ is enough.
 
 ```sh
+python answer.py "How do I add god rays in my forest?"
 python answer.py "freeze the battle so I can give orders" --engine godot
 python answer.py "visible flashlight beam" --project "path/to/game"
 python answer.py "FTL" --json
@@ -72,7 +73,7 @@ See [setup for Codex, Claude Code, Cursor and chat](docs/agent-access.md) for wh
 
 ## Browse the vocabulary
 
-Start with a moment you can picture. The [glossary](vocabulary/README.md) covers **1,198 terms across 80 topics**. Each entry includes a request, a definition, one implementation idea, an observable check and a comparison. The [mechanics catalog](#browse-the-database) adds system dependencies, tradeoffs, engine guidance and game observations where available.
+Start with a moment you can picture. The [glossary](vocabulary/README.md) covers **1,198 terms across 80 topics**. Each entry includes a request, a definition, one implementation idea, an observable check, a comparison and a sourced game example. Open **Glossary** in the field guide to see [game examples and sources](docs/evidence.md), filter by coverage or search by game. For example, try `python vocabulary.py search "Light shafts" --limit 1` to see how moving branches affect sunbeams in Fallout 4. Each observation identifies the game or specific mod, the source and the section to check. The [mechanics catalog](#browse-the-database) adds system dependencies, tradeoffs, engine guidance and game observations where available.
 
 | I want to explore… | Start with… |
 | --- | --- |

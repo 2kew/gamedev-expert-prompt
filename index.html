@@ -34,6 +34,18 @@
     <button data-tab="names">Glossary <b></b></button>
     <button data-tab="games">Games <b></b></button>
   </div>
+  <section id="coverage" aria-label="Glossary coverage" hidden>
+    <div>
+      <strong id="covered"></strong>
+      <progress aria-labelledby="covered"></progress>
+    </div>
+    <div id="totals"></div>
+    <select id="evidence" aria-label="Filter glossary by game examples">
+      <option value="all">All glossary terms</option>
+      <option value="with">With examples</option>
+      <option value="missing">Missing examples</option>
+    </select>
+  </section>
   <div id="status" class="sr" role="status"></div>
   <section id="browse" aria-label="Field guide results">
     <div id="results" aria-label="Matches"></div>

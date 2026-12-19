@@ -1,0 +1,2927 @@
+[
+  {
+    "term": "Heads-up display",
+    "game": "God of War Ragnarök",
+    "url": "https://www.playstation.com/en-us/games/god-of-war-ragnarok/accessibility/",
+    "locator": "Combat HUD and Touchpad swipe shortcuts",
+    "kind": "behavior",
+    "observation": "Players can show or hide Kratos’s health and rage with a touchpad swipe.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Diegetic interface",
+    "game": "DOOM 3 BFG Edition",
+    "url": "https://github.com/id-Software/DOOM-3-BFG/blob/8aef31523b2b259a28e1cfeb4b27481d4b40a289/neo/d3xp/Player.cpp",
+    "locator": "idPlayer::UpdateFocus, GuiTrace",
+    "kind": "implementation",
+    "observation": "Aiming at a usable display on a world object finds its interface and supplies it with the player’s inventory information.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Minimap",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/src/states_screens/race_gui.cpp",
+    "locator": "drawMiniMap and mapPoint2MiniMap, lines 590–680",
+    "kind": "implementation",
+    "observation": "The race HUD projects kart positions onto a compact track map and adds flag positions during capture the flag.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Compass bar",
+    "game": "God of War Ragnarök",
+    "url": "https://www.playstation.com/en-us/games/god-of-war-ragnarok/accessibility/",
+    "locator": "HUD, Compass",
+    "kind": "behavior",
+    "observation": "The compass runs along the top of Kratos’s view and can be assigned to a swipe.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Waypoint marker",
+    "game": "Horizon Forbidden West",
+    "url": "https://blog.playstation.com/2022/02/10/accessibility-features-in-horizon-forbidden-west/",
+    "locator": "Gameplay Assist Settings, waypoints",
+    "kind": "behavior",
+    "observation": "Players can show markers leading toward a quest destination and choose guidance for waypoints, which the game places dynamically.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Off-screen indicator",
+    "game": "Doom Rails",
+    "url": "https://shared.steamstatic.com/store_item_assets/steam/apps/41400/manuals/DoomRailsManual.pdf",
+    "locator": "pp. 7 and 14, Radar",
+    "kind": "behavior",
+    "observation": "When rival carts move off screen, arrows at the screen edges indicate their direction.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Damage direction indicator",
+    "game": "The Last of Us Part II",
+    "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/",
+    "locator": "Damage indicators",
+    "kind": "behavior",
+    "observation": "After a hit, spikes on the HUD point toward the source of the damage.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Floating damage numbers",
+    "game": "Shattered Pixel Dungeon",
+    "url": "https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/actors/Char.java",
+    "locator": "Damage handling, showStatusWithIcon at line 1071",
+    "kind": "implementation",
+    "observation": "A hit displays the sum of damage and shield absorption as a number on the affected character’s sprite.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Health bar",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Gameplay/UI/UIHealth.cs",
+    "locator": "UIHealth.HealthChanged",
+    "kind": "implementation",
+    "observation": "A slider tracks current hit points against the character’s maximum and disappears at full health.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Boss health bar",
+    "game": "Shattered Pixel Dungeon",
+    "url": "https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/ui/BossHealthBar.java",
+    "locator": "BossHealthBar, lines 192–204",
+    "kind": "implementation",
+    "observation": "The encounter gauge tracks boss health, shielding and incoming damage over time relative to maximum hit points.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Buff icons",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_draw.c",
+    "locator": "CG_DrawPowerups",
+    "kind": "implementation",
+    "observation": "The HUD orders active power-ups by time remaining and draws each item’s icon with a countdown.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Objective tracker",
+    "game": "Final Fantasy XIV",
+    "url": "https://na.finalfantasyxiv.com/uiguide/know/know-hud/hud-name.html",
+    "locator": "Parts of the HUD, Duty List",
+    "kind": "behavior",
+    "observation": "The Duty List keeps current quest titles and objectives visible, and selecting an objective reveals its location on the map.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Kill feed",
+    "game": "Call of Duty: Black Ops 6",
+    "url": "https://www.callofduty.com/guides/blackops6/modes/call-of-duty-guides-black-ops-6-multiplayer-mode-kill-order",
+    "locator": "Kill Order, HVT kills",
+    "kind": "behavior",
+    "observation": "In Kill Order, a shield beside the killer’s name in the feed marks a kill made by the high-value target.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Contextual HUD",
+    "game": "The Last of Us Part II",
+    "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/",
+    "locator": "Awareness indicators",
+    "kind": "behavior",
+    "observation": "In Stealth mode the spotting warning disappears once an enemy detects the player.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "HUD customization",
+    "game": "The Last of Us Part II",
+    "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/",
+    "locator": "Magnification and visual aids, HUD scale and HUD background",
+    "kind": "behavior",
+    "observation": "Players can enlarge HUD elements and separately darken the backing behind them.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Safe area",
+    "game": "Shattered Pixel Dungeon",
+    "url": "https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/scenes/InterlevelScene.java",
+    "locator": "getSafeInsets and storyMessage placement",
+    "kind": "implementation",
+    "observation": "Between floors the game subtracts platform screen insets before centering the story text and positioning the Continue button.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Radial menu",
+    "game": "Horizon Forbidden West",
+    "url": "https://blog.playstation.com/2022/02/10/accessibility-features-in-horizon-forbidden-west/",
+    "locator": "Gameplay Assist Settings, Weapon Wheel",
+    "kind": "behavior",
+    "observation": "Opening the weapon wheel lets Aloy switch weapons while the game slows by a player-adjustable amount.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pause menu",
+    "game": "The Last of Us Part II",
+    "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/",
+    "locator": "Navigation and traversal, Skip puzzle option",
+    "kind": "behavior",
+    "observation": "With puzzle skipping enabled, the pause menu offers a way to advance past the current puzzle.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Tooltip",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/lang/english.txt",
+    "locator": "STR_SMALLMAP_TOOLTIP_SHOW_VEHICLES_ON_MAP",
+    "kind": "behavior",
+    "observation": "The map’s vehicle button has a tooltip explaining that it displays vehicles on the map.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Modal dialog",
+    "game": "Shattered Pixel Dungeon",
+    "url": "https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/ui/Window.java",
+    "locator": "Window constructor, blocker",
+    "kind": "implementation",
+    "observation": "An overlay catches clicks outside the dialog and routes them to the back action, keeping clicks from reaching the dungeon underneath.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Confirmation prompt",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/lang/english.txt",
+    "locator": "STR_CONFIG_SETTING_RESET_ALL_CONFIRMATION_DIALOG_TEXT",
+    "kind": "behavior",
+    "observation": "Resetting all game settings prompts players to confirm the return to default values.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hold to confirm",
+    "game": "Fortnite",
+    "url": "https://www.fortnite.com/news/updates-to-fortnite-purchase-cancellation-and-social-settings",
+    "locator": "New Purchase and Cancellation Features, Hold to purchase",
+    "kind": "behavior",
+    "observation": "In update v21.51, players had to hold the purchase control to confirm an in-game purchase.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Breadcrumb navigation",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/fios_gui.cpp",
+    "locator": "Save and load window, FiosGetCurrentPath and DrawString",
+    "kind": "implementation",
+    "observation": "The save browser displays the current folder path above the files and updates the trail as players enter subfolders.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Tabbed navigation",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/lang/english.txt",
+    "locator": "STR_GAME_OPTIONS_TAB_GENERAL through STR_GAME_OPTIONS_TAB_SOCIAL",
+    "kind": "behavior",
+    "observation": "General, graphics, sound and social settings share a window divided into tabs.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Item comparison",
+    "game": "Final Fantasy XIV",
+    "url": "https://na.finalfantasyxiv.com/uiguide/equipment/equipment-compare/equipment_compare.html",
+    "locator": "Comparing Gear Side-by-side",
+    "kind": "behavior",
+    "observation": "Players can compare an item offered by a vendor or market board with their currently equipped gear.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Inventory sorting",
+    "game": "Shattered Pixel Dungeon",
+    "url": "https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/items/Item.java",
+    "locator": "itemComparator and Collections.sort",
+    "kind": "implementation",
+    "observation": "Collecting a new item sorts the bag by the game’s predefined item category order.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Search filter",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/settings_gui.cpp",
+    "locator": "OnEditboxChanged, WID_GO_FILTER",
+    "kind": "implementation",
+    "observation": "Typing into the options filter unfolds settings groups to reveal matches unless the player already adjusted the groups.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Drag and drop",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/lang/english.txt",
+    "locator": "STR_GROUPS_CLICK_ON_GROUP_FOR_TOOLTIP",
+    "kind": "behavior",
+    "observation": "Players drag vehicle groups into a hierarchy to organize their fleet.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Notification badge",
+    "game": "Shattered Pixel Dungeon",
+    "url": "https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/scenes/TitleScene.java",
+    "locator": "News button, unreadCount",
+    "kind": "implementation",
+    "observation": "The title screen adds a count capped at nine to the news button and pulses its text color when articles are unread.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Toast notification",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_draw.c",
+    "locator": "CG_DrawPickupItem, lines 1344–1363",
+    "kind": "implementation",
+    "observation": "The base game uses a three-second timer to display a pickup icon and item name on the HUD.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Button prompt",
+    "game": "The Last of Us Part II",
+    "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/",
+    "locator": "Dodge prompts",
+    "kind": "behavior",
+    "observation": "An L1 prompt tells the player which button dodges an incoming melee swing.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Focus state",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/src/guiengine/skin.cpp",
+    "locator": "Edit box styling, text_field::background_focused",
+    "kind": "implementation",
+    "observation": "The menu skin gives a focused text entry field its own border and background colors.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Progressive disclosure",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/lang/english.txt",
+    "locator": "STR_CONFIG_SETTING_RESTRICT_BASIC through STR_CONFIG_SETTING_RESTRICT_ALL",
+    "kind": "behavior",
+    "observation": "The Basic view limits settings to essentials, while Advanced and Expert expose successively more controls.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Responsive layout",
+    "game": "Shattered Pixel Dungeon",
+    "url": "https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/windows/WndBag.java",
+    "locator": "WndBag, lines 103–126",
+    "kind": "implementation",
+    "observation": "The inventory recalculates its grid for portrait and landscape layouts and shrinks slots to fit the available width or height.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Interactive tutorial",
+    "game": "Call of Duty: Black Ops 6",
+    "url": "https://www.callofduty.com/guides/blackops6/training/call-of-duty-guides-black-ops-6-multiplayer-how-to-play",
+    "locator": "Getting Started, Playlists 101",
+    "kind": "behavior",
+    "observation": "The Protocol Training Course lets newcomers combine directional movement with combat drills on a multiplayer map.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Contextual tutorial",
+    "game": "The Last of Us Part II",
+    "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/",
+    "locator": "Dodge prompts",
+    "kind": "behavior",
+    "observation": "The dodge lesson appears as an enemy starts a melee attack, with adjustable reminder frequency.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "First-time user experience",
+    "game": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-us/news/23857517/overwatch-2-launches-october-4/",
+    "locator": "First time user experience",
+    "kind": "behavior",
+    "observation": "The launch onboarding flow gave new accounts a limited selection of heroes and modes, unlocking more as players progressed.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Skippable tutorial",
+    "game": "Warframe",
+    "url": "https://support.warframe.com/hc/en-us/articles/360029270872-Vor-s-Prize-FAQ",
+    "locator": "Vor’s Prize FAQ, Skip the Tutorial",
+    "kind": "behavior",
+    "observation": "When Vor’s Prize launched on PC in 2014, players could skip it and still satisfy later quest prerequisites. The option was subsequently retired.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Tutorial replay",
+    "game": "Doom Rails",
+    "url": "https://shared.steamstatic.com/store_item_assets/steam/apps/41400/manuals/DoomRailsManual.pdf",
+    "locator": "p. 9, Single Player",
+    "kind": "behavior",
+    "observation": "The campaign starts with a tutorial, and completing a level unlocks it for replay at any time.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Practice mode",
+    "game": "Tekken 8",
+    "url": "https://www.bandainamcoent.com/pt_br/news/tekken-8-patch-notes-v2-00",
+    "locator": "Ver.2.00.01, Practice, Added a Special Practice-Only Stage",
+    "kind": "behavior",
+    "observation": "Players can switch to a training stage with walls roughly 500 meters apart to rehearse moves away from boundaries.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Graduated hints",
+    "game": "Guess",
+    "url": "https://store.steampowered.com/app/4934380/Guess/",
+    "locator": "How It Works, Progressive hints",
+    "kind": "behavior",
+    "observation": "After wrong guesses, the word puzzle offers progressively more help, including examples, synonyms and revealed letters.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Loading screen tips",
+    "game": "The Elder Scrolls Online",
+    "url": "https://forums.elderscrollsonline.com/en/discussion/276967/pts-patch-notes-v2-5-1/",
+    "locator": "PTS patch notes 2.5.1, Group Finder tips",
+    "kind": "behavior",
+    "observation": "On the public test server, loading screens showed revised tips reflecting the new Group Finder features.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "In-game encyclopedia",
+    "game": "Mindustry",
+    "url": "https://github.com/Anuken/Mindustry/blob/19a0f40d44514f4802a8b79770456e7e32e34da0/core/src/mindustry/ui/dialogs/DatabaseDialog.java",
+    "locator": "DatabaseDialog.rebuild, lines 107, 138 and 206–212",
+    "kind": "implementation",
+    "observation": "The database filters entries by localized name and lets players open the details of unlocked entries.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Move list",
+    "game": "Mortal Kombat 1",
+    "url": "https://www.mortalkombat.com/index.php/nb-no/patch-notes",
+    "locator": "Patch notes, Tag Moves and Advanced View",
+    "kind": "behavior",
+    "observation": "Players can pin selected moves from the list to the screen during play, and the list remembers the last tab and view setting.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Affordance",
+    "game": "The Last of Us Part II",
+    "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/",
+    "locator": "Traversal cues",
+    "kind": "behavior",
+    "observation": "Climbable ledges, jumpable gaps and narrow passages let the player take different traversal actions depending on the terrain.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Signifier",
+    "game": "Horizon Forbidden West",
+    "url": "https://blog.playstation.com/2022/02/10/accessibility-features-in-horizon-forbidden-west/",
+    "locator": "Gameplay Assist Settings, Climbing Annotations Always On",
+    "kind": "behavior",
+    "observation": "Optional markings show which surfaces Aloy can climb without requiring the player to scan with the Focus.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Cognitive load",
+    "game": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-us/news/23857517/overwatch-2-launches-october-4/",
+    "locator": "First time user experience",
+    "kind": "production",
+    "observation": "After newcomers reported feeling overwhelmed by the roster and modes, Blizzard introduced a smaller starting selection.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Empty state",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Gameplay/UI/Session/SessionJoiningUI.cs",
+    "locator": "SessionJoiningUI.OnJoinButtonPressed, OnRefresh and UpdateUI, lines 84–117",
+    "kind": "implementation",
+    "observation": "The join screen shows a label when no sessions are found. Players can refresh the search or enter a join code.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Colorblind mode",
+    "game": "God of War Ragnarök",
+    "url": "https://www.playstation.com/en-us/games/god-of-war-ragnarok/accessibility/",
+    "locator": "Color filter and UI color correction",
+    "kind": "behavior",
+    "observation": "Players can shift the scene’s colors and separately adjust the warning rings for unblockable attacks and guard breaks.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Redundant coding",
+    "game": "The Last of Us Part II",
+    "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/",
+    "locator": "Ledge guard",
+    "kind": "behavior",
+    "observation": "Ledge Guard pairs vibration with sound when it prevents a fall.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "High contrast mode",
+    "game": "The Last of Us Part II",
+    "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/",
+    "locator": "High contrast display",
+    "kind": "behavior",
+    "observation": "A touchpad swipe mutes scenery colors and highlights allies, enemies and usable objects in distinct colors.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Text scaling",
+    "game": "God of War Ragnarök",
+    "url": "https://www.playstation.com/en-us/games/god-of-war-ragnarok/accessibility/",
+    "locator": "UI Text Size",
+    "kind": "behavior",
+    "observation": "Players can enlarge interface text independently of subtitle and caption size.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Dyslexia-friendly font",
+    "game": "Overcooked! All You Can Eat",
+    "url": "https://blog.playstation.com/2020/09/15/overcooked-all-you-can-eat-offers-accessibility-options-and-assist-mode/",
+    "locator": "Dyslexia-friendly text",
+    "kind": "behavior",
+    "observation": "The kitchen game offers a dyslexia-friendly text option across its dialogue boxes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Subtitles",
+    "game": "The Last of Us Part II",
+    "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/",
+    "locator": "Subtitles, Story + Combat Dialogue",
+    "kind": "behavior",
+    "observation": "Players can extend dialogue subtitles to enemy speech during combat and stealth.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Closed captions",
+    "game": "God of War Ragnarök",
+    "url": "https://www.playstation.com/en-us/games/god-of-war-ragnarok/accessibility/",
+    "locator": "Subtitles and captions, Captions and Caption color",
+    "kind": "behavior",
+    "observation": "Nonverbal sounds get written descriptions with a separately selectable caption color.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Speaker labels",
+    "game": "God of War Ragnarök",
+    "url": "https://www.playstation.com/en-us/games/god-of-war-ragnarok/accessibility/",
+    "locator": "Speaker names and Speaker color",
+    "kind": "behavior",
+    "observation": "Subtitles can identify each speaker by name and give the name a distinct color.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Visual sound cues",
+    "game": "God of War Ragnarök",
+    "url": "https://www.playstation.com/en-us/games/god-of-war-ragnarok/accessibility/",
+    "locator": "Subtitles and captions, Direction indicators",
+    "kind": "behavior",
+    "observation": "Arrows beside captions show where offscreen sounds originate relative to the camera.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Screen reader support",
+    "game": "The Last of Us Part II",
+    "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/",
+    "locator": "Text-to-speech",
+    "kind": "behavior",
+    "observation": "Menus can be read aloud, and a swipe up requests a spoken summary of current status.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Audio description",
+    "game": "The Last of Us Part I",
+    "url": "https://blog.playstation.com/2022/08/26/the-last-of-us-part-i-full-list-of-accessibility-features/",
+    "locator": "Introduction and Cinematic Descriptions",
+    "kind": "behavior",
+    "observation": "During cinematics, narrated descriptions convey visual action to players who cannot see the scene.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "One-handed mode",
+    "game": "Cosmonious High",
+    "url": "https://owlchemylabs.com/blog/accessibilityupdate",
+    "locator": "One-Handed Mode",
+    "kind": "behavior",
+    "observation": "The VR game detects a single available controller and enables play with one hand.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Switch access",
+    "game": "Pokémon Sword",
+    "url": "https://www.specialeffect.org.uk/news/colins-single-switching-to-pokemon-success",
+    "locator": "SpecialEffect, headrest switch setup",
+    "kind": "behavior",
+    "observation": "A player controlled Pokémon Sword with one headrest switch connected through a switch interface, a PC running custom software profiles and a console adapter.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Sticky keys",
+    "game": "Final Fantasy XIV",
+    "url": "https://na.finalfantasyxiv.com/uiguide/know/know-xhb/uiguide_know_xhb_q00198.html",
+    "locator": "Cross hotbar control types, Toggle",
+    "kind": "behavior",
+    "observation": "Pressing a trigger once latches its hotbar so the next action can be entered without holding the trigger down.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Reduced motion",
+    "game": "God of War Ragnarök",
+    "url": "https://www.playstation.com/en-us/games/god-of-war-ragnarok/accessibility/",
+    "locator": "Motion reduction preset",
+    "kind": "behavior",
+    "observation": "A preset groups camera shake, sway and motion blur controls with the persistent aiming dot.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Photosensitivity safeguards",
+    "game": "Ghost of Yōtei",
+    "url": "https://www.playstation.com/en-my/support/games/ghost-of-yotei-support/",
+    "locator": "Dark Flashes for Blind Bombs",
+    "kind": "behavior",
+    "observation": "Players can replace the bright white flash from a Blind Bomb with a dark screen.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Mono audio",
+    "game": "God of War Ragnarök",
+    "url": "https://www.playstation.com/en-us/games/god-of-war-ragnarok/accessibility/",
+    "locator": "Audio tuning, Mono-Audio system integrated support",
+    "kind": "behavior",
+    "observation": "The game detects the PlayStation mono audio setting and carries it into play.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Assist mode",
+    "game": "The Last of Us Part II",
+    "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/",
+    "locator": "Combat accessibility, Invisible while prone",
+    "kind": "behavior",
+    "observation": "An optional stealth aid lets players crawl past enemies undetected while they stay prone and avoid aiming.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Forward rendering",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/src/graphics/shader_based_renderer.cpp",
+    "locator": "prepareForwardRenderer and renderScene",
+    "kind": "implementation",
+    "observation": "The forward path draws solid track geometry directly into the color target before drawing later passes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Deferred rendering",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/src/graphics/shader_based_renderer.cpp",
+    "locator": "ShaderBasedRenderer::renderSceneDeferred",
+    "kind": "implementation",
+    "observation": "The deferred path fills the scene buffers with solid geometry, then computes diffuse and specular lighting in a separate pass.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Ray tracing",
+    "game": "Minecraft",
+    "url": "https://www.minecraft.net/nl-nl/article/hitchhiker-s-guide-minecraft-ray-tracing-windows-10",
+    "locator": "Lighting and graphical capabilities, then gameplay and mob behavior",
+    "kind": "implementation",
+    "observation": "In the Windows 10 update, rays bounce back into the world when they hit a surface. Mobs still use the original light radius values.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Path tracing",
+    "game": "Minecraft",
+    "url": "https://www.minecraft.net/nl-nl/article/hitchhiker-s-guide-minecraft-ray-tracing-windows-10",
+    "locator": "How is this different from what Java modders have been doing?",
+    "kind": "implementation",
+    "observation": "The Windows implementation uses a full path tracer to simulate light travelling through block-built worlds.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Screen space reflections",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/data/shaders/sp_displace_ssr.frag",
+    "locator": "main, RayCast and GetEdgeFade",
+    "kind": "implementation",
+    "observation": "The reflection shader traces through screen depth, samples the scene at the hit and fades to a fallback near screen edges.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Planar reflection",
+    "game": "DOOM 3 BFG Edition",
+    "url": "https://github.com/id-Software/DOOM-3-BFG/blob/8aef31523b2b259a28e1cfeb4b27481d4b40a289/neo/renderer/tr_frontend_subview.cpp",
+    "locator": "R_MirrorViewBySurface and R_MirrorPoint",
+    "kind": "implementation",
+    "observation": "The renderer constructs a reflected view from the mirror surface and the player’s camera orientation.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Reflection probe",
+    "game": "Remember Me",
+    "url": "https://seblagarde.wordpress.com/wp-content/uploads/2013/08/gdce13_lagarde_harduin_light.pdf",
+    "locator": "pp. 66–70, Local image based lighting",
+    "kind": "implementation",
+    "observation": "The renderer blends artist-placed cubemaps near the camera into one map for reflections across the scene.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Anti-aliasing",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/src/graphics/post_processing.cpp",
+    "locator": "PostProcessing::applyMLAA",
+    "kind": "implementation",
+    "observation": "The game’s morphological anti-aliasing pass finds edges in the rendered race image and blends neighboring colors.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Temporal anti-aliasing",
+    "game": "Shadow of the Tomb Raider",
+    "url": "https://www.nvidia.com/en-us/geforce/news/shadow-of-the-tomb-raider-graphics-and-performance-guide/",
+    "locator": "Anti-Aliasing, TAA",
+    "kind": "implementation",
+    "observation": "Most graphics presets use the game’s custom temporal anti-aliasing solution, with a separate SMAAT2x option that combines two techniques.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Temporal upscaling",
+    "game": "Cyberpunk 2077",
+    "url": "https://www.nvidia.com/en-us/geforce/news/gfecnt/20251/dlss-4-multi-frame-generation-out-now/",
+    "locator": "Cyberpunk 2077 DLSS 4 update, Super Resolution",
+    "kind": "implementation",
+    "observation": "The PC update uses DLSS Super Resolution to reconstruct the image of Night City while reducing ghosting and aliasing.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Frame generation",
+    "game": "Cyberpunk 2077",
+    "url": "https://www.nvidia.com/en-us/geforce/news/gfecnt/20251/dlss-4-multi-frame-generation-out-now/",
+    "locator": "Cyberpunk 2077 DLSS 4 update, Multi Frame Generation",
+    "kind": "implementation",
+    "observation": "With RT Overdrive active, supported RTX 50-series cards can generate multiple additional frames between rendered views of Night City.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Tone mapping",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/data/shaders/tonemap.frag",
+    "locator": "main, perChannel",
+    "kind": "implementation",
+    "observation": "A curve derived from the Uncharted 2 operator maps each scene color channel before the final vignette.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "High dynamic range",
+    "game": "Final Fantasy XV",
+    "url": "https://blog.playstation.com/archive/2018/09/14/playstation-developers-on-the-difference-hdr-brings-to-their-ps4-games/",
+    "locator": "Final Fantasy XV",
+    "kind": "implementation",
+    "observation": "The HDR renderer targets 1,000-nit displays and adjusts the tone curve when the player applies a screen filter.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Depth prepass",
+    "game": "DOOM 3 BFG Edition",
+    "url": "https://github.com/id-Software/DOOM-3-BFG/blob/8aef31523b2b259a28e1cfeb4b27481d4b40a289/neo/renderer/tr_backend_draw.cpp",
+    "locator": "RB_FillDepthBufferFast",
+    "kind": "implementation",
+    "observation": "The renderer fills depth for opaque surfaces first, handles perforated materials separately and skips translucent surfaces.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Transparency sorting",
+    "game": "DOOM 3 BFG Edition",
+    "url": "https://github.com/id-Software/DOOM-3-BFG/blob/8aef31523b2b259a28e1cfeb4b27481d4b40a289/neo/renderer/Material.h",
+    "locator": "materialSort_t, SS_MEDIUM through SS_NEAREST, lines 232–237",
+    "kind": "implementation",
+    "observation": "The renderer assigns normal translucent surfaces, gun smoke and blood on the screen to successively nearer sorting groups.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Z-fighting",
+    "game": "Killing Floor 2",
+    "url": "https://store.steampowered.com/news/posts/?appids=232090&enddate=1675354102&feed=steam_community_announcements",
+    "locator": "Polar Distress Winter Update, Maps > Crash > Office Areas and Warehouse Areas",
+    "kind": "behavior",
+    "observation": "The update fixed z-fighting that made office baseboards and warehouse railings and beams flicker.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Physically based rendering",
+    "game": "Minecraft",
+    "url": "https://www.minecraft.net/nl-nl/article/hitchhiker-s-guide-minecraft-ray-tracing-windows-10",
+    "locator": "What is physically based rendering and what does it mean for Minecraft?",
+    "kind": "implementation",
+    "observation": "With ray tracing on Windows 10, creators can use extra textures to control how rough or reflective each block appears.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Cel shading",
+    "game": "Guilty Gear Xrd -SIGN-",
+    "url": "https://media.gdcvault.com/gdc2015/presentations/Motomura_Junya_GuiltyGearXrd.pdf",
+    "locator": "Threshold control, vertex color comparison",
+    "kind": "implementation",
+    "observation": "Artists adjust the threshold separating light and shadow across each fighter’s mesh to control the shape of flat shaded regions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Outline shader",
+    "game": "Guilty Gear Xrd -SIGN-",
+    "url": "https://media.gdcvault.com/gdc2015/presentations/Motomura_Junya_GuiltyGearXrd.pdf",
+    "locator": "Character outlines, inverted hull",
+    "kind": "implementation",
+    "observation": "A shader expands a darker copy of the fighter’s polygons along their normals to produce an adjustable outline.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pixel art",
+    "game": "Shovel Knight: Treasure Trove",
+    "url": "https://store.steampowered.com/app/250760/",
+    "locator": "Features, background art and animation",
+    "kind": "behavior",
+    "observation": "The platformer carries its 8-bit-inspired pixel aesthetic into animated backgrounds as well as foreground characters.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Low-poly style",
+    "game": "Futuridium EP Deluxe",
+    "url": "https://store.playstation.com/en-us/concept/201486/",
+    "locator": "Game description, low poly aesthetic",
+    "kind": "behavior",
+    "observation": "The starfighter’s journey through a dimensional loop uses vividly colored low-poly scenery.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Style guide",
+    "game": "Team Fortress 2",
+    "url": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf",
+    "locator": "Sections 4.2–4.3, World Modeling and Texture Painting, Figures 3–4",
+    "kind": "production",
+    "observation": "Artists modeled the bases from contrasting concept paintings, using warm colors and angular forms for RED and cool colors and orthogonal forms for BLU.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Color palette",
+    "game": "Team Fortress 2",
+    "url": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf",
+    "locator": "Section 4.3, Texture Painting, Figure 4",
+    "kind": "production",
+    "observation": "Muted reds and blues dominate the bases, with small patches of saturated color and secondary hues on props such as telephones.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Silhouette readability",
+    "game": "Team Fortress 2",
+    "url": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf",
+    "locator": "Character Modeling, Figure 2",
+    "kind": "production",
+    "observation": "The artists checked that body proportions, weapons and clothing made all nine classes recognizable in solid black silhouette.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Visual hierarchy",
+    "game": "Team Fortress 2",
+    "url": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf",
+    "locator": "Discussion of 3D skybox geometry before Future Work",
+    "kind": "production",
+    "observation": "Artists simplified the distant 3D skybox scenery to keep fine detail from distracting players in the interactive part of the level.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Texture atlas",
+    "game": "Shattered Pixel Dungeon",
+    "url": "https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/ui/Icons.java",
+    "locator": "Icon frames, ENTER through BADGES",
+    "kind": "implementation",
+    "observation": "The gold, rankings and badge icons come from different rectangles of a shared interface texture.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Trim sheet",
+    "game": "The Last of Us Part I",
+    "url": "https://www.adobe.com/products/substance3d/magazine/designing-the-last-of-us-3d-materials-and-shaders.html",
+    "locator": "Coffered ceiling breakdown",
+    "kind": "production",
+    "observation": "The ceiling artists mapped the edge of each square panel to a repeatable strip along the bottom of the texture and its center to another region.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Tileable texture",
+    "game": "The Last of Us Part I",
+    "url": "https://www.adobe.com/products/substance3d/magazine/designing-the-last-of-us-3d-materials-and-shaders.html",
+    "locator": "Gazebo material breakdown",
+    "kind": "production",
+    "observation": "A repeating flat stone texture covers the gazebo’s surfaces, with moss, cracks and wetness blended over it.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Triplanar mapping",
+    "game": "Himeko Sutori",
+    "url": "https://forums.unrealengine.com/t/himeko-sutori-tactical-turn-based-jrpg-armies-of-hundreds-of-unique-characters/52998?page=5",
+    "locator": "Developer post 97, February 16, 2022, landscape and triplanar projection",
+    "kind": "implementation",
+    "observation": "In the Septaroad Voyager expansion preview, triplanar projection automatically switches parts of the landscape to a vertical rock texture.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Normal map",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/data/shaders/sp_normal_map.frag",
+    "locator": "main, tangent_space_normal",
+    "kind": "implementation",
+    "observation": "The track material shader decodes a texture into a tangent-space normal and rotates it into world space for lighting.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Parallax occlusion mapping",
+    "game": "No Man’s Sky",
+    "url": "https://blog.playstation.com/?p=349725",
+    "locator": "Prisms update, item 4",
+    "kind": "implementation",
+    "observation": "Parallax occlusion mapping gives surfaces on planetary structures and the Space Anomaly a stronger impression of depth.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Texel density",
+    "game": "The Last of Us Part I",
+    "url": "https://www.adobe.com/products/substance3d/magazine/designing-the-last-of-us-3d-materials-and-shaders.html",
+    "locator": "Reimagining the Game, Staying True to Its Roots",
+    "kind": "production",
+    "observation": "The artist matched texture measurements to the modeled ornaments and trims, aiming for the same number of texels per unit of surface length across the scene.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Vertex painting",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/data/shaders/sp_grass_pass.vert",
+    "locator": "main, i_color.r",
+    "kind": "implementation",
+    "observation": "The grass shader uses the red channel of each vertex color to control how far wind moves that vertex.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Three-point lighting",
+    "game": "Days Gone Remastered",
+    "url": "https://www.playstation.com/en-us/games/days-gone/",
+    "locator": "Photo Mode additions",
+    "kind": "behavior",
+    "observation": "Photo Mode provides a three-point lighting setup alongside the time-of-day control for staging shots of the open world.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Rim lighting",
+    "game": "Team Fortress 2",
+    "url": "https://steamcdn-a.akamaihd.net/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf",
+    "locator": "Dedicated Rim Lighting",
+    "kind": "implementation",
+    "observation": "A masked rim term keeps characters outlined by light even when they move away from local light sources.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Key light",
+    "game": "Marvel’s Wolverine",
+    "url": "https://blog.playstation.com/2026/10/22/marvels-wolverine-photo-mode-guide/",
+    "locator": "Photo Mode, One to two lights",
+    "kind": "behavior",
+    "observation": "The portrait guide uses a main light to illuminate the subject’s face and suggests moving it above or below the subject to change the mood.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Baked lighting",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/renderer/tr_bsp.c",
+    "locator": "R_LoadLightmaps",
+    "kind": "implementation",
+    "observation": "The map loader turns stored 128-by-128 lighting images from the BSP file into lightmaps for the arena.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Dynamic lighting",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_weapons.c",
+    "locator": "CG_AddPlayerWeapon, trap_R_AddLightToScene",
+    "kind": "implementation",
+    "observation": "A weapon flash adds a light at the muzzle with the weapon’s own color and a slightly randomized radius.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Global illumination",
+    "game": "Minecraft",
+    "url": "https://www.minecraft.net/nl-nl/article/hitchhiker-s-guide-minecraft-ray-tracing-windows-10",
+    "locator": "What is global illumination and what does it mean for Minecraft?",
+    "kind": "implementation",
+    "observation": "With ray tracing on Windows 10, light can bounce off surrounding surfaces and illuminate the shadowed space behind a door.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Ambient occlusion",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/data/shaders/ssao.frag",
+    "locator": "main, LinearoccluderFragmentDepth",
+    "kind": "implementation",
+    "observation": "The screen-space pass reconstructs nearby surface positions from depth samples to estimate how much ambient light is blocked.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Light probe",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/renderer/tr_light.c",
+    "locator": "R_SetupEntityLightingGrid",
+    "kind": "implementation",
+    "observation": "Moving models sample the arena light grid by blending contributions from the eight surrounding grid points.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Shadow mapping",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/data/shaders/sunlightshadow.frag",
+    "locator": "getShadowFactor",
+    "kind": "implementation",
+    "observation": "Sunlight is tested by projecting each surface into the sun’s shadow texture and combining nearby depth comparisons.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Cascaded shadow maps",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/data/shaders/sunlightshadow.frag",
+    "locator": "main, split0 through splitmax",
+    "kind": "implementation",
+    "observation": "The sunlight shader selects one of four shadow layers by view depth and blends across the boundaries.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Contact shadows",
+    "game": "Shadow of the Tomb Raider",
+    "url": "https://www.nvidia.com/en-us/geforce/news/shadow-of-the-tomb-raider-graphics-and-performance-guide/",
+    "locator": "Screen Space Contact Shadows",
+    "kind": "implementation",
+    "observation": "In selected sunlit scenes, enabling screen-space contact shadows adds finer shadows on Lara and in her immediate surroundings.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Volumetric lighting",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/data/shaders/pointlightscatter.frag",
+    "locator": "main, spotlight attenuation",
+    "kind": "implementation",
+    "observation": "Sixteen samples along a viewing ray accumulate scattered light, with a cone factor shaping spotlights in the air.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Volumetric fog",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/data/shaders/pointlightscatter.frag",
+    "locator": "main, fog_factor and base_att",
+    "kind": "implementation",
+    "observation": "The shader accumulates fog over the viewing path, attenuating light according to density and distance at each step.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Subsurface scattering",
+    "game": "Metro: Last Light",
+    "url": "https://www.nvidia.com/en-us/geforce/news/metro-last-light-graphics-breakdown-and-performance-guide/",
+    "locator": "Skin Shading, Very High",
+    "kind": "implementation",
+    "observation": "At Very High quality, light scattering beneath character skin replaces the simpler approximation used on High.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Emissive material",
+    "game": "Minecraft",
+    "url": "https://www.minecraft.net/nl-nl/article/hitchhiker-s-guide-minecraft-ray-tracing-windows-10",
+    "locator": "Windows 10 ray tracing update, opening feature overview",
+    "kind": "implementation",
+    "observation": "The Windows ray-tracing update supports emissive pixels in block textures, allowing part of a block’s surface to glow.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Light cookie",
+    "game": "DOOM 3 BFG Edition",
+    "url": "https://github.com/id-Software/DOOM-3-BFG/blob/8aef31523b2b259a28e1cfeb4b27481d4b40a289/neo/renderer/tr_backend_draw.cpp",
+    "locator": "Light stage image binding and lightProjection, lines 1099–1184",
+    "kind": "implementation",
+    "observation": "A light stage binds a texture and projects it into the receiving surface’s coordinates to shape the illumination.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Image-based lighting",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/data/shaders/IBL.frag",
+    "locator": "main, DiffuseIBL and SpecularIBL",
+    "kind": "implementation",
+    "observation": "The lighting pass uses the surface normal for diffuse environment light and the viewing direction for specular reflections.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Particle system",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_particles.c",
+    "locator": "CG_AddParticles",
+    "kind": "implementation",
+    "observation": "The client updates active particles and recycles expired ones while drawing effects such as smoke.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Flipbook animation",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_particles.c",
+    "locator": "shaderAnims initialization and frame selection, lines 159–164 and 745",
+    "kind": "implementation",
+    "observation": "The particle renderer registers numbered smoke images and selects a frame from the sequence as the particle ages.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Trail effect",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_weapons.c",
+    "locator": "CG_RocketTrail",
+    "kind": "implementation",
+    "observation": "A rocket leaves puffs along its path and can leave a bubble trail when travelling underwater.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Decal projection",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_marks.c",
+    "locator": "CG_ImpactMark, lines 118–121 and 155–205",
+    "kind": "implementation",
+    "observation": "The client projects a quad opposite the surface normal and clips it into fragments to draw the mark.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Heat haze",
+    "game": "Batman: Arkham City",
+    "url": "https://www.nvidia.com/en-us/geforce/news/batman-arkham-city-graphics-breakdown-and-performance-guide/",
+    "locator": "Graphics options, Distortion",
+    "kind": "implementation",
+    "observation": "The Distortion effect produces a heat shimmer that warps the view of the city.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Dissolve effect",
+    "game": "Unto The End",
+    "url": "https://80.lv/articles/unto-the-end-2d-indie-game-development-in-unity",
+    "locator": "Combat effects, blood arc description",
+    "kind": "implementation",
+    "observation": "A dissolve shader gradually breaks up the blood arc drawn along a sword swing.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Vertex displacement",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/data/shaders/sp_grass_pass.vert",
+    "locator": "main, world_position",
+    "kind": "implementation",
+    "observation": "Grass vertices shift with the wind before projection, combining a height-dependent sine wave with vertex color weights.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Soft particles",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/data/shaders/simple_particle.frag",
+    "locator": "main, FragmentPos and EnvPos",
+    "kind": "implementation",
+    "observation": "Particle opacity fades as its depth approaches scene geometry, softening the line where the sprite meets the track.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Fluid simulation",
+    "game": "DOOM 3 BFG Edition",
+    "url": "https://github.com/id-Software/DOOM-3-BFG/blob/8aef31523b2b259a28e1cfeb4b27481d4b40a289/neo/renderer/Model_liquid.cpp",
+    "locator": "idRenderModelLiquid::Update",
+    "kind": "implementation",
+    "observation": "Water drops disturb a height grid and the liquid model propagates waves by updating cells from neighboring heights and the previous state.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Bloom",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/src/graphics/post_processing.cpp",
+    "locator": "renderBloom and BloomBlendShader",
+    "kind": "implementation",
+    "observation": "The glow pass combines versions of the bloom image at 128, 256 and 512 pixels to spread bright highlights.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Color grading",
+    "game": "The Order: 1886",
+    "url": "https://blog.playstation.com/?p=153025",
+    "locator": "Photo Mode, Colour Grading",
+    "kind": "behavior",
+    "observation": "Players can choose a high-contrast black-and-white grade in Photo Mode and keep it active during play.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Vignette",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/data/shaders/tonemap.frag",
+    "locator": "main, vignette_weight",
+    "kind": "implementation",
+    "observation": "The final color is multiplied by a factor that falls with squared distance from the center of the race view.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Film grain",
+    "game": "God of War Ragnarök",
+    "url": "https://www.playstation.com/en-us/games/god-of-war-ragnarok/accessibility/",
+    "locator": "Motion reduction, Film Grain",
+    "kind": "behavior",
+    "observation": "Players can adjust the grain applied to the picture separately from motion blur.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Chromatic aberration",
+    "game": "The Witcher 3: Wild Hunt",
+    "url": "https://www.nvidia.com/en-us/geforce/news/the-witcher-3-wild-hunt-graphics-performance-and-tweaking-guide/",
+    "locator": "Chromatic Aberration",
+    "kind": "behavior",
+    "observation": "An optional lens effect adds subtle color distortion to Geralt’s view and can be disabled for a clearer image.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Muzzle flash",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_weapons.c",
+    "locator": "CG_AddPlayerWeapon, tag_flash",
+    "kind": "implementation",
+    "observation": "The weapon model’s flash attachment places the firing effect at the muzzle for a short interval after each shot.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Impact effect",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_weapons.c",
+    "locator": "CG_MissileHitWall, WP_ROCKET_LAUNCHER",
+    "kind": "implementation",
+    "observation": "A rocket striking a wall triggers an explosion sprite, a burn mark, orange light and a blast sound.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Weather effects",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/src/graphics/weather.cpp",
+    "locator": "Weather::update",
+    "kind": "implementation",
+    "observation": "Tracks with lightning trigger flashes and thunder at randomized intervals, with thunder suppressed in the in-game menu.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Spatial audio",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/client/snd_dma.c",
+    "locator": "S_SpatializeOrigin",
+    "kind": "implementation",
+    "observation": "The sound mixer converts a source’s direction relative to the listener into separate left and right channel volumes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Distance attenuation",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/client/snd_dma.c",
+    "locator": "S_SpatializeOrigin, SOUND_ATTENUATE",
+    "kind": "implementation",
+    "observation": "Nearby sounds retain full volume before the mixer starts reducing their level with distance from the listener.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Audio occlusion",
+    "game": "DOOM 3 BFG Edition",
+    "url": "https://github.com/id-Software/DOOM-3-BFG/blob/8aef31523b2b259a28e1cfeb4b27481d4b40a289/neo/sound/snd_world.cpp",
+    "locator": "ResolveOrigin, lines 674–685 and 741",
+    "kind": "implementation",
+    "observation": "The sound system adds an occlusion distance when a path crosses a closed door, reducing the volume reaching the listener.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Reverb zone",
+    "game": "Blind Drive",
+    "url": "https://www.asoundeffect.com/blind-drive-sound/",
+    "locator": "Audio engine discussion, reverb zones",
+    "kind": "implementation",
+    "observation": "The driving game switches reverberation between open spaces and places where sound reflects from buildings.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Foley",
+    "game": "Road Not Taken",
+    "url": "https://blog.playstation.com/?p=123111",
+    "locator": "The Audio of Road Not Taken, dry leaves recording",
+    "kind": "production",
+    "observation": "The sound designer brought dried leaves indoors and recorded them rustling, crunching and dropping for the game’s natural setting.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Ambient soundscape",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/src/graphics/weather.cpp",
+    "locator": "Weather::playSound and Weather::update",
+    "kind": "implementation",
+    "observation": "A track’s weather recording loops behind the race while occasional thunder accompanies lightning.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Sound variation",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_weapons.c",
+    "locator": "CG_RegisterWeapon and CG_FireWeapon",
+    "kind": "implementation",
+    "observation": "The machine gun registers four firing sounds and a shot randomly selects among the available samples.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Round-robin playback",
+    "game": "Cataclysm: Dark Days Ahead",
+    "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/c8b5c76a02d55ad229ca02177811367e55cc4d4f/src/sdlsound.cpp",
+    "locator": "musicFinished and play_music",
+    "kind": "implementation",
+    "observation": "With shuffle disabled, each completed song advances the playlist index by one and the last track cycles back to the first.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Sound layering",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_weapons.c",
+    "locator": "CG_FireWeapon, PW_QUAD",
+    "kind": "implementation",
+    "observation": "Firing with Quad Damage plays a separate power-up sound alongside the weapon shot on another channel.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Low-pass filter",
+    "game": "DOOM 3 BFG Edition",
+    "url": "https://github.com/id-Software/DOOM-3-BFG/blob/8aef31523b2b259a28e1cfeb4b27481d4b40a289/neo/sound/XAudio2/XA2_SoundVoice.cpp",
+    "locator": "idSoundVoice_XAudio2::SetSampleRate",
+    "kind": "implementation",
+    "observation": "Increasing sound occlusion lowers the cutoff frequency of the XAudio2 voice’s low-pass filter.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Doppler effect",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/client/snd_dma.c",
+    "locator": "S_AddLoopingSound, dopplerScale",
+    "kind": "implementation",
+    "observation": "For moving looping sources, the mixer compares current and projected listener distances to calculate a Doppler playback scale.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Voice limiting",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/client/snd_dma.c",
+    "locator": "S_StartSound, channel allocation",
+    "kind": "implementation",
+    "observation": "When sound channels fill up, the mixer searches for an older sound to replace and initially spares the announcer.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Audio bus",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Audio/AudioMixerConfigurator.cs",
+    "locator": "AudioMixerConfigurator, Start and GetVolumeInDecibels",
+    "kind": "implementation",
+    "observation": "The game converts saved slider preferences to decibels and applies separate music and overall levels to its mixer.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Loudness normalization",
+    "game": "Cyberpunk 2077",
+    "url": "https://www.asoundeffect.com/cyberpunk-2077-sound/",
+    "locator": "Voice-over production, Signum Audio",
+    "kind": "production",
+    "observation": "The audio team developed a tool with Signum Audio to normalize the loudness of recorded dialogue automatically.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Dynamic range compression",
+    "game": "The Last of Us Part II",
+    "url": "https://www.asoundeffect.com/the-last-of-us-part-ii-sound/",
+    "locator": "Dialogue processing, multiband compressor",
+    "kind": "production",
+    "observation": "The dialogue team tailored multiband compression to individual voices and sometimes recording sessions to control changes in vocal dynamics.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Earcon",
+    "game": "The Last of Us Part II",
+    "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/",
+    "locator": "Traversal cues and Audio cue glossary",
+    "kind": "behavior",
+    "observation": "Players can learn the sounds for jumpable gaps and climbable ledges by replaying cues in the glossary.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Binaural audio",
+    "game": "Hellblade: Senua’s Sacrifice",
+    "url": "https://blog.playstation.com/2016/03/16/hellblade-senuas-sacrifice-and-a-believable-hero/",
+    "locator": "PS4 preview scene, recording Senua’s voices",
+    "kind": "production",
+    "observation": "For the preview scene, the team recorded Senua’s voices binaurally so headphone listeners would hear them in the space around them.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Vertical layering",
+    "game": "Transistor",
+    "url": "https://blog.playstation.com/2014/05/23/behind-the-music-and-sounds-of-transistor/comment-page-2/",
+    "locator": "Multi-channel music, Turn() example",
+    "kind": "implementation",
+    "observation": "Entering Turn() brings a previously silent vocal layer into the playing score and changes the instrumental EQ.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Horizontal resequencing",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Audio/ClientMusicPlayer.cs",
+    "locator": "PlayThemeMusic, PlayBossMusic and PlayVictoryMusic",
+    "kind": "implementation",
+    "observation": "The music player switches from a looping theme to a separate looping boss track and can then play a one-off victory track.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Music stinger",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/src/modes/linear_world.cpp",
+    "locator": "Last-lap fanfare, lines 422–428",
+    "kind": "implementation",
+    "observation": "A short fanfare marks the start of the final lap, with a flag preventing repeated triggers.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Beat synchronization",
+    "game": "Hi-Fi Rush",
+    "url": "https://www.playstation.com/en-us/games/hi-fi-rush/",
+    "locator": "Beat Hits and S-Rank scores",
+    "kind": "behavior",
+    "observation": "Players time Chai’s attacks to the soundtrack to execute Beat Hits and team moves.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Transition segment",
+    "game": "Chicory: A Colorful Tale",
+    "url": "https://blog.playstation.com/2021/06/09/the-delightful-soundscape-in-chicory-a-colorful-tale/",
+    "locator": "Music transitions between areas",
+    "kind": "production",
+    "observation": "Boundary screens use a quieter variation of the zone theme the player just left to bridge the journey into another region.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Crossfade",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/src/audio/music_information.cpp",
+    "locator": "Normal and fast track volumes, lines 291–295",
+    "kind": "implementation",
+    "observation": "The music player lowers the normal race track as it raises the faster version using the same transition timer.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Seamless loop",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/src/audio/music_ogg.cpp",
+    "locator": "MusicOggStream::update, lines 331–344",
+    "kind": "implementation",
+    "observation": "At the loop boundary, the music player seeks to the configured start point and refills the buffer before queuing it for playback.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Leitmotif",
+    "game": "God of War",
+    "url": "https://blog.playstation.com/2018/05/08/the-themes-of-god-of-war/",
+    "locator": "2018 game, The Stranger Theme",
+    "kind": "production",
+    "observation": "The Stranger’s recurring theme begins with a Hardanger fiddle and changes instrumentation as his role in the story grows.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Diegetic music",
+    "game": "Grand Theft Auto: San Andreas – The Definitive Edition",
+    "url": "https://blog.playstation.com/?p=356612",
+    "locator": "Grand Theft Auto: The Trilogy – The Definitive Edition, San Andreas playlist",
+    "kind": "behavior",
+    "observation": "Drivers can tune the in-car radio to Radio Los Santos for rap or SF-UR for house music.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Music stems",
+    "game": "Transistor",
+    "url": "https://blog.playstation.com/2014/05/23/behind-the-music-and-sounds-of-transistor/comment-page-2/",
+    "locator": "Multi-channel music, percussion example",
+    "kind": "implementation",
+    "observation": "Each piece runs as synchronized tracks that designers can isolate, sometimes leaving only percussion to build tension.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Generative music",
+    "game": "Nour: Play With Your Food",
+    "url": "https://blog.playstation.com/2021/03/17/nour-play-with-your-foods-sous-chef-an-interactive-soundtrack/",
+    "locator": "Adaptive background music and food impacts",
+    "kind": "implementation",
+    "observation": "Colliding ingredients generate a percussion performance from the player’s movements, with ice cubes triggering high piano notes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Tempo map",
+    "game": "osu!",
+    "url": "https://osu.ppy.sh/wiki/en/Client/Beatmap_editor/Timing",
+    "locator": "Beatmap editor, Timing points, Uninherited timing point",
+    "kind": "production",
+    "observation": "Beatmap authors mark tempo and time-signature changes with red timing points that restart the metronome at a specified millisecond offset.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Player versus player",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/game/g_combat.c",
+    "locator": "player_die, AddScore",
+    "kind": "implementation",
+    "observation": "Killing a rival earns the attacker a point, while killing a teammate can cost one.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Player versus environment",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/README.md",
+    "locator": "Boss Room game description, line 126",
+    "kind": "behavior",
+    "observation": "Up to eight players cooperate against imps and their boss using different character classes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Asymmetric multiplayer",
+    "game": "Dead by Daylight",
+    "url": "https://deadbydaylight.com/game/",
+    "locator": "Play as the Killer and Play as a Survivor",
+    "kind": "behavior",
+    "observation": "One Killer hunts four Survivors who must cooperate to escape.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Free-for-all",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/game/g_main.c",
+    "locator": "CheckExitRules, PERS_SCORE and g_fraglimit",
+    "kind": "implementation",
+    "observation": "In individual frag-limit play, one combatant reaching the target score ends the arena match.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Team deathmatch",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/game/g_combat.c",
+    "locator": "AddScore, GT_TEAM",
+    "kind": "implementation",
+    "observation": "In team deathmatch each player’s score change also changes the score of their red or blue team.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Friendly fire",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/game/g_combat.c",
+    "locator": "G_Damage, g_friendlyFire",
+    "kind": "implementation",
+    "observation": "The damage routine checks whether attacker and victim share a team and can cancel damage between teammates.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Capture the flag",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/game/g_team.c",
+    "locator": "Team_TouchOurFlag",
+    "kind": "implementation",
+    "observation": "A carrier scores by reaching their own flag at home while holding the opposing team’s flag.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "King of the hill",
+    "game": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-us/news/24146047/",
+    "locator": "Overwatch Classic, Control",
+    "kind": "behavior",
+    "observation": "Both teams fight over a single point, and holding it long enough wins the round.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Domination",
+    "game": "Call of Duty: Black Ops 6",
+    "url": "https://www.callofduty.com/guides/blackops6/training/call-of-duty-guides-black-ops-6-multiplayer-how-to-play",
+    "locator": "Game Modes > Core Modes > Domination, under the first Team Deathmatch entry",
+    "kind": "behavior",
+    "observation": "Teams earn points by capturing and defending objectives across the map until one side reaches the score limit.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Payload escort",
+    "game": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-us/news/24146047/",
+    "locator": "Overwatch Classic, Escort",
+    "kind": "behavior",
+    "observation": "Attackers guide a payload through checkpoints that extend the clock while defenders try to halt its progress.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Battle royale",
+    "game": "Fortnite",
+    "url": "https://www.fortnite.com/%40epic/battle-royale",
+    "locator": "Battle Royale, game description",
+    "kind": "behavior",
+    "observation": "Competitors must outrun the closing Storm and outlast the other players to claim a Victory Royale.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Extraction mode",
+    "game": "Call of Duty: Warzone 2.0",
+    "url": "https://www.callofduty.com/blog/2022/11/call-of-duty-warzone-2-0-season-01-dmz-battle-royale-overview",
+    "locator": "DMZ overview and Exfil or Death",
+    "kind": "behavior",
+    "observation": "Operators collect valuables and complete faction missions while planning how to escape before extraction opportunities run out.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Social deduction",
+    "game": "Among Us",
+    "url": "https://www.innersloth.com/games/among-us/",
+    "locator": "Crewmates, objectives and emergency meetings",
+    "kind": "behavior",
+    "observation": "Crewmates discuss suspicious behavior at meetings and vote to eject players they suspect of being Impostors.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Asynchronous multiplayer",
+    "game": "Chess.com Daily Chess",
+    "url": "https://support.chess.com/en/articles/8588171-what-is-daily-chess",
+    "locator": "What is Daily Chess?",
+    "kind": "behavior",
+    "observation": "Each player can take days to make one move, allowing a match to continue across separate visits.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hotseat multiplayer",
+    "game": "Sid Meier’s Civilization VI",
+    "url": "https://support.aspyr.com/hc/en-us/articles/360047236092-Civilization-VI-Android-FAQ",
+    "locator": "Android FAQ, multiplayer modes",
+    "kind": "behavior",
+    "observation": "Up to six players can take turns controlling civilizations on a single Android device.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Shared world",
+    "game": "Minecraft",
+    "url": "https://www.minecraft.net/en-us/realms",
+    "locator": "Realms, always-online server",
+    "kind": "behavior",
+    "observation": "Invited players can keep building in the same Realm even while its owner is offline.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Drop-in drop-out",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Gameplay/GameState/ServerBossRoomState.cs",
+    "locator": "OnSynchronizeComplete",
+    "kind": "implementation",
+    "observation": "When a player joins an ongoing dungeon run, the server spawns their character after synchronizing the existing scene.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Skill-based matchmaking",
+    "game": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-gb/news/23910161/overwatch-2-developer-blog-explaining-matchmaker-goals-and-plans-part-2/",
+    "locator": "What we’re doing in Season 3",
+    "kind": "behavior",
+    "observation": "Blizzard aimed to match opposing tanks by similar ratings so team averages would not conceal a mismatch in that role.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Elo rating",
+    "game": "Age of Empires IV",
+    "url": "https://support.ageofempires.com/hc/en-us/articles/5777012678036-What-s-the-difference-between-Elo-and-Rank-Points",
+    "locator": "Elo and Rank Points, matchmaking queues",
+    "kind": "behavior",
+    "observation": "Quick Match 1v1, Quick Match 2v2 and Ranked 1v1 each use a distinct Elo rating to find opponents of similar skill.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Matchmaking rating",
+    "game": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-gb/news/23910161/overwatch-2-developer-blog-explaining-matchmaker-goals-and-plans-part-2/",
+    "locator": "Matchmaker goals, TL/DR",
+    "kind": "behavior",
+    "observation": "Ranked matchmaking uses an internal rating that changes with match results and accounts for the strength of opponents.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Placement matches",
+    "game": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-us/news/24064844/rise-as-a-champion-in-overwatch-2-season-9/",
+    "locator": "Season 9, Competitive Play",
+    "kind": "behavior",
+    "observation": "After a soft reset, placement results carried extra weight in determining each player’s starting rank.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Ranked mode",
+    "game": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-us/news/24064844/rise-as-a-champion-in-overwatch-2-season-9/",
+    "locator": "Season 9, Competitive Overview",
+    "kind": "behavior",
+    "observation": "The post-match Competitive Overview explains rank movement and shows the modifiers affecting the player’s climb.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Casual queue",
+    "game": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-us/news/24009615/",
+    "locator": "Leaving games, Quick Play",
+    "kind": "behavior",
+    "observation": "Quick Play allows a new teammate to join a casual match in progress when someone leaves.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Role queue",
+    "game": "Overwatch",
+    "url": "https://overwatch.blizzard.com/en-us/news/23060961/introducing-role-queue/",
+    "locator": "Introducing Role Queue, matchmaking changes",
+    "kind": "behavior",
+    "observation": "Before entering Quick Play or Competitive Play, players choose tank, damage or support and then select a hero in that role.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Map voting",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/game/g_cmds.c",
+    "locator": "Cmd_CallVote_f, map and nextmap",
+    "kind": "implementation",
+    "observation": "Players can call a vote for a named arena or ask the server to advance to the next map.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Connection-based matchmaking",
+    "game": "Call of Duty: Modern Warfare III",
+    "url": "https://www.callofduty.com/blog/2024/01/call-of-duty-update-an-Inside-look-at-matchmaking",
+    "locator": "Connection, Delta Ping",
+    "kind": "behavior",
+    "observation": "Matchmaking compares the round-trip time to the proposed lobby’s data center with the player’s best available connection.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Backfill",
+    "game": "Call of Duty: Modern Warfare III",
+    "url": "https://www.callofduty.com/blog/2024/01/call-of-duty-update-an-Inside-look-at-matchmaking",
+    "locator": "Measuring Time to Match for Matchmaking, Modern Warfare III Rustment paragraph",
+    "kind": "behavior",
+    "observation": "When a player leaves a Rust match hoping to queue for Shipment, matchmaking may prioritize filling the open Rust slot.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Reconnection window",
+    "game": "Call of Duty: Warzone",
+    "url": "https://www.callofduty.com/patchnotes/2026/04/call-of-duty-bo7-warzone-season-03-reloaded-patch-notes",
+    "locator": "Season 03 Reloaded, May 14, Battle Royale and Resurgence, Prematch Rejoin",
+    "kind": "behavior",
+    "observation": "In Battle Royale and Resurgence, disconnected players can rejoin through the end of a match, including the final circle.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Leaver penalty",
+    "game": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2024/04/",
+    "locator": "Leaver Penalties",
+    "kind": "behavior",
+    "observation": "In Season 10 the unranked penalty rose from five minutes for two departures in 20 games to 48 hours for ten or more. Completed Competitive games counted toward that window.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Smurfing",
+    "game": "VALORANT",
+    "url": "https://playvalorant.com/en-us/news/dev/valorant-systems-health-series-smurf-detection/",
+    "locator": "Part 2, Automated Smurf Detection",
+    "kind": "behavior",
+    "observation": "Riot tested moving experienced players’ alternate accounts toward their main rating faster to reduce one-sided matches.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Anti-cheat",
+    "game": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-us/news/23985150/matryca-obronna-zmiany-w-czacie-tekstowym-zapobieganie-oszustwom-i-ulepszenie-procedury-zg%C5%82aszania/",
+    "locator": "Stopping cheating",
+    "kind": "behavior",
+    "observation": "Blizzard combines detection systems with player reports to identify cheating accounts and remove them from play.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Friends list",
+    "game": "Among Us",
+    "url": "https://www.innersloth.com/friends-list-out-now-emergency-meeting-34/",
+    "locator": "Friends List, version 2022.3.29",
+    "kind": "behavior",
+    "observation": "Players can exchange friend requests and invite saved friends into their own lobby.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Party system",
+    "game": "Final Fantasy XIV",
+    "url": "https://na.finalfantasyxiv.com/uiguide/know/know-hud/hud-name.html",
+    "locator": "Parts of the HUD, Party List",
+    "kind": "behavior",
+    "observation": "Grouped players can target allies through the party list and compare how much enemy attention each member has drawn.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Invite link",
+    "game": "Minecraft",
+    "url": "https://www.minecraft.net/en-us/realms/invite-using-share-links",
+    "locator": "Invite a Friend Using Share Links",
+    "kind": "behavior",
+    "observation": "Realm owners can send a link that lets another Minecraft player join without first becoming an in-game friend.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Lobby",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Gameplay/GameState/ServerCharSelectState.cs",
+    "locator": "CloseSessionIfReady and WaitToEndSession, lines 131–184",
+    "kind": "implementation",
+    "observation": "Once everyone locks in a character, the server saves the group’s choices and loads the BossRoom scene.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Guild",
+    "game": "Guild Wars 2",
+    "url": "https://www.guildwars2.com/en-gb/news/guild-halls-taken-from-the-enemy/",
+    "locator": "Going West, expedition and crystal attunement",
+    "kind": "behavior",
+    "observation": "Guild members drive the Mordrem out of the ruins, then a guild leader attunes the crystal to claim the hall for the group.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Voice chat",
+    "game": "Fortnite",
+    "url": "https://www.fortnite.com/voice-text-reporting-faqs",
+    "locator": "Voice reporting, Party and Game Channels",
+    "kind": "behavior",
+    "observation": "Players can talk to party members in a Party Channel or speak with others on the same island in its public Game Channel.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Proximity chat",
+    "game": "Call of Duty: Warzone 2.0",
+    "url": "https://www.callofduty.com/blog/2022/11/call-of-duty-warzone-2-0-season-01-dmz-battle-royale-overview",
+    "locator": "Proximity Chat",
+    "kind": "behavior",
+    "observation": "Nearby rival squads can speak to each other in DMZ to negotiate a temporary alliance or safe passage.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Text chat",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/lang/english.txt",
+    "locator": "STR_NETWORK_CLIENT_LIST_CHAT_COMPANY_TOOLTIP and CHAT_CLIENT_TOOLTIP",
+    "kind": "behavior",
+    "observation": "The multiplayer client list lets players direct text to one person or everyone in a transport company.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Profanity filter",
+    "game": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-us/news/23985150/matryca-obronna-zmiany-w-czacie-tekstowym-zapobieganie-oszustwom-i-ulepszenie-procedury-zg%C5%82aszania/",
+    "locator": "Text chat changes, Friendly and Mature",
+    "kind": "behavior",
+    "observation": "The Friendly chat filter hides offensive terms that can remain visible under the more permissive Mature setting.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Player reporting",
+    "game": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-us/news/24061006/",
+    "locator": "Streamer protection, covered BattleTags",
+    "kind": "behavior",
+    "observation": "Reports during or after a match still reach the correct player account when a streamer hides their BattleTag.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Block list",
+    "game": "Final Fantasy XIV",
+    "url": "https://na.finalfantasyxiv.com/lodestone/topics/detail/c807875c5f8f7529887c86d2955f709eae0231ef/",
+    "locator": "Patch 7.0, Blacklist adjustments",
+    "kind": "behavior",
+    "observation": "Adding a character to the blacklist hides the character and their messages, subject to the patch’s stated exceptions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Emote",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Gameplay/UI/HeroEmoteBar.cs",
+    "locator": "HeroEmoteBar, RequestAction",
+    "kind": "implementation",
+    "observation": "The emote bar maps four choices to distinct hero actions sent through the character input system.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Spectator mode",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/game/g_active.c",
+    "locator": "SpectatorThink",
+    "kind": "implementation",
+    "observation": "Spectators can move independently or cycle through competitors to follow another player’s view.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Player profile",
+    "game": "Final Fantasy XIV",
+    "url": "https://na.finalfantasyxiv.com/uiguide/callingcard/ap/ap_how_to.html",
+    "locator": "What is the adventurer plate?",
+    "kind": "behavior",
+    "observation": "Players combine a portrait, profile details, backgrounds and frames in a calling card that other players can inspect.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Leaderboard",
+    "game": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-us/news/24245110/",
+    "locator": "Challenger system and former Top 500",
+    "kind": "behavior",
+    "observation": "The former Top 500 leaderboard ordered the highest-ranked competitors before the Challenger scoring system replaced it.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Dedicated server",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/docs/multiplayer.md",
+    "locator": "Dedicated server launch options, -D",
+    "kind": "behavior",
+    "observation": "The -D launch option starts a dedicated host for a multiplayer transport simulation.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Listen server",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/ConnectionManagement/ConnectionState/StartingHostState.cs",
+    "locator": "StartHost and connection approval",
+    "kind": "implementation",
+    "observation": "The player starting a session runs the server and automatically approves their own local client.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Peer-to-peer networking",
+    "game": "For Honor",
+    "url": "https://news.ubisoft.com/en-us/article/219qSeV0Zh33JOI9cKY4ly/how-for-honor-made-testing-a-celebrated-player-experience",
+    "locator": "The Problem with Test Servers",
+    "kind": "implementation",
+    "observation": "The original online matches used peer-to-peer connections before the team tested a move to dedicated servers.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Server authority",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/game/g_active.c",
+    "locator": "ClientThink_real, pm.cmd and Pmove",
+    "kind": "implementation",
+    "observation": "The server takes a player’s movement command and runs the movement simulation to determine the resulting state.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Client-side prediction",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_predict.c",
+    "locator": "CG_PredictPlayerState",
+    "kind": "implementation",
+    "observation": "The client simulates unacknowledged movement commands on top of the latest player state received from the server.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Server reconciliation",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_predict.c",
+    "locator": "CG_PredictPlayerState, predictedError",
+    "kind": "implementation",
+    "observation": "On receipt of a snapshot, the client replays outstanding commands and smooths the visible position correction over several frames.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Entity interpolation",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_ents.c",
+    "locator": "CG_InterpolateEntityPosition",
+    "kind": "implementation",
+    "observation": "The renderer computes an entity’s position between the current and next server snapshots.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Extrapolation",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/game/bg_misc.c",
+    "locator": "BG_PlayerStateToEntityStateExtraPolate",
+    "kind": "implementation",
+    "observation": "The extrapolated player trajectory uses current velocity and limits linear prediction to 50 milliseconds.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Lag compensation",
+    "game": "Apex Legends",
+    "url": "https://www.ea.com/games/apex-legends/apex-legends/news/servers-netcode-developer-deep-dive",
+    "locator": "Lag compensation, player perspectives",
+    "kind": "implementation",
+    "observation": "The server evaluates what each combatant saw when they acted, which can explain a hit registered just after reaching cover.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Rollback netcode",
+    "game": "Killer Instinct",
+    "url": "https://arstechnica.com/gaming/2019/10/explaining-how-fighting-games-use-delay-based-and-rollback-netcode/",
+    "locator": "Rollback implementation and GGPO discussion",
+    "kind": "implementation",
+    "observation": "The developers built their own state tracking and synchronization to replay frames when late inputs contradict predictions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Delay-based netcode",
+    "game": "Under Night In-Birth Exe:Late[st]",
+    "url": "https://arstechnica.com/gaming/2019/10/explaining-how-fighting-games-use-delay-based-and-rollback-netcode/",
+    "locator": "Delay-based netcode, UNIST example",
+    "kind": "implementation",
+    "observation": "The illustrated 90-millisecond match delays a local button press by three frames to allow the opponent’s input to arrive.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Deterministic lockstep",
+    "game": "OpenRA",
+    "url": "https://github.com/OpenRA/OpenRA/blob/b70cab2b43d831039b21528ac88f46180ae02b88/OpenRA.Game/Network/OrderManager.cs",
+    "locator": "OrderManager.cs, IsReadyForNextFrame, ProcessOrders and ReceiveSync, lines 161–169, 202 and 234–275",
+    "kind": "implementation",
+    "observation": "Each network frame waits for every client’s packet, even an empty one. Clients send simulation hashes and compare reports for the same frame.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Delta compression",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/server/sv_snapshot.c",
+    "locator": "SV_EmitPacketEntities and SV_WriteSnapshotToClient",
+    "kind": "implementation",
+    "observation": "The server encodes entity changes against a usable earlier snapshot and uses a baseline for newly included entities.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Interest management",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/server/sv_snapshot.c",
+    "locator": "SV_AddEntitiesVisibleFromPoint",
+    "kind": "implementation",
+    "observation": "The server uses the player’s potentially visible map clusters to decide which entities belong in that client’s snapshot.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Jitter buffer",
+    "game": "VALORANT",
+    "url": "https://playvalorant.com/en-us/news/game-updates/valorant-gameplay-consistency-update/",
+    "locator": "Network buffering and network jitter",
+    "kind": "implementation",
+    "observation": "The server briefly holds movement inputs before processing them to smooth uneven packet arrival times.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Rubber-banding (networking)",
+    "game": "VALORANT",
+    "url": "https://playvalorant.com/en-us/news/game-updates/valorant-gameplay-consistency-update-2/",
+    "locator": "Move Corrections",
+    "kind": "implementation",
+    "observation": "When a late movement input disagrees with the server’s prediction, the player can see their agent jump to the corrected position.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Host migration",
+    "game": "For Honor",
+    "url": "https://www.ubisoft.com/en-gb/game/for-honor/news-updates/2HayRoZjbJzSEJAhJMpeF7/for-honor-nu-met-dedicated-servers-op-alle-platforms",
+    "locator": "Dedicated servers on all platforms, host migration",
+    "kind": "production",
+    "observation": "Moving matches to dedicated servers removed the old handoff of hosting duties when a player left.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "NAT traversal",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/docs/game_coordinator.md",
+    "locator": "Via STUN",
+    "kind": "implementation",
+    "observation": "The coordinator obtains the public addresses and ports seen by a STUN server to help players connect through NAT gateways.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Frame budget",
+    "game": "Fortnite",
+    "url": "https://www.unrealengine.com/tech-blog/lumen-brings-real-time-global-illumination-to-fortnite-battle-royale-chapter-4?lang=en-US",
+    "locator": "Lumen in Chapter 4, console performance target",
+    "kind": "production",
+    "observation": "A 60 fps console target leaves 16.67 milliseconds for a frame, forcing the team to fit indirect lighting into only part of that time.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Frame pacing",
+    "game": "God of War Ragnarök",
+    "url": "https://support.sms.playstation.com/hc/en-us/articles/30692732852749-God-of-War-Ragnar%C3%B6k-PC-Patch-4",
+    "locator": "PC Patch 4, AMD FSR-FG",
+    "kind": "production",
+    "observation": "The PC team corrected uneven frame delivery when AMD FSR Frame Generation was enabled.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Level of detail",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/renderer/tr_mesh.c",
+    "locator": "R_ComputeLOD",
+    "kind": "implementation",
+    "observation": "A model’s projected radius helps choose its mesh detail level, so smaller on-screen models can use cheaper geometry.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Frustum culling",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/renderer/tr_main.c",
+    "locator": "R_CullLocalBox",
+    "kind": "implementation",
+    "observation": "The renderer tests a model’s bounding box against the current view planes and rejects a box entirely outside a plane.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Occlusion culling",
+    "game": "DOOM 3 BFG Edition",
+    "url": "https://github.com/id-Software/DOOM-3-BFG/blob/8aef31523b2b259a28e1cfeb4b27481d4b40a289/neo/renderer/RenderWorld_portals.cpp",
+    "locator": "Portal traversal, PS_BLOCK_VIEW",
+    "kind": "implementation",
+    "observation": "The renderer stops visibility traversal at blocked portals, allowing a closed doorway to hide an adjoining area.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Draw call batching",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/renderer/tr_backend.c",
+    "locator": "RB_RenderDrawSurfList",
+    "kind": "implementation",
+    "observation": "Compatible surfaces from different entities can share a batch when their shader allows merging, as with smoke puffs.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "GPU instancing",
+    "game": "SuperTuxKart",
+    "url": "https://github.com/supertuxkart/stk-code/blob/d9801c670f13b46e3d522c476ba5550123b03eff/src/graphics/cpu_particle_manager.cpp",
+    "locator": "CPUParticleManager::drawAll",
+    "kind": "implementation",
+    "observation": "The particle manager draws a four-vertex strip repeatedly in one instanced call using per-particle data.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Object pooling",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Infrastructure/NetworkObjectPool.cs",
+    "locator": "NetworkObjectPool, RegisterPrefabInternal",
+    "kind": "implementation",
+    "observation": "The game prepares reusable network projectiles in advance and returns spent instances to the pool.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Billboard impostor",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/impostor-baker-plugin-in-unreal-engine",
+    "locator": "Impostor types and Comparing Imposters to Billboards",
+    "kind": "implementation",
+    "observation": "With Nanite off, distant trees use view-dependent sprites captured from above the terrain, typically from a 12-by-12 grid of directions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Dynamic resolution scaling",
+    "game": "DOOM 3 BFG Edition",
+    "url": "https://github.com/id-Software/DOOM-3-BFG/blob/8aef31523b2b259a28e1cfeb4b27481d4b40a289/neo/renderer/ResolutionScale.cpp",
+    "locator": "idResolutionScale::SetCurrentGPUFrameTime",
+    "kind": "implementation",
+    "observation": "The renderer lowers resolution after an expensive GPU frame and requires several faster frames before increasing it again.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Asset streaming",
+    "game": "Factorio",
+    "url": "https://direct.factorio.com/blog/post/fff-264",
+    "locator": "Friday Facts 264, Low VRAM mode and BitmapCache",
+    "kind": "implementation",
+    "observation": "The original Low VRAM mode kept loose sprites in system memory and allocated their graphics textures only when needed for drawing.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Mipmapping",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/renderer/tr_image.c",
+    "locator": "Upload32, R_MipMap",
+    "kind": "implementation",
+    "observation": "The texture uploader repeatedly downsamples an image to build the smaller texture levels used at distance.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Texture compression",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/renderer/tr_image.c",
+    "locator": "Upload32, TC_S3TC",
+    "kind": "implementation",
+    "observation": "For eligible RGB textures the uploader selects an S3TC compressed format when texture compression is available.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Shader precompilation",
+    "game": "DOOM 3 BFG Edition",
+    "url": "https://github.com/id-Software/DOOM-3-BFG/blob/8aef31523b2b259a28e1cfeb4b27481d4b40a289/neo/renderer/RenderProgs.cpp",
+    "locator": "idRenderProgManager::Init, builtins table and LoadGLSLProgram loop",
+    "kind": "implementation",
+    "observation": "During initialization, the renderer loads vertex and fragment shaders and builds GLSL programs for built-in effects such as the GUI and textured surfaces.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Garbage collection spike",
+    "game": "Minecraft: Java Edition",
+    "url": "https://www.minecraft.net/es-es/article/minecraft-java-edition-26-1",
+    "locator": "Java Edition 26.1, garbage collector developer note",
+    "kind": "implementation",
+    "observation": "On compatible devices the game moved from G1GC to generational ZGC to reduce frame-time spikes during memory-heavy tasks.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Memory leak",
+    "game": "Factorio",
+    "url": "https://forums.factorio.com/125108",
+    "locator": "Factorio forum, modded 2.0.28 reproduction steps and developer’s 2.0.29 fix",
+    "kind": "production",
+    "observation": "In a modded Factorio 2.0.28 save, repeatedly rotating a combinator within overlapping power coverage caused memory use to grow. The developer traced it to unnecessary vector growth during insertions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Fill rate",
+    "game": "DOOM 3 BFG Edition",
+    "url": "https://github.com/id-Software/DOOM-3-BFG/blob/8aef31523b2b259a28e1cfeb4b27481d4b40a289/neo/renderer/RenderWorld.cpp",
+    "locator": "r_screenFraction, lines 819–825",
+    "kind": "implementation",
+    "observation": "Developers can shrink the rendered viewport to test whether the number of pixels drawn limits performance.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Game loop",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/qcommon/common.c",
+    "locator": "Com_Frame",
+    "kind": "implementation",
+    "observation": "Each frame processes queued events and advances the server, then runs the client frame on a playing machine.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Fixed timestep",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/server/sv_main.c",
+    "locator": "SV_Frame, sv.timeResidual",
+    "kind": "implementation",
+    "observation": "The server accumulates elapsed milliseconds and advances in whole steps determined by its configured tick rate.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Delta time",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_view.c",
+    "locator": "CG_DrawActiveFrame, cg.frametime",
+    "kind": "implementation",
+    "observation": "The client subtracts the previous frame time from the current time to advance a time-scale fade at a consistent rate.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Entity component system",
+    "game": "Veloren",
+    "url": "https://github.com/veloren/veloren/blob/35a75d57375aec29b6c34d02d9a8793feb3d8754/common/systems/src/stats.rs",
+    "locator": "Stats system, Sys::run, lines 61–103",
+    "kind": "implementation",
+    "observation": "The stats system processes entities with Stats, Health and Energy components, updating maximum health and energy when their modifiers change.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Composition over inheritance",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Gameplay/GameplayObjects/Character/ServerCharacter.cs",
+    "locator": "ServerCharacter, RequireComponent and GetComponent",
+    "kind": "implementation",
+    "observation": "A character gets health, life state and avatar identity from separate components attached to the same object.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Data-driven design",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Gameplay/Action/ActionConfig.cs",
+    "locator": "ActionConfig, ManaCost and SplashDamage",
+    "kind": "implementation",
+    "observation": "Skill configurations expose mana cost and splash damage as editable values for individual actions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Event bus",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/ApplicationLifecycle/ApplicationController.cs",
+    "locator": "ApplicationController, message channel registrations",
+    "kind": "implementation",
+    "observation": "The application registers shared message channels for events including door changes, connection status and character life changes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Observer pattern",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Gameplay/UI/UIHealth.cs",
+    "locator": "Initialize and OnDestroy",
+    "kind": "implementation",
+    "observation": "A health widget subscribes to hit-point changes and removes that callback when the widget is destroyed.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Command pattern",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Gameplay/Action/ActionPlayers/ServerActionPlayer.cs",
+    "locator": "ServerActionPlayer.PlayAction",
+    "kind": "implementation",
+    "observation": "The server turns an action request into an object, queues it and starts it when it reaches the front.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Service locator",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/ApplicationLifecycle/ApplicationController.cs",
+    "locator": "Container.Resolve, lines 83–86",
+    "kind": "implementation",
+    "observation": "The application controller looks up the local session and multiplayer service facade in its shared service container.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Dependency injection",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Gameplay/GameState/ServerBossRoomState.cs",
+    "locator": "Injected fields and OnNetworkSpawn",
+    "kind": "implementation",
+    "observation": "The dungeon state receives a connection manager, persistent game state and life-event subscriber through injected fields.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Prefab",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Gameplay/GameState/ServerBossRoomState.cs",
+    "locator": "SpawnPlayer, m_PlayerPrefab",
+    "kind": "implementation",
+    "observation": "The server instantiates a shared player prefab for each newcomer before configuring their character.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Scene management",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Gameplay/GameState/ServerBossRoomState.cs",
+    "locator": "BossDefeated and PostGame scene load",
+    "kind": "implementation",
+    "observation": "After the boss dies, the server records victory and uses network scene management to move the group to PostGame.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Plugin architecture",
+    "game": "Mindustry",
+    "url": "https://github.com/Anuken/Mindustry/blob/19a0f40d44514f4802a8b79770456e7e32e34da0/core/src/mindustry/mod/Mods.java",
+    "locator": "metaFiles and plugin loading",
+    "kind": "implementation",
+    "observation": "The mod loader recognizes plugin-specific metadata files and expects Java plugin classes to inherit from the game’s Plugin type.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Mod support",
+    "game": "OpenRA",
+    "url": "https://github.com/OpenRA/OpenRA/blob/b70cab2b43d831039b21528ac88f46180ae02b88/README.md",
+    "locator": "Modding",
+    "kind": "behavior",
+    "observation": "The project supplies a mod SDK and a guide for players creating their own real-time strategy conversions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Scripting language",
+    "game": "OpenRA",
+    "url": "https://github.com/OpenRA/OpenRA/blob/b70cab2b43d831039b21528ac88f46180ae02b88/mods/ra/maps/ant-01/ant-01.lua",
+    "locator": "Ant mission, lines 23 and 62–69",
+    "kind": "implementation",
+    "observation": "A Lua trigger gives the Allies an outpost defense objective and marks it failed if all listed base buildings leave the world.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Seeded randomness",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/genworld.cpp",
+    "locator": "World generation, _random.SetSeed",
+    "kind": "implementation",
+    "observation": "World generation seeds its random sequence from the map settings so players can reproduce a starting landscape.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Autosave",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/openttd.cpp",
+    "locator": "_autosave_interval",
+    "kind": "implementation",
+    "observation": "A real-time interval timer triggers numbered saves of the running transport game.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Manual save",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/lang/english.txt",
+    "locator": "STR_FILE_MENU_SAVE_GAME and STR_SAVELOAD_SAVE_TOOLTIP",
+    "kind": "behavior",
+    "observation": "Players can open Save Game from the file menu and record their transport empire under a chosen name.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Quicksave",
+    "game": "Cataclysm: Dark Days Ahead",
+    "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/c8b5c76a02d55ad229ca02177811367e55cc4d4f/src/handle_action.cpp",
+    "locator": "ACTION_QUICKSAVE",
+    "kind": "implementation",
+    "observation": "The quicksave action directly calls the survivor’s save routine without opening a file selection menu.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Save slot",
+    "game": "OpenRA",
+    "url": "https://github.com/OpenRA/OpenRA/blob/b70cab2b43d831039b21528ac88f46180ae02b88/OpenRA.Mods.Common/Widgets/Logic/GameSaveBrowserLogic.cs",
+    "locator": "LoadGames and Rename",
+    "kind": "implementation",
+    "observation": "The save browser lists distinct named game files and lets players rename a selected entry.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Suspend save",
+    "game": "Returnal",
+    "url": "https://blog.playstation.com/2021/10/26/returnal-2-0-update-brings-suspend-cycle-and-photo-mode",
+    "locator": "Suspend Cycle",
+    "kind": "behavior",
+    "observation": "Using Suspend Cycle creates a one-use checkpoint that disappears when play resumes. The option is unavailable during boss battles.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Rolling backup",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/fios.cpp",
+    "locator": "Numbered save names, lines 767–772",
+    "kind": "implementation",
+    "observation": "When the next autosave number reaches the configured limit, numbering returns to zero and the oldest slot gets reused.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Cloud save",
+    "game": "Hades II",
+    "url": "https://www.supergiantgames.com/faqs/hades-ii/",
+    "locator": "Nintendo Switch/Switch 2 Cross-Saves Not Showing Up on PC",
+    "kind": "behavior",
+    "observation": "After saving in a new location on Switch, Sync & Quit sends the run to cloud storage so it becomes available on PC.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Cross-progression",
+    "game": "Hades II",
+    "url": "https://www.supergiantgames.com/faqs/hades-ii/",
+    "locator": "Nintendo Switch/Switch 2 Cross-Saves Not Showing Up on PC",
+    "kind": "behavior",
+    "observation": "Players can link their PC and Switch accounts and continue the same save slot across platforms.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Save migration",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/saveload/afterload.cpp",
+    "locator": "SaveLoadVersion::PauseModes",
+    "kind": "implementation",
+    "observation": "Loading an older save translates its numeric pause state into the newer set of pause modes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Corruption detection",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/saveload/saveload.cpp",
+    "locator": "LZO load path, Bad checksum",
+    "kind": "implementation",
+    "observation": "The LZO reader checks an Adler checksum and reports a corrupt save when the stored value disagrees.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Atomic write",
+    "game": "Veloren",
+    "url": "https://github.com/veloren/veloren/blob/35a75d57375aec29b6c34d02d9a8793feb3d8754/server/src/settings/editable.rs",
+    "locator": "save_to_file, AtomicFile::new and write_all, lines 252–267",
+    "kind": "implementation",
+    "observation": "The server validates edited settings and writes their serialized contents through an atomic file operation that allows replacement of the previous settings file.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Save conflict resolution",
+    "game": "Hades II",
+    "url": "https://www.supergiantgames.com/faqs/hades-ii/",
+    "locator": "Nintendo Switch/Switch 2 Cross-Saves Not Showing Up on PC",
+    "kind": "behavior",
+    "observation": "If the PC and Switch copies of a slot disagree, the Play menu lets the player choose which progress to keep.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Serialization",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/saveload/map_sl.cpp",
+    "locator": "MAPTChunkHandler and MAPHChunkHandler",
+    "kind": "implementation",
+    "observation": "The map writer packs tile types and tile heights into separate chunks that the loader reads back into tiles.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "World persistence",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/saveload/map_sl.cpp",
+    "locator": "MAPHChunkHandler, Save and Load",
+    "kind": "implementation",
+    "observation": "Terrain heights are saved tile by tile so landscaping survives reopening the map.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Save indicator",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/statusbar_gui.cpp",
+    "locator": "SBI_SAVELOAD_START and SBI_SAVELOAD_FINISH",
+    "kind": "implementation",
+    "observation": "The status bar switches to a saving message while the game writes progress and clears it when saving finishes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Background loading",
+    "game": "Shattered Pixel Dungeon",
+    "url": "https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/scenes/InterlevelScene.java",
+    "locator": "Loading thread and update, lines 414–486",
+    "kind": "implementation",
+    "observation": "A worker thread handles the floor transition while the scene continues updating the animated loading message.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Playtesting",
+    "game": "Moving Out",
+    "url": "https://blog.playstation.com/archive/2020/04/27/how-playtesting-helped-shape-hilarious-multiplayer-puzzler-moving-out-out-on-ps4-tomorrow/",
+    "locator": "Co-throw playtest",
+    "kind": "production",
+    "observation": "Seeing two players try to toss a photocopier off a balcony inspired the team to support cooperative throws of heavy objects.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Usability testing",
+    "game": "Moving Out",
+    "url": "https://blog.playstation.com/archive/2020/04/27/how-playtesting-helped-shape-hilarious-multiplayer-puzzler-moving-out-out-on-ps4-tomorrow/",
+    "locator": "Art director’s account of room identification",
+    "kind": "production",
+    "observation": "Tests showed that tinting walls and floors together made it easier for teammates to identify rooms and coordinate by color.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Smoke test",
+    "game": "Mindustry",
+    "url": "https://github.com/Anuken/Mindustry/blob/19a0f40d44514f4802a8b79770456e7e32e34da0/tests/src/test/java/ApplicationTests.java",
+    "locator": "initialization, playMap and spawnWaves",
+    "kind": "production",
+    "observation": "Short checks confirm the game initializes, loads the test map and spawns enemies when a wave starts.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Regression testing",
+    "game": "Mindustry",
+    "url": "https://github.com/Anuken/Mindustry/blob/19a0f40d44514f4802a8b79770456e7e32e34da0/tests/src/test/java/ApplicationTests.java",
+    "locator": "load77Save and load85Save",
+    "kind": "production",
+    "observation": "The test suite reopens archived saves from earlier builds and checks their map dimensions to catch compatibility regressions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Unit test",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/tests/tilearea.cpp",
+    "locator": "SpiralTileSequence - minimum",
+    "kind": "production",
+    "observation": "A small test checks the tile coordinates returned by a spiral traversal against an expected sequence.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Integration test",
+    "game": "Mindustry",
+    "url": "https://github.com/Anuken/Mindustry/blob/19a0f40d44514f4802a8b79770456e7e32e34da0/tests/src/test/java/ApplicationTests.java",
+    "locator": "saveLoad",
+    "kind": "production",
+    "observation": "The test spawns a damaged Dagger, saves the map, resets the world and checks that the restored unit retains its health.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Soak test",
+    "game": "DK Mobile",
+    "url": "https://www-akamai.opentext.com/customers/ntrance",
+    "locator": "Ntrance case study, eight-hour soak testing",
+    "kind": "production",
+    "observation": "Ntrance ran complex game-server scenarios for eight hours to expose resource leaks that shorter tests could miss.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Load testing",
+    "game": "VALORANT",
+    "url": "https://www.riotgames.com/en/news/scalability-and-load-testing-valorant",
+    "locator": "First load test and player-count ramp",
+    "kind": "production",
+    "observation": "Riot began with 1,000 simulated players and increased the load after fixing bottlenecks until the platform supported a two-million-player test.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Compatibility testing",
+    "game": "Factorio",
+    "url": "https://direct.factorio.com/blog/post/fff-368",
+    "locator": "Friday Facts 368, Steam Deck support",
+    "kind": "production",
+    "observation": "Testing the native Linux build on Steam Deck showed good performance but exposed the need for a workable mapping from handheld controls to keyboard and mouse.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Certification testing",
+    "game": "Warframe",
+    "url": "https://forums.warframe.com/topic/1355354-the-warframe-lexicon-for-updates-patch-notes/",
+    "locator": "Code changes and Cert Builds",
+    "kind": "production",
+    "observation": "Warframe submits packaged code changes for console checks that include crashes and interference with core system functionality.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Balance testing",
+    "game": "League of Legends",
+    "url": "https://www.leagueoflegends.com/en-us/news/dev/dev-champion-balance-framework/",
+    "locator": "Champion Balance Framework, Average Play, win rate and ban rate",
+    "kind": "production",
+    "observation": "Under Riot’s 2019 framework for average play, a higher ban rate lowered the win rate needed to flag a champion as too strong.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "A/B testing",
+    "game": "Refraction",
+    "url": "https://grail.cs.washington.edu/wp-content/uploads/2015/08/orourke2014bpa.pdf",
+    "locator": "p. 7, experiment design and Data Analysis and Results",
+    "kind": "production",
+    "observation": "Researchers randomly assigned new players to a growth-mindset version or a control and compared active play time and levels played.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Bug triage",
+    "game": "Cataclysm: Dark Days Ahead",
+    "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/c8b5c76a02d55ad229ca02177811367e55cc4d4f/doc/ISSUE_TRIAGE.md",
+    "locator": "Priority triage, crashes and data loss",
+    "kind": "production",
+    "observation": "The project prioritizes crash and data-loss reports while requiring confirmation for less clear complaints about unexpected behavior.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Reproduction steps",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/.github/ISSUE_TEMPLATE/bug.yaml",
+    "locator": "Steps to reproduce",
+    "kind": "production",
+    "observation": "The bug form asks reporters for the steps leading to a fault alongside the game version and expected and actual results.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Crash reporting",
+    "game": "Mindustry",
+    "url": "https://github.com/Anuken/Mindustry/blob/19a0f40d44514f4802a8b79770456e7e32e34da0/core/src/mindustry/net/CrashHandler.java",
+    "locator": "CrashHandler.log and crash report creation",
+    "kind": "implementation",
+    "observation": "The crash handler writes a dated local report and can identify a mod likely to have caused the failure.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Telemetry",
+    "game": "VALORANT",
+    "url": "https://playvalorant.com/en-us/news/game-updates/valorant-gameplay-consistency-update-2/",
+    "locator": "Patch 4.10, Looking Forward, processing-delay telemetry",
+    "kind": "production",
+    "observation": "Riot added telemetry to measure the processing delays players experience from match to match and assess changes to network buffering.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Network condition simulation",
+    "game": "Boss Room",
+    "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/Assets/Scripts/Utils/NetworkSimulatorUIMediator.cs",
+    "locator": "ChangeConnectionPreset and TriggerLagSpike",
+    "kind": "production",
+    "observation": "Testers can apply a network preset or trigger a lag spike of a chosen duration during multiplayer play.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Debug console",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/console_cmds.cpp",
+    "locator": "ConGetSeed",
+    "kind": "implementation",
+    "observation": "The getseed console command prints the seed used to generate the current map.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Debug overlay",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/docs/logging_and_performance_metrics.md",
+    "locator": "Frame rate and performance metrics",
+    "kind": "behavior",
+    "observation": "The Frame Rate window shows simulation speed alongside the graphics frame rate while the transport network runs.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Cheat menu",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/lang/english.txt",
+    "locator": "STR_CHEATS through STR_CHEAT_EXTRA_DYNAMITE",
+    "kind": "behavior",
+    "observation": "Sandbox Options lets players add company funds and bulldoze normally immovable objects.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Debug drawing",
+    "game": "DOOM 3 BFG Edition",
+    "url": "https://github.com/id-Software/DOOM-3-BFG/blob/8aef31523b2b259a28e1cfeb4b27481d4b40a289/neo/renderer/tr_backend_rendertools.cpp",
+    "locator": "r_showTris",
+    "kind": "implementation",
+    "observation": "The triangle display draws mesh edges over the game view so developers can inspect geometry in place.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Profiler",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/docs/logging_and_performance_metrics.md",
+    "locator": "Frame rate and performance metrics, Cargo handling",
+    "kind": "production",
+    "observation": "Players can open a graph of per-tick processing times to see how much time cargo handling consumes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Frame debugger",
+    "game": "Factorio",
+    "url": "https://forums.factorio.com/viewtopic.php?t=118863",
+    "locator": "Nuclear item glow report, opening post",
+    "kind": "production",
+    "observation": "A player inspecting a frame in RenderDoc traced an unexpectedly high draw-call count to a belt of glowing nuclear fuel.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hot reload",
+    "game": "DOOM 3 BFG Edition",
+    "url": "https://github.com/id-Software/DOOM-3-BFG/blob/8aef31523b2b259a28e1cfeb4b27481d4b40a289/neo/renderer/ImageManager.cpp",
+    "locator": "R_ReloadImages_f",
+    "kind": "implementation",
+    "observation": "The reloadImages command refreshes textures whose source files changed so artists can see edits in the running level.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Version control",
+    "game": "For Honor",
+    "url": "https://news.ubisoft.com/en-us/article/219qSeV0Zh33JOI9cKY4ly/how-for-honor-made-testing-a-celebrated-player-experience",
+    "locator": "The Problem with Test Servers, development branches",
+    "kind": "production",
+    "observation": "Parallel branches for the test servers left developers manually merging thousands of game data changes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Continuous integration",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/.github/workflows/ci-linux.yml",
+    "locator": "Build and Test steps",
+    "kind": "production",
+    "observation": "The Linux workflow builds OpenTTD with CMake and runs the test suite through CTest with a timeout.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Build pipeline",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/.github/workflows/release-windows.yml",
+    "locator": "Build tools, Build (with installer), Sign installer",
+    "kind": "production",
+    "observation": "The Windows release workflow builds host tools, produces a game installer and signs it.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Feature flag",
+    "game": "Cataclysm: Dark Days Ahead",
+    "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/c8b5c76a02d55ad229ca02177811367e55cc4d4f/src/options.cpp",
+    "locator": "AUTO_FEATURES option group",
+    "kind": "implementation",
+    "observation": "One master switch enables configured automatic actions, which are suspended while a hostile monster is visible.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Asset validation",
+    "game": "OpenRA",
+    "url": "https://github.com/OpenRA/OpenRA/blob/b70cab2b43d831039b21528ac88f46180ae02b88/OpenRA.Mods.Common/Lint/CheckVoiceReferences.cs",
+    "locator": "CheckVoices",
+    "kind": "production",
+    "observation": "A content check reports an actor when one of its traits requests a voice missing from the assigned voice set.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Replay system",
+    "game": "Quake III Arena",
+    "url": "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/client/cl_main.c",
+    "locator": "CL_WriteDemoMessage and CL_PlayDemo_f",
+    "kind": "implementation",
+    "observation": "The client records server messages to a demo file and reads those messages back to replay the match.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Visual scripting",
+    "game": "Lyra Starter Game",
+    "url": "https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine",
+    "locator": "Shooter Core Content",
+    "kind": "implementation",
+    "observation": "The playable shooter sample supplies actor Blueprints for teleporters and grenades in its core gameplay content.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Level editor",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/lang/english.txt",
+    "locator": "STR_SCENEDIT_TOOLBAR_TOWN_GENERATION_TOOLTIP and INDUSTRY_GENERATION_TOOLTIP",
+    "kind": "behavior",
+    "observation": "Scenario authors can place towns and industries to define the transport opportunities on a map.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Issue tracker",
+    "game": "OpenRA",
+    "url": "https://github.com/OpenRA/OpenRA/blob/b70cab2b43d831039b21528ac88f46180ae02b88/README.md",
+    "locator": "FAQ and problem reporting",
+    "kind": "production",
+    "observation": "The project directs players who encounter problems to the shared OpenRA GitHub issue tracker.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Internationalization",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/strings.cpp",
+    "locator": "ReadLanguagePack",
+    "kind": "implementation",
+    "observation": "Loading a language pack sets the interface writing direction from that language’s metadata.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "String table",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/lang/english.txt",
+    "locator": "STR_QUANTITY_MAIL and STR_QUANTITY_PASSENGERS",
+    "kind": "implementation",
+    "observation": "The English table gives mail and passenger quantities separate identifiers and translation patterns.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Text expansion",
+    "game": "Factorio",
+    "url": "https://forums.factorio.com/viewtopic.php?f=58&t=85959",
+    "locator": "Factorio forum, Too long translations in controls settings, German reproduction steps",
+    "kind": "behavior",
+    "observation": "German control labels in the Editor and Debug sections could exceed the space available on a button, with clipping varying by UI scale.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pseudolocalization",
+    "game": "Stonehearth",
+    "url": "https://github.com/stonehearth/startermod_locale",
+    "locator": "Starter locale mod, en-XA.json",
+    "kind": "production",
+    "observation": "The official sample mod transforms the base game and Rayya’s Children strings into accented English so developers can inspect how they render.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Right-to-left layout",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/window.cpp",
+    "locator": "IsGoodAutoPlace2",
+    "kind": "implementation",
+    "observation": "Automatic window placement reverses the permitted left and right overhangs when the interface reads right to left.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Font fallback",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/strings.cpp",
+    "locator": "DetermineRequiredGlyphs and FindFallbackFont, lines 2388–2413",
+    "kind": "implementation",
+    "observation": "When the chosen fonts lack required glyphs, the game looks for a fallback using the language code and reloads affected sizes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Plural rules",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/lang/polish.txt",
+    "locator": "STR_QUANTITY_MAIL",
+    "kind": "implementation",
+    "observation": "The Polish mail counter selects among three endings for the word describing a package according to the quantity.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Grammatical gender",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/lang/german.txt",
+    "locator": "STR_NEWS_INDUSTRY_CONSTRUCTION",
+    "kind": "implementation",
+    "observation": "The German construction announcement varies the ending of the adjective for “new” to agree with the industry name.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "String interpolation",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/lang/english.txt",
+    "locator": "STR_NEWS_INDUSTRY_CONSTRUCTION",
+    "kind": "implementation",
+    "observation": "A news template inserts the industry and nearby town into a construction announcement.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Locale formatting",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/strings.cpp",
+    "locator": "Lines 470–472, 509–512 and 629–632",
+    "kind": "implementation",
+    "observation": "The language supplies default decimal and digit-group separators. For currency grouping, the game checks the player setting, then the currency, then the language.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Translation context",
+    "game": "Cataclysm: Dark Days Ahead",
+    "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/c8b5c76a02d55ad229ca02177811367e55cc4d4f/src/item.cpp",
+    "locator": "pgettext, corpse ownership qualifier",
+    "kind": "implementation",
+    "observation": "Corpse descriptions label ownership phrases for translators so the placeholders can be interpreted and ordered correctly.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Localization glossary",
+    "game": "Cataclysm: Dark Days Ahead",
+    "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/c8b5c76a02d55ad229ca02177811367e55cc4d4f/doc/TRANSLATING.md",
+    "locator": "Glossary, Exodii",
+    "kind": "production",
+    "observation": "The translation guide explains the faction name Exodii through its link to exodus and the survivors’ displacement.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Dubbing",
+    "game": "Ghost of Tsushima",
+    "url": "https://blog.de.playstation.com/2020/07/16/ghost-of-tsushima-die-deutsche-stimme-von-jin-sakai/",
+    "locator": "German recording sessions for Jin Sakai",
+    "kind": "production",
+    "observation": "Johannes Semm recorded Jin’s German dialogue and separate combat reactions, including grunts after blows and falls.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Culturalization",
+    "game": "Animal Crossing: New Leaf",
+    "url": "https://iwataasks.nintendo.com/interviews/3ds/animalcrossing-newleaf/0/4/",
+    "locator": "New Year’s Noodles and a Dozen Grapes",
+    "kind": "production",
+    "observation": "The team worked with staff in Spain to design a dozen-grapes item around the Spanish custom of eating twelve grapes at midnight on New Year’s Eve.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Language selector",
+    "game": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/237f71bc54ec1f94b9280135ff430aa4b1b7e5fc/src/settings_gui.cpp",
+    "locator": "WID_GO_LANG_DROPDOWN",
+    "kind": "implementation",
+    "observation": "The interface language dropdown hides insufficiently translated choices in release builds.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Linguistic testing",
+    "game": "Cataclysm: Dark Days Ahead",
+    "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/c8b5c76a02d55ad229ca02177811367e55cc4d4f/doc/TRANSLATING.md",
+    "locator": "Compiling and testing translations, lines 402–414",
+    "kind": "production",
+    "observation": "The guide walks a translator through running the game in Russian on a New Zealand English system to check the text in context.",
+    "reviewed": "2026-12-18"
+  }
+]

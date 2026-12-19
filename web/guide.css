@@ -43,6 +43,10 @@ kbd{border:1px solid #d4d1de;border-radius:5px;padding:0 7px}
 #tabs [aria-pressed=true],#tabs button:hover{color:var(--lilac)}
 #tabs [aria-pressed=true]{border-color:var(--lilac)}
 #tabs [aria-pressed=true] b{background:var(--accent)}
+#coverage{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:16px;padding:14px 18px;font-size:15px;font-variant-numeric:tabular-nums}
+#coverage progress{display:block;width:100%;height:9px;accent-color:var(--mint);margin-top:5px}
+#totals{color:var(--sub)}
+#coverage select{margin:0 0 0 auto;width:auto;min-height:44px;font-size:15px}
 #browse{display:grid;grid-template-columns:35% 1fr;gap:24px;padding-bottom:60px;align-items:start}
 #results{display:grid;gap:6px;min-width:0;max-height:calc(100vh - 64px);overflow:auto;position:sticky;top:24px;padding:5px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .result{background:none;border-color:transparent;display:flex;gap:16px;text-align:left;justify-content:start;min-width:0;padding:15px 13px;width:100%;border-radius:12px}
@@ -50,6 +54,7 @@ kbd{border:1px solid #d4d1de;border-radius:5px;padding:0 7px}
 .result strong{font-weight:630;font-size:17px;letter-spacing:-.3px}
 .result span{min-width:0}
 .result small{display:block;font-weight:400;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result .titles,.example strong+small{color:var(--mint)}
 .result i{display:grid;place-items:center;width:42px;height:42px;background:#312c45;color:var(--lilac);border-radius:12px;flex:none}
 .result i[data-family=movement],.result i[data-family=games]{background:#203a39;color:var(--mint)}
 .result i[data-family=combat],.result i[data-family=names]{background:#3f2d30;color:#ffb892}
@@ -68,6 +73,10 @@ article p,article li{color:#d2cedf}
 article p+p{margin-top:10px}
 article section{padding-top:18px;margin-top:20px;border-top:1px solid var(--line)}
 article section h3:first-child{margin-top:0}
+.example{margin-top:12px;border-left:2px solid var(--mint);padding-left:14px}
+.example strong+small{display:inline-block;text-transform:capitalize;margin-left:6px}
+.example p{margin:4px 0}
+.example a{font-size:14px}
 article ul,article ol{padding-left:21px;margin:8px 0}
 li+li{margin-top:9px}
 article button.text{padding:0;min-height:30px;background:none;border:0;color:var(--lilac);font-size:inherit;text-align:left}
@@ -119,7 +128,8 @@ textarea{resize:vertical}
   #tabs b{margin-left:1px;font-size:11px;padding:3px}
   #browse{display:block}
   #results{max-height:none;position:static}
-  article,.reading #hero,.reading #results,.reading #tabs{display:none}
+  #coverage{gap:8px 18px;font-size:14px}
+  article,.reading #hero,.reading #results,.reading #tabs,.reading #coverage{display:none}
   .reading article{display:block}
   #back{display:inline-flex;margin-bottom:20px}
 }
@@ -134,4 +144,5 @@ textarea{resize:vertical}
   #hero:after{background:linear-gradient(0deg,#211b33 calc(100% - 155px),transparent calc(100% - 74px))}
   dialog{border-radius:0;padding:14px}
   #tabs button{font-size:13px}
+  #coverage>div,#coverage select{width:100%}
 }

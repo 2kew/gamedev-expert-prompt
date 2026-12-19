@@ -22,6 +22,44 @@ def _names(row):
         row["term"], row["request"], *note.get("aliases", []), *note.get("phrases", [])))
 
 
+def _game_rows(rows, titles):
+    names = set(map(gamedev._joined, titles))
+    return [row for row in rows
+            if any(gamedev._joined(e["game"]) in names for e in row.get("examples", []))]
+
+
+def _evidence_title(query, rows, canonical=None):
+    """Use the same filler rule as LookupIndex.resolve, preferring the longest title."""
+    whole, runs, words = gamedev._joined(query), gamedev._runs(query), gamedev._stems(query)
+    titles = {e["game"] for row in rows for e in row.get("examples", [])}
+    if canonical:
+        titles.add(canonical)
+    matches = [title for title in titles if gamedev._joined(title) == whole or
+               (words and gamedev._joined(title) in runs and words <= gamedev._stems(title))]
+    return max(matches, key=lambda t: (len(gamedev._joined(t)), t == canonical, t), default=canonical)
+
+
+def _glossary_hits(query, rows, terms):
+    candidates = vocabulary.search_result(query, rows, terms, 3)["results"]
+    name = gamedev._joined(query)
+    exact = [row for row in candidates if name in _names(row)]
+    return candidates, exact
+
+
+def _descriptive_match(words, row):
+    if "definition" not in row:
+        return False
+    if len(words & gamedev._stems(row["request"])) >= 3:
+        return True
+    # Preserve distinctive pairs in curated paraphrases, even with extra scene details.
+    note = row.get("note", {})
+    for phrase in [row["term"], *note.get("aliases", []), *note.get("phrases", [])]:
+        overlap = words & gamedev._stems(phrase) - {"through", "behind", "add", "show"}
+        if len(overlap) >= 2:
+            return True
+    return False
+
+
 def _split_candidates(query, rows, terms):
     """Separate explicit technical requests only when their scope is unambiguous."""
     clauses = re.split(r"\s+(?:and|plus|with|or|versus|vs)\s+|[,;+]", query, flags=re.I)
@@ -38,6 +76,17 @@ def _split_candidates(query, rows, terms):
         else:
             keep.append(part.strip())
     return (" and ".join(keep), matches) if matches else (query, [])
+
+
+def _with_engine_warnings(result):
+    engine = result["engine"]
+    for row in result["candidates"] + result["glossary"]:
+        url = row.get("note", {}).get("url", "")
+        for host, source in (("dev.epicgames.com", "unreal"), ("docs.godotengine.org", "godot"),
+                             ("docs.unity3d.com", "unity")):
+            if engine and source != engine and host in url:
+                result["warnings"].append(f"{row['term']} cites {source.title()} documentation. Verify equivalent controls in {engine.title()}.")
+    return result
 
 
 def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOCABULARY_DIR):
@@ -61,7 +110,17 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
     if game_id:
         result.update(status="game", game=games[game_id],
                       choices=[_option(t, games) for t in found["suggestions"]])
-        return result
+        try:
+            rows = vocabulary.visible(vocabulary.load(folder), terms)
+            # Aliases can also be the name of a different edition or an earlier game.
+            canonical = games[game_id]["title"]
+            title = _evidence_title(query, rows, canonical)
+            result["glossary"] = _game_rows(rows, [title])
+            if gamedev._joined(title) != gamedev._joined(canonical):
+                result.update(status="glossary", game=None, choices=[])
+        except gamedev.DataError:
+            result["warnings"].append("Glossary lookup unavailable. Check the vocabulary files.")
+        return _with_engine_warnings(result)
 
     # Check literal technical names before accepting a fuzzy gameplay match.
     candidates, rows, exact = [], [], []
@@ -77,11 +136,13 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
             positive = re.sub(r"\s+(?:with|and|but)$", "", positive.rstrip(" ,"))
             positive = re.sub(r"^(?:how (?:do|can) i |should i use |please )?"
                               r"(?:make |add |show me |give me )?(?:a |an |the )?", "", positive)
-            candidates = vocabulary.search_result(query, rows, terms, 3)["results"]
-            exact = [r for r in candidates if gamedev._joined(query) in _names(r)]
+            candidates, exact = _glossary_hits(query, rows, terms)
+            # Exact title queries should enumerate the entire game, even above the
+            # fuzzy suggestion limit. Preserve an identically named concept too.
+            if title := _evidence_title(query, rows):
+                exact.extend(r for r in _game_rows(rows, [title]) if r not in exact)
             if not exact and positive and positive != raw:
-                candidates = vocabulary.search_result(positive, rows, terms, 3)["results"]
-                exact = [r for r in candidates if gamedev._joined(positive) in _names(r)]
+                candidates, exact = _glossary_hits(positive, rows, terms)
             if exact:
                 remaining = ""
             elif positive:
@@ -114,11 +175,14 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
                     and not brief["conflicts"] and not gamedev._mentioned(remaining, terms)
                     and not compose.NEG.search(remaining.lower())):
                 words = gamedev._stems(remaining) - gamedev.STOPWORDS
-                result["candidates"] = [r for r in candidates if "definition" in r and
-                    len(words & gamedev._stems(r["request"])) >= 3]
+                result["candidates"] = [r for r in candidates if _descriptive_match(words, r)]
+                if result["candidates"]:
+                    result.update(status="glossary", choices=[], brief=None)
         elif candidates:
             result["candidates"] = candidates
-            result["status"] = "clarify"
+            result["status"] = ("glossary" if len(candidates) == 1 and
+                                _descriptive_match(gamedev._stems(remaining), candidates[0])
+                                else "clarify")
         for key in selected:
             term = by_id[key]
             record = _option(term, games)
@@ -133,18 +197,25 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
     if result["candidates"] and scan and not result["reviewed"]:
         scan["guidance"] = project.media_guidance({item["kind"] for item in scan["evidence"]}) or [
             "Verify the active scene and project settings before testing this suggestion."]
-    for row in result["candidates"]:
-        url = row.get("note", {}).get("url", "")
-        for host, source in (("dev.epicgames.com", "unreal"), ("docs.godotengine.org", "godot"),
-                             ("docs.unity3d.com", "unity")):
-            if engine and source != engine and host in url:
-                result["warnings"].append(f"{row['term']} cites {source.title()} documentation. Verify equivalent controls in {engine.title()}.")
     hits = result["candidates"]
     result["glossary"] = [row for row in hits if "definition" in row]
+    if result["reviewed"]:
+        if not rows:
+            try:
+                rows = vocabulary.load(folder)
+            except gamedev.DataError:
+                if not result["warnings"]:
+                    result["warnings"].append("Glossary lookup unavailable. Check the vocabulary files.")
+        selected_names = {gamedev._joined(n) for r in result["reviewed"]
+                          for n in gamedev._names(by_id[r["id"]])}
+        for row in rows:
+            if (row.get("examples") and gamedev._joined(row["term"]) in selected_names
+                    and row not in result["glossary"]):
+                result["glossary"].append(row)
     result["candidates"] = [row for row in hits if "definition" not in row]
     if result["status"] == "candidate" and result["glossary"]:
         result["status"] = "mixed" if result["candidates"] else "glossary"
-    return result
+    return _with_engine_warnings(result)
 
 
 def markdown(result):
@@ -179,6 +250,9 @@ def markdown(result):
                 if note["compare"]:
                     lines.append("Compare — " + ", ".join(note["compare"]))
                 lines.append("Engine reference — " + note["url"])
+            for e in row.get("examples", []):
+                lines += ["", f"- {e['game']} ({e['kind']}) — {e['observation']}",
+                          f"  {e['locator']} · reviewed {e['reviewed']} · <{e['url']}>"]
     if result["candidates"]:
         lines += ["", "## Candidate suggestions · verify the fit before building"]
         for row in result["candidates"]:

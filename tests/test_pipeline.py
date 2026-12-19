@@ -1,4 +1,6 @@
 """The private queue, intake and report use disposable project roots."""
+import contextlib
+import io
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor
@@ -8,8 +10,9 @@ import gamedev
 import intake
 import pipeline
 import proposals
+import vocabulary
 from test_graph import GraphCase
-from test_vocabulary import write_vocabulary
+from test_vocabulary import NOTE, write_vocabulary
 
 
 class PipelineTests(GraphCase):
@@ -30,11 +33,107 @@ class PipelineTests(GraphCase):
     def claim(self, size=2, now=10):
         return pipeline.queue(self.root, self.today, True, size, now=now)
 
+    def write_glossary(self, extra=0):
+        lines = ["# Glossary", vocabulary.GLOSSARY]
+        for topic, names in [
+            ("Motion", ["Foot IK blending", "Foot IK", "Look-at constraint",
+                        *(f"Extra {i}" for i in range(extra))]),
+            ("Timing", ["Input window", "Hit pause"]),
+        ]:
+            lines.extend(["## " + topic, vocabulary.FULL_HEADER, vocabulary.FULL_DIVIDER])
+            for name in names:
+                other = "Foot IK" if name == "Input window" else "Input window"
+                lines.append(f"| {name} | Try {name} | Describe the observed motion. | "
+                             f"Adjust the target pose. | Test on uneven stairs. | {other} |")
+        folder = write_vocabulary(self.root, "\n".join(lines))
+        (folder / "notes.json").write_text(json.dumps({"Foot IK": NOTE}))
+        (folder / "evidence").mkdir()
+        return folder / "evidence/fixture.json"
+
+    def example(self, term, game="Sample 0", source="manual", kind="behavior"):
+        return dict(term=term, game=game, url=f"https://example.com/{source}", kind=kind,
+                    locator="Motion chapter", observation=f"The fixture illustrates {term}.",
+                    reviewed=self.today.isoformat())
+
+    def test_original_glossary_evidence_is_live_and_independent_of_promotions(self):
+        path = self.write_glossary()
+        initial = pipeline.queue(self.root, self.today)
+        self.assertEqual(initial["published"]["glossary"], 4)  # Hit pause is a mechanics alias.
+        self.assertEqual(initial["glossary"]["technical_notes"], 1)
+        self.assertEqual(initial["glossary"]["game_evidence"]["missing"], 5)
+        path.write_text(json.dumps([
+            self.example("Foot IK blending"),
+            self.example("Foot IK blending", "Sample 1", "talk", "implementation"),
+            self.example("Input window", "Sample-0"),
+            self.example("Input window", source="notes", kind="production"),
+        ]))
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(pipeline.main(["status", "--json"], self.root), 0)
+        report = json.loads(output.getvalue())
+        self.assertEqual(report["published"], initial["published"])
+        self.assertEqual(report["glossary"]["by_topic"], {"Motion": 3, "Timing": 1})
+        evidence = report["glossary"]["game_evidence"]
+        topics = evidence.pop("by_topic")
+        self.assertEqual(evidence, dict(total=5, verified=2, missing=3,
+                         missing_terms=["Foot IK", "Look-at constraint", "Hit pause"],
+                         distinct_games=2, distinct_sources=3, links=4, term_game_pairs=3,
+                         with_two_or_more_games=1))
+        self.assertEqual(topics["Timing"], dict(total=2, verified=1, missing=1,
+                         missing_terms=["Hit pause"], distinct_games=1, distinct_sources=2,
+                         links=2, term_game_pairs=1, with_two_or_more_games=0))
+        self.assertEqual(topics["Motion"]["missing_terms"], ["Foot IK", "Look-at constraint"])
+        self.assertEqual(report["available"]["game"], 120)
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(pipeline.main(["status"], self.root), 0)
+        self.assertIn("2/5 verified | 3 missing | 1 with 2+ games", output.getvalue())
+        self.assertFalse((self.root / ".local").exists())
+        path.write_text(json.dumps([self.example("Hit pause")]))
+        after = pipeline.queue(self.root, self.today)
+        self.assertEqual(after["published"], initial["published"])
+        updated = after["glossary"]["game_evidence"]
+        self.assertEqual(updated["verified"], 1)
+        self.assertNotIn("Hit pause", updated["missing_terms"])
+
+    def test_missing_first_with_active_checked_pending_and_private_concepts(self):
+        path = self.write_glossary()
+        path.write_text(json.dumps([self.example("Foot IK blending"), self.example("Input window")]))
+        folder = self.root / ".local/runs"
+        folder.mkdir(parents=True)
+        (folder / "concepts-private.tsv").write_text("term\tfocus\nPrivate term\tAnimation\n")
+        first = pipeline.queue(self.root, self.today, True, 1, now=10, only="concept")
+        self.assertEqual([j["name"] for j in first["jobs"]], ["Foot IK"])
+        second = pipeline.queue(self.root, self.today, True, 2, now=11, only="concept")
+        self.assertEqual([j["name"] for j in second["jobs"]], ["Hit pause", "Look-at constraint"])
+        pipeline.finish(self.root, first["lease"], "retry", now=12)
+        pipeline.finish(self.root, second["lease"], "checked", now=12)
+        (folder / "trial.json").write_text(json.dumps(self.observations()))
+        intake.stage(self.root, "trial", True)
+        report = pipeline.queue(self.root, self.today, now=13)
+        self.assertEqual(report["glossary"]["game_evidence"]["missing_terms"],
+                         ["Foot IK", "Look-at constraint", "Hit pause"])
+        self.assertEqual(report["candidates"]["concepts"], 1)
+        self.assertEqual(report["available"]["concept"], 3)
+        last = pipeline.queue(self.root, self.today, True, 5, now=14, only="concept")
+        self.assertCountEqual([j["name"] for j in last["jobs"]],
+                              ["Private term", "Input window", "Foot IK blending"])
+
+    def test_missing_glossary_leases_respect_daily_cap(self):
+        self.write_glossary(extra=50)
+        group = pipeline.queue(self.root, self.today, True, 45, now=10, only="concept")
+        self.assertEqual(len(group["jobs"]), 45)
+        self.assertIsNone(pipeline.queue(self.root, self.today, True, 1, now=11, only="concept")["lease"])
+        report = pipeline.queue(self.root, self.today, now=12)
+        self.assertEqual(report["available"]["concept"], 10)
+        self.assertEqual(report["glossary"]["game_evidence"]["missing"], 55)
+
     def test_read_only_status_and_persistent_assignments(self):
         initial = pipeline.queue(self.root, self.today)
         self.assertFalse((self.root / ".local").exists())
         self.assertEqual(initial["available"]["game"], 120)
         self.assertEqual(initial["available"]["concept"], 4)
+        self.assertEqual(initial["glossary"]["game_evidence"]["total"], 0)
         first = self.claim()
         second = self.claim()
         self.assertNotEqual(first["lease"], second["lease"])

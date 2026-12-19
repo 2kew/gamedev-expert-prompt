@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 import install
+from test_vocabulary import EVIDENCE, GLOSSARY, write_evidence, write_vocabulary
 
 
 class InstallTests(unittest.TestCase):
@@ -104,6 +105,46 @@ class InstallTests(unittest.TestCase):
         self.assertEqual((self.tool / "README.md").read_bytes(), b"second")
         self.assertEqual(self.agents.read_bytes(), original + b"Afterwards")
         self.assertEqual((self.tool / "notes.md").read_bytes(), b"mine")
+        self.assertEqual(install.plan(self.game), {})
+
+    def test_only_validated_public_evidence_is_installed_and_updated(self):
+        source = self.fixture()
+        folder = write_vocabulary(source, GLOSSARY)
+        install.FILES.append("vocabulary/animation.md")
+        citation = write_evidence(folder, [EVIDENCE])
+        write_evidence(folder, None, "draft.txt")
+        (folder / "evidence" / "nested").mkdir()
+        write_evidence(folder, None, "nested/local.json")
+        self.invoke()
+        destination = self.tool / "vocabulary/evidence/terrain.json"
+        self.assertEqual(list(destination.parent.iterdir()), [destination])
+        self.assertEqual(destination.read_bytes(), citation.read_bytes())
+        self.assertEqual(install.plan(self.game), {})
+        write_evidence(folder, [dict(EVIDENCE, game="Other Trip")])
+        self.invoke()
+        self.assertEqual(destination.read_bytes(), citation.read_bytes())
+        destination.write_bytes(b"mine")
+        self.assertIn("Preserving local changes", self.invoke(code=1))
+        self.assertEqual(destination.read_bytes(), b"mine")
+        write_evidence(folder, {"private": True}, "private.json")
+        self.assertIn("Invalid vocabulary evidence", self.invoke(code=1))
+        self.assertFalse((destination.parent / "private.json").exists())
+
+    def test_retired_evidence_is_preserved_outside_lookup(self):
+        source = self.fixture()
+        folder = write_vocabulary(source, GLOSSARY)
+        install.FILES.append("vocabulary/animation.md")
+        citation = write_evidence(folder, [EVIDENCE])
+        self.invoke()
+        raw = citation.read_bytes()
+        citation.unlink()
+        destination = self.tool / "vocabulary/evidence/terrain.json"
+        destination.write_bytes(b"local")
+        self.assertIn("Preserving local changes", self.invoke(code=1))
+        destination.write_bytes(raw)
+        self.invoke()
+        self.assertFalse(destination.exists())
+        self.assertEqual([p.read_bytes() for p in destination.parent.glob("*.retired")], [raw])
         self.assertEqual(install.plan(self.game), {})
 
     def test_conflict_prevents_partial_update(self):

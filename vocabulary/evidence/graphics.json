@@ -1,0 +1,1082 @@
+[
+  {
+    "term": "Height fog",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/lighting/sky/",
+    "locator": "Sky-view LUT and fogAtmosphereHeight",
+    "kind": "implementation",
+    "observation": "BeamNG adds height fog as it shades the visible sky. Level authors can tune its atmospheric height independently of density.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Distance fog",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://learn.microsoft.com/en-us/minecraft/creator/documents/foginresourcepacks",
+    "locator": "Fog in Resource Packs, distance object",
+    "kind": "production",
+    "observation": "The Bedrock fog example ramps haze across the last eight percent of render distance in air, but uses a fixed range for water.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Local fog volume",
+    "game": "Quake III Arena",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/renderer/tr_bsp.c",
+    "locator": "tr_bsp.c, R_LoadFogs, lines 1569-1615",
+    "kind": "implementation",
+    "observation": "Quake III takes each fog volume's bounds from six planes of a map brush and reads the fog color from its shader.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Light shafts",
+    "game": "Fallout 4",
+    "url": "https://www.nvidia.com/en-us/geforce/news/fallout-4-graphics-performance-and-tweaking-guide/",
+    "locator": "Godrays Quality, swaying branches comparison",
+    "kind": "behavior",
+    "observation": "In Fallout 4, wind moves branches across the sunbeams. At lower quality the streaks visibly flicker as the gaps change.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Volumetric clouds",
+    "game": "Horizon Zero Dawn",
+    "url": "https://d3d3g8mu99pzk9.cloudfront.net/AndrewSchneider/The-Real-time-Volumetric-Cloudscapes-of-Horizon-Zero-Dawn.pdf",
+    "locator": "SIGGRAPH 2015, PDF p. 24",
+    "kind": "implementation",
+    "observation": "Guerrilla built Horizon's cloud shapes by sampling noise and gradients through a volume along the camera ray.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Cloud shadows",
+    "game": "Metal Gear Solid V: The Phantom Pain",
+    "url": "https://www.nvidia.com/en-us/geforce/news/metal-gear-solid-v-the-phantom-pain-graphics-and-performance-guide/",
+    "locator": "Volumetric Clouds",
+    "kind": "behavior",
+    "observation": "The Phantom Pain's cloud option controls the clouds that cast moving shadows across the ground.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Aerial perspective",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/lighting/sky/",
+    "locator": "Atmosphere pipeline, Camera volume",
+    "kind": "implementation",
+    "observation": "BeamNG stores aerial perspective around the camera so distant objects, fog and the sky can share the same atmospheric treatment.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Rayleigh scattering",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/lighting/sky/",
+    "locator": "Atmosphere controls, Rayleigh scattering",
+    "kind": "implementation",
+    "observation": "BeamNG's sky model uses scattering by air molecules to create a blue daytime sky and warmer colors at low sun angles.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Forward scattering",
+    "game": "Horizon Zero Dawn",
+    "url": "https://d3d3g8mu99pzk9.cloudfront.net/AndrewSchneider/The-Real-time-Volumetric-Cloudscapes-of-Horizon-Zero-Dawn.pdf",
+    "locator": "SIGGRAPH 2015, PDF pp. 55-57 and 71",
+    "kind": "implementation",
+    "observation": "Horizon models the bright rim seen looking through a cloud toward the sun using a directional phase function that favors forward scattering.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Multiple scattering",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/lighting/sky/",
+    "locator": "Atmosphere pipeline, Multiscatter LUT",
+    "kind": "implementation",
+    "observation": "A lookup table in BeamNG approximates repeated atmospheric scattering to keep the hazy horizon from becoming too dark.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Light absorption",
+    "game": "Horizon Zero Dawn",
+    "url": "https://d3d3g8mu99pzk9.cloudfront.net/AndrewSchneider/The-Real-time-Volumetric-Cloudscapes-of-Horizon-Zero-Dawn.pdf",
+    "locator": "SIGGRAPH 2015, PDF pp. 70-71",
+    "kind": "implementation",
+    "observation": "Guerrilla darkened rain clouds in Horizon by raising absorption in the rainy regions of the cloud model.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Volume ray marching",
+    "game": "Horizon Zero Dawn",
+    "url": "https://d3d3g8mu99pzk9.cloudfront.net/AndrewSchneider/The-Real-time-Volumetric-Cloudscapes-of-Horizon-Zero-Dawn.pdf",
+    "locator": "SIGGRAPH 2015, PDF pp. 24-25 and 80-87",
+    "kind": "implementation",
+    "observation": "The Horizon cloud renderer steps along a view ray, evaluating density and lighting at sample positions to build the final cloud opacity and color.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Directional light",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/lighting-starter-island-template-in-unreal-editor-for-fortnite",
+    "locator": "Lighting Starter Island, Directional Light (SunLight)",
+    "kind": "production",
+    "observation": "Fortnite's sample island uses a directional light for the sun. Rotating the environment light rig changes how the room is lit.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Point light",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/lighting-starter-island-template-in-unreal-editor-for-fortnite",
+    "locator": "Lighting Starter Island, Lighting Actor - Point Light",
+    "kind": "production",
+    "observation": "The island's table lamp uses a point light inside the shade to radiate outward in all directions.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Spotlight",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/lighting-starter-island-template-in-unreal-editor-for-fortnite",
+    "locator": "Lighting Starter Island, The Corridor, Hierarchy",
+    "kind": "production",
+    "observation": "The corridor in Epic's Fortnite template uses strong spotlights to pick out characters as they walk down the hall.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Area light",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/lighting-starter-island-template-in-unreal-editor-for-fortnite",
+    "locator": "Lighting Starter Island, The Corridor, Hierarchy",
+    "kind": "production",
+    "observation": "Cool rectangular fill lights soften the shadows from the corridor's key spotlights.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Color temperature",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/lighting-starter-island-template-in-unreal-editor-for-fortnite",
+    "locator": "Lighting Starter Island, RectLight, Temperature",
+    "kind": "production",
+    "observation": "Epic's island exercise changes a light from 3000 K to 8000 K to demonstrate the shift from warm yellow to cool blue.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Inverse square falloff",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/lighting/lights/",
+    "locator": "Local lights, attenuation and range",
+    "kind": "implementation",
+    "observation": "BeamNG's local lights follow inverse-square attenuation inside a bounded range. Increasing range changes where the light cuts off.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "IES profile",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/lighting/lights/",
+    "locator": "Cookies and IES profiles",
+    "kind": "production",
+    "observation": "BeamNG's IES Cookie Importer converts a fixture's photometric profile into a texture that shapes its light beam.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Light linking",
+    "game": "Half-Life 2",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/source-sdk-2013/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/client/c_env_projectedtexture.cpp",
+    "locator": "Source SDK 2013, C_EnvProjectedTexture::UpdateLight, lines 213-222",
+    "kind": "implementation",
+    "observation": "A projected light can target a single entity. A separate switch controls whether the beam also lights the world geometry.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Color bleeding",
+    "game": "Half-Life 2",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/source-sdk-2013/20709ee115380dea9bdab5da70243262d25ae1dd/src/utils/vrad/vrad.cpp",
+    "locator": "Source SDK 2013, vrad.cpp, BaseLightForFace and GatherLight",
+    "kind": "implementation",
+    "observation": "Valve's VRAD map compiler uses the reflecting surface's red, green and blue reflectivity values to tint the light it sends to nearby surfaces.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Caustics",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://learn.microsoft.com/en-us/minecraft/creator/documents/vibrantvisuals/watercustomization",
+    "locator": "Vibrant Visuals, Caustics",
+    "kind": "production",
+    "observation": "Minecraft resource packs can animate shifting pools of light underwater by changing the timing of a caustics sprite sheet.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Lightmap resolution",
+    "game": "Half-Life 2",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/source-sdk-2013/20709ee115380dea9bdab5da70243262d25ae1dd/src/utils/vrad/lightmap.cpp",
+    "locator": "Source SDK 2013, lightmap.cpp, BuildFaceLuxels, lines 846-866",
+    "kind": "implementation",
+    "observation": "VRAD adds one sample to each stored lightmap dimension and calculates a world position for every point in that grid on the face.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Light leaking",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/lighting-starter-island-template-in-unreal-editor-for-fortnite",
+    "locator": "Lighting Starter Island, Volumetric Shadow",
+    "kind": "production",
+    "observation": "The template enables volumetric shadows so a wall can keep a room's light volume from showing through on the other side.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Penumbra",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/lighting/lights/",
+    "locator": "Light source radius",
+    "kind": "implementation",
+    "observation": "BeamNG's physically based shadow filtering widens the partially shaded edge as the object casting the shadow moves away from the receiving surface.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Contact hardening shadows",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/lighting/lights/",
+    "locator": "Light source radius",
+    "kind": "implementation",
+    "observation": "With physical softening enabled, a caster near the receiving surface gives a tighter shadow than one suspended far above it.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Shadow acne",
+    "game": "Minecraft (Lumina Shaders: Event Horizon)",
+    "url": "https://www.curseforge.com/minecraft/shaders/lumina-shaders-event-horizon/files/7848123",
+    "locator": "Mod release 7848123, Leaf Shadow Fix",
+    "kind": "implementation",
+    "observation": "The Lumina shader pack's author reports fixing self-shadow artifacts that left flickering black stripes on Minecraft foliage.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Peter panning",
+    "game": "Minecraft (Lumina Shaders: Event Horizon)",
+    "url": "https://www.curseforge.com/minecraft/shaders/lumina-shaders-event-horizon/files/7848123",
+    "locator": "Mod release 7848123, Shadow Precision Fix",
+    "kind": "implementation",
+    "observation": "The Lumina changelog describes a fix for shadows that appeared separated from the bottoms of blocks and players in modded Minecraft.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Shadow bias",
+    "game": "Half-Life 2",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/source-sdk-2013/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/client/c_env_projectedtexture.cpp",
+    "locator": "Source SDK 2013, c_env_projectedtexture.cpp, lines 20-21 and 193-194",
+    "kind": "implementation",
+    "observation": "The projected light's shadow map has two bias controls. The constant depth offset defaults to 0.0005 and the slope scale defaults to 16.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Shadow distance",
+    "game": "Fallout 4",
+    "url": "https://www.nvidia.com/en-us/geforce/news/fallout-4-graphics-performance-and-tweaking-guide/",
+    "locator": "Shadow Distance, comparison images",
+    "kind": "behavior",
+    "observation": "Raising Fallout 4's shadow distance reveals shadows farther into the scene at the cost of some shadow detail.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Shadow caching",
+    "game": "Fortnite Battle Royale",
+    "url": "https://www.unrealengine.com/tech-blog/virtual-shadow-maps-in-fortnite-battle-royale-chapter-4",
+    "locator": "Chapter 4, Virtual Shadow Map caching considerations and Uncached sun shadows",
+    "kind": "implementation",
+    "observation": "The moving sun and swaying trees made shadow pages hard to reuse. Epic budgeted for uncached sun shadows by roughly halving their target resolution compared with earlier demos.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Shadow atlas",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/lighting/lights/",
+    "locator": "Shadow atlas",
+    "kind": "implementation",
+    "observation": "Local lights share an atlas in BeamNG. A shadowed point light can need six views, consuming more of its budget than a single spotlight.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Reflection probe blending",
+    "game": "Remember Me",
+    "url": "https://seblagarde.wordpress.com/wp-content/uploads/2013/08/gdce13_lagarde_harduin_light.pdf",
+    "locator": "The Art and Rendering of Remember Me, slide 67",
+    "kind": "implementation",
+    "observation": "Remember Me mixes the environment maps near the camera into one cubemap for the scene rather than assigning the nearest probe to each object.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Box projection",
+    "game": "Remember Me",
+    "url": "https://seblagarde.wordpress.com/wp-content/uploads/2013/08/gdce13_lagarde_harduin_light.pdf",
+    "locator": "The Art and Rendering of Remember Me, slide 70",
+    "kind": "implementation",
+    "observation": "Dontnod used boxes and spheres as simple approximations of the surroundings to correct the cubemap lookup as the camera moves.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Glossy reflection",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/lighting/reflections/",
+    "locator": "Screen space reflections, roughness",
+    "kind": "implementation",
+    "observation": "With screen-space reflections enabled, smooth car paint and wet roads can show sharp reflections, while rough surfaces retain blurred cubemap reflections.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Fresnel effect",
+    "game": "Remember Me",
+    "url": "https://seblagarde.wordpress.com/wp-content/uploads/2013/08/gdce13_lagarde_harduin_light.pdf",
+    "locator": "The Art and Rendering of Remember Me, slides 37-39",
+    "kind": "implementation",
+    "observation": "Remember Me applies a Fresnel term at runtime to reduce reflection strength at grazing angles on rough surfaces.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Base color map",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/materials/materials_1.5/",
+    "locator": "Materials v1.5, BaseColor",
+    "kind": "production",
+    "observation": "BeamNG material authors supply an RGBA BaseColor map for the material's diffuse color and can layer separately scaled detail over it.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Metallic map",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/materials/materials_1.5/",
+    "locator": "Materials v1.5, Metallic",
+    "kind": "production",
+    "observation": "A grayscale map on a BeamNG material controls which portions of the surface respond as metal.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Roughness map",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/materials/materials_1.5/",
+    "locator": "Materials v1.5, Roughness",
+    "kind": "production",
+    "observation": "A BeamNG author can vary highlight width and reflection sharpness across a panel with its grayscale roughness map.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Anisotropic shading",
+    "game": "Microsoft Flight Simulator 2024",
+    "url": "https://docs.flightsimulator.com/msfs2024/retail/models-and-textures/textures/materials/flightsim-materials/",
+    "locator": "FlightSim Materials, Anisotropic",
+    "kind": "production",
+    "observation": "The simulator's anisotropic material uses two roughness maps and an authored direction to simulate highlights on brushed metal or cloth.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Clear coat",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/materials/materials_1.5/",
+    "locator": "Materials v1.5, Clear Coat and Clear Coat Normal",
+    "kind": "production",
+    "observation": "BeamNG's vehicle material supports a top coat with its own normal map, allowing a different surface pattern in the finish.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Sheen",
+    "game": "Ghost of Tsushima",
+    "url": "https://blog.selfshadow.com/publications/s2020-shading-course/patry/slides/",
+    "locator": "Samurai Shading, Anisotropic Asperity Scattering, Fuzz",
+    "kind": "implementation",
+    "observation": "The team researched sheen to capture the look of velvet and used the resulting fuzz model on moss, felt, horse coats and some fabrics.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Thin-film interference",
+    "game": "Microsoft Flight Simulator 2024",
+    "url": "https://docs.flightsimulator.com/msfs2024/retail/models-and-textures/textures/materials/flightsim-material-parameters/",
+    "locator": "Windshield Parameters, Iridescent Thickness (R)",
+    "kind": "production",
+    "observation": "An aircraft author can vary film thickness over a windshield to simulate the rainbow colors of the protective layer in strong light.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Refraction",
+    "game": "Minecraft with RTX",
+    "url": "https://www.nvidia.com/en-us/geforce/news/minecraft-with-rtx-beta-out-now-download-play/",
+    "locator": "RTX beta, Aquatic Adventure RTX and path tracing overview",
+    "kind": "behavior",
+    "observation": "In the RTX beta, water bends the view through it. The Aquatic Adventure creator describes seeing refraction while experimenting with colored lights underwater.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Alpha clipping",
+    "game": "Microsoft Flight Simulator 2024",
+    "url": "https://docs.flightsimulator.com/msfs2024/retail/models-and-textures/textures/materials/flightsim-materials/",
+    "locator": "Render Parameters, MASK and Alpha Cutoff",
+    "kind": "production",
+    "observation": "The flight simulator SDK uses an alpha threshold to give cutout surfaces such as foliage or fences solid pixels and fully transparent gaps.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Two-sided material",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/fortnite/create-twosided-materials-in-unreal-editor-for-fortnite",
+    "locator": "Two-sided Materials, Two Sided setting",
+    "kind": "production",
+    "observation": "Fortnite creators can render both faces of a leaf mesh and use TwoSidedSign to give each side a different color.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Unlit material",
+    "game": "Team Fortress 2",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/source-sdk-2013/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/client/viewrender.cpp",
+    "locator": "Source SDK 2013, viewrender.cpp, CFreezeFrameView::Setup and Draw",
+    "kind": "implementation",
+    "observation": "The freeze frame uses an UnlitGeneric material with fog disabled to display a captured frame across the screen without lighting it again.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Material instance",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/fortnite/material-assets-in-unreal-editor-for-fortnite?lang=en-US",
+    "locator": "Material Assets, Parameter Groups",
+    "kind": "production",
+    "observation": "Epic's Fortnite template lets creators change the water color and bubble size through parameters on the MI_SID03_Water material instance.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "UV unwrapping",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/vehicle/vehicle-art/uv-unwrapping/",
+    "locator": "UV Map and Material Optimization, UV0 and UV1",
+    "kind": "production",
+    "observation": "Vehicle artists lay out surface detail and normals in UV0 and arrange a second UV set for the livery.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "UV seam",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/vehicle/vehicle-art/uv-unwrapping/",
+    "locator": "UV Map and Material Optimization, sharp edges",
+    "kind": "production",
+    "observation": "BeamNG's vehicle guide calls for a UV seam at each sharp edge to leave room for normal-map bevels.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "UV distortion",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/vehicle/vehicle-art/uv-unwrapping/",
+    "locator": "UV1, vehicle wraps",
+    "kind": "production",
+    "observation": "BeamNG's vehicle-wrap UV guide recommends minimizing stretch and allows islands to remain unsquared.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Texture padding",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/fortniteready-assets-best-practices-in-fortnite",
+    "locator": "Texture Baking High-Poly to Low-Poly Meshes",
+    "kind": "production",
+    "observation": "Epic recommends infinite texture padding, also called dilation, when baking texture maps for Fortnite assets.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Channel packing",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://learn.microsoft.com/en-us/minecraft/creator/documents/rtxpbrintro",
+    "locator": "PBR introduction and iron_block_mer texture set",
+    "kind": "production",
+    "observation": "Bedrock's iron block example stores metalness, emission and roughness together in an MER texture referenced by the block's texture set.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Detail map",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/vehicle/vehicle-art/texturing/texture-setup/",
+    "locator": "Interior example, Layer 2",
+    "kind": "production",
+    "observation": "The Ardente interior tiles a small leather normal texture over masked regions while retaining the larger bevels in the base normal map.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "World space mapping",
+    "game": "Half-Life 2",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/source-sdk-2013/20709ee115380dea9bdab5da70243262d25ae1dd/src/materialsystem/stdshaders/lightmappedgeneric_vs20.fxc",
+    "locator": "Source SDK 2013, lightmappedgeneric_vs20.fxc, main, lines 105 and 136-151",
+    "kind": "implementation",
+    "observation": "In seamless mode the vertex shader multiplies each vertex's world position by a common scale to generate the base texture coordinates.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Point filtering",
+    "game": "Quake",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake/bf4ac424ce754894ac8f1dae6a3981954bc9852d/WinQuake/gl_draw.c",
+    "locator": "WinQuake/gl_draw.c, modes and Draw_TextureMode_f, lines 306-360",
+    "kind": "implementation",
+    "observation": "Setting gl_texturemode to GL_NEAREST switches existing mipmapped textures to nearest-texel sampling for both enlargement and reduction.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Bilinear filtering",
+    "game": "Quake",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake/bf4ac424ce754894ac8f1dae6a3981954bc9852d/WinQuake/gl_draw.c",
+    "locator": "WinQuake/gl_draw.c, Draw_TransPicTranslate, lines 653-686",
+    "kind": "implementation",
+    "observation": "The player color menu uploads a recolored 64 by 64 preview and uses bilinear filtering whether the preview is enlarged or reduced.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Trilinear filtering",
+    "game": "Quake",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake/bf4ac424ce754894ac8f1dae6a3981954bc9852d/WinQuake/gl_draw.c",
+    "locator": "WinQuake/gl_draw.c, gl_filter_min, modes and Draw_TextureMode_f",
+    "kind": "implementation",
+    "observation": "Quake defaults to bilinear filtering within the nearest mip level. Selecting GL_LINEAR_MIPMAP_LINEAR also blends between adjacent levels as textures shrink.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Anisotropic filtering",
+    "game": "Fallout 4",
+    "url": "https://www.nvidia.com/en-us/geforce/news/fallout-4-graphics-performance-and-tweaking-guide/",
+    "locator": "Anisotropic Filtering",
+    "kind": "behavior",
+    "observation": "The PC guide compares filtering levels up to 16x to show how sharply ground textures hold up into the distance.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Mip bias",
+    "game": "Doom 3",
+    "url": "https://raw.githubusercontent.com/id-Software/DOOM-3/a9c49da5afb18201d31e3f0a429a037e56ce2b9a/neo/renderer/Image_init.cpp",
+    "locator": "Image_init.cpp, image_lodbias and idImageManager::ChangeTextureFilter",
+    "kind": "implementation",
+    "observation": "On supported hardware Doom 3 applies the image_lodbias setting to textures already loaded, skipping unloaded images to avoid starting background loads.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Depth of field",
+    "game": "Fallout 4",
+    "url": "https://www.nvidia.com/en-us/geforce/news/fallout-4-graphics-performance-and-tweaking-guide/",
+    "locator": "Depth of Field",
+    "kind": "behavior",
+    "observation": "Fallout 4 blurs the surroundings during conversations and VATS shots to focus attention on a speaker or action.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Bokeh",
+    "game": "Fallout 4",
+    "url": "https://www.nvidia.com/en-us/geforce/news/fallout-4-graphics-performance-and-tweaking-guide/",
+    "locator": "Depth of Field, Bokeh comparisons",
+    "kind": "behavior",
+    "observation": "The advanced blur option produces briefly visible shaped highlights during VATS camera shots.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Motion blur",
+    "game": "Grand Theft Auto V",
+    "url": "https://www.nvidia.com/en-gb/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/",
+    "locator": "Post FX",
+    "kind": "behavior",
+    "observation": "The GTA V PC guide lists optional motion blur among the post-processing effects controlled alongside glare and depth of field.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Lens flare",
+    "game": "Fallout 4",
+    "url": "https://www.nvidia.com/en-us/geforce/news/fallout-4-graphics-performance-and-tweaking-guide/",
+    "locator": "Lens Flare",
+    "kind": "behavior",
+    "observation": "Aiming toward bright lights can add halos and glints in Fallout 4's illuminated ruins.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Lens distortion",
+    "game": "Doom",
+    "url": "https://raw.githubusercontent.com/ZDoom/gzdoom/c26ce2e6ca2a0c770f140cb25dde0d30073ca8f7/wadsrc/static/shaders/pp/lensdistortion.fp",
+    "locator": "GZDoom source port, lensdistortion.fp, main, lines 37-53",
+    "kind": "implementation",
+    "observation": "GZDoom's lens shader measures distance from the screen center with aspect ratio correction, then warps the sampling coordinates separately for red, green and blue.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Auto exposure",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/lighting/exposure/",
+    "locator": "Auto Exposure, metering and adaptation",
+    "kind": "implementation",
+    "observation": "BeamNG meters a center-weighted brightness histogram and adapts quickly to brief shade without letting individual headlights set the exposure.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Exposure compensation",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/lighting/exposure/",
+    "locator": "Auto Exposure, Exposure bias",
+    "kind": "implementation",
+    "observation": "BeamNG's exposure bias brightens or darkens the metered result without changing how the scene is measured.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "White balance",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/fortnite/using-the-lumen-exposure-manager-in-unreal-editor-for-fortnite?lang=en-US",
+    "locator": "Unreal Editor for Fortnite, Lumen Exposure Manager, Color Grading, Temperature",
+    "kind": "production",
+    "observation": "In White Balance mode, island creators can match Temp to the scene light to make it appear white. Raising Temp above that value warms the image.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Color lookup table",
+    "game": "Half-Life 2",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/source-sdk-2013/20709ee115380dea9bdab5da70243262d25ae1dd/src/game/client/c_colorcorrection.cpp",
+    "locator": "Source SDK 2013, c_colorcorrection.cpp, OnDataChanged and ClientThink",
+    "kind": "implementation",
+    "observation": "A color correction entity registers a lookup file and can fade its influence from full weight to zero as the player crosses the configured distance range.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Highlight clipping",
+    "game": "BeamNG.drive",
+    "url": "https://documentation.beamng.com/modding/lighting/exposure/",
+    "locator": "Auto Exposure, highlight protection",
+    "kind": "implementation",
+    "observation": "When a bright sky would clip as the camera looks into shadow, BeamNG limits the exposure to preserve detail in the sky.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Color banding",
+    "game": "Warframe",
+    "url": "https://www.warframe.com/en/patch-notes/pc/18-5-0",
+    "locator": "Update 18.5, Sands of Inaros, Lighting Improvements",
+    "kind": "production",
+    "observation": "For Sands of Inaros, Digital Extremes reworked lighting textures across the game to reduce visible color steps and blocky compression artifacts.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Dithering",
+    "game": "Microsoft Flight Simulator 2024",
+    "url": "https://docs.flightsimulator.com/msfs2024/retail/models-and-textures/textures/materials/flightsim-materials/",
+    "locator": "FlightSim Materials, DITHER alpha mode",
+    "kind": "production",
+    "observation": "Flight Simulator's DITHER alpha mode blends the material with the background using a dithering pattern.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Temporal ghosting",
+    "game": "Horizon Zero Dawn",
+    "url": "https://www.guerrilla-games.com/media/News/Files/DecimaSiggraph2017.pdf",
+    "locator": "Decima Engine, pp. 39–40",
+    "kind": "implementation",
+    "observation": "Guerrilla limits trails from bad history matches by reusing only the previous frame’s input to anti-aliasing, so mistakes cannot accumulate across many frames.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Motion vectors",
+    "game": "DOOM (2016)",
+    "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/",
+    "locator": "Depth Pre-Pass, Velocity Map",
+    "kind": "implementation",
+    "observation": "In the capture, the approaching Possessed registers strong vertical screen motion while the player’s nearly stationary weapon appears black in the velocity map.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Temporal reprojection",
+    "game": "Horizon Zero Dawn",
+    "url": "https://www.guerrilla-games.com/media/News/Files/DecimaSiggraph2017.pdf",
+    "locator": "Decima Engine, pp. 39–42",
+    "kind": "implementation",
+    "observation": "The 1080p resolve uses a half-resolution motion buffer to find a previous sample and blends accepted matches equally with the current sharpened pixel.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Disocclusion",
+    "game": "Farming Simulator 22",
+    "url": "https://gpuopen.com/news/meet-fidelityfx-super-resolution-2-1/",
+    "locator": "Patch 1.7.1 comparison and What’s new with FSR 2.1, disocclusion row",
+    "kind": "implementation",
+    "observation": "Patch 1.7.1 introduced FSR 2.1, which detects newly exposed surfaces even when they sit only slightly behind the object that hid them.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "History rejection",
+    "game": "Horizon Zero Dawn",
+    "url": "https://www.guerrilla-games.com/media/News/Files/DecimaSiggraph2017.pdf",
+    "locator": "Decima Engine, p. 42",
+    "kind": "implementation",
+    "observation": "When the 1080p resolve rejects a history sample, it outputs the current pixel without the sharpening applied to accepted matches.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Subpixel jitter",
+    "game": "Horizon Zero Dawn",
+    "url": "https://www.guerrilla-games.com/media/News/Files/DecimaSiggraph2017.pdf",
+    "locator": "Decima Engine, p. 41",
+    "kind": "implementation",
+    "observation": "The camera samples halfway between adjacent pixel centers horizontally on odd frames and vertically on even frames.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Spatial upscaling",
+    "game": "Quake II RTX",
+    "url": "https://raw.githubusercontent.com/NVIDIA/Q2RTX/master/src/refresh/vkpt/fsr.c",
+    "locator": "vkpt/fsr.c, FidelityFX Super Resolution 1.0 implementation overview",
+    "kind": "implementation",
+    "observation": "The FSR 1 pass spatially enlarges the anti-aliased scene before HUD elements are added, then sharpens the enlarged image in a separate pass.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Checkerboard rendering",
+    "game": "Horizon Zero Dawn",
+    "url": "https://www.guerrilla-games.com/media/News/Files/DecimaSiggraph2017.pdf",
+    "locator": "Decima Engine, pp. 44, 52–54",
+    "kind": "implementation",
+    "observation": "For 2160p on PS4 Pro, Guerrilla shades half the pixel corners each frame and averages the two nearest sampled corners to reconstruct each center.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Specular aliasing",
+    "game": "The Order: 1886",
+    "url": "https://blog.selfshadow.com/publications/s2013-shading-course/rad/s2013_pbs_rad_notes.pdf",
+    "locator": "Specular Antialiasing, pp. 18–21, figure 17",
+    "kind": "implementation",
+    "observation": "Ready at Dawn baked roughness adjustments derived from normal variation into material mip levels to stabilize distant highlights in motion.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Moiré pattern",
+    "game": "Deus Ex: Human Revolution",
+    "url": "https://www.nvidia.com/en-us/geforce/news/deus-ex-human-revolution-tweak-guide/",
+    "locator": "Anti-Aliasing, FXAA and MLAA screenshot comparison",
+    "kind": "behavior",
+    "observation": "NVIDIA’s comparison flags a possible moiré pattern on the face on the far-right billboard when FXAA is enabled.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Ringing artifact",
+    "game": "Warzone 2100",
+    "url": "https://raw.githubusercontent.com/Warzone2100/warzone2100/master/data/base/shaders/fsr1_easu.frag",
+    "locator": "fsr1_easu.frag, min4 and max4 through Normalize and dering",
+    "kind": "implementation",
+    "observation": "To limit ringing at edges, the FSR 1 shader clamps each reconstructed color channel to the range found in the four central input samples.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Denoising",
+    "game": "Grand Theft Auto V",
+    "url": "https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study/",
+    "locator": "Screen Space Ambient Occlusion, noisy and blurred maps",
+    "kind": "implementation",
+    "observation": "The game smooths its noisy half-resolution ambient occlusion map with horizontal and vertical blur passes that account for scene depth.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Emission rate",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/particles/totem.json",
+    "locator": "totem.json, emitter_rate_steady and emitter_lifetime_once",
+    "kind": "implementation",
+    "observation": "The totem effect emits at 320 particles per second for 0.15 seconds, with a cap of 48 particles.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Particle burst",
+    "game": "Quake",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake/master/WinQuake/r_part.c",
+    "locator": "WinQuake/r_part.c, R_ParticleExplosion",
+    "kind": "implementation",
+    "observation": "One explosion requests up to 1,024 particles immediately, stopping early if the free list runs out.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Particle lifetime",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/particles/heart.json",
+    "locator": "heart.json, particle_lifetime_expression",
+    "kind": "implementation",
+    "observation": "Each heart particle draws a random lifetime between 0.2 and 1.5 seconds.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Color over lifetime",
+    "game": "Quake",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake/master/WinQuake/r_part.c",
+    "locator": "WinQuake/r_part.c, R_DrawParticles, pt_fire",
+    "kind": "implementation",
+    "observation": "Fire particles advance through a six-entry color ramp as time passes and expire when they reach its end.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Size over lifetime",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/particles/campfire_smoke.json",
+    "locator": "campfire_smoke.json, particle_initialization and particle_appearance_billboard",
+    "kind": "implementation",
+    "observation": "Campfire smoke scales both billboard dimensions by a power of its remaining lifetime fraction, shrinking most sharply near expiry.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Particle collision",
+    "game": "DOOM (2016)",
+    "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/",
+    "locator": "GPU Particles",
+    "kind": "implementation",
+    "observation": "The particle simulation checks collisions against the scene’s depth and normal buffers while updating positions and velocities on the GPU.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Sub-emitter",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/particles/water_drip.json",
+    "locator": "water_drip.json, particle_motion_collision and events.splash",
+    "kind": "implementation",
+    "observation": "A water drip expires on contact and triggers splash events that spawn rain splash particles at the impact.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Vector field",
+    "game": "The Powder Toy",
+    "url": "https://raw.githubusercontent.com/The-Powder-Toy/The-Powder-Toy/master/src/simulation/Simulation.cpp",
+    "locator": "Simulation.cpp, SimulationImpl::UpdateParticles, velocity updates",
+    "kind": "implementation",
+    "observation": "Each particle samples horizontal and vertical velocity at its grid cell, with its element’s advection coefficient controlling how strongly the flow carries it.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Local space simulation",
+    "game": "Minecraft: Bedrock Edition",
+    "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/particles/mobflame.json",
+    "locator": "mobflame.json, emitter_local_space",
+    "kind": "implementation",
+    "observation": "The mob flame emitter keeps its particles relative to the mob for both position and rotation.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "World space simulation",
+    "game": "Quake III Arena",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/cgame/cg_weapons.c",
+    "locator": "cg_weapons.c, CG_RocketTrail",
+    "kind": "implementation",
+    "observation": "The rocket trail places stationary smoke puffs at successive positions along the missile trajectory, leaving older puffs behind as the rocket advances.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Additive blending",
+    "game": "Quake III Arena",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/renderer/tr_shade.c",
+    "locator": "tr_shade.c, ProjectDlightTexture",
+    "kind": "implementation",
+    "observation": "Additive dynamic lights sum their projected color with the existing surface color only where the depth matches the drawn surface.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Premultiplied alpha",
+    "game": "DOOM (2016)",
+    "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/",
+    "locator": "User Interface",
+    "kind": "implementation",
+    "observation": "The HUD uses a separate low-dynamic-range target with premultiplied alpha, letting one distortion pass affect all its widgets together.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Overdraw",
+    "game": "DOOM (2016)",
+    "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/",
+    "locator": "Clustered-Forward-Rendering of Opaque Objects",
+    "kind": "implementation",
+    "observation": "Opaque lighting uses an equal-depth test against the prepass to avoid redundant shading of hidden layers.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Backface culling",
+    "game": "Quake III Arena",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/renderer/tr_backend.c",
+    "locator": "tr_backend.c, GL_Cull",
+    "kind": "implementation",
+    "observation": "The renderer swaps which face it culls for mirror views and disables culling for two-sided surfaces.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Early depth testing",
+    "game": "Grand Theft Auto V",
+    "url": "https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study/",
+    "locator": "G-Buffer Generation, front-to-back rendering",
+    "kind": "implementation",
+    "observation": "Drawing nearby geometry first lets the GPU discard covered fragments before running their pixel shaders during G-buffer generation.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Hierarchical level of detail",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/streaming-and-hlods-in-unreal-editor-for-fortnite",
+    "locator": "Streaming and HLODs, HLODs",
+    "kind": "production",
+    "observation": "When a player moves far enough away, a Fortnite island can display a group of nearby actors as one simplified mesh built from their lowest-detail models.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Variable rate shading",
+    "game": "Gears 5",
+    "url": "https://devblogs.microsoft.com/directx/gears-vrs-tier2/",
+    "locator": "VRS Texture Generation, Hivebusters visualization",
+    "kind": "implementation",
+    "observation": "In Hivebusters, the edge detector selects coarser shading in areas obscured by fog or dense waterfall particles.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Foveated rendering",
+    "game": "Into the Radius",
+    "url": "https://blog.playstation.com/2024/08/15/hardcore-survival-shooter-into-the-radius-hits-ps-vr2-sept-19/",
+    "locator": "New features for PS VR2",
+    "kind": "implementation",
+    "observation": "The PS VR2 version uses eye tracking to concentrate rendering detail where the player looks while targeting native 90 fps.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Virtual texturing",
+    "game": "DOOM (2016)",
+    "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/",
+    "locator": "Mega-Texture Update",
+    "kind": "implementation",
+    "observation": "A virtual texture lookup resolves to a 128 by 128 tile in GPU storage, with tiles replaced as the player turns toward different models.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Texture streaming budget",
+    "game": "Unreal Tournament (2014)",
+    "url": "https://www.slideshare.net/slideshow/forts-and-fights-scaling-performance-on-unreal-engine-97097044/97097044",
+    "locator": "Forts and Fights, slide 26 speaker notes, Texture Stats",
+    "kind": "production",
+    "observation": "Epic checked the texture pool for cinematic-sized textures appearing during gameplay, where they could consume memory needed elsewhere.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Shader variant stripping",
+    "game": "Space Engineers",
+    "url": "https://raw.githubusercontent.com/KeenSoftwareHouse/SpaceEngineers/master/Sources/VRage.Render11/Shader/MyShaderCacheGenerator.cs",
+    "locator": "MyShaderCacheGenerator.cs, GenerateCombo, unsupportedFlags checks",
+    "kind": "implementation",
+    "observation": "The shader cache generator skips combinations flagged as unsupported by the material or render pass before precompiling the vertex and pixel shaders.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Asynchronous compute",
+    "game": "Gears 5",
+    "url": "https://devblogs.microsoft.com/directx/gears-vrs-tier2/",
+    "locator": "Running the VRS texture generation on the Async Compute Queue",
+    "kind": "implementation",
+    "observation": "The Coalition overlapped post-processing, including shading-rate texture generation, with the next frame’s depth pass.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Render target pooling",
+    "game": "Space Engineers",
+    "url": "https://raw.githubusercontent.com/KeenSoftwareHouse/SpaceEngineers/master/Sources/VRage.Render11/Resources/MyBorrowedRwTextureManager.cs",
+    "locator": "MyBorrowedRwTextureManager.cs, BorrowRtv",
+    "kind": "implementation",
+    "observation": "The renderer looks for a free target matching width, height, format and multisampling settings before allocating a new one.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Mesh merging",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/fortnite/reducing-draw-calls-in-fortnite",
+    "locator": "Merging Assets, desk example",
+    "kind": "production",
+    "observation": "Epic’s island-building example combines a desk and its clutter into one mesh with a shared material, cutting 11 or 12 draw calls to one.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "GPU timing",
+    "game": "Fortnite",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine",
+    "locator": "Upscaling GPU Cost, Chapter 4 Battle Royale replay",
+    "kind": "production",
+    "observation": "Epic measured an effective 1.5 ms GPU cost for temporal super resolution across a Chapter 4 Battle Royale replay, with 1.1 ms on the frame’s critical path.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pixel history",
+    "game": "Star Fox Zero",
+    "url": "https://github.com/cemu-project/Cemu/issues/2131",
+    "locator": "Cemu issue 2131, Technical Investigation, event 3676",
+    "kind": "production",
+    "observation": "In a Vulkan capture from Cemu, RenderDoc showed a planet fragment failing the depth test by one precision step while the pixel directly above passed.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Wireframe view",
+    "game": "Doom 3",
+    "url": "https://raw.githubusercontent.com/id-Software/DOOM-3/master/neo/renderer/tr_rendertools.cpp",
+    "locator": "tr_rendertools.cpp, RB_ShowTris",
+    "kind": "implementation",
+    "observation": "The triangle overlay can show only visible edges, all front-facing triangles through walls, or both sides with depth testing disabled.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Shader complexity view",
+    "game": "Unreal Tournament (2014)",
+    "url": "https://www.slideshare.net/slideshow/forts-and-fights-scaling-performance-on-unreal-engine-97097044/97097044",
+    "locator": "Forts and Fights, slide 23 speaker notes, Shader Complexity View Mode",
+    "kind": "production",
+    "observation": "The white hotspot on DM-Underland revealed expensive coral below the lake, prompting Epic to shorten its draw distance and simplify its low-detail shader.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Overdraw visualization",
+    "game": "Doom 3",
+    "url": "https://raw.githubusercontent.com/id-Software/DOOM-3/master/neo/renderer/tr_rendertools.cpp",
+    "locator": "tr_rendertools.cpp, RB_ShowOverdraw",
+    "kind": "implementation",
+    "observation": "The overdraw test material can isolate repeated geometry draws, light interactions, or both together.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Depth buffer",
+    "game": "DOOM (2016)",
+    "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/",
+    "locator": "Depth Pre-Pass",
+    "kind": "implementation",
+    "observation": "The prepass writes depth for the weapon first, then static scenery and finally moving geometry before opaque lighting begins.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Stencil buffer",
+    "game": "Grand Theft Auto V",
+    "url": "https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study/",
+    "locator": "Subsurface Scattering, Michael’s silhouette",
+    "kind": "implementation",
+    "observation": "The skin shading pass isolates Michael’s silhouette with stencil value 0x89, then uses a separate mask to exclude his clothes.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "G-buffer",
+    "game": "DOOM (2016)",
+    "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/",
+    "locator": "Clustered-Forward-Rendering of Opaque Objects, G-Buffers",
+    "kind": "implementation",
+    "observation": "The forward lighting pass also writes normals and specular data to two buffers for later reflections, packing smoothness into the specular map’s alpha channel.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Exposure histogram",
+    "game": "Space Engineers",
+    "url": "https://raw.githubusercontent.com/KeenSoftwareHouse/SpaceEngineers/master/Sources/VRage.Render11/Shaders/Debug/Histogram.hlsl",
+    "locator": "Shaders/Debug/Histogram.hlsl, store_value and __compute_shader",
+    "kind": "implementation",
+    "observation": "The debug shader counts scene samples in 512 logarithmic luminance bins and tracks the largest count above the exposure threshold.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Lightmap density view",
+    "game": "Portal 2",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=652206136",
+    "locator": "Hammer Guide Part 01, Features and Toolbars of Hammer, Lightmap Grid",
+    "kind": "production",
+    "observation": "A chamber designer can switch Hammer’s 3D viewport to Lightmap Grid to compare how much wall or floor area each baked lighting sample covers.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Texture residency",
+    "game": "DOOM (2016)",
+    "url": "https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/",
+    "locator": "Clustered-Forward-Rendering of Opaque Objects, mega-texture feedback buffer",
+    "kind": "implementation",
+    "observation": "A 160 by 120 feedback buffer reports missing texture detail so the streamer can bring the requested mip levels into GPU memory.",
+    "reviewed": "2026-12-18"
+  },
+  {
+    "term": "Pipeline statistics",
+    "game": "Quake III Arena",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/renderer/tr_cmds.c",
+    "locator": "tr_cmds.c, R_PerformanceCounters, r_speeds 1 and 4",
+    "kind": "implementation",
+    "observation": "The renderer reports vertex and triangle totals in one mode and isolates dynamic-light surfaces, culled surfaces, vertices and triangles in another.",
+    "reviewed": "2026-12-18"
+  }
+]
