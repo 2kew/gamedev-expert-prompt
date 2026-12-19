@@ -35,7 +35,8 @@ class InstallTests(unittest.TestCase):
         (self.game / "project.godot").touch()
         run(install.ROOT / "install.py", self.game)
         self.assertEqual((self.tool / ".gdignore").read_bytes(), b"")
-        for name in ("local_host.py", *set(local_host.ROUTES.values()),
+        for name in ("local_host.py", "lessons.py", "inline_guide.py", "teaching.py", "docs/inline.md",
+                     *install.inline_guide.ASSETS, install.inline_guide.PAIR_INDEX, *set(local_host.ROUTES.values()),
                      "skills/gamedev-translator/SKILL.md", "project.py", "compose.py", "LICENSE",
                      "vocabulary/patterns.md", "vocabulary/cues.json", "data/terms/design-patterns-36.json",
                      "profiles/catalog.js", "vocabulary/evidence/patterns.json",

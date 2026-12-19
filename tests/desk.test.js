@@ -25,6 +25,35 @@ async function desk(t,id,init) {
   return page;
 }
 
+test('agent comparison teaches one effect without replacing the saved setup',options,async t => {
+  const p = await desk(t,'movement');
+  const key = 'visual-labs.v1.movement';
+  await p.evaluate(k => localStorage.setItem(k,JSON.stringify({A:{gravity:520},B:{gravity:520}})),key);
+  await p.goto(url+'?focus=1#movement');
+  assert.equal(await p.isVisible('#browse'),false);
+  assert.equal(await p.isVisible('#watch'),true);
+  assert.ok((await p.textContent('#watch p')).length>20);
+  assert.equal(await p.locator('.views canvas:visible').count(),2);
+  assert.match(await p.textContent('[data-profile=A]'),/Spring/);
+  await p.click('#tryControls');
+  assert.equal(await p.isVisible('#browse'),true);
+  assert.equal(await p.isVisible('#watch p'),true);
+  assert.equal(await p.isVisible('#controls'),true);
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'presetLabel');
+  await p.click('#swap');
+  await p.click('#moreTools');
+  assert.match(await p.textContent('[data-profile=A]'),/Drift/);
+  assert.equal(await p.evaluate(k => JSON.parse(localStorage.getItem(k)).A.gravity,key),520);
+  await p.setViewportSize({width:375,height:800});
+  await p.goto(url+'?focus=1#light-03');
+  await p.waitForSelector('#fogChoices');
+  assert.equal(await p.locator('.views canvas:visible').count(),2);
+  assert.equal(await p.getAttribute('#fogChoices','href'),'fog.html');
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+  assert.ok(await p.evaluate(()=>guideData.lessons.length===105 &&
+    window.LabScenes.every(scene=>guideData.lessons.some(item=>item.id===scene.id))));
+});
+
 test('search, paging, keyboard focus, legacy anchors and paused starts',options,async t => {
   const p = await desk(t,'movement');
   assert.equal(await p.getAttribute('#play','aria-label'),'Play');

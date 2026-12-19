@@ -12,6 +12,8 @@ import project
 import profiles
 import systems
 import kit
+import lessons
+import inline_guide
 import vocabulary
 
 
@@ -287,7 +289,7 @@ def _implementation_ids(result):
 
 
 def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOCABULARY_DIR,
-           index=None, glossary=None, profile_rows=None):
+           index=None, glossary=None, profile_rows=None, guide=False, pick=(), images=True):
     """Combine catalog lookup with scoped system designs, profiles and reusable rules."""
     if catalog is None:
         terms, games = gamedev.load(gamedev.DATA_DIR)
@@ -310,6 +312,10 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
     ambiguous = (_ambiguous_games(query, profile_rows)
                  if profile_rows and not profile and not designing else [])
     goal = _design_query(query, games, profile) if designing else query
+    # The bare name is also a catalog game. Only disambiguate it in the
+    # explicit feature-exploration interface, leaving game lookups unchanged.
+    if (guide or pick) and goal.strip().casefold() == "reflections":
+        goal = "surface reflections"
     result = _answer(goal, engine, path, catalog, index, glossary,
                      profile if not designing else None, ambiguous)
     result["query"] = query
@@ -319,13 +325,28 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
         result["warnings"].append("Game profiles are unavailable. Check the installed data.")
     if profile:
         result["profile"] = profile
+    # Store listings include games whose names are also visual effects.
+    # Scope capability questions to their listing before teaching the effect.
+    if glossary is not None and not (designing or profile or ambiguous or result["game"]):
+        subject = re.search(r"\b(?:does|did|will|can) (.+?) (?:support|have|offer|include|use|feature|run)\b",
+                            query, re.I)
+        if subject and (title := glossary.title(subject[1])):
+            result.update(status="glossary", glossary=_profile_glossary(query, glossary, {"game": title}),
+                          reviewed=[], candidates=[], choices=[], brief=None)
+            if not result["glossary"]:
+                result["warnings"].append("No matching game-specific observation was found for this behavior.")
+            if pick:
+                raise ValueError("Choose a feature before selecting an effect.")
+            return result
     if (ambiguous or result["status"] == "profile" or result["game"]
-            or (not designing and glossary is not None and glossary.title(query))):
+            or (not designing and glossary is not None and glossary.title(goal))):
+        if pick:
+            raise ValueError("Choose a feature before selecting an effect.")
         return result
     intent_data = result.get("intent", {})
     if (glossary is not None and not result["game"] and
             not any(intent_data.get(k) for k in ("exclusions", "exceptions", "questions", "excluded_terms"))):
-        design = systems.design(goal, glossary.rows, terms, graph, games)
+        design = systems.design(lessons.normalize_atmosphere(goal), glossary.rows, terms, graph, games)
         if ((design["specialized"] and (design["compound"] or design["exceptions"] or
                                        (design["exclusions"] and not result["glossary"])))
                 or design["conflicts"]):
@@ -359,6 +380,28 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
                 result.pop("engine_guidance", None)
             elif design["conflicts"] or design["questions"]:
                 result["status"] = "clarify"
+    # Return a local teaching resource. A read-only lookup never opens a tab
+    # or starts a process on the caller's or gateway operator's machine.
+    lesson = lessons.recommend(goal)
+    if lesson:
+        blocked = set(intent_data.get("excluded_terms", ()))
+        if "Volumetric fog" in blocked:
+            blocked.add("Volumetric lighting")
+        lesson["terms"] = [term for term in lesson["terms"] if term not in blocked]
+        if lesson["terms"]:
+            result["lesson"] = lesson
+    inline_guide.enrich(goal, result, glossary.rows if glossary is not None else [],
+                        terms, games, pick=pick, images=images)
+    if guide or pick:
+        if "guidance" in result:
+            # This is an exploration turn. It cannot authorize a build or resolve
+            # conflicts in the separate implementation planner.
+            turn = dict(query=query, status="guide", guidance=result["guidance"],
+                        warnings=result["warnings"], engine=result["engine"])
+            if result.get("project"):
+                turn["project"] = result["project"]
+            return turn
+        return result
     if result["engine"]:
         ids = _implementation_ids(result)
         if ids or result.get("architecture"):
@@ -415,7 +458,12 @@ def _answer(query, engine, path, catalog, index, glossary, profile=None, ambiguo
 
     # Check literal technical names before accepting a fuzzy gameplay match.
     candidates, rows, exact = [], [], []
-    remaining = query
+    # A request to remove visual fog must never turn into a fuzzy match
+    # for the unrelated Fog of war mechanic.
+    remaining = lessons.normalize_methods(lessons.normalize_atmosphere(query))
+    if remaining != query:
+        query = remaining
+        found = index.resolve(query)
     alternative = False
     excluded = []
     if found["status"] != "exact" and not gamedev._phrase_owners(query, terms):
@@ -537,6 +585,13 @@ def _answer(query, engine, path, catalog, index, glossary, profile=None, ambiguo
 
 def markdown(result):
     lines = ["# " + result["query"], *result["warnings"]]
+    if guidance := result.get("guidance"):
+        lines += ["", inline_guide.markdown(guidance)]
+        if result["status"] == "guide":
+            return "\n".join(lines)
+    if lesson := result.get("lesson"):
+        lines += ["", f"## [See {lesson['title']}]({lesson['path']})",
+                  lesson["why"], lesson["try"], "Terms to explore — " + ", ".join(lesson["terms"])]
     if profile := result.get("profile"):
         lines += ["", "## " + profile["game"], profile["decision"], profile["scope"]]
         for fact in profile["facts"]:
@@ -616,9 +671,13 @@ def main():
     parser.add_argument("--engine", choices=gamedev.ENGINES)
     parser.add_argument("--project", metavar="PATH", help="Inspect a trusted local game without running it")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--guide", action="store_true", help="Show the decision and comparisons before implementation")
+    parser.add_argument("--pick", action="append", default=[], help="Focus on a choice number or ID. Repeat for several.")
+    parser.add_argument("--text-only", action="store_true", help="Omit illustrations and game image links")
     args = parser.parse_args()
     try:
-        result = answer(args.query, args.engine, args.project)
+        result = answer(args.query, args.engine, args.project, guide=args.guide,
+                        pick=args.pick, images=not args.text_only)
         print(json.dumps(result, indent=2) if args.json else markdown(result))
     except (gamedev.DataError, ValueError, OSError) as exc:
         parser.exit(1, f"Cannot build an answer: {exc}\n")

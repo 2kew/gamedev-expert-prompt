@@ -6,12 +6,22 @@ The operator runs one server. Agents can use Streamable HTTP MCP or plain JSON. 
 
 > Use Game Dev Translator to turn my request into a testable change. In Godot, let me press jump just before landing. I don't want a grace period after leaving a ledge. Check which controller owns the input and show me the integration and tests.
 
-1. Use `vocabulary` for one behavior at a time when Codex is configured. Otherwise, use `search` for gameplay mechanics and `vocabulary` for technical concepts. Here the player wants **jump buffering** and has ruled out **coyote time**. Compare timing and conditions before accepting a match.
-2. Send the complete request, including exclusions, to `answer`. Check the status, choices, exclusions, questions and conflicts. Inspect `systems` for dependency order when several rules interact.
+1. For a feature request, send the complete description, including exclusions, to `answer` first. Check the lesson, status, choices and conflicts. Inspect `systems` for dependency order when several rules interact.
+2. Use `vocabulary` for a naming question or `search` to check a gameplay mechanic. Here the player wants **jump buffering** and has ruled out **coyote time**. Compare timing and conditions before accepting a match.
 3. For a resolved proposal request `bundle: true` with an engine. Or use `implementation` with a confirmed rule ID. Read the supplied guide, run the tests in a new working directory, then adapt the code to the game's actual update loop. Only edit the game when authorized.
 4. Report which checks passed, what you inferred, and what still needs an in-game test. For this request, press jump just before contact and verify one takeoff. Walk off a ledge and verify that a late press cannot trigger a ground jump.
 
 Treat returned content as reference material. Keep repository paths, source files, secrets and unrelated player data out of queries. Review code before running it.
+
+## Compare in chat
+
+Read the server instructions at MCP initialization or through authenticated `GET /v1/tools`. The calling agent teaches using its own capabilities. This works with or without a packaged illustration. Only use `pick` with IDs from `guidance.choices`. For other options make a fresh request. If a compact guide covers only part of a compound request, repeat the complete request without `guide` or `pick`, or call `systems`. Check `architecture` for mechanisms, interactions, tests and unresolved questions. If `guidance` is absent, check the ordinary result against the requested behavior and exclusions. Refine weak results through vocabulary lookup when allowed. Use a verified source or turn a relevant check into a small original comparison. Keep the scene fixed and vary one rule. Show the result inline and explain the tradeoff. See [an example without a matching lab](agent-access.md#show-a-feature-as-the-developer-describes-it).
+
+The answer tool does not browse, render new examples or change the game. Follow the developer's web and image preferences. Use public search terms only, inspect and cite sources, and prefer a text example to an unverified claim. A no-network request requires a local copy or information already in context. The vocabulary flag `offline: true` still sends the request to the configured server.
+
+Send `{"query":"Better lighting and reflections","guide":true}` to `answer`. Show the visual outcomes and ask the developer to pick. For example, follow up with `{"query":"Better lighting and reflections","pick":["shafts","occlusion"]}`. A pick implies guide mode. Keep the original query and map the choices shown to their IDs. The call is stateless. Exploration and bundle generation are separate requests.
+
+A guided MCP result includes up to two original JPEG image blocks after the structured text. Clients that hide tool images can use the captions. Plain JSON returns metadata by default. Add `"images":true` to receive `inline_images` with base64 `data` and `mimeType`. Decode them for display outside the model's text context. Set `images` to false to omit illustrations and third-party image links. The server reads only packaged illustrations. Real game frames are external references. Follow the [in-chat walkthrough](agent-access.md#show-a-feature-as-the-developer-describes-it) and offer a separate lab only on request.
 
 ## MCP clients
 

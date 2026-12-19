@@ -1,5 +1,6 @@
 """Exercise the same agent tools over JSON and MCP. No model or remote connection required."""
 import asyncio
+import base64
 from contextlib import suppress
 import importlib.util
 import json
@@ -140,10 +141,18 @@ class GatewayTests(unittest.TestCase):
         self.assertTrue({"vocabulary", "implementation", "answer"} <= names)
         self.assertNotIn(self.key, str(listing))
         self.assertNotIn("semantic_search", names)
+        self.assertIn("original demonstration", listing["instructions"])
+        self.assertIn("no-web", listing["instructions"])
+        description = next(t["description"] for t in listing["tools"] if t["name"] == "answer")
+        self.assertIn("without guidance or images", description)
         out = self.call("/v1/tools/answer",
                         b'{"query":"Add jump buffering without coyote time.","bundle":true,"engine":"godot"}')
         self.assertEqual(out["bundle"]["rule_ids"], ["jump-buffering"])
         self.assertIn("check.gd", out["bundle"]["files"])
+        fog = self.call("/v1/tools/answer", b'{"query":"I want fog in my game"}')
+        self.assertEqual(fog["lesson"]["id"], "fog")
+        self.assertEqual(fog["lesson"]["path"], "labs/fog.html")
+        self.assertNotIn("127.0.0.1", json.dumps(fog["lesson"]))
         out = self.call("/v1/tools/answer",
                         b'{"query":"Should I use coyote time or jump buffering?","bundle":true,"engine":"unity"}')
         self.assertIsNone(out["bundle"])
@@ -174,4 +183,61 @@ class GatewayTests(unittest.TestCase):
                         "query": "coyote-time", "engine": "threejs", "bundle": True})
                     self.assertFalse(out.isError, out.content)
                     self.assertIn("check.mjs", out.structuredContent["bundle"]["files"])
+                    guided = await session.call_tool("answer", {
+                        "query": "better reflections and lighting", "guide": True})
+                    self.assertFalse(guided.isError, guided.content[0])
+                    self.assertEqual(json.loads(guided.content[0].text), guided.structuredContent)
+                    self.assertEqual([block.type for block in guided.content], ["text", "image", "image"])
+                    for key, block in zip(("reflections", "bounce"), guided.content[1:]):
+                        self.assertEqual(block.mimeType, "image/jpeg")
+                        self.assertEqual(base64.b64decode(block.data),
+                                         (ROOT / f"assets/comparisons/{key}.jpg").read_bytes())
+                    turn = await session.call_tool("answer", {
+                        "query": "better reflections and lighting", "pick": ["2", "3"], "images": False})
+                    self.assertEqual(turn.structuredContent["guidance"]["selected"], ["shafts", "occlusion"])
+                    self.assertEqual([block.type for block in turn.content], ["text"])
+                    invalid = await session.call_tool("answer", {
+                        "query": "better reflections and lighting", "pick": ["not an option"]})
+                    self.assertTrue(invalid.isError)
+                    self.assertIn("Repeat the original query", invalid.content[0].text)
         asyncio.run(asyncio.wait_for(run(), timeout=60))
+
+    def test_agent_can_teach_without_an_image_or_a_preset(self):
+        def explore(query):
+            data = self.call("/v1/tools/answer", json.dumps(
+                dict(query=query, guide=True, images=True)).encode())
+            self.assertNotIn("inline_images", data)
+            return data
+
+        # A description can return a normal plan, even for an illustrated client.
+        response = explore("I want guards to remember where they last saw me")
+        guard = next(c for c in response["brief"]["components"] if c["id"] == "last-known-position")
+        self.assertTrue(guard["selected"])
+        self.assertTrue(guard["tests"])
+        self.assertTrue(guard["rule"])
+        # A technical name can instead provide a single, text-only choice.
+        choice = explore("Life steal")["guidance"]["choices"][0]
+        self.assertEqual(choice["term"], "Life steal")
+        self.assertTrue(choice["test"])
+        self.assertTrue(choice["example"]["url"])
+        self.assertNotIn("illustration", choice)
+
+    def test_json_comparisons(self):
+        def send(**options):
+            return self.call("/v1/tools/answer", json.dumps(
+                dict(query="better reflections and lighting", **options)).encode())
+        first = send(guide=True)
+        self.assertNotIn("inline_images", first)
+        self.assertEqual(first["guidance"]["recommended"], ["reflections", "bounce"])
+        follow = send(pick=["occlusion"], images=True)
+        self.assertEqual(len(follow["inline_images"]), 1)
+        self.assertEqual(follow["inline_images"][0]["choices"], ["occlusion"])
+        self.assertEqual(base64.b64decode(follow["inline_images"][0]["data"]),
+                         (ROOT / "assets/comparisons/occlusion.jpg").read_bytes())
+        self.assertNotIn("implementations", follow)
+        for invalid in (dict(pick=["../private"]), dict(pick=["buffer"]), dict(images=1),
+                        dict(pick=["2", "shafts"]), dict(guide=True, engine="godot", bundle=True)):
+            with self.assertRaises(HTTPError) as caught:
+                send(**invalid)
+            self.assertEqual(caught.exception.code, 422)
+            caught.exception.close()

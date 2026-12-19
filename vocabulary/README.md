@@ -16,12 +16,14 @@ Browse by subject, search from the translator folder or call the MCP `vocabulary
 | [Gameplay patterns](patterns.md) | 390 | 5,478 | Two publisher examples per rule across traversal, combat, strategy, simulation, storytelling, puzzles, sports and cooperative play |
 | [Specialists](specialists.md) | 215 | 4,212 | Rendering, motion, audio, art, AI, interfaces, combat, strategy, programming, multiplayer and narrative |
 
+For a local lookup include `--offline`. Otherwise `GAMEDEV_CODEX`, when configured, can forward the query to Codex. For no-network requests use the local files or these commands.
+
 ```sh
-python vocabulary.py search "two enemies attack at once" --limit 3
-python vocabulary.py search "rubber banding" --json
-python vocabulary.py search "landing blend"
-python vocabulary.py search "god rays" --limit 1
-python vocabulary.py search "cut the low rumble from dialogue" --json
+python vocabulary.py search "two enemies attack at once" --offline --limit 3
+python vocabulary.py search "rubber banding" --offline --json
+python vocabulary.py search "landing blend" --offline
+python vocabulary.py search "god rays" --offline --limit 1
+python vocabulary.py search "cut the low rumble from dialogue" --offline --json
 python vocabulary.py check
 ```
 

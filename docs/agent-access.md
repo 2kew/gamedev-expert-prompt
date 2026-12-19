@@ -4,6 +4,33 @@ For a connected online agent, use the [online gateway](online.md) through MCP or
 
 For one game, run `python install.py "../My Game"` from the translator checkout and start a new agent session in your game folder. The [installer](install.md) adds the instructions to `AGENTS.md`. The [field guide](guide.md) works offline. For another client or a shared installation, use the options below.
 
+## Show a feature as the developer describes it
+
+Use the [teaching workflow](../PROMPT.md) for **any term**. The agent supplies the example when the catalog has no picture. A developer can say “When guards lose sight of me, they should still look for me.” Verify that **Last known position** fits. Start from the sighting test in the selected component and demonstrate the consequence in chat.
+
+> **Original example.** At 0 seconds the guard sees you at the corner. At 1 second you turn behind a wall. At 3 seconds you hide in a room. With live tracking the guard heads straight to the room. With last known position the guard checks the corner first. How long should it search before returning to patrol?
+
+For an unsupported match, try a different description or look up a candidate technical name. If a term is still uncertain, explain the behavior without claiming the catalog confirmed it. For a real example use scoped evidence or a web source the agent can inspect and cite. Keep private context off the web. When offline or asked for text, use a worked comparison like the one above. Only send `guidance.choices` IDs through `pick`. Resolve ordinary clarification with a fresh query. If the compact guide misses a requested feature, repeat the full request without `guide` or `pick` or call `systems`. For compound requests use `architecture.mechanisms`, interactions, tests, exclusions and open questions.
+
+Stay in the conversation. For a feature the developer is still choosing, pass the full request to `answer` with `guide: true`. Keep source files, project paths and unrelated history local. A coding agent with access to the game can inspect the active camera, render settings or controller first. Use those facts to explain which choice fits.
+
+> **Developer** — I want better reflections and lighting, like a big-budget game.
+>
+> **Agent** — What should players notice? **1** Lanterns reflected on the wet floor. **2** Shafts of light in the air. **3** Darker contact areas under crates. **4** Warm light reaching into shade. **5** Softer edges on cast shadows. I'd try 1 and 4 first for wet surfaces and a brighter interior. Which changes fit your scene?
+>
+> **Developer** — Keep 1, add 3, and leave the shadows sharp.
+
+Repeat the original request with `pick: ["reflections", "occlusion"]`. Keep “leave the shadows sharp” in the conversation and in the eventual implementation request. The agent should explain screen space reflections and ambient occlusion separately. Pan until the reflected object leaves the frame. Then check whether the crate looks grounded without getting a dark halo. Discuss mitigations and cost before editing.
+
+- A guided response has `status: "guide"` and a compact `guidance` object. Use the ordered choices, recommended IDs, evidence and follow-up question. Repeat the original query for selection. The server stores no conversation. If you reorder choices for the user, send the corresponding IDs. Invalid selections fail rather than silently adding effects.
+- Show one or two native pictures or use the supplied illustration paths relative to a trusted checkout. Use captions if the client cannot display them. The paired presets show parameter changes and are labeled A and B. Original illustrations are separate from real game references. The linked comparison frames in `game_comparison` come from NVIDIA's graphics guides. Opening an external frame contacts its publisher. The translator fetches none of them.
+- For CLI use `python -B answer.py "better lighting and reflections" --guide --json`, then repeat with `--pick reflections --pick occlusion`. Use `--text-only` or `images: false` to omit image metadata. Without a guidance match, the regular answer is available for clarification. For a confirmed implementation, use the regular tool without guide or pick.
+- If the developer asks for interactive controls, run `python -B local_host.py --lesson fog --open --json` with a verified lesson ID from a trusted local copy. Keep the process handle and share the verified URL. Reuse your live session for later lessons. On remote shells, provide the local command. Never open a browser on the gateway.
+
+For a standalone match use `python -B local_host.py --request "muffled sound behind walls" --open --json`. Use `--request -` for one line on standard input to avoid putting private wording in command history. The matching uses curated phrases. Unknown or tied requests exit without starting a server. Browser links contain the selected example only. Omit `--open` to get a link without launching a browser.
+
+Focused experiments start from the supplied A/B presets. **Show full controls** reveals tuning and measurements. These temporary edits leave normal lab settings alone. Use **Save to handoff** to keep a comparison explicitly. The fog lesson has its own copyable brief.
+
 ## Open an interactive page on localhost
 
 Ask your coding agent **“Start Motion Lab on my machine and send me the link.”** The agent needs a local shell, Python 3.10+ and a trusted copy of the translator. Use a checkout, an [extracted ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip) or the installed `tools/game-dev-translator` folder. The browser pages work without a gateway, account or extra packages.
@@ -65,8 +92,8 @@ Start a fresh session in the game. Try *“Use Game Dev Translator. My feet floa
 To check the paths yourself, run these from the game root with Python 3.10+. Use `python3` if that is your interpreter's name. All three commands use the standard library. A file-only agent can read the Markdown and JSON directly.
 
 ```sh
-python tools/game-dev-translator/vocabulary.py search "feet on stairs" --limit 1
-python tools/game-dev-translator/vocabulary.py search "god rays" --limit 1
+python tools/game-dev-translator/vocabulary.py search "feet on stairs" --offline --limit 1
+python tools/game-dev-translator/vocabulary.py search "god rays" --offline --limit 1
 python tools/game-dev-translator/gamedev.py graph "slow down when I land" --engine godot
 ```
 
@@ -118,8 +145,10 @@ args = ["C:/path/to/repo/translator_mcp.py"]
 For a client with a server form, select **stdio**, name it `gamedev-translator`, use the Python path as the command and supply the script path as one argument. The client launches it. Reconnect and look for the eleven tools below. When the installation lives outside the game, use this project instruction in place of the folder-specific block.
 
 ```text
-Use gamedev-translator. Try answer for mixed requests. For rendering, audio, animation tools, networking
-and other development terms start with vocabulary. For gameplay use search,
+Use gamedev-translator. For exploration use answer with guide=true.
+Show numbered choices and examples in chat. If a picture is missing, use a verified source when allowed or make a small original demonstration.
+Use pick only for guidance.choices. Carry my exclusions forward and
+open a separate lab only if I ask. For naming use vocabulary. For gameplay details use search,
 then graph, plan or compose for reviewed terms. Try vocabulary for missing
 names and label those suggestions as tentative. Compare the options
 in plain language, keep my exceptions and check this project's code.
@@ -129,7 +158,7 @@ in plain language, keep my exceptions and check this project's code.
 
 | Tool | Use it for | Arguments |
 | --- | --- | --- |
-| `answer` | First pass combining definitions, sources, alternatives, project-independent checks and glossary guidance | `query`, optional `engine` and `bundle` |
+| `answer` | First pass combining definitions, sources, alternatives, project-independent checks and glossary guidance | `query`, optional `guide`, `pick`, `images`, `engine` and `bundle` |
 | `systems` | Connected rules, event flow, build order, constraints and acceptance checks | `query` |
 | `profile` | Documented game features, design interpretations and unknowns by title or Steam AppID | `query`, optional `limit` 1 to 20 |
 | `implementation` | Find portable gameplay code. An exact ID with an engine returns code and cases | `query`, optional `engine`, `bundle` and `limit` 1 to 20 |

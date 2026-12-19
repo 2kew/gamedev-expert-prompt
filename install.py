@@ -11,6 +11,7 @@ import tempfile
 from pathlib import Path
 
 import gamedev
+import inline_guide
 import vocabulary
 
 ROOT = Path(__file__).resolve().parent
@@ -19,7 +20,7 @@ MANIFEST = ".translator-install.json"
 # List public files individually except for the validated, public evidence directory.
 FILES = """
 .gitignore LICENSE README.md CONTRIBUTING.md PROMPT.md llms.txt assets/icon.svg
-gamedev.py answer.py compose.py project.py vocabulary.py semantic.py translator_mcp.py online.py local_host.py
+gamedev.py answer.py compose.py project.py vocabulary.py semantic.py translator_mcp.py online.py local_host.py lessons.py teaching.py inline_guide.py
 atlas.py research/atlas.json research/arcade.py research/storefront.py engines.py intent.py
 designer/index.html designer/designer.js designer/designer.css designer/examples.js designer/model.js
 systems.py quality.py profiles.py profiles/games.json evaluate.py evaluate_online.py codex_retrieval.py codex_lookup.py research/design-queries.json research/compound-queries.json research/unseen.json research/features.py
@@ -27,6 +28,7 @@ kit/__init__.py kit/__main__.py kit/rules.py kit/ports.py kit/check.py kit/bundl
 kit/packs/__init__.py kit/packs/_rounding.py kit/packs/motion.py kit/packs/survival.py kit/packs/systems.py
 kit/packs/vehicles.py kit/packs/flight.py kit/packs/production.py kit/packs/settlement.py kit/packs/rendering.py
 kit/packs/sound.py kit/packs/tactics.py kit/packs/tabletop.py
+labs/fog.html labs/fog.css labs/fog.js
 labs/index.html labs/labs.css labs/labs.js labs/scenes.js labs/stage.js labs/light.js labs/terrain.js labs/dynamics.js labs/motion.js labs/image.js
 references/index.html references/reference.css references/reference.js references/measure.js
 proposals.py research.py pipeline.py batches.py intake.py research/games.tsv requirements-agent.txt
@@ -46,7 +48,8 @@ playground/physics.js playground/scene.js playground/style.css
 vocabulary/patterns.md
 """.split()
 FILES.extend(f"data/terms/design-patterns-{i:02}.json" for i in range(1, 37))
-OPTIONAL = ("docs/compose.md", "docs/project.md", "docs/guide.md", "docs/evidence.md", "docs/engines.md",
+FILES.extend([inline_guide.PAIR_INDEX, *sorted(inline_guide.ASSETS)])
+OPTIONAL = ("docs/inline.md", "docs/compose.md", "docs/project.md", "docs/guide.md", "docs/evidence.md", "docs/engines.md",
             "docs/atlas.md", "docs/intent.md", "docs/labs.md", "docs/references.md", "docs/arcade.md", "docs/storefront.md",
             "docs/kit.md", "docs/stage.md", "docs/systems.md", "docs/quality.md", "docs/profiles.md",
             "docs/designer.md")

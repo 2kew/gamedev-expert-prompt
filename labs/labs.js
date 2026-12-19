@@ -44,6 +44,28 @@
     return;
   }
   const scenes = window.LabScenes.map(row => row.createSide ? row : stage.adapt(row));
+  // A lesson starts with the original presets, separate from the user's
+  // tuning. Expanding the desk keeps this comparison and any edits in place.
+  const guided = new URLSearchParams(location.search).get('focus') === '1';
+  const moreTools = $('#moreTools');
+  if (guided) {
+    moreTools.hidden = false;
+    document.body.classList.add('focused');
+    $('#tryControls').onclick = () => {
+      moreTools.click();
+      $('#inspector').open = true;
+      $('#presetLabel').focus();
+    };
+    moreTools.onclick = () => {
+      const simple = document.body.classList.toggle('focused');
+      moreTools.textContent = simple ? 'Show full controls' : 'Back to comparison';
+      moreTools.setAttribute('aria-expanded', String(!simple));
+      $('#prompt').textContent = simple && guidance() ? guidance().why : scene.prompt;
+    };
+  }
+  function guidance() {
+    return typeof guideData !== 'undefined' && guideData.lessons?.find(row => row.id === scene.id);
+  }
   const canvases = all('.views canvas');
   const buffers = canvases.map(() => document.createElement('canvas'));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -128,7 +150,7 @@
     return defaults;
   }
   function persist() {
-    store(scene.id,{...state,schema:2,revision:scene.revision});
+    if (!guided) store(scene.id,{...state,schema:2,revision:scene.revision});
   }
   const number = n => String(Number(n.toFixed(8)));
   const units = (n,unit,precision = 8) => n == null ? 'Unavailable' :
@@ -1121,7 +1143,7 @@
     }
     scene = next;
     restoring = restore;
-    const previous = sessions.get(scene.id) || freshState();
+    const previous = sessions.get(scene.id) || freshState(guided ? {stack:true} : undefined);
     state = restore ? freshState({...restore,speed:previous.speed,loop:previous.loop,stack:previous.stack}) : previous;
     $('#speed').value = state.speed;
     $('#loop').checked = state.loop;
@@ -1134,7 +1156,12 @@
     $('#title').textContent = scene.title;
     $('#index').textContent = String(index+1).padStart(2,'0') + ' / ' + scenes.length;
     $('#question').textContent = scene.question;
-    $('#prompt').textContent = scene.prompt;
+    const tip = guided && guidance();
+    const simple = document.body.classList.contains('focused');
+    $('#prompt').textContent = simple && tip ? tip.why : scene.prompt;
+    $('#watch').hidden = !guided;
+    $('#watch p').textContent = tip ? tip.try : scene.prompt;
+    $('#fogChoices').hidden = !['light-01','light-02','light-03','light-04'].includes(scene.id);
     $('#input').textContent = scene.input === scene.prompt ? 'Shared input · 60 ticks per second' : scene.input;
     $('#mechanism').textContent = scene.mechanism || scene.input;
     $('#limits').textContent = scene.limits || 'These examples use a simplified model. Test the same settings in your game before adopting them.';

@@ -40,12 +40,13 @@ class RequestTests(unittest.TestCase):
 
     def test_pages_aliases_and_all_local_dependencies(self):
         paths = set()
-        for name in host.PAGES.values():
+        for name in (*host.PAGES.values(), "labs/fog.html"):
             path = "/" + name
             headers, body = self.request(path)
             self.assertEqual(headers.get_content_type(), "text/html")
             self.assertEqual(body, (host.ROOT / name).read_bytes())
             self.assertEqual(body, self.request(path.removesuffix("index.html") + "?x=1")[1])
+            paths.add(path)
             for link in re.findall(r'(?:href|src)="([^"]+)"', body.decode()):
                 url = urlsplit(urljoin(path, link))
                 if not url.scheme:
@@ -127,6 +128,7 @@ class CommandTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             copy = Path(directory) / "local_host.py"
             copy.write_bytes(Path(host.__file__).read_bytes())
+            (copy.parent / "lessons.py").write_bytes(Path(host.lessons.__file__).read_bytes())
             for name in set(host.ROUTES.values()) - {"labs/labs.js"}:
                 asset = copy.parent / name
                 asset.parent.mkdir(exist_ok=True)
@@ -165,6 +167,43 @@ class CommandTests(unittest.TestCase):
             finally:
                 if process.poll() is None:
                     process.kill()
+
+    def test_guided_request_does_not_forward_player_text(self):
+        command = [*self.command, "--json", "--port", "0", "--idle-minutes", "0.001"]
+        result = subprocess.run([*command, "--request", "-"], input="I want fog in my game\n",
+                                text=True, capture_output=True, check=True, timeout=5)
+        ready = json.loads(result.stdout)
+        self.assertEqual(ready["lesson"]["id"], "fog")
+        self.assertEqual(ready["url"], f"http://127.0.0.1:{ready['port']}/labs/fog.html")
+        self.assertNotIn("I want fog in my game", result.stdout + result.stderr)
+        for flag, value in (("--lesson", "../private"), ("--request", "fog of war"),
+                            ("--request", "I want fog removed"), ("--request", "fog on the world map"),
+                            ("--request", "x" * 501), ("--request", "")):
+            result = subprocess.run([*command, flag, value], capture_output=True, timeout=5)
+            self.assertEqual(result.returncode, 2)
+            self.assertFalse(result.stdout)
+
+    def test_browser_opt_in_uses_only_selected_loopback_url(self):
+        import contextlib
+        import io
+        started = threading.Event()
+        def opened(url):
+            started.set()
+            return True
+        for extra in ([], ["--open"]):
+            args = [*self.command, "--lesson", "light-03", "--port", "0", "--json",
+                    "--idle-minutes", "0.004", *extra]
+            out = io.StringIO()
+            with mock.patch.object(sys, "argv", args[2:]), contextlib.redirect_stdout(out), \
+                    mock.patch.object(host.webbrowser, "open_new_tab", side_effect=opened) as browser:
+                host.main()
+                ready = json.loads(out.getvalue())
+                self.assertEqual(ready["url"], f"http://127.0.0.1:{ready['port']}/labs/index.html?focus=1#light-03")
+                if extra:
+                    self.assertTrue(started.wait(2))
+                    browser.assert_called_once_with(ready["url"])
+                else:
+                    browser.assert_not_called()
 
     def test_plain_url_and_invalid_options(self):
         result = subprocess.run([*self.command, "--port", "0", "--idle-minutes", "0.001"],

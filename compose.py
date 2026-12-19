@@ -5,6 +5,7 @@ import re
 import sys
 
 import gamedev
+import lessons
 import systems
 from project import inspect_project
 
@@ -169,12 +170,18 @@ def compose(query, include=(), exclude=(), engine=None, project=None, *, catalog
     if not (owners or exact):
         for fragment in negatives:
             veto.update(gamedev._mentioned_ids(fragment, index._mentions))
-        if (negatives or exceptions) and not (
+        jump_context = bool(re.search(r"\b(?:jumps?|jumping|coyote time)\b", " ".join(wanted)))
+        denied_windows = lessons.jump_windows(" ".join(negatives), jump_context=jump_context)
+        for timing in denied_windows:
+            veto.add("jump-buffering" if timing == "early" else "coyote-time")
+        # Resolve a stored button press before the general landing-recovery rule.
+        normalized = [lessons.normalize_stored_jump(part) for part in wanted]
+        if normalized != wanted or (denied_windows and not wanted) or (negatives or exceptions) and not (
                 POSE.search(text) or LAND in gamedev._mentioned_ids(text, index._mentions)
                 or re.search(r"\b(?:land(?:ings?|s)?|touch ?down|hit the ground)\b", text)):
             positive = " ".join(("or " if i in alternatives else "and " if i else "") +
                                 part.removesuffix(" with").removesuffix(" but")
-                                for i, part in enumerate(wanted))
+                                for i, part in enumerate(normalized))
     if exact:
         ids, choices, questions = [exact["id"]], [], []
     elif not positive:
@@ -188,6 +195,11 @@ def compose(query, include=(), exclude=(), engine=None, project=None, *, catalog
     if any(key not in by_id for key in ids + choices):
         questions.append("This catalog lacks one of the suggested mechanics. Verify the behavior first.")
     choices = [key for key in choices if key in by_id and key not in veto]
+    # General input timing can match a jump example lexically even though
+    # the request concerns a rhythm note or a combo chain.
+    if (re.search(r"\b(?:early|late) (?:press(?:es)?|inputs?)\b", text)
+            and not re.search(r"\b(?:jumps?|jumping|coyote|ledge|land(?:ing)?)\b", text)):
+        choices = [key for key in choices if key not in {"jump-buffering", "coyote-time"}]
     ids = list(dict.fromkeys(k for k in [*ids, *include] if k in by_id))
     selected = [key for key in ids if key not in veto]
     if not selected and not questions:

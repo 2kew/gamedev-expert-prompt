@@ -22,6 +22,7 @@
     <a href="../references/index.html">Reference finder <span aria-hidden="true">↗</span></a>
     <a href="../designer/index.html">System designer</a>
   </nav>
+  <button id="moreTools" aria-expanded="false" aria-controls="desk" hidden>Show full controls</button>
   <button id="saved"><i data-icon="file"></i>Handoff <span id="count">0</span></button>
 </header>
 <main class="wrap">
@@ -40,6 +41,7 @@
         <p class="eyebrow">Visual Labs <span id="index"></span><span id="title"></span></p>
         <h1 id="question" tabindex="-1"></h1>
         <p id="prompt"></p>
+        <a id="fogChoices" hidden href="fog.html">Compare four fog effects →</a>
       </div>
       <button id="save" class="primary"><i data-icon="add"></i>Save to handoff</button>
     </section>
@@ -141,6 +143,12 @@
           <span class="sr" id="feedback" role="status"></span>
         </section>
         <section class="trial" aria-labelledby="try">
+          <div id="watch" hidden>
+            <h2>What to try</h2>
+            <p></p>
+            <button id="tryControls" aria-controls="inspector">Adjust this comparison</button>
+            <p id="temporary">Edits here are temporary. Save to handoff to keep both versions.</p>
+          </div>
           <h2 id="try"><i data-icon="trial"></i>How it works</h2>
           <p id="mechanism"></p>
           <h3 class="caption">Limits</h3>

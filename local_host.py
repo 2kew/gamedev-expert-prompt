@@ -11,7 +11,12 @@ from pathlib import Path
 import socket
 import socketserver
 import stat
+import sys
+import threading
 import time
+import webbrowser
+
+import lessons
 
 ROOT = Path(__file__).resolve().parent
 HOST = "127.0.0.1"
@@ -25,6 +30,7 @@ PAGES = {
     "motion": "playground/index.html",
 }
 ASSETS = """
+labs/fog.html labs/fog.css labs/fog.js
 assets/icon.svg web/catalog.js web/guide.js web/guide.css web/handoff.js
 profiles/catalog.js profiles/app.js profiles/profiles.css
 designer/designer.js designer/designer.css designer/examples.js designer/model.js
@@ -138,9 +144,24 @@ def listen(port):
         return LocalServer((HOST, 0), Handler)
 
 
+def open_tab(url):
+    # Some browser controllers wait for the tab to close. The request loop
+    # must be free to serve it even in that case.
+    try:
+        if webbrowser.open_new_tab(url):
+            return
+    except (OSError, webbrowser.Error):
+        pass
+    print("Could not launch a browser. Open the printed URL manually.", file=sys.stderr, flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--page", choices=PAGES, default="guide")
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument("--page", choices=PAGES, default="guide")
+    target.add_argument("--lesson", help="verified experiment ID from an answer")
+    target.add_argument("--request", help="short player description, or - to read one line from stdin")
+    parser.add_argument("--open", action="store_true", help="open the selected example in the local browser")
     parser.add_argument("--port", type=int, help="default 8765 with automatic fallback, 0 for random")
     parser.add_argument("--json", action="store_true", help="print one JSON line when ready")
     parser.add_argument("--idle-minutes", type=float, default=120, help="default 120, 0 disables")
@@ -149,6 +170,16 @@ def main():
         parser.error("port must be between 0 and 65535")
     if not math.isfinite(args.idle_minutes) or args.idle_minutes < 0:
         parser.error("idle minutes must be finite and nonnegative")
+    lesson = None
+    if args.request is not None:
+        query = sys.stdin.readline(502) if args.request == "-" else args.request
+        if not 1 <= len(query.strip()) <= 500:
+            parser.error("provide a description of 1 to 500 characters")
+        lesson = lessons.recommend(query.strip())
+    elif args.lesson is not None:
+        lesson = lessons.by_id(args.lesson)
+    if (args.lesson is not None or args.request is not None) and not lesson:
+        parser.error("no matching lesson; clarify the desired effect before opening a lab")
     try:
         server = listen(args.port)
     except OSError as error:
@@ -166,9 +197,13 @@ def main():
                 parser.error(f"cannot read packaged page or asset: {name}")
         port = server.server_port
         pages = {key: f"http://{HOST}:{port}/{path}" for key, path in PAGES.items()}
-        url = pages[args.page]
+        url = f"http://{HOST}:{port}/{lesson['path']}" if lesson else pages[args.page]
         ready = dict(url=url, pages=pages, port=port, pid=os.getpid())
+        if lesson:
+            ready["lesson"] = lesson
         print(json.dumps(ready) if args.json else url, flush=True)
+        if args.open:
+            threading.Thread(target=open_tab, args=(url,), daemon=True).start()
         try:
             server.run(args.idle_minutes * 60)
         except KeyboardInterrupt:

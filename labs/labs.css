@@ -274,3 +274,34 @@ summary{cursor:pointer;color:var(--lilac);padding:10px 0}
 }
 #profile-return { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-block:12px; }
 #profile-return a { display:inline-flex; align-items:center; min-height:44px; overflow-wrap:anywhere; }
+
+/* Agent links lead with one decision and its two examples. */
+#fogChoices{display:inline-flex;min-height:44px;color:var(--mint)}
+#moreTools{min-height:44px;color:var(--mint)}
+.focused header{min-height:62px;border-bottom:1px solid var(--line)}
+.focused header nav,.focused #saved,.focused .browse,.focused #index,.focused #save,
+.focused .tuning,.focused .readings,.focused .compact,.focused .overlay,
+.focused .stage .options,.focused #backStep,.focused #step,.focused #markers{display:none}
+.focused .wrap{max-width:1180px}
+.focused .lead{margin:22px 0 18px}
+.focused .trial{margin:0;padding:6px 0}
+.focused .trial p{line-height:1.55}
+#watch{margin-bottom:22px}
+#tryControls{margin-top:14px;min-height:44px;color:var(--mint)}
+#temporary{font-size:14px;color:var(--sub)}
+body:not(.focused) #tryControls,.focused #temporary{display:none}
+body:not(.focused) aside:has(#watch:not([hidden])) .trial{margin-top:0}
+body:not(.focused) aside:has(#watch:not([hidden])){display:flex;flex-direction:column;gap:18px}
+body:not(.focused) aside:has(#watch:not([hidden])) .trial{order:-1}
+.focused #watch h2{color:var(--mint)}
+.focused #terms a,.focused .transport button{min-height:44px}
+.focused .transport button{width:44px}
+.focused #difference{line-height:1.5}
+@media(width < 680px){
+  .focused header{gap:4px}
+  .focused .brand{font-size:15px}
+  .focused #moreTools{font-size:13px;padding-inline:9px}
+  .focused .stacked .views{grid-template-columns:minmax(0,1fr);gap:0}
+  .focused .stacked .views button:nth-child(2){grid-row:3;margin-top:12px}
+  .focused .stacked .views canvas+canvas{margin-top:0}
+}

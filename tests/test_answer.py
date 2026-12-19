@@ -19,6 +19,68 @@ class AnswerTests(unittest.TestCase):
         return answer.answer(query, engine, path, catalog=self.catalog, index=self.index,
                              glossary=self.glossary, profile_rows=self.profiles)
 
+    def test_teach_atmospheric_fog_without_proposing_team_vision(self):
+        result = self.lookup("Hey I want fog in my game")
+        self.assertEqual(result["lesson"]["path"], "labs/fog.html")
+        self.assertEqual(result["reviewed"], [])
+        self.assertEqual([item["title"] for item in result["intent"]["options"]],
+                         ["Distance fog", "Height fog", "Local fog volume", "Volumetric fog"])
+        self.assertIn("labs/fog.html", answer.markdown(result))
+        self.assertNotIn("Fog of war", answer.markdown(result))
+        war = self.lookup("Fog of war")
+        self.assertNotIn("lesson", war)
+        self.assertEqual(war["reviewed"][0]["id"], "fog-of-war")
+        self.assertNotIn("lesson", self.lookup("What is Portal 2?"))
+        low = self.lookup("Add ground mist without volumetrics")
+        self.assertEqual(low["intent"]["terms"], ["Height fog"])
+        self.assertFalse(low["reviewed"])
+
+    def test_fog_scope_includes_only_requested_effects(self):
+        for query in ("map fog", "war fog", "fog on the map", "fog on the world map", "fog not needed",
+                      "fog-free", "turn off fog", "fog is not needed in my game", "fog isn't needed", "I want fog removed"):
+            result = self.lookup(query)
+            self.assertNotIn("lesson", result, query)
+            self.assertNotIn("Distance fog", (result.get("intent") or {}).get("terms", []))
+        for query in ("fog-free", "turn off fog", "fog isn't needed", "I want fog removed"):
+            result = self.lookup(query)
+            self.assertFalse(result["reviewed"] or result["glossary"], query)
+        ground = self.lookup("ground mist without distance fog")
+        self.assertNotIn("Distance fog", ground["lesson"]["terms"])
+        self.assertEqual(ground["intent"]["terms"], ["Height fog"])
+        fog = self.lookup("fog without volumetric fog")
+        self.assertEqual(fog["lesson"]["terms"], ["Distance fog", "Height fog", "Local fog volume"])
+        for query in ("fog, not height fog", "fog, not fog of war"):
+            fog = self.lookup(query)
+            self.assertIn("Volumetric fog", fog["lesson"]["terms"])
+            self.assertIn("Volumetric fog", fog["intent"]["terms"])
+
+    def test_contrasts_agree_across_intent_glossary_and_launcher(self):
+        for query, veto in (("fog instead of distance fog", "Distance fog"),
+                            ("fog rather than height fog", "Height fog"),
+                            ("ground mist instead of volumetric fog", "Volumetric fog")):
+            result = self.lookup(query)
+            self.assertEqual(result["lesson"], answer.lessons.recommend(query))
+            self.assertNotIn(veto, result["lesson"]["terms"])
+            self.assertIn(veto, result["intent"]["excluded_terms"])
+            for names in (result["intent"]["terms"], [row["term"] for row in result["glossary"]],
+                          [row["title"] for row in result["intent"]["options"]]):
+                self.assertTrue(names, query)
+                self.assertNotIn(veto, names)
+        self.assertEqual(self.lookup("I don\u2019t want fog, just god rays")["lesson"]["id"], "light-01")
+        self.assertEqual(self.lookup("I want a hazy forest")["lesson"]["id"], "fog")
+
+    def test_removal_cannot_leave_a_modifier_for_fuzzy_lookup(self):
+        for query in ("I want fog to be removed", "Fog should not be in my game",
+                      "I want volumetric fog removed", "Turn off the volumetric fog",
+                      "The dense ground mist needs to be disabled", "Fog shouldn't appear here"):
+            with self.subTest(query=query):
+                self.assertIsNone(answer.lessons.recommend(query))
+                result = self.lookup(query)
+                self.assertEqual(result["query"], query)
+                self.assertNotIn("lesson", result)
+                self.assertFalse(result["reviewed"] or result["glossary"] or result["choices"])
+                self.assertNotEqual(result["status"], "proposal")
+
     def test_sequels_and_promoted_names(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = write_vocabulary(Path(tmp), GLOSSARY.replace("Foot IK", "Coyote time"))

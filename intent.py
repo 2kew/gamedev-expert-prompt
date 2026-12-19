@@ -2,6 +2,7 @@
 import re
 
 import gamedev
+import lessons
 
 
 def _has(text, pattern):
@@ -144,6 +145,39 @@ def allows_lighting_advice(design, advice):
         return False
     return not (_has(" ".join(design["exclusions"]), _GEOMETRY)
                 and _has(advice.lower(), r"beam mesh|translucent (?:cone|strips?|mesh)"))
+
+
+def _atmosphere(goal, veto, result):
+    """Explain visual fog separately from team visibility and beam-only requests."""
+    if _has(goal, r"flashlights?|light beams?|torches|headlights?|sun(?:light|shine|beams?)?|god rays?|light shafts?"):
+        return
+    options = [
+        ("Distance fog", r"distance|distant|horizon|far away|far end|far off",
+         "Soften the far ridge while keeping the trail clear. Blend surfaces toward the haze color as camera distance increases.",
+         "A route marker can disappear along with the distant scenery."),
+        ("Height fog", r"height|low lying|low fog|ground|floor|ankles?|valley",
+         "Let players navigate by rooftops. Make the air denser near the ground and thinner above it.",
+         "A clear skyline can still leave hazards at foot level hard to see."),
+        ("Local fog volume", r"local|pocket|patch|bank|just the|only (?:in|around|on)",
+         "Hide one crossing without obscuring the approach. Place a bounded region and fade its edges.",
+         "Hard edges give away the boundary as players walk through it."),
+        ("Volumetric fog", r"volumetric|scattering|shafts?|lit fog|beams?",
+         "Lead the eye toward an exit. Sample lit and shadowed air along each sightline to reveal light shafts.",
+         "More samples cost frame time. Check for bands and trails when the camera moves."),
+    ]
+    specific = [row for row in options if _has(goal, row[1])]
+    result["requirements"].append("Choose what the player should still be able to see through the fog.")
+    for name, pattern, approach, cost in options:
+        if name in result["excluded_terms"] or _has(veto, pattern):
+            result["excluded_terms"].append(name)
+            continue
+        if not specific or _has(goal, pattern):
+            result["terms"].append(name)
+            _option(result, name, approach, cost)
+    if "Volumetric fog" in result["terms"]:
+        result["assumptions"].append("Light scattering can accompany distance, height or local fog.")
+    result["checks"].append("Walk the same route in clear air and fog. Confirm the next safe turn stays readable before the player must commit.")
+    result["checks"].append("Check enemy detection separately. A visual fade alone does not change AI sight.")
 
 
 def _lighting(goal, veto, result):
@@ -307,7 +341,7 @@ def _explicit_matches(clauses, rows, catalog_names):
 def analyze(query, rows, terms):
     """Return proposed rules, restricted to names present in the supplied catalog."""
     text = " ".join(query.lower().replace("’", "'").replace("-", " ").split())
-    clauses, exclusions, exceptions = _scope(text)
+    clauses, exclusions, exceptions = _scope(lessons.normalize_atmosphere(text))
     goal = " ".join(clauses)
     veto = " ".join(exclusions)
     result = dict(matched=False, terms=[], mechanics=[], requirements=[], exclusions=exclusions,
@@ -336,7 +370,9 @@ def analyze(query, rows, terms):
         result["excluded_terms"].append("Bloom")
     if _has(veto, r"bulb|emissi\w*"):
         result["excluded_terms"].append("Emissive material")
-    if _has(veto, "volumetrics?|fog|mist") and not _has(veto, "whole room|whole scene|entire room"):
+    # Vetoing one distribution or map visibility need not forbid lit air.
+    medium_veto = re.sub(r"\b(?:fog of war|(?:height|ground|distance|local|low) (?:fog|mist))\b", "", veto)
+    if _has(medium_veto, "volumetrics?|fog|mist") and not _has(veto, "whole room|whole scene|entire room"):
         result["excluded_terms"].extend(["Volumetric lighting", "Volumetric fog"])
     if _has(veto, "grain|noise"):
         result["excluded_terms"].append("Film grain")
@@ -344,7 +380,9 @@ def analyze(query, rows, terms):
     # request whose every available technique was vetoed.
     fields = ("terms", "mechanics", "requirements", "questions", "options", "checks")
     landing_question = False
-    for rule in (_landing, _impact, _lighting, _look, _guards, _feet, _camera, _dialogue):
+    for rule in (_landing, _impact, _lighting, _atmosphere, _look, _guards, _feet, _camera, _dialogue):
+        if rule is _atmosphere and not lessons.atmospheric(text):
+            continue
         part = {**result, "clauses": clauses, **{field: [] for field in fields}}
         rule(goal, veto, part)
         if not part["requirements"]:

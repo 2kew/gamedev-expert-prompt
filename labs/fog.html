@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What should the fog hide? · Game Dev Labs</title>
+  <link rel="stylesheet" href="fog.css">
+  <script defer src="fog.js"></script>
+</head>
+<body>
+<main>
+  <div class="rail">
+    <a href="index.html" class="back">← All labs</a>
+    <h1>What should the fog hide?</h1>
+    <p>Choose a view for a build plan. Volumetric lighting can work with any of the three fog types.</p>
+    <fieldset disabled>
+      <legend>Compare all four views</legend>
+      <div><label for="strength">Relative strength</label> <output id="strengthValue" for="strength">100%</output>
+        <input type="range" id="strength" value="100" min="0" max="100">
+      </div>
+      <div><label for="split">Reveal clear scene</label> <output id="splitValue" for="split">0%</output>
+        <input type="range" id="split" value="0" min="0" max="100">
+      </div>
+      <button id="reset">Reset views</button>
+    </fieldset>
+    <p id="fallback">The illustrations need JavaScript and Canvas. Each caption describes what the player can see.</p>
+    <div id="planSlot"></div>
+  </div>
+  <section class="views" aria-label="Choose a player experience">
+    <button data-view="distance" disabled>
+      <canvas width="960" height="540" aria-hidden="true"></canvas>
+      <strong>Distance fog</strong><span>Lose the far ridge but keep the trail in sight.</span>
+    </button>
+    <button data-view="height" disabled>
+      <canvas width="960" height="540" aria-hidden="true"></canvas>
+      <strong>Height fog</strong><span>Follow the rooftops above the mist.</span>
+    </button>
+    <button data-view="local" disabled>
+      <canvas width="960" height="540" aria-hidden="true"></canvas>
+      <strong>Local fog volume</strong><span>See the entrance marker but lose the crossing.</span>
+    </button>
+    <button data-view="light" disabled>
+      <canvas width="960" height="540" aria-hidden="true"></canvas>
+      <strong>Volumetric lighting</strong><span>Follow the sunlight to the mill.</span>
+    </button>
+  </section>
+  <a id="toPlan" href="#plan" hidden>Read the selected plan</a>
+  <section id="plan" tabindex="-1" hidden aria-labelledby="choice">
+    <h2 id="choice"></h2>
+    <p id="build"></p>
+    <p><b>Cost</b> <span id="cost"></span></p>
+    <p><b>Player test</b> <span id="test"></span></p>
+    <p><b>Sketch</b> <span id="approx"></span></p>
+    <nav aria-label="Related light experiments"></nav>
+    <button id="copy">Copy game brief</button>
+    <textarea hidden readonly aria-label="Game brief to copy"></textarea>
+  </section>
+  <div role="status" class="sr"></div>
+</main>
+</body>
+</html>

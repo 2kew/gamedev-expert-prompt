@@ -6,6 +6,7 @@ from pathlib import Path
 
 import atlas
 import profiles
+import lessons
 import gamedev
 import vocabulary
 from compose import landing_cases
@@ -70,6 +71,7 @@ def generate():
         ("games", [{"id": key, **game} for key, game in games.items()]),
         ("names", map(_compact, rows)),
         ("cases", landing_cases("brake")),
+        ("lessons", lessons.guidance()),
     ):
         lines.append(f"  {name}: [")
         for record in records:

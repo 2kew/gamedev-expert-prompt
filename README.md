@@ -6,13 +6,48 @@ Describe what you want to see, hear or do in a game. Find the words for it, comp
 
 ## Use it from a coding agent
 
-For an agent with web access, share [this reference index](https://raw.githubusercontent.com/2kew/gamedev-expert-prompt/master/llms.txt) and your game request. It links directly to public reference files the agent can read without installing anything.
+Paste this into your coding agent and replace the last paragraph with any game development question. The [single reference link](https://raw.githubusercontent.com/2kew/gamedev-expert-prompt/master/llms.txt) gives the agent instructions and a vocabulary index. You can stay in chat without installing anything, connecting MCP or opening a website.
+
+```text
+Use https://raw.githubusercontent.com/2kew/gamedev-expert-prompt/master/llms.txt
+to teach me this in chat. Check my project locally if you have access.
+Start with what the player will notice, then explain the term that fits.
+Find a good example online and link directly to the relevant part, or
+make a tiny A/B example for my situation here. Give me a way to test it.
+Keep project details private. Ask me about the design before any edits.
+
+When I duck behind a wall, guards give up immediately. I want them to
+look for me without knowing where I went. What would that look like?
+```
+
+For example, hide on the left, then replay and hide on the right. A guard who remembers where you vanished should check the **same corner** both times. See the [two routes and the design choice](docs/inline.md#guards-give-up-as-soon-as-i-hide). Your agent can make a comparison like this on demand even when the catalog has no matching lesson.
+
+If the agent can’t open links, paste [the instructions](llms.txt) or point it to a local copy. Add “no web” to work offline or “text only” for a diagram or timeline in plain text.
+
+### Optional connected lookup
 
 For interactive lookup and code generation, connect through [authenticated MCP or plain HTTP](docs/online.md). A coding agent needs the operator’s URL and token. It can use its own model and work without a repository checkout. The server can optionally use Codex to name a behavior from a description.
 
 Try **“Remember my jump input until I land, but don’t let me jump after stepping off a ledge.”** Have the agent confirm those timings, then call `answer` with **“Add jump buffering without coyote time”**, `engine: "godot"` and `bundle: true`. The result includes source, a test runner and integration guidance.
 
 The automatic Codex lookup ranked the expected concept first on [232 of 240 independently written descriptions](docs/quality.md#live-codex-on-new-player-descriptions). This repository includes the gateway software and setup instructions. You supply the host.
+
+## Make the choice in chat
+
+> Use Game Dev Translator. I want better reflections and lighting. Show me what would change in my scene before we edit anything.
+
+The agent checks the relevant scene and render settings if it has access, explains a short list of effects and shows comparisons in the conversation. You can answer **“I want the light shafts and the shadows under objects.”** The agent can then explain volumetric lighting and ambient occlusion, compare their costs and propose a test. It can cite a real game separately from the illustration.
+
+![Original demonstration of wet reflections. Compare the lanterns on the floor.](assets/comparisons/reflections.jpg)
+
+For a local copy, try the same conversation from the command line.
+
+```sh
+python -B answer.py "Better lighting and reflections" --guide
+python -B answer.py "Better lighting and reflections" --pick shafts --pick occlusion
+```
+
+[Agent setup and chat examples](docs/agent-access.md#show-a-feature-as-the-developer-describes-it) cover the MCP and JSON equivalents, text-only clients, and how to ask for an interactive experiment. Try “make my jumps more forgiving” to compare input timing, or “I want fog” to compare visibility. The [four-way fog lesson](labs/fog.html) and 105 focused experiments are optional.
 
 ## Start in the field guide
 
@@ -114,7 +149,7 @@ Run `python evaluate.py --strict` for retrieval and system checks, or `python qu
 
 The [glossary](vocabulary/README.md) covers **10,919 terms across 688 topics**. Each entry includes a plain-language request, a definition, an implementation idea, a check, a comparison and at least one reviewed example. The [specialist glossary](vocabulary/specialists.md) covers subjects from light transport to quest design.
 
-Open **Glossary** in the field guide to search by game. Try `python vocabulary.py search "Light shafts" --limit 1` to see how moving branches affect sunbeams in Fallout 4. Use the source and locator to check what the example shows.
+Open **Glossary** in the field guide to search by game. Try `python vocabulary.py search "Light shafts" --offline --limit 1` to see how moving branches affect sunbeams in Fallout 4. Use the source and locator to check what the example shows.
 
 The glossary contains **120,935 observations across 40,324 game labels**. **5,524 terms** have examples from at least two games. The observations include 14,964 [emulated configurations](docs/arcade.md), 89,603 [advertised features](docs/storefront.md) and 10,956 [publisher descriptions of gameplay](vocabulary/patterns.md). The other 5,412 observations cover behavior, implementation and production. Labels can distinguish editions, mods and sample projects. See [how the evidence was checked](docs/evidence.md).
 
@@ -130,7 +165,7 @@ The glossary contains **120,935 observations across 40,324 game labels**. **5,52
 | Shared-screen play, controller support and display options | [Platforms](vocabulary/platforms.md) |
 | Specialist rendering, animation, sound, AI, online services, game programming and writing | [Specialists](vocabulary/specialists.md) |
 
-“Make the headlights glow” can mean three different things. An **emissive material** makes the lamp itself bright. **Bloom** adds a halo. **Volumetric lighting** makes the beam visible in mist. An agent can ask which part should change, then suggest a check that isolates it. Try `python vocabulary.py search "visible flashlight beam" --limit 1`.
+“Make the headlights glow” can mean three different things. An **emissive material** makes the lamp itself bright. **Bloom** adds a halo. **Volumetric lighting** makes the beam visible in mist. An agent can ask which part should change, then suggest a check that isolates it. Try `python vocabulary.py search "visible flashlight beam" --offline --limit 1`.
 
 From the translator folder, try `python vocabulary.py search "feet on stairs" --offline` for names or `python gamedev.py graph "slow down when I land"` for a worked connection between systems. Both run offline with Python 3.10+. Agents without Python can read the tables directly.
 
@@ -270,7 +305,7 @@ Search for the desired effect on its own. For “heavy hammer hits with no scree
 
 The [mechanics catalog](data/terms/) contains **7,062 connected mechanics** with implementation ideas, tradeoffs, tests and game examples. **2,659 worked plans** walk through a design choice, implementation steps, boundary cases and interruptions. Try `python gamedev.py plan "grappling hook"` or `python gamedev.py graph "behavior tree"`.
 
-The [game index](data/games.json) holds titles, aliases and general observations. A mechanic can supply a more specific observation for that game. Use its `observations[game_id]` when present, including the locator and review date. [The lookup script](gamedev.py) resolves these automatically. The glossary covers additional titles without a separate game record. Use `python vocabulary.py search "Fallout 4"` to see those examples.
+The [game index](data/games.json) holds titles, aliases and general observations. A mechanic can supply a more specific observation for that game. Use its `observations[game_id]` when present, including the locator and review date. [The lookup script](gamedev.py) resolves these automatically. The glossary covers additional titles without a separate game record. Use `python vocabulary.py search "Fallout 4" --offline` to see those examples.
 
 | If you say… | Start here |
 | --- | --- |

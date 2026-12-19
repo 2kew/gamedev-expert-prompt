@@ -1,0 +1,527 @@
+{
+  "movement": {
+    "a": "Spring",
+    "b": "Drift",
+    "tick": 87
+  },
+  "combat": {
+    "a": "Jab",
+    "b": "Cleave",
+    "tick": 60
+  },
+  "light": {
+    "a": "Sun dust",
+    "b": "Hard cut",
+    "tick": 150
+  },
+  "camera": {
+    "a": "Scout",
+    "b": "Drift",
+    "tick": 222
+  },
+  "materials": {
+    "a": "Forged",
+    "b": "Clay",
+    "tick": 120
+  },
+  "animation": {
+    "a": "Careful",
+    "b": "Hurry",
+    "tick": 120
+  },
+  "ai": {
+    "a": "Watchful",
+    "b": "Distracted",
+    "tick": 240
+  },
+  "audio": {
+    "a": "Courtyard",
+    "b": "Sealed",
+    "tick": 136
+  },
+  "vfx": {
+    "a": "Sparks",
+    "b": "Splinters",
+    "tick": 54
+  },
+  "light-01": {
+    "a": "Coarse",
+    "b": "Fine",
+    "tick": 90
+  },
+  "light-02": {
+    "a": "Clear",
+    "b": "Sea fog",
+    "tick": 90
+  },
+  "light-03": {
+    "a": "Uniform",
+    "b": "Low mist",
+    "tick": 90
+  },
+  "light-04": {
+    "a": "Wide",
+    "b": "Narrow",
+    "tick": 90
+  },
+  "light-05": {
+    "a": "Close",
+    "b": "Spaced",
+    "tick": 90
+  },
+  "light-06": {
+    "a": "Direct only",
+    "b": "Three bounces",
+    "tick": 90
+  },
+  "light-07": {
+    "a": "Muted",
+    "b": "Vivid",
+    "tick": 90
+  },
+  "light-08": {
+    "a": "Dense",
+    "b": "Sparse",
+    "tick": 75
+  },
+  "light-09": {
+    "a": "Pin light",
+    "b": "Wide light",
+    "tick": 90
+  },
+  "light-10": {
+    "a": "Grounded",
+    "b": "Detached",
+    "tick": 90
+  },
+  "light-11": {
+    "a": "Blocky",
+    "b": "Fine",
+    "tick": 90
+  },
+  "light-12": {
+    "a": "Tight",
+    "b": "Broad",
+    "tick": 90
+  },
+  "light-13": {
+    "a": "Focused",
+    "b": "Flood",
+    "tick": 90
+  },
+  "light-14": {
+    "a": "Close",
+    "b": "High",
+    "tick": 90
+  },
+  "light-15": {
+    "a": "Rapid",
+    "b": "Slow",
+    "tick": 105
+  },
+  "light-16": {
+    "a": "Selective",
+    "b": "Broad",
+    "tick": 90
+  },
+  "surface-01": {
+    "a": "Short",
+    "b": "Long",
+    "tick": 90
+  },
+  "surface-02": {
+    "a": "Abrupt",
+    "b": "Feathered",
+    "tick": 90
+  },
+  "surface-03": {
+    "a": "Polished",
+    "b": "Scuffed",
+    "tick": 90
+  },
+  "surface-04": {
+    "a": "Low index",
+    "b": "Dense glass",
+    "tick": 90
+  },
+  "surface-05": {
+    "a": "Fine seam",
+    "b": "Soft seam",
+    "tick": 90
+  },
+  "surface-06": {
+    "a": "Thin",
+    "b": "Thick",
+    "tick": 90
+  },
+  "surface-07": {
+    "a": "Diagonal",
+    "b": "Across",
+    "tick": 90
+  },
+  "surface-08": {
+    "a": "Barely coated",
+    "b": "Lacquered",
+    "tick": 90
+  },
+  "surface-09": {
+    "a": "Still",
+    "b": "Ruffled",
+    "tick": 90
+  },
+  "surface-10": {
+    "a": "Etched",
+    "b": "Recessed",
+    "tick": 90
+  },
+  "surface-11": {
+    "a": "Shallow",
+    "b": "Steep",
+    "tick": 90
+  },
+  "surface-12": {
+    "a": "Narrow spectrum",
+    "b": "Wide spectrum",
+    "tick": 90
+  },
+  "surface-13": {
+    "a": "Pearl",
+    "b": "Oil slick",
+    "tick": 90
+  },
+  "surface-14": {
+    "a": "Beads",
+    "b": "Flooded",
+    "tick": 90
+  },
+  "surface-15": {
+    "a": "Sharp",
+    "b": "Soft",
+    "tick": 90
+  },
+  "surface-16": {
+    "a": "Pinholes",
+    "b": "Open mesh",
+    "tick": 90
+  },
+  "terrain-01": {
+    "a": "Rolling",
+    "b": "Crowded",
+    "tick": 240
+  },
+  "terrain-02": {
+    "a": "Soft",
+    "b": "Broken",
+    "tick": 240
+  },
+  "terrain-03": {
+    "a": "Gentle",
+    "b": "Folded",
+    "tick": 240
+  },
+  "terrain-04": {
+    "a": "Thin strata",
+    "b": "High steps",
+    "tick": 240
+  },
+  "terrain-05": {
+    "a": "Loose",
+    "b": "Locked",
+    "tick": 240
+  },
+  "terrain-06": {
+    "a": "Shallow",
+    "b": "Incised",
+    "tick": 240
+  },
+  "terrain-07": {
+    "a": "Shower",
+    "b": "Storm",
+    "tick": 240
+  },
+  "terrain-08": {
+    "a": "Tributaries",
+    "b": "Main stems",
+    "tick": 240
+  },
+  "terrain-09": {
+    "a": "Winter",
+    "b": "Thaw",
+    "tick": 240
+  },
+  "terrain-10": {
+    "a": "Exposed",
+    "b": "Green",
+    "tick": 240
+  },
+  "terrain-11": {
+    "a": "Grove",
+    "b": "Sparse",
+    "tick": 240
+  },
+  "terrain-12": {
+    "a": "Northwest",
+    "b": "Northeast",
+    "tick": 240
+  },
+  "terrain-13": {
+    "a": "Chambers",
+    "b": "Passage",
+    "tick": 240
+  },
+  "terrain-14": {
+    "a": "Fine",
+    "b": "Coarse",
+    "tick": 240
+  },
+  "terrain-15": {
+    "a": "Open seam",
+    "b": "Covered",
+    "tick": 240
+  },
+  "terrain-16": {
+    "a": "Detour",
+    "b": "Direct",
+    "tick": 240
+  },
+  "dynamics-01": {
+    "a": "Supple",
+    "b": "Reinforced",
+    "tick": 120
+  },
+  "dynamics-02": {
+    "a": "Pleated",
+    "b": "Broad",
+    "tick": 96
+  },
+  "dynamics-03": {
+    "a": "Slow gust",
+    "b": "Resonant",
+    "tick": 120
+  },
+  "dynamics-04": {
+    "a": "Early",
+    "b": "Late",
+    "tick": 120
+  },
+  "dynamics-05": {
+    "a": "Worn thread",
+    "b": "Heavy thread",
+    "tick": 120
+  },
+  "dynamics-06": {
+    "a": "Tap",
+    "b": "Blow",
+    "tick": 72
+  },
+  "dynamics-07": {
+    "a": "Uniform",
+    "b": "Mixed",
+    "tick": 120
+  },
+  "dynamics-08": {
+    "a": "Slow withdrawal",
+    "b": "Fast withdrawal",
+    "tick": 102
+  },
+  "dynamics-09": {
+    "a": "Soft",
+    "b": "Lively",
+    "tick": 66
+  },
+  "dynamics-10": {
+    "a": "Polished",
+    "b": "Rough",
+    "tick": 60
+  },
+  "dynamics-11": {
+    "a": "Swell",
+    "b": "Peaked",
+    "tick": 96
+  },
+  "dynamics-12": {
+    "a": "Shoal",
+    "b": "Channel",
+    "tick": 120
+  },
+  "dynamics-13": {
+    "a": "Close pair",
+    "b": "Wide pair",
+    "tick": 96
+  },
+  "dynamics-14": {
+    "a": "Light",
+    "b": "Loaded",
+    "tick": 120
+  },
+  "dynamics-15": {
+    "a": "Slack",
+    "b": "Swift",
+    "tick": 180
+  },
+  "dynamics-16": {
+    "a": "Quick fade",
+    "b": "Lingering",
+    "tick": 180
+  },
+  "motion-01": {
+    "a": "Keep heading",
+    "b": "Track path",
+    "tick": 60
+  },
+  "motion-02": {
+    "a": "Match speed",
+    "b": "Protect pose",
+    "tick": 60
+  },
+  "motion-03": {
+    "a": "Late",
+    "b": "Prepared",
+    "tick": 60
+  },
+  "motion-04": {
+    "a": "Reactive",
+    "b": "Persistent",
+    "tick": 60
+  },
+  "motion-05": {
+    "a": "Within reach",
+    "b": "Beyond reach",
+    "tick": 60
+  },
+  "motion-06": {
+    "a": "Under",
+    "b": "Over",
+    "tick": 60
+  },
+  "motion-07": {
+    "a": "First pass",
+    "b": "Refined",
+    "tick": 60
+  },
+  "motion-08": {
+    "a": "Restricted",
+    "b": "Free",
+    "tick": 60
+  },
+  "motion-09": {
+    "a": "Tall",
+    "b": "Duck",
+    "tick": 60
+  },
+  "motion-10": {
+    "a": "Short",
+    "b": "On mark",
+    "tick": 60
+  },
+  "motion-11": {
+    "a": "Drift",
+    "b": "Locked",
+    "tick": 60
+  },
+  "motion-12": {
+    "a": "Loose",
+    "b": "Damped",
+    "tick": 60
+  },
+  "motion-13": {
+    "a": "Neck leads",
+    "b": "Body follows",
+    "tick": 60
+  },
+  "motion-14": {
+    "a": "Delayed",
+    "b": "Aligned",
+    "tick": 60
+  },
+  "motion-15": {
+    "a": "Tucked",
+    "b": "Extended",
+    "tick": 60
+  },
+  "motion-16": {
+    "a": "Compact",
+    "b": "Wide",
+    "tick": 60
+  },
+  "image-01": {
+    "a": "Responsive",
+    "b": "Persistent",
+    "tick": 12
+  },
+  "image-02": {
+    "a": "Single",
+    "b": "Eight phases",
+    "tick": 12
+  },
+  "image-03": {
+    "a": "Underestimate",
+    "b": "Matched",
+    "tick": 12
+  },
+  "image-04": {
+    "a": "Reject",
+    "b": "Keep",
+    "tick": 12
+  },
+  "image-05": {
+    "a": "Loose",
+    "b": "Tight",
+    "tick": 12
+  },
+  "image-06": {
+    "a": "Quarter",
+    "b": "Native",
+    "tick": 30
+  },
+  "image-07": {
+    "a": "Fine",
+    "b": "Coarse",
+    "tick": 30
+  },
+  "image-08": {
+    "a": "Isotropic",
+    "b": "Eight taps",
+    "tick": 30
+  },
+  "image-09": {
+    "a": "Short",
+    "b": "Long",
+    "tick": 30
+  },
+  "image-10": {
+    "a": "Near",
+    "b": "Far",
+    "tick": 30
+  },
+  "image-11": {
+    "a": "Graphic",
+    "b": "Smooth",
+    "tick": 30
+  },
+  "image-12": {
+    "a": "Seams",
+    "b": "Silhouette",
+    "tick": 30
+  },
+  "image-13": {
+    "a": "Sparse",
+    "b": "Dense",
+    "tick": 30
+  },
+  "image-14": {
+    "a": "Four colors",
+    "b": "Sixteen colors",
+    "tick": 30
+  },
+  "image-15": {
+    "a": "Plain",
+    "b": "Dithered",
+    "tick": 30
+  },
+  "image-16": {
+    "a": "Every frame",
+    "b": "On eights",
+    "tick": 39
+  }
+}

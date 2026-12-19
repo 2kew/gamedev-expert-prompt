@@ -109,7 +109,16 @@ def gateway(server, port, token):
                 return await _reply(send, 503, {"error": "Codex unavailable. Retry or use offline=true."})
             return await _reply(send, 422, {"error": "Tool call failed. Check the tool schema and server configuration."})
         if isinstance(result, tuple):
-            result = result[1]
+            blocks, result = result
+            # JSON clients opt into binary data explicitly. MCP clients receive
+            # native image blocks without copying base64 into model-facing text.
+            if name == "answer" and arguments.get("images") is True and isinstance(result, dict):
+                pictures = [{"mimeType": block.mimeType, "data": block.data}
+                            for block in blocks if block.type == "image"]
+                if pictures:
+                    for picture, meta in zip(pictures, result["guidance"]["image_order"]):
+                        picture.update(meta)
+                    result = {**result, "inline_images": pictures}
         if not isinstance(result, dict):
             return await _reply(send, 500, {"error": "Expected a structured tool result"})
         return await _reply(send, 200, result)

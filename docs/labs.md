@@ -13,6 +13,10 @@ On a phone, select **A** or **B** above the scene to switch views. Both readings
 
 Use the timeline arrows or the **−1** and **+1** buttons to step one simulation tick (1/60 s). The clock rounds seconds for display. Choose a speed and turn **Loop** off to stop at the end. Each experiment remembers speed, loop and stacked view when browser storage is available. Longer seeks rebuild history in small batches. Cancel a seek or choose another time to supersede it. Save becomes available once both sides finish. Leaving the page pauses playback and mutes sound.
 
+## Start with a gameplay question
+
+Try the [fog comparison](../labs/fog.html) to decide how much of a route to hide. For an experiment like [a floaty jump](../labs/index.html?focus=1#movement), a focused link opens the original two presets, a player goal and one thing to try. Choose **Show full controls** to adjust settings or save the comparison. Tuning in this view is temporary. [Agents can match a description and open the example directly](agent-access.md#show-a-feature-as-the-developer-describes-it).
+
 ## Pick an experiment
 
 Choose **Browse** and search for a term, effect, control or ID. For example, search for “god rays” or “light-01”. Use a pack filter and page through 12 results at a time. Enter opens the first search match and Escape returns to Browse. The arrow buttons next to Browse step through the filtered list when the selected lab belongs to it. Use **Clear filters** to return to the full list. Share a bare experiment link such as [Light shafts](../labs/index.html#light-01) to share the test without your settings or notes.
