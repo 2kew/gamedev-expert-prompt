@@ -4,6 +4,33 @@ For a connected online agent, use the [online gateway](online.md) through MCP or
 
 For one game, run `python install.py "../My Game"` from the translator checkout and start a new agent session in your game folder. The [installer](install.md) adds the instructions to `AGENTS.md`. The [field guide](guide.md) works offline. For another client or a shared installation, use the options below.
 
+## Open an interactive page on localhost
+
+Ask your coding agent **“Start Motion Lab on my machine and send me the link.”** The agent needs a local shell, Python 3.10+ and a trusted copy of the translator. Use a checkout, an [extracted ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip) or the installed `tools/game-dev-translator` folder. The browser pages work without a gateway, account or extra packages.
+
+From that folder, run this as a managed process that stays alive while the user works.
+
+```sh
+python -B local_host.py --page motion --json
+```
+
+| Page | Value for `--page` |
+|---|---|
+| Field guide | `guide` (default) |
+| Game profiles | `games` |
+| Build brief designer | `designer` |
+| A/B experiments | `labs` |
+| Reference finder | `references` |
+| Motion Lab | `motion` |
+
+1. Read the first output line as JSON. Check that `url` responds with HTTP 200 and share that exact link. Keep the process handle. The same line includes `pages` with all six links, `pid` and `port`. Reuse that process for other pages from the same copy.
+2. To stop, use Ctrl+C or stop your managed process tree. Verify the listener closed. A Windows virtual environment can wrap the serving interpreter, so the reported server PID may differ from the launcher's PID. Never kill an unknown listener to free a port. The server stops after 120 minutes without a successful GET or HEAD request. Editing a draft may send no requests. For a long session, start with `--idle-minutes 0` and stop manually.
+3. For a manual launch, omit `--json` to print just the link. If your shell runs on a remote agent host, give the user the command to run on their own computer. A loopback link on another computer won't reach their browser.
+
+The server binds only to `127.0.0.1` and serves a fixed list of browser files. Other programs on that machine can reach it. It has no login, project file API or upload endpoint. Use separate browser profiles for different people on one device.
+
+The default port is `8765`. If busy, the launcher chooses a free port. Use `--port 0` for a separate session or `--port 8765` to require that exact port. Saved lab comparisons and designer briefs belong to a browser profile and origin. Reopen the same host and port in that profile to access them. A different port or a file opened directly from disk has separate storage. **Copy or download a field guide draft before closing its tab.** That draft lasts only for the tab session.
+
 ## Start with a folder in your game
 
 [Download the ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip), extract it into your game's `tools/` directory and rename the extracted folder to `game-dev-translator`. The path from the **game root** to the lookup script should now be `tools/game-dev-translator/gamedev.py`. Keep the folder outside game assets and exported builds.

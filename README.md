@@ -16,6 +16,8 @@ The automatic Codex lookup ranked the expected concept first on [232 of 240 inde
 
 ## Start in the field guide
 
+Ask your coding agent **“Start the interactive labs on my machine and send me the link.”** An agent with a local shell can [launch any of the six pages](docs/agent-access.md#open-an-interactive-page-on-localhost). To start the guide yourself, run `python local_host.py` in the translator folder and open the printed URL. Press Ctrl+C to stop it. Python 3.10+ is enough.
+
 [Download the ZIP](https://github.com/2kew/gamedev-expert-prompt/archive/refs/heads/master.zip), extract it and open [index.html](index.html) in a browser. No server or account is needed.
 
 Try **Land heavily without losing speed**. Add Landing recovery to your brief, then open Land in Motion Lab. Set both braking rates to zero and adjust the knee bend. Compare the feel before handing your agent the Markdown brief.

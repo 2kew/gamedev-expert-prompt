@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 import install
+import local_host
 from test_vocabulary import EVIDENCE, GLOSSARY, write_evidence, write_vocabulary
 
 
@@ -34,8 +35,8 @@ class InstallTests(unittest.TestCase):
         (self.game / "project.godot").touch()
         run(install.ROOT / "install.py", self.game)
         self.assertEqual((self.tool / ".gdignore").read_bytes(), b"")
-        for name in ("index.html", "web/catalog.js", "skills/gamedev-translator/SKILL.md",
-                     "playground/index.html", "project.py", "compose.py", "LICENSE",
+        for name in ("local_host.py", *set(local_host.ROUTES.values()),
+                     "skills/gamedev-translator/SKILL.md", "project.py", "compose.py", "LICENSE",
                      "vocabulary/patterns.md", "vocabulary/cues.json", "data/terms/design-patterns-36.json",
                      "profiles/catalog.js", "vocabulary/evidence/patterns.json",
                      "vocabulary/evidence/expanded.json", "kit/packs/tabletop.py"):

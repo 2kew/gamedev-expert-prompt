@@ -12,6 +12,7 @@ Example: "Remember jump just before landing, but don't let me jump after I run o
 
 ## Choose an access method
 
+- [Interactive pages on localhost](https://raw.githubusercontent.com/2kew/gamedev-expert-prompt/master/docs/agent-access.md) — When the user asks to open an interactive page locally, run `python -B local_host.py --page labs --json` from the trusted translator folder on their machine. Choose `guide`, `games`, `designer`, `labs`, `references` or `motion`. Keep the process handle, verify the returned `url` loads, then share that clickable link. Reuse the same process for other pages and stop only your own process when asked. If your shell runs remotely, give the user the local command instead.
 - [Online tools](https://raw.githubusercontent.com/2kew/gamedev-expert-prompt/master/docs/online.md) — If a trusted gateway is configured, use MCP or HTTP JSON. Call vocabulary for naming, answer for a full request and implementation for a specific rule. Respect clarification requests before using a bundle. Use the operator's endpoint, never send tokens to these public reference links.
 - [Agent instructions](https://raw.githubusercontent.com/2kew/gamedev-expert-prompt/master/PROMPT.md) — A fuller workflow, including handling incomplete requests and references to games.
 - [Gameplay code](https://raw.githubusercontent.com/2kew/gamedev-expert-prompt/master/docs/kit.md) — Integration instructions, test runners and code export for Godot, Unity, Unreal, Bevy, Three.js and Python.
