@@ -3,7 +3,7 @@
 Keep the extracted repository together and open [index.html](../index.html) locally. You can disconnect from the internet. Following a source link opens the original public page online.
 
 1. Search a moment, game or mechanic. Try *Land heavily without losing speed*. Press `/` to focus search or Enter to open the first result. Switch sections to keep the same query. On narrow screens choose a row and use **Back to results**.
-2. **Reviewed mechanics** give a rule, tradeoff and tests. **Glossary** entries explain the term, suggest a change and test, and link to a related concept. **Games** collects observations and links to the mechanics each game illustrates. Search uses shared words and can miss synonyms. Check the definition.
+2. **Reviewed mechanics** give a rule, tradeoff and tests. **Glossary** entries explain the term, suggest a change and test, and link to a related concept. **Games** collects observations and links to the mechanics each game illustrates. Following a game to a glossary entry with many examples keeps that game’s citation in view and in your saved brief. On a mechanic page, **Also related** shows comparisons and **Referenced by** lets you follow incoming links. Search uses shared words and can miss synonyms. Check the definition.
 3. Choose **Add to brief**. A glossary term brings its own game examples and citations. Add a **Games** entry separately to include that page's observation. Add other mechanics, then open **Brief** to set the player goal and exceptions. For landing recovery, confirm the landing behavior after editing the wording. Compare the preview with your constraints before copying or downloading.
 4. Follow **Open Land in Motion Lab** to adjust the matching controls. The link opens a tuning tab and leaves both profiles unchanged. For visual weight, set both braking rates to zero and vary Knee bend. The lab's **Build brief** exports the measured profile separately. Send the relevant settings along with your guide brief.
 
@@ -18,6 +18,8 @@ Follow the [atlas](atlas.md) links to understand how two concepts interact. Use 
 ## Find game examples and gaps
 
 Search for a game title and choose **Glossary**. Look for the title beneath a result, then open the term. Each **Game examples** entry identifies the game, the kind of evidence (behavior, implementation or production), the observation and the date it was checked. The source link names the section or other location to inspect. **Try this** and **How to check** are suggestions for your project. A game can appear here even if it has no separate **Games** page.
+
+When a glossary term also has a mechanic, choose **Worked plan** or **Gameplay details** to open it. For example, **Behavior tree** has a glossary trial about cover and a gameplay plan about priority. Adding the mechanic to a brief includes both options, the worked steps, interruption rules and checks. Treat the proposed numbers as playtest values.
 
 The coverage bar counts each glossary term with at least one verified example once. It also shows how many terms still need examples, how many examples there are and how many normalized game labels they cover, including editions and mods. These totals reflect the whole glossary in the loaded catalog. Candidate names, engine references and reviewed mechanics don't count toward coverage.
 

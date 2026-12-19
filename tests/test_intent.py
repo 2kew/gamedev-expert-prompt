@@ -32,6 +32,7 @@ class IntentTests(unittest.TestCase):
         for query in [
             "Make the landing feel heavy, but keep my momentum, skip wall jumps, and let me jump again immediately",
             "Land heavily without losing speed except after a wall-jump and allow an instant re-jump",
+            "Land heavily without losing speed except after a wall-jump and allow an instant rejump",
             "Let me jump again right away and keep my speed on a heavy landing, but not wall jumps",
         ]:
             with self.subTest(query=query):

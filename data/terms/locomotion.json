@@ -110,8 +110,19 @@
       "landing-recovery",
       "air-control"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "celeste-64-fragments-of-the-mountain"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "celeste-64-fragments-of-the-mountain": {
+        "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Actors/Player.cs",
+        "locator": "Player.cs lines 480–482",
+        "kind": "implementation",
+        "observation": "The target field of view responds to the length of the XY velocity vector. Vertical motion on Z contributes nothing to that measurement.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "ground-detection",
@@ -131,8 +142,19 @@
       "landing-recovery",
       "coyote-time"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "celeste-64-fragments-of-the-mountain"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "celeste-64-fragments-of-the-mountain": {
+        "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Actors/Player.cs",
+        "locator": "Player.cs lines 395–406 and 2280–2295, GroundCheck",
+        "kind": "implementation",
+        "observation": "A short downward ray from above the player's position returns the floor actor, contact normal and position correction on a solid hit.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "animation-blending",
@@ -154,8 +176,19 @@
       "state-machine",
       "landing-recovery"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "celeste-64-fragments-of-the-mountain"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "celeste-64-fragments-of-the-mountain": {
+        "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Actors/Player.cs",
+        "locator": "Player.cs lines 197–206, SetBlendDuration",
+        "kind": "implementation",
+        "observation": "The character model assigns a 0.125 second blend when switching from Run to Skid.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "root-motion",
@@ -174,8 +207,19 @@
       "animation-blending",
       "landing-recovery"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "doom-3"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "doom-3": {
+        "url": "https://raw.githubusercontent.com/id-Software/DOOM-3/master/neo/game/ai/AI.cpp",
+        "locator": "idAI::GetMoveDelta and idAI::AnimMove, lines 2512–2518 and 2693–2711",
+        "kind": "implementation",
+        "observation": "In animation-driven AI movement, the animator supplies the displacement for an update. A move to a position can shorten that step before it is passed to physics.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "state-machine",
@@ -195,8 +239,19 @@
       "animation-cancel",
       "landing-recovery"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "celeste-64-fragments-of-the-mountain"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "celeste-64-fragments-of-the-mountain": {
+        "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Actors/Player.cs",
+        "locator": "Player.cs lines 211–224 and 1071–1077",
+        "kind": "implementation",
+        "observation": "Normal and Skidding have distinct entry, update and exit handlers. A sufficiently sharp reversal at speed switches the player into Skidding.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "hysteresis",
@@ -215,8 +270,19 @@
       "adaptive-music",
       "camera-collision"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "factorio"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "factorio": {
+        "url": "https://wiki.factorio.com/Tutorial:Circuit_network_cookbook",
+        "locator": "Circuit network cookbook, Backup steam example",
+        "kind": "behavior",
+        "observation": "The backup steam circuit switches on at 20% accumulator charge and stays on until charge reaches 90%.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "pivot-turn",
@@ -244,7 +310,9 @@
       "animation-blending",
       "root-motion"
     ],
-    "examples": [],
+    "examples": [
+      "celeste-64-fragments-of-the-mountain"
+    ],
     "reviewed": "2026-12-16",
     "plan": {
       "question": "When you reverse at a sprint, should you change direction immediately or take a short braking step?",
@@ -279,6 +347,15 @@
         "Reverse at a walk and at a sprint. Only the sprint should have a distinct stop.",
         "Wiggle across the angle threshold and release. Check for one plant, no forced launch and no foot sliding."
       ]
+    },
+    "observations": {
+      "celeste-64-fragments-of-the-mountain": {
+        "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Actors/Player.cs",
+        "locator": "Player.cs lines 1071–1077 and 1397–1412",
+        "kind": "implementation",
+        "observation": "On a sharp reversal, velocity approaches the new direction during a skid. Returning to normal movement requires both alignment and sufficient speed.",
+        "reviewed": "2026-12-18"
+      }
     }
   },
   {

@@ -88,8 +88,19 @@
       "hitstop",
       "knockback"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "street-fighter-v"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "street-fighter-v": {
+        "url": "https://glossary.infil.net/?t=Hit%20Stun",
+        "locator": "Infil, Fighting Game Glossary, Hit Stun clip caption",
+        "kind": "behavior",
+        "observation": "Cammy follows an opening hit with a link and then a cancel while her opponent is still unable to act.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "knockback",
@@ -108,8 +119,19 @@
       "hitstop",
       "hitstun"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "rivals-of-aether"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "rivals-of-aether": {
+        "url": "https://store.steampowered.com/app/383980/",
+        "locator": "Steam About the Game (Fronkon snapshot 6acd6844), Orcane, Water Amp",
+        "kind": "behavior",
+        "observation": "Orcane can consume the puddle underfoot to increase both the reach and knockback of a Strong Attack.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "telegraphing",
@@ -155,8 +177,19 @@
       "telegraphing",
       "recovery"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "killer-instinct-2013"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "killer-instinct-2013": {
+        "url": "https://glossary.infil.net/?t=Active",
+        "locator": "Infil, Fighting Game Glossary, Active clip caption",
+        "kind": "behavior",
+        "observation": "Tusk's standing heavy punch stays active long enough to hit an opponent who thought the attack had missed.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "hitbox",
@@ -175,8 +208,19 @@
       "hurtbox",
       "active-frames"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "super-smash-bros-melee"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "super-smash-bros-melee": {
+        "url": "https://glossary.infil.net/?t=Hitbox",
+        "locator": "Infil, Fighting Game Glossary, Hitbox clip caption",
+        "kind": "implementation",
+        "observation": "The glossary illustrates spherical attack regions in Melee.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "hurtbox",
@@ -195,8 +239,19 @@
       "hitbox",
       "invulnerability-frames"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "killer-instinct-2013"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "killer-instinct-2013": {
+        "url": "https://glossary.infil.net/?t=Hurtbox",
+        "locator": "Infil, Fighting Game Glossary, Hurtbox clip caption",
+        "kind": "implementation",
+        "observation": "During Shadow Cold Shoulder, Glacius loses the vulnerable region below his waist, so a low strike can miss.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "invulnerability-frames",
@@ -238,8 +293,19 @@
       "invulnerability-frames",
       "telegraphing"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "street-fighter-iii-3rd-strike"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "street-fighter-iii-3rd-strike": {
+        "url": "https://glossary.infil.net/?t=Parry",
+        "locator": "Infil, Fighting Game Glossary, Parry clip caption",
+        "kind": "behavior",
+        "observation": "The game permits high, low and airborne parries. The short delay afterward can make a counterattack possible.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "recovery",
@@ -260,8 +326,19 @@
       "input-buffering",
       "active-frames"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "ultra-street-fighter-iv"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "ultra-street-fighter-iv": {
+        "url": "https://glossary.infil.net/?t=Recovery",
+        "locator": "Infil, Fighting Game Glossary, Recovery clip caption",
+        "kind": "behavior",
+        "observation": "Hugo's Clap returns control so quickly that a retaliatory attack can be hard to land.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "animation-cancel",
@@ -287,7 +364,9 @@
       "invulnerability-frames",
       "animation-blending"
     ],
-    "examples": [],
+    "examples": [
+      "street-fighter-v"
+    ],
     "reviewed": "2026-12-16",
     "plan": {
       "question": "Can the player escape a missed swing, or do they have to land it first?",
@@ -321,6 +400,15 @@
         "Test a hit and a miss with the same press time. Only the hit allows the early dodge.",
         "Interrupt the transition with a stun. Ensure no late weapon damage, free immunity or second stamina charge."
       ]
+    },
+    "observations": {
+      "street-fighter-v": {
+        "url": "https://glossary.infil.net/?t=Cancel",
+        "locator": "Infil, Fighting Game Glossary, Cancel clip caption",
+        "kind": "behavior",
+        "observation": "Ryu can interrupt his standing heavy punch with a fireball and cancel again into a super.",
+        "reviewed": "2026-12-18"
+      }
     }
   },
   {
@@ -391,7 +479,9 @@
       "timed-hit",
       "input-buffering"
     ],
-    "examples": [],
+    "examples": [
+      "killing-floor-2"
+    ],
     "reviewed": "2026-12-16",
     "plan": {
       "question": "Should everything move slowly, or should just the two fighters hang for an instant?",
@@ -425,6 +515,15 @@
         "Compare critical and normal hits. Only the critical one should stretch time while motion continues.",
         "Pause halfway and resume. Check that the original rate returns without unpausing a menu or canceling another effect."
       ]
+    },
+    "observations": {
+      "killing-floor-2": {
+        "url": "https://store.steampowered.com/app/232090/",
+        "locator": "Steam About the Game (Fronkon snapshot 6acd6844), Zed Time",
+        "kind": "behavior",
+        "observation": "Zed Time slows the action and gives players extra time to shoot the approaching enemies.",
+        "reviewed": "2026-12-18"
+      }
     }
   }
 ]

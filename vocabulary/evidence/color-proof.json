@@ -1,0 +1,3 @@
+[
+{"term": "Gamut warning", "game": "2048 (independent print proof)", "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/style/main.css#L331-L348", "locator": "Tile backgrounds at lines 332 and 348. Independent sRGB proof with Agfa Swop Standard, relative colorimetric, Little CMS 2.19", "kind": "production", "observation": "In our print proof of the game’s CSS colors, the gamut warning flagged the orange-red 64 tile and left the pale 2 tile unmarked. This checks the palette for print only.", "reviewed": "2026-12-18"}
+]

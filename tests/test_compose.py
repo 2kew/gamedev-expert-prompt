@@ -15,10 +15,11 @@ class CompositionTests(unittest.TestCase):
     def test_authored_requests_retain_their_mechanic_or_offer_it_as_a_choice(self):
         terms, games = gamedev.load(gamedev.DATA_DIR)
         catalog = (terms, games, gamedev.load_graph(gamedev.DATA_DIR, terms))
+        index = gamedev.LookupIndex(terms, games)
         for term in terms:
             for phrase in term["phrases"]:
                 with self.subTest(phrase=phrase):
-                    result = compose.compose(phrase, catalog=catalog)
+                    result = compose.compose(phrase, catalog=catalog, index=index)
                     self.assertIn(term["id"], result["selected"] + result["choices"])
 
     def test_short_hops_and_explicit_combinations(self):

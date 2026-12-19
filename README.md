@@ -80,7 +80,11 @@ See [setup for Codex, Claude Code, Cursor and chat](docs/agent-access.md) for wh
 
 ## Browse the vocabulary
 
-Start with a moment you can picture. The [glossary](vocabulary/README.md) covers **5,428 terms across 296 topics**. Each entry includes a request, definition, implementation idea, observable check and comparison. All 1,198 original entries have sourced examples. The [specialist glossary](vocabulary/specialists.md) adds 4,212 concepts, from light transport to quest design. The [arcade table](vocabulary/arcade.md) adds 18 terms with 14,964 [emulated configuration observations](docs/arcade.md) from a single MAME archive. The research queue prioritizes entries without a game example. Open **Glossary** in the field guide to see [game examples and sources](docs/evidence.md), filter by coverage or search by game. For example, try `python vocabulary.py search "Light shafts" --limit 1` to see how moving branches affect sunbeams in Fallout 4. Each observation identifies the game or specific mod, the source and the section to check. The [mechanics catalog](#browse-the-database) adds system dependencies, tradeoffs, engine guidance and game observations where available.
+The [glossary](vocabulary/README.md) covers **5,441 terms across 298 topics**. Each entry includes a plain-language request, a definition, an implementation idea, a check, a comparison and at least one reviewed example. The [specialist glossary](vocabulary/specialists.md) covers subjects from light transport to quest design.
+
+Open **Glossary** in the field guide to search by game. Try `python vocabulary.py search "Light shafts" --limit 1` to see how moving branches affect sunbeams in Fallout 4. Use the source and locator to check what the example shows.
+
+The glossary contains **26,099 observations across 5,349 game labels**. These include 14,964 [emulated configurations](docs/arcade.md) and 5,723 [advertised features](docs/storefront.md). The other 5,412 observations cover behavior, implementation and production. Labels can distinguish editions, mods and sample projects. See [how the evidence was checked](docs/evidence.md).
 
 | I want to explore… | Start with… |
 | --- | --- |
@@ -90,6 +94,7 @@ Start with a moment you can picture. The [glossary](vocabulary/README.md) covers
 | Fog, shadows, materials, texture filtering, rendering artifacts or GPU diagnostics | [Graphics](vocabulary/graphics.md) |
 | Rigging, audio mixing, network updates, editor tools, asset imports or debugging | [Production](vocabulary/production.md) |
 | Cabinet settings, arcade controls and display timing | [Arcade](vocabulary/arcade.md) |
+| Shared-screen play, controller support and display options | [Platforms](vocabulary/platforms.md) |
 | Specialist rendering, animation, sound, AI, online services, game programming and writing | [Specialists](vocabulary/specialists.md) |
 
 “Make the headlights glow” can mean three different things. An **emissive material** makes the lamp itself bright. **Bloom** adds a halo. **Volumetric lighting** makes the beam visible in mist. An agent can ask which part should change, then suggest a check that isolates it. Try `python vocabulary.py search "visible flashlight beam" --limit 1`.
@@ -230,7 +235,9 @@ Search for the desired effect on its own. For “heavy hammer hits with no scree
 
 ## Browse the database
 
-The JSON files are the shared vocabulary. A tool can read them directly or call [the lookup script](gamedev.py). Each term includes an implementation idea and a tradeoff. Named game examples have sources in [games.json](data/games.json). Some terms have no linked example yet.
+The [mechanics catalog](data/terms/) contains **1,584 connected mechanics** with implementation ideas, tradeoffs, tests and game examples. **511 worked plans** walk through a design choice, implementation steps, boundary cases and interruptions. Try `python gamedev.py plan "grappling hook"` or `python gamedev.py graph "behavior tree"`.
+
+The [game index](data/games.json) holds titles, aliases and general observations. A mechanic can supply a more specific observation for that game. Use its `observations[game_id]` when present, including the locator and review date. [The lookup script](gamedev.py) resolves these automatically. The glossary covers additional titles without a separate game record. Use `python vocabulary.py search "Fallout 4"` to see those examples.
 
 | If you say… | Start here |
 | --- | --- |
@@ -242,6 +249,10 @@ The JSON files are the shared vocabulary. A tool can read them directly or call 
 | “I want the town to remember what I did.” | [Worlds, enemies and story](data/terms/world.json) |
 | “I want something to carry over when I die.” | [Progression, economies and team communication](data/terms/progression.json) |
 | “Keep the map visible but hide enemy movements.” | [Reviewed additions, including fog of war and shroud](data/terms/discoveries.json) |
+| “Let me reel up to a ledge and steer around obstacles.” | [Traversal, animation, combat and vehicles](data/terms/design-action.json) |
+| “Have the guards change tactics when I block a path.” | [Enemies, levels, progression and systems](data/terms/design-systems.json) |
+| “Share the incoming damage between nearby players.” | [Attacks, equipment and party rules](data/terms/design-combat.json) |
+| “Make trains wait longer at busy stops.” | [Strategy, logistics, cards and tactics](data/terms/design-strategy.json) |
 
 ## Keep it current
 

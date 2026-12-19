@@ -359,6 +359,11 @@ def analyze(query, rows, terms):
             result[field].extend(part[field])
     if result["requirements"]:
         mentioned, glossary = _explicit_matches(clauses, rows, catalog_names)
+        # A prompt re-jump after landing describes control responsiveness.
+        # The fighting-game Rejump specifically extends a combo.
+        if ("landing-recovery" in result["mechanics"] and _has(goal, "re ?jump")
+                and not _has(goal, "combo|hitstun|string|opponent|jab|fighter")):
+            mentioned.discard("rejump")
         if landing_question:
             # Don't let a named landing recovery silently choose default braking.
             mentioned.discard("landing-recovery")

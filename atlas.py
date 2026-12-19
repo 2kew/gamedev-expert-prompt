@@ -161,11 +161,13 @@ class Atlas:
     def stats(self):
         records = list(self._records.values())
         plans = [r["plan"] for r in records]
+        trials = [r.get("trial", r["plan"]) for r in records if "topic" in r]
         links = [link for r in records for link in r["links"]]
         return {"terms": len(records), "glossary": sum("topic" in r for r in records),
                 "mechanics": sum("id" in r for r in records),
                 "plans": dict(Counter(p["kind"] for p in plans)),
-                "distinct_authored_pairs": len({tuple(p["options"]) for p in plans
+                "glossary_trials": dict(Counter(t["kind"] for t in trials)),
+                "distinct_authored_pairs": len({tuple(p["options"]) for p in trials
                                                 if p["kind"] in ("experiment", "detailed")}),
                 "distinct_steps_and_tests": len({(tuple(p["steps"]), tuple(p["tests"]))
                                                 for p in plans if p["steps"] and p["tests"]}),
@@ -174,7 +176,7 @@ class Atlas:
                 "omitted_rule_names": self.omitted}
 
 
-def build(rows, terms, graph, *, rules_path=RULES):
+def build(rows, terms, graph, *, games=None, rules_path=RULES):
     """Join loaded catalogs. Partial catalogs omit absent endpoints and keep usable plans."""
     rules = _rules(rules_path)
     records, aliases = {}, []
@@ -189,10 +191,18 @@ def build(rows, terms, graph, *, rules_path=RULES):
         name, key = term["term"], term["id"]
         node = nodes.get(key, {})
         # A promotion keeps the glossary evidence separate from mechanic game IDs.
+        if name in records:
+            records[name]["trial"] = records[name]["plan"]
         records[name] = {**records.get(name, {}), "term": name, "id": key,
                          "definition": term.get("definition"), "intent": node.get("intent"),
                          "game_ids": term.get("examples", []), "techniques": node.get("techniques", []),
                          "links": [], "plan": _mechanic_plan(term, node)}
+        if games is not None and not records[name].get("examples"):
+            records[name]["examples"] = [
+                {"game": game["title"], **{k: game[k] for k in
+                 ("url", "locator", "kind", "observation", "reviewed") if k in game}}
+                for game in gamedev._examples(term, games)
+            ]
         aliases.extend((a, name) for a in [key, *term.get("aliases", [])])
     aliases.extend((name, name) for name in records)
     omitted = (set(rules["experiments"]) | set(rules["variants"])).difference(records)
@@ -265,8 +275,8 @@ def main(argv=None):
     path.add_argument("end")
     args = parser.parse_args(argv)
     try:
-        terms, _ = gamedev.load(gamedev.DATA_DIR)
-        atlas = build(vocabulary.load(), terms, gamedev.load_graph(gamedev.DATA_DIR, terms))
+        terms, games = gamedev.load(gamedev.DATA_DIR)
+        atlas = build(vocabulary.load(), terms, gamedev.load_graph(gamedev.DATA_DIR, terms), games=games)
     except gamedev.DataError as error:
         print(error, file=sys.stderr)
         return 1

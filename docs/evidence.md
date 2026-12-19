@@ -4,6 +4,12 @@ A glossary term can cite multiple games. One game can document many terms, each 
 
 Open [the field guide](../index.html) locally or run `python pipeline.py status --json`. Under `glossary.game_evidence`, inspect `missing_terms`, `by_topic` and `with_two_or_more_games`. Coverage counts distinct glossary entries with a published observation. Another link for a covered term increases depth only. Game counts are based on normalized titles, so a named edition, conversion or mod may count separately.
 
+## Coverage of the expanded glossary
+
+All 5,441 glossary terms have a reviewed observation. The 26,099 observations cover 26,097 distinct term and game combinations and cite 6,257 source URLs after normalization. The 5,349 labels include editions, mods, demos, traditional games and game-specific research projects. Only 46 terms currently have more than one game label. A single source can document many games.
+
+The **Games** tab indexes the 467 games linked directly to mechanics. Search the **Glossary** for the wider collection. The 1,485 glossary terms that also have a mechanics record share one node in the atlas. Together with 99 additional mechanics, these records give 5,540 distinct concepts.
+
 ## Coverage of the original glossary
 
 On December 18, 2026, the first review covered all 1,198 original terms across 80 topics. It produced 589 observations of behavior, 474 of implementation and 135 of production, drawing on 796 distinct sources. The 304 normalized game labels include editions, mods, ports and sample projects. The mechanics catalog has its own coverage counts.
@@ -15,6 +21,24 @@ Codex researchers collected examples and separate Codex reviewers checked each a
 The [arcade table](../vocabulary/arcade.md) adds 18 terms. Its 14,964 observations describe the configuration of 1,236 machine entries. A separate Codex review parsed the pinned XML independently and checked the wording and locator for each observation. They share one [MAME archive](arcade.md). This is configuration evidence only. The claims do not establish a game's original hardware or in-game behavior.
 
 The [specialist table](../vocabulary/specialists.md) adds editorial definitions and proposed tests. Missing game examples remain visible in the research queue. `glossary.original` tracks the first edition separately, and `glossary.emulated_configuration_links` counts the arcade observations within the overall total.
+
+With separate records for both editions, the short names `Portal`, `The Last of Us`, `Last of Us` and `TLOU` now select the original games. Use `Portal 2` or `The Last of Us Part II` for the sequels.
+
+The [platform table](../vocabulary/platforms.md) covers another 13 terms. Across the glossary, `glossary.advertised_feature_links` counts 5,723 [Steam category records](storefront.md). An advertised feature may depend on edition or platform. A separate observation may cite the publisher's description of the same game. Both a direct link and an archived copy of a page can refer to the same evidence.
+
+## Reading a mechanic alongside the glossary
+
+A game can demonstrate several different mechanics. Look for the observation attached to that particular mechanic. When it has a scoped record, use its source, locator and review date in place of the game's general note. For instance, the Celeste 64 checkpoint example cites map spawning code, while its dialogue example cites a conversation counter. A promotion preserves the original glossary entry and its other examples. Counting the glossary and the linked mechanics separately prevents a second copy of that same observation from inflating the glossary total.
+
+The specialist expansion uses the same independent review process as the original glossary. Some sources describe a particular port, mod, sample game, developer tool or bundled library. A source file establishes what the inspected code does. Establishing whether a shipped game actually runs it requires additional evidence. A measurement or calculation applies only to its stated inputs. Look for the game label and locator before inferring runtime behavior.
+
+## Checking production examples
+
+Some examples concern an external study or a production exercise. For **Tree testing**, the participants navigated a [Magic: The Gathering singles catalog](https://www.awirthux.com/yhp-ia). The study concerns finding cards in that catalog. The in-game settings menu is a separate proposed exercise.
+
+For **Gamut warning**, we independently tested [2048's two tile colors](https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/style/main.css#L331-L348) for print. We used Pillow 13.0.0 with Little CMS 2.19, sRGB input and output, relative colorimetric intent for both transforms and the Agfa Swop Standard proof profile. The SHA-256 of the Windows `RSWOP.icm` file was `48d1cfdccf06dabfecf0c2b535eacd8a5f49560f0182691cdd713b6389a30510`.
+
+With soft proofing enabled, the 64 tile's `#f65e3b` mapped to RGB (230, 71, 52). Turning on the gamut alarm replaced that result with (127, 127, 127). The 2 tile's `#eee4da` stayed at (247, 230, 212) in both runs. A second reviewer reproduced both results. This test concerns preparing the palette for print and makes no claim about the developer's workflow.
 
 ## What a source supports
 

@@ -21,6 +21,58 @@ async function offlineGuide(t) {
   return {page,errors};
 }
 
+test('exact editions and promoted worked plans survive lookup and export',options,async t=>{
+  const {page,errors}=await offlineGuide(t);
+  await page.goto(url);
+  for(const [title,sequel] of [['Portal','Portal 2'],['The Last of Us','The Last of Us Part II']]){
+    await page.fill('input',title);
+    assert.equal(await page.textContent('article h2'),title);
+    assert.ok((await page.textContent('article')).includes('Glossary examples'));
+    await page.fill('input',sequel);
+    assert.equal(await page.textContent('article h2'),sequel);
+  }
+  await page.goto(url+'#mechanics/tick-throw');
+  await page.reload();
+  await page.locator('article [data-key="mechanics/shimmy"]').first().click();
+  assert.equal(await page.textContent('article h2'),'Shimmy');
+  await page.locator('article [data-key="mechanics/recovery"]').first().click();
+  assert.ok(await page.locator('article details [data-key="mechanics/tick-throw"]').count());
+  await page.goto(url+'#names/behavior-tree');
+  await page.reload();
+  await page.locator('article [data-key="mechanics/behavior-tree"]').first().click();
+  const plan=await page.evaluate(()=>guideData.mechanics.find(r=>r.id==='behavior-tree').plan);
+  const article=await page.textContent('article');
+  await page.click('#pick');
+  await page.click('#brief');
+  const brief=await page.inputValue('#preview');
+  for(const text of [plan.question,...plan.options,...plan.steps,...plan.tests,...plan.interrupts]){
+    assert.ok(article.includes(text),text);
+    assert.ok(brief.includes(text),text);
+  }
+  assert.deepEqual(errors,[]);
+});
+
+test('game links keep their observation on screen and in the saved brief',options,async t=>{
+  const {page,errors}=await offlineGuide(t);
+  await page.goto(url);
+  await page.fill('input','Portal');
+  assert.equal(await page.textContent('article h2'),'Portal');
+  await page.click('article [data-key="names/surround-sound"]');
+  assert.equal(await page.inputValue('input'),'');
+  assert.deepEqual(await page.locator('article .example strong').allTextContents(),['Portal']);
+  const text=await page.textContent('article .example p');
+  const citation=await page.getAttribute('article .example a','href');
+  const other=await page.evaluate(()=>guideData.names.find(r=>r.term==='Surround sound')
+    .examples.find(e=>e.game!=='Portal').url);
+  await page.click('#pick');
+  await page.reload();
+  await page.click('#brief');
+  const brief=await page.inputValue('#preview');
+  assert.ok(brief.includes(text) && brief.includes(citation));
+  assert.ok(!brief.includes(other));
+  assert.deepEqual(errors,[]);
+});
+
 test('deep links are bounded and a selected machine stays in the brief',options,async t => {
   const {page,errors}=await offlineGuide(t);
   await page.goto(url+'#names/linguistic-testing');

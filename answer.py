@@ -237,6 +237,18 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
                     alternative = bool(re.search(r"\b(?:or|versus|vs)\b", positive))
                     if remaining and veto and not alternative:
                         remaining += " " + raw[veto.start():]
+    # A fuzzy mechanic can score well by collecting words from unrelated
+    # phrases. Prefer a single, more specific glossary description.
+    if (not exact and found["status"] == "match" and candidates and
+            not compose.NEG.search(query.lower()) and not gamedev._mentioned(query, terms)):
+        words = gamedev._stems(query) - gamedev.WEAK_STEMS
+        best = max((len(words & gamedev._stems(phrase))
+                    for phrase in found["term"]["phrases"]), default=0)
+        specific = [r for r in candidates if "definition" in r and
+                    len(words & gamedev._stems(r["request"])) >= max(3, best + 1)]
+        if len(specific) == 1:
+            exact = specific
+            remaining = ""
     if exact:
         result.update(status="candidate", candidates=exact)
     if alternative:
@@ -275,7 +287,7 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
                 if nearby:
                     link, other = nearby
                     record["related_example"] = {"term": other["term"], "why": link["why"],
-                                                 "game": games[other["examples"][0]]}
+                                                 "game": gamedev._example(other, games, other["examples"][0])}
             result["reviewed"].append(record)
     if result["candidates"] and scan and not result["reviewed"]:
         scan["guidance"] = project.media_guidance({item["kind"] for item in scan["evidence"]}) or [
@@ -307,6 +319,8 @@ def markdown(result):
         lines.extend(_explain_design(result["intent"]))
     if game := result["game"]:
         lines += ["", f"## {game['title']}", game["observation"], game["url"]]
+        if "locator" in game or "kind" in game:
+            lines.append(gamedev._source_note(game))
     for item in result["reviewed"]:
         lines += ["", "## " + item["term"], item["definition"], "Watch for — " + item["tradeoff"]]
         if not item["examples"]:
@@ -314,6 +328,8 @@ def markdown(result):
             if near := item.get("related_example"):
                 g = near["game"]
                 lines += [f"Related example only · {near['term']} in {g['title']} — {g['observation']}", g["url"]]
+                if "locator" in g or "kind" in g:
+                    lines.append(gamedev._source_note(g))
     if result["choices"]:
         lines += ["", "## Which part do you mean?"]
         lines += [f"- {item['term']} — {item['definition']}" for item in result["choices"]]

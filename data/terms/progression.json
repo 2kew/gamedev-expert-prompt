@@ -110,8 +110,19 @@
       "loadout",
       "metaprogression"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "gemini-binary-conflict"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "gemini-binary-conflict": {
+        "url": "https://store.steampowered.com/app/1293660/",
+        "locator": "Steam About the Game (Fronkon snapshot 6acd6844), XP / Unlock system",
+        "kind": "behavior",
+        "observation": "Leveling an individual class unlocks weapon and equipment sidegrades alongside cosmetic armor choices.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "vertical-progression",
@@ -306,8 +317,19 @@
       "crafting",
       "throughput"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "battle-for-wesnoth"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "battle-for-wesnoth": {
+        "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/1.18.8/data/core/help.cfg",
+        "locator": "1.18.8, Income and Upkeep",
+        "kind": "behavior",
+        "observation": "Unit upkeep is deducted from the side’s gold income each turn, reducing how much remains for recruiting.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "throughput",
@@ -405,8 +427,19 @@
     "related": [
       "ping-system"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "carry-the-glass"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "carry-the-glass": {
+        "url": "https://store.steampowered.com/app/3263320/",
+        "locator": "Steam About the Game (Fronkon snapshot 6acd6844), Play together, your way",
+        "kind": "behavior",
+        "observation": "Co-op partners have a quick chat wheel alongside the built-in voice channel.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "economy-balancing",
@@ -424,7 +457,18 @@
       "resource-sink",
       "vertical-progression"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "battle-for-wesnoth"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "battle-for-wesnoth": {
+        "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/1.18.8/data/core/help.cfg",
+        "locator": "1.18.8, Recruiting and Recalling and Income and Upkeep",
+        "kind": "behavior",
+        "observation": "Recalling a surviving unit normally costs 20 gold. With ten villages, standard income before upkeep is 12 gold per turn, enough for that recall after two turns of saving from zero if upkeep is zero.",
+        "reviewed": "2026-12-18"
+      }
+    }
   }
 ]

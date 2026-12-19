@@ -2426,7 +2426,7 @@ Reviewed glossary. Implementation ideas and checks are suggestions for your proj
 
 | Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
 | --- | --- | --- | --- | --- | --- |
-| Initial focus | Highlight Continue when the main menu opens. | One eligible control receives focus upon entry. | Prefer Continue when saved progress exists. | Open without saves and verify New Game receives focus. | Focus state |
+| Initial focus | Highlight Continue when the main menu opens. | One eligible control receives focus upon entry. | Prefer Continue when saved progress exists. | With saved progress, verify Continue receives focus. Without saves, verify New Game receives focus. | Focus state |
 | Focus restoration | Return to the ring I was inspecting. | Closing a child view returns focus to its opener. | Remember the triggering item by identifier. | Sort during inspection and verify return to the same ring. | Initial focus |
 | Focus order | Move through squad settings in reading order. | Sequential navigation follows an ordered set of controls. | Arrange focus stops by section and row. | Tab through every setting and record the path. | Reading order |
 | Focus trap | Keep selection inside the quit dialog. | A focus boundary prevents navigation into background controls. | Cycle between quit and cancel while open. | Tab repeatedly and verify background buttons remain unreachable. | Modal dialog |
@@ -2515,7 +2515,7 @@ Reviewed glossary. Implementation ideas and checks are suggestions for your proj
 | Treemap | Show which categories take most storage space. | Nested rectangles encode hierarchical quantities by area. | Partition storage by category and item size. | Compare equal size items across categories for equal area. | Pie chart |
 | Sankey diagram | Show where harvested wood ends up. | Band widths encode flows between sources and destinations. | Connect wood sources to uses using consumed quantities. | Verify outgoing widths account for all spent wood. | Treemap |
 | Timeline | Show when each tower fell. | Events occupy positions along a time axis. | Place destruction markers at recorded match times. | Compare two marker gaps with elapsed game time. | Line chart |
-| Small multiples | Compare several seasons without tangling the lines. | Repeated charts display comparable subsets side by side. | Draw one chart per season with shared axes. | Plot identical seasons and compare their shapes. | Line chart |
+| Small multiples | Compare several seasons without tangling the lines. | Repeated charts share a scale so viewers can compare subsets. | Draw one chart per season with shared axes. | Plot identical seasons and compare their shapes. | Line chart |
 | Cumulative distribution plot | Show how many runners finished by each time. | The curve gives the fraction at or below each value. | Sort finish times and plot accumulated finishers divided by total finishers. | Check the slowest time reaches the full fraction. | Histogram |
 | Diverging color scale | Distinguish losses from gains around zero. | Two color ranges extend from a meaningful midpoint. | Assign neutral gray to zero with labeled opposing ramps. | Compare equal losses and gains against the midpoint. | Heatmap |
 | Logarithmic scale | Fit tiny and huge kingdom populations together. | Equal distances represent equal ratios on an axis. | Label positive populations at successive powers of ten. | Compare spacing between ten, one hundred and one thousand. | Line chart |
@@ -2554,7 +2554,7 @@ Reviewed glossary. Implementation ideas and checks are suggestions for your proj
 | Ammo counter | Tell me how many shots I have left. | A readout shows ammunition available to fire. | Separate loaded rounds from reserve ammunition. | Reload and compare both counts to inventory. | Heads-up display |
 | Reload indicator | Show when the weapon will be ready again. | A visual cue tracks reload progress. | Drive a fill from elapsed reload time. | Cancel reloading and verify progress clears. | Ammo counter |
 | Crosshair | Show where the center of my aim is. | An aiming mark indicates the intended aim point. | Align a small mark with the aiming reference. | Compare the mark with a stationary accurate shot. | Hit marker |
-| Hit marker | Tell me when my shot connects. | A brief symbol acknowledges a registered hit. | Pulse the aiming mark on confirmed damage. | Fire at empty space and verify no pulse. | Crosshair |
+| Hit marker | Tell me when my shot connects. | A brief symbol acknowledges a registered hit. | Pulse the aiming mark on confirmed damage. | Confirm a hit produces one brief pulse and a miss produces none. | Crosshair |
 | Kill confirmation | Make it clear when my hit finishes someone. | A personal cue confirms an elimination. | Display a distinct symbol for credited eliminations. | Compare a lethal hit with an ordinary hit. | Kill feed |
 | Cast bar | Show how long this spell needs. | A gauge represents casting progress. | Fill the gauge from the current spell timer. | Interrupt a spell and verify the gauge disappears. | Cast time |
 | Cooldown overlay | Shade abilities until I can use them again. | An icon mask indicates remaining reuse delay. | Cover the fraction of delay still outstanding. | Verify the mask covers half the icon halfway through the delay. | Hotbar |

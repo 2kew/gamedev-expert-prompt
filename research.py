@@ -444,10 +444,18 @@ def _focus(games, topics, week, today):
     }
 
 
-def _source_checks(games, graph, week, size):
+def _observations(terms):
+    for term in terms:
+        for game_id, note in term.get("observations", {}).items():
+            yield f"observation:{term['id']}/{game_id}", note
+
+
+def _source_checks(terms, games, graph, week, size):
     sources = {}
     for key, game in games.items():
         sources.setdefault(game["url"], []).append(f"game:{key}")
+    for record, note in _observations(terms):
+        sources.setdefault(note["url"], []).append(record)
     for key, technique in (graph or {"techniques": {}})["techniques"].items():
         for engine, entry in technique["engines"].items():
             sources.setdefault(entry["url"], []).append(f"technique:{key}:{engine}")
@@ -458,6 +466,7 @@ def _source_checks(games, graph, week, size):
 
 def _overdue(terms, games, graph, today):
     dated = [(term["reviewed"], f"term:{term['id']}") for term in terms]
+    dated += [(note["reviewed"], record) for record, note in _observations(terms)]
     dated += [(game["reviewed"], f"game:{key}") for key, game in games.items()]
     if graph:
         dated.append((graph["reviewed"], "graph"))
@@ -498,7 +507,7 @@ def build_brief(root, today):
         "gaps": gaps,
         "proposals": drafts,
         "focus": focus,
-        "source_checks": _source_checks(games, graph, week, SOURCE_CHECKS[cadence]),
+        "source_checks": _source_checks(terms, games, graph, week, SOURCE_CHECKS[cadence]),
         "catalog": {
             "games": len(games),
             "terms": len(terms),

@@ -8,9 +8,6 @@
   "tlou-2": {
     "title": "The Last of Us Part II",
     "aliases": [
-      "The Last of Us",
-      "Last of Us",
-      "TLOU",
       "The Last of Us 2",
       "The Last of Us Part 2"
     ],
@@ -137,9 +134,6 @@
   },
   "portal-2": {
     "title": "Portal 2",
-    "aliases": [
-      "Portal"
-    ],
     "observation": "The two-player campaign has its own test chambers that require teammates to plan and act together.",
     "url": "https://store.steampowered.com/app/620/Portal_2/",
     "reviewed": "2026-12-16"
@@ -363,5 +357,3337 @@
     "url": "https://store.steampowered.com/app/962130/",
     "observation": "Players craft and improve weapons and armor to change their character’s stats.",
     "aliases": []
+  },
+  "neon-valley-revenge": {
+    "title": "Neon Valley: Revenge",
+    "url": "https://store.steampowered.com/app/793280/",
+    "locator": "Steam About the Game (Fronkon snapshot 6acd6844), Stamina",
+    "kind": "behavior",
+    "observation": "Sprinting, dashing, sliding and wall jumps all draw on stamina. It regenerates after a cooldown.",
+    "reviewed": "2026-12-18"
+  },
+  "celeste-64-fragments-of-the-mountain": {
+    "title": "Celeste 64: Fragments of the Mountain",
+    "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Data/Map.cs",
+    "locator": "Map.cs lines 313–327, named spawn selection",
+    "kind": "implementation",
+    "observation": "The map spawns the player at the checkpoint matching the world entry. If that name is absent from the map, the start spawn handles the entry.",
+    "reviewed": "2026-12-18"
+  },
+  "sonic-the-hedgehog-genesis": {
+    "title": "Sonic the Hedgehog (Genesis)",
+    "url": "https://raw.githubusercontent.com/sonicretro/s1disasm/AS/_inc/ScrollHoriz%20%26%20ScrollVertical.asm",
+    "locator": "Sonic Retro disassembly, MoveScreenHoriz, lines 34–55",
+    "kind": "implementation",
+    "observation": "The horizontal camera holds position while the player is between 144 and 159 pixels from the left of a 320-pixel view.",
+    "reviewed": "2026-12-18"
+  },
+  "supertux": {
+    "title": "SuperTux",
+    "url": "https://raw.githubusercontent.com/SuperTux/supertux/master/src/object/camera.cpp",
+    "locator": "Camera horizontal scrolling, lines 548–565",
+    "kind": "implementation",
+    "observation": "Walking right moves the player's framing toward the left of the screen, opening space ahead. The horizontal framing point stays between 40% and 60% of screen width.",
+    "reviewed": "2026-12-18"
+  },
+  "quake": {
+    "title": "Quake",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake/master/WinQuake/view.c",
+    "locator": "WinQuake view.c, V_ParseDamage and CSHIFT_DAMAGE decay at line 557",
+    "kind": "implementation",
+    "observation": "Taking damage increases the player’s screen tint up to a cap of 150. The tint strength then decays with elapsed time.",
+    "reviewed": "2026-12-18"
+  },
+  "full-throttle-scummvm": {
+    "title": "Full Throttle (ScummVM)",
+    "url": "https://raw.githubusercontent.com/scummvm/scummvm/master/engines/scumm/imuse_digi/dimuse_engine.cpp",
+    "locator": "Digital iMUSE, GID_FT on line 62 and speech gain reduction at lines 466–519",
+    "kind": "implementation",
+    "observation": "While speech plays, the ScummVM implementation targets 82/128 of the music group volume for Full Throttle. It restores the normal target when speech ends.",
+    "reviewed": "2026-12-18"
+  },
+  "karmaflow-the-rock-opera-videogame-act-i-act-ii": {
+    "title": "Karmaflow: The Rock Opera Videogame - Act I & Act II",
+    "url": "https://store.steampowered.com/app/317940/",
+    "locator": "Steam About the Game (Fronkon snapshot 6acd6844), Key features, adaptive music system",
+    "kind": "behavior",
+    "observation": "Actions that change the environment also influence the tone of the music in this rock opera.",
+    "reviewed": "2026-12-18"
+  },
+  "street-fighter-v": {
+    "title": "Street Fighter V",
+    "url": "https://glossary.infil.net/?t=Hit%20Stun",
+    "locator": "Infil, Fighting Game Glossary, Hit Stun clip caption",
+    "kind": "behavior",
+    "observation": "Cammy follows an opening hit with a link and then a cancel while her opponent is still unable to act.",
+    "reviewed": "2026-12-18"
+  },
+  "rivals-of-aether": {
+    "title": "Rivals of Aether",
+    "url": "https://store.steampowered.com/app/383980/",
+    "locator": "Steam About the Game (Fronkon snapshot 6acd6844), Orcane, Water Amp",
+    "kind": "behavior",
+    "observation": "Orcane can consume the puddle underfoot to increase both the reach and knockback of a Strong Attack.",
+    "reviewed": "2026-12-18"
+  },
+  "killer-instinct-2013": {
+    "title": "Killer Instinct (2013)",
+    "url": "https://glossary.infil.net/?t=Active",
+    "locator": "Infil, Fighting Game Glossary, Active clip caption",
+    "kind": "behavior",
+    "observation": "Tusk's standing heavy punch stays active long enough to hit an opponent who thought the attack had missed.",
+    "reviewed": "2026-12-18"
+  },
+  "super-smash-bros-melee": {
+    "title": "Super Smash Bros. Melee",
+    "url": "https://glossary.infil.net/?t=Hitbox",
+    "locator": "Infil, Fighting Game Glossary, Hitbox clip caption",
+    "kind": "implementation",
+    "observation": "The glossary illustrates spherical attack regions in Melee.",
+    "reviewed": "2026-12-18"
+  },
+  "street-fighter-iii-3rd-strike": {
+    "title": "Street Fighter III: 3rd Strike",
+    "url": "https://glossary.infil.net/?t=Parry",
+    "locator": "Infil, Fighting Game Glossary, Parry clip caption",
+    "kind": "behavior",
+    "observation": "The game permits high, low and airborne parries. The short delay afterward can make a counterattack possible.",
+    "reviewed": "2026-12-18"
+  },
+  "ultra-street-fighter-iv": {
+    "title": "Ultra Street Fighter IV",
+    "url": "https://glossary.infil.net/?t=Recovery",
+    "locator": "Infil, Fighting Game Glossary, Recovery clip caption",
+    "kind": "behavior",
+    "observation": "Hugo's Clap returns control so quickly that a retaliatory attack can be hard to land.",
+    "reviewed": "2026-12-18"
+  },
+  "killing-floor-2": {
+    "title": "Killing Floor 2",
+    "url": "https://store.steampowered.com/app/232090/",
+    "locator": "Steam About the Game (Fronkon snapshot 6acd6844), Zed Time",
+    "kind": "behavior",
+    "observation": "Zed Time slows the action and gives players extra time to shoot the approaching enemies.",
+    "reviewed": "2026-12-18"
+  },
+  "doom-3": {
+    "title": "Doom 3",
+    "url": "https://raw.githubusercontent.com/id-Software/DOOM-3/master/neo/game/ai/AI.cpp",
+    "locator": "idAI::GetMoveDelta and idAI::AnimMove, lines 2512–2518 and 2693–2711",
+    "kind": "implementation",
+    "observation": "In animation-driven AI movement, the animator supplies the displacement for an update. A move to a position can shorten that step before it is passed to physics.",
+    "reviewed": "2026-12-18"
+  },
+  "dragon-ball-fighterz": {
+    "title": "Dragon Ball FighterZ",
+    "url": "https://glossary.infil.net/?t=Double%20Jump",
+    "locator": "Infil, Fighting Game Glossary, Double Jump entry",
+    "kind": "behavior",
+    "observation": "An airborne fighter can jump a second time before touching down.",
+    "reviewed": "2026-12-18"
+  },
+  "quake-iii-arena": {
+    "title": "Quake III Arena",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/unix/linux_joystick.c",
+    "locator": "Linux joystick axis processing, lines 180–190",
+    "kind": "implementation",
+    "observation": "The Linux joystick handler sets a directional bit only when a normalized axis goes below the negative threshold or above the positive threshold.",
+    "reviewed": "2026-12-18"
+  },
+  "gemini-binary-conflict": {
+    "title": "Gemini: Binary Conflict",
+    "url": "https://store.steampowered.com/app/1293660/",
+    "locator": "Steam About the Game (Fronkon snapshot 6acd6844), XP / Unlock system",
+    "kind": "behavior",
+    "observation": "Leveling an individual class unlocks weapon and equipment sidegrades alongside cosmetic armor choices.",
+    "reviewed": "2026-12-18"
+  },
+  "carry-the-glass": {
+    "title": "Carry The Glass",
+    "url": "https://store.steampowered.com/app/3263320/",
+    "locator": "Steam About the Game (Fronkon snapshot 6acd6844), Play together, your way",
+    "kind": "behavior",
+    "observation": "Co-op partners have a quick chat wheel alongside the built-in voice channel.",
+    "reviewed": "2026-12-18"
+  },
+  "epistory-typing-chronicles": {
+    "title": "Epistory - Typing Chronicles",
+    "url": "https://store.steampowered.com/app/398850/",
+    "locator": "Steam About the Game (Fronkon snapshot 6acd6844), dynamic difficulty and typing speed",
+    "kind": "behavior",
+    "observation": "The typing challenge adapts to the skill of the typist, accommodating players who enter words at different speeds.",
+    "reviewed": "2026-12-18"
+  },
+  "half-life": {
+    "title": "Half-Life",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/halflife/master/dlls/hgrunt.cpp",
+    "locator": "CHGrunt grenade target selection, lines 505–518",
+    "kind": "implementation",
+    "observation": "When choosing a hand grenade target, a grunt can use the enemy's last observed position instead of aiming at the enemy's current feet.",
+    "reviewed": "2026-12-18"
+  },
+  "civil-war-battle-of-petersburg": {
+    "title": "Civil War: Battle of Petersburg",
+    "url": "https://store.steampowered.com/app/584800/",
+    "locator": "Steam About the Game (Fronkon snapshot 6acd6844), attack from behind",
+    "kind": "behavior",
+    "observation": "Attacking an opposing formation from behind awards a 40% flanking bonus.",
+    "reviewed": "2026-12-18"
+  },
+  "detroit-become-human": {
+    "title": "Detroit: Become Human",
+    "url": "https://store.steampowered.com/app/1222140/",
+    "locator": "Steam About the Game (Fronkon snapshot 6acd6844), choices and possible endings",
+    "kind": "behavior",
+    "observation": "Decisions affect which characters survive and lead to different endings for the three protagonists and their city.",
+    "reviewed": "2026-12-18"
+  },
+  "haiku-the-robot": {
+    "title": "Haiku, the Robot",
+    "url": "https://store.steampowered.com/app/1231880/",
+    "locator": "Steam About the Game (Fronkon snapshot 6acd6844), Discover",
+    "kind": "behavior",
+    "observation": "New abilities and items open paths into parts of the world that were previously out of reach.",
+    "reviewed": "2026-12-18"
+  },
+  "chop-chop-unity-open-project-1": {
+    "title": "Chop Chop (Unity Open Project #1)",
+    "url": "https://raw.githubusercontent.com/UnityTechnologies/open-project-1/main/UOP1_Project/Assets/Scripts/Characters/Protagonist.cs",
+    "locator": "Protagonist.cs, adjustedMovement and targetSpeed",
+    "kind": "implementation",
+    "observation": "The chef's movement direction follows the stick vector while the size of that vector sets the desired speed.",
+    "reviewed": "2026-12-18"
+  },
+  "call-of-duty-modern-warfare-iii-2023": {
+    "title": "Call of Duty: Modern Warfare III (2023)",
+    "url": "https://www.callofduty.com/guides/training/call-of-duty-modern-warfare-III-play-guides-multiplayer-movement",
+    "locator": "Walking, Sprinting, and Tactical Sprinting",
+    "kind": "behavior",
+    "observation": "Pressing the left stick increases movement speed but makes footsteps louder and slows the transition to aiming down sights.",
+    "reviewed": "2026-12-18"
+  },
+  "resident-evil-nintendo-switch": {
+    "title": "Resident Evil (Nintendo Switch)",
+    "url": "https://game.capcom.com/manual/bio1/assets/images/pdf/RE_HD_SWITCH_en.pdf#page=5",
+    "locator": "Switch manual, page 5, Player Actions, Walk (Original)",
+    "kind": "behavior",
+    "observation": "With Original controls, left and right turn the character. Up moves the character forward and down moves them backward.",
+    "reviewed": "2026-12-18"
+  },
+  "dodge-the-creeps-godot-demo": {
+    "title": "Dodge the Creeps (Godot demo)",
+    "url": "https://raw.githubusercontent.com/godotengine/godot-demo-projects/master/2d/dodge_the_creeps/player.gd",
+    "locator": "player.gd, movement vector",
+    "kind": "implementation",
+    "observation": "The player adds one signed unit per held direction and normalizes the result, giving eight possible headings at the same speed.",
+    "reviewed": "2026-12-18"
+  },
+  "nethack": {
+    "title": "NetHack",
+    "url": "https://raw.githubusercontent.com/NetHack/NetHack/NetHack-3.6.7_Released/doc/Guidebook.mn",
+    "locator": "Guidebook, movement commands, Figure 2",
+    "kind": "behavior",
+    "observation": "A direction command advances the adventurer one map square, allowing precise steps through dungeon corridors.",
+    "reviewed": "2026-12-18"
+  },
+  "final-fantasy-xiv": {
+    "title": "Final Fantasy XIV",
+    "url": "https://na.finalfantasyxiv.com/uiguide/faq/faq-other/setting_autorun.html",
+    "locator": "UI Guide, How do I use auto-run?",
+    "kind": "behavior",
+    "observation": "Pressing R or the mouse wheel toggles continuous forward travel. On a gamepad the toggle works while the stick is moving.",
+    "reviewed": "2026-12-18"
+  },
+  "unreal-engine-game-animation-sample": {
+    "title": "Unreal Engine Game Animation Sample",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/game-animation-sample-project-in-unreal-engine",
+    "locator": "Controls and DefaultLevel obstacle course",
+    "kind": "behavior",
+    "observation": "The jump control also takes the character over vaultable obstacles on the sample course.",
+    "reviewed": "2026-12-18"
+  },
+  "overgrowth": {
+    "title": "Overgrowth",
+    "url": "https://raw.githubusercontent.com/WolfireGames/overgrowth/main/Data/Scripts/ledgegrab.as",
+    "locator": "ShimmyAnimation and ledge movement",
+    "kind": "implementation",
+    "observation": "The character moves along a ledge with separate grip motions for each hand and foot, checking hand clearance around corners.",
+    "reviewed": "2026-12-18"
+  },
+  "veloren": {
+    "title": "Veloren",
+    "url": "https://raw.githubusercontent.com/veloren/veloren/master/common/src/states/climb.rs",
+    "locator": "climb.rs, behavior",
+    "kind": "implementation",
+    "observation": "The climber can steer up and sideways on the wall, with climbing ending when the character runs out of energy.",
+    "reviewed": "2026-12-18"
+  },
+  "fortnite-battle-royale": {
+    "title": "Fortnite Battle Royale",
+    "url": "https://www.fortnite.com/news/patch-notes-v7-20?lang=en-US",
+    "locator": "v7.20 patch notes, Gameplay, Zipline improvements",
+    "kind": "behavior",
+    "observation": "A rider can reverse direction on the cable with movement input without having to jump off.",
+    "reviewed": "2026-12-18"
+  },
+  "ddracenetwork": {
+    "title": "DDraceNetwork",
+    "url": "https://raw.githubusercontent.com/ddnet/ddnet/master/src/game/server/entities/character.cpp",
+    "locator": "CCharacter::HandleJetpack",
+    "kind": "implementation",
+    "observation": "With jetpack enabled, firing the gun pushes the tee opposite the aim direction using the zone's thrust setting.",
+    "reviewed": "2026-12-18"
+  },
+  "physics-platformer-godot-2d-demo": {
+    "title": "Physics Platformer (Godot 2D demo)",
+    "url": "https://raw.githubusercontent.com/godotengine/godot-demo-projects/master/2d/physics_platformer/platform/one_way_platform.tscn",
+    "locator": "one_way_platform.tscn, one_way_collision",
+    "kind": "implementation",
+    "observation": "The platform scene enables one-way collision on its shape so the player can pass up through it and land on top.",
+    "reviewed": "2026-12-18"
+  },
+  "unity-fps-sample": {
+    "title": "Unity FPS Sample",
+    "url": "https://raw.githubusercontent.com/Unity-Technologies/FPSSample/master/Assets/Physics/Materials/Environment_Rock_Red_A.physicMaterial",
+    "locator": "Environment_Rock_Red_A.physicMaterial, staticFriction",
+    "kind": "implementation",
+    "observation": "The red rock surface assigns 0.6 to static friction, the contact setting that resists the start of sliding.",
+    "reviewed": "2026-12-18"
+  },
+  "2d-platformer-godot-demo": {
+    "title": "2D Platformer (Godot demo)",
+    "url": "https://raw.githubusercontent.com/godotengine/godot-demo-projects/master/2d/platformer/player/player.gd",
+    "locator": "player.gd, try_jump and _physics_process",
+    "kind": "implementation",
+    "observation": "Takeoff sets a fixed upward velocity, then gravity bends the path downward while horizontal input controls travel across the gap.",
+    "reviewed": "2026-12-18"
+  },
+  "super-mario-64": {
+    "title": "Super Mario 64",
+    "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_8/Manual_Nintendo64_SuperMario64_EN.pdf",
+    "locator": "Instruction booklet, Using the Z Button, Long Jump",
+    "kind": "behavior",
+    "observation": "Mario slides into a crouch while running and jumps from it. A faster approach carries him farther.",
+    "reviewed": "2026-12-18"
+  },
+  "jump-king": {
+    "title": "Jump King",
+    "url": "https://store.steampowered.com/app/1061090/Jump_King/",
+    "locator": "Steam, About This Game, jump controls",
+    "kind": "behavior",
+    "observation": "The knight charges a leap while the button is held and takes off on release.",
+    "reviewed": "2026-12-18"
+  },
+  "super-smash-bros-for-wii-u": {
+    "title": "Super Smash Bros. for Wii U",
+    "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/wii_u_6/super_smash_bros__for_wii_u/ElectronicManual_WiiU_SuperSmashBrosForWiiU_EN.pdf#page=18",
+    "locator": "Electronic manual, section 9, Moving, Dropping Through Platforms",
+    "kind": "behavior",
+    "observation": "A quick downward tap on the GamePad's left stick drops the fighter through eligible platforms. Some platforms block the drop.",
+    "reviewed": "2026-12-18"
+  },
+  "star-wars-jedi-knight-jedi-academy-openjk": {
+    "title": "Star Wars Jedi Knight: Jedi Academy (OpenJK)",
+    "url": "https://raw.githubusercontent.com/JACoders/OpenJK/master/code/game/bg_pmove.cpp",
+    "locator": "PM_CrashLand, PM_TryRoll",
+    "kind": "implementation",
+    "observation": "A crouched landing after more than half a second airborne can trigger a roll that halves the calculated impact value.",
+    "reviewed": "2026-12-18"
+  },
+  "quake-ii": {
+    "title": "Quake II",
+    "url": "https://raw.githubusercontent.com/id-Software/Quake-2/master/qcommon/pmove.c",
+    "locator": "PM_CatagorizePosition, lines 714-726 and PM_CheckJump, lines 778-784",
+    "kind": "implementation",
+    "observation": "Landing with downward speed above 200 sets a timer that blocks another jump. Above 400 the timer increases from 18 to 25 ticks.",
+    "reviewed": "2026-12-18"
+  },
+  "vdrift": {
+    "title": "VDrift",
+    "url": "https://raw.githubusercontent.com/VDrift/vdrift/master/src/ai/ai_car_standard.cpp",
+    "locator": "ai_car_standard.cpp, GetBrakeDistance near line 337",
+    "kind": "implementation",
+    "observation": "The AI calculates stopping distance from its current speed and a friction estimate, then looks ten units beyond that point.",
+    "reviewed": "2026-12-18"
+  },
+  "gears-of-war-4": {
+    "title": "Gears of War 4",
+    "url": "https://www.gdcvault.com/play/1025331/Inertialization",
+    "locator": "GDC Vault, Inertialization, session overview",
+    "kind": "production",
+    "observation": "The team moved transition smoothing into a post-process so it could stop evaluating the outgoing animation during a change of pose.",
+    "reviewed": "2026-12-18"
+  },
+  "lyra-starter-game": {
+    "title": "Lyra Starter Game",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-in-lyra-sample-game-in-unreal-engine",
+    "locator": "Distance Matching and Stride Warping",
+    "kind": "implementation",
+    "observation": "The character uses distance matching when starting to move and blends in stride adjustment on the way to a jog.",
+    "reviewed": "2026-12-18"
+  },
+  "paragon-released-character-assets": {
+    "title": "Paragon (released character assets)",
+    "url": "https://www.unrealengine.com/blog/free-paragon-assets-get-an-update",
+    "locator": "Epic, Free Paragon Assets Get an Update, animation Blueprint livestreams",
+    "kind": "production",
+    "observation": "Jay Hosfelt demonstrated sync markers in Epic's animation Blueprint livestream series using the released Paragon characters.",
+    "reviewed": "2026-12-18"
+  },
+  "valley-of-the-ancient-ue5-early-access-sample": {
+    "title": "Valley of the Ancient (UE5 Early Access sample)",
+    "url": "https://www.unrealengine.com/tech-blog/animating-and-rigging-the-robot-in-valley-of-the-ancient",
+    "locator": "Animating and rigging the robot, left leg Setup Event",
+    "kind": "production",
+    "observation": "The Ancient One's left-leg setup places a pole control alongside the IK and FK controls so animators can guide the knee bend.",
+    "reviewed": "2026-12-18"
+  },
+  "ea-sports-fc-24": {
+    "title": "EA Sports FC 24",
+    "url": "https://gdcvault.com/play/1034184/Warp-High-Fidelity-Cloth-Simulation",
+    "locator": "GDC Vault, Warp, session overview",
+    "kind": "production",
+    "observation": "The Frostbite team used its GPU cloth simulator to animate footballers' jerseys and shorts.",
+    "reviewed": "2026-12-18"
+  },
+  "the-last-of-us-original": {
+    "title": "The Last of Us",
+    "aliases": [
+      "Last of Us",
+      "TLOU"
+    ],
+    "url": "https://blog.playstation.com/2012/08/15/the-last-of-us-the-making-of-a-cinematic/",
+    "locator": "The Last of Us, The Making of a Cinematic",
+    "kind": "production",
+    "observation": "Naughty Dog recorded performers including Troy Baker and Ashley Johnson in capture suits for Joel and Ellie's cinematic performances.",
+    "reviewed": "2026-12-18"
+  },
+  "platformer-3d-godot-demo": {
+    "title": "Platformer 3D (Godot demo)",
+    "url": "https://raw.githubusercontent.com/godotengine/godot-demo-projects/master/3d/platformer/touch_screen_ui/virtual_joystick/virtual_joystick.gd",
+    "locator": "virtual_joystick.gd, _update_joystick",
+    "kind": "implementation",
+    "observation": "The touch stick subtracts a central dead zone and scales the remaining travel linearly up to the outer limit.",
+    "reviewed": "2026-12-18"
+  },
+  "elden-ring": {
+    "title": "Elden Ring",
+    "url": "https://en.bandainamcoent.eu/elden-ring/news/elden-ring-starter-guide-tips-know-playing-the-game",
+    "locator": "Basic controls, switching one-handed and two-handed weapons",
+    "kind": "behavior",
+    "observation": "Holding Triangle and pressing R1 switches the right-hand weapon between one-handed and two-handed use.",
+    "reviewed": "2026-12-18"
+  },
+  "team-fortress-2": {
+    "title": "Team Fortress 2",
+    "url": "https://wiki.teamfortress.com/wiki/Backstab",
+    "locator": "Official TF2 Wiki, Backstab",
+    "kind": "behavior",
+    "observation": "The Spy's knife attack becomes a backstab when the Spy is positioned behind an enemy.",
+    "reviewed": "2026-12-18"
+  },
+  "overpowered-1-mars-infestation": {
+    "title": "Overpowered 1 – Mars Infestation",
+    "url": "https://store.playstation.com/en-us/product/UP2005-PPSA30920_00-OP1MARSINFESTATN",
+    "locator": "PlayStation Store, game description",
+    "kind": "behavior",
+    "observation": "The Mars shooter uses twin sticks so the player can move through each area while directing fire at incoming threats.",
+    "reviewed": "2026-12-18"
+  },
+  "returnal": {
+    "title": "Returnal",
+    "url": "https://blog.playstation.com/2021/01/13/returnal-combat-details-upgradable-weapons-otherworldly-tools-and-risky-buffs/",
+    "locator": "Combat details, alternate fire and DualSense",
+    "kind": "behavior",
+    "observation": "On the DualSense adaptive trigger, pressing L2 halfway aims the weapon for primary fire. A full press selects alternate fire.",
+    "reviewed": "2026-12-18"
+  },
+  "dragon-ball-sparking-zero": {
+    "title": "Dragon Ball: Sparking! Zero",
+    "url": "https://en.bandainamcoent.eu/dragon-ball/news/dragon-ball-sparking-zero-know-your-fighters",
+    "locator": "Know Your Fighters, Quick Time Event, Speed Impact",
+    "kind": "behavior",
+    "observation": "When two Dragon Dashes collide, both players must match the displayed inputs during the opening exchange.",
+    "reviewed": "2026-12-18"
+  },
+  "resident-evil-2-2019": {
+    "title": "Resident Evil 2 (2019)",
+    "url": "https://blog.playstation.com/2018/06/11/resident-evil-2-remake-comes-to-playstation-4-january-25-2019/",
+    "locator": "Remake announcement, police station",
+    "kind": "behavior",
+    "observation": "The remake frames the corridors and foyer over the survivor's shoulder as the player explores the police station.",
+    "reviewed": "2026-12-18"
+  },
+  "tokyo-42": {
+    "title": "Tokyo 42",
+    "url": "https://news.xbox.com/en-us/2017/05/09/tokyo-42-is-now-available-for-digital-pre-order-and-pre-download-on-xbox-one/",
+    "locator": "Xbox Wire, Tokyo 42 game description",
+    "kind": "behavior",
+    "observation": "The player can rotate the isometric view around miniature Tokyo to inspect streets and buildings from different directions.",
+    "reviewed": "2026-12-18"
+  },
+  "resident-evil-2-1998": {
+    "title": "Resident Evil 2 (1998)",
+    "url": "https://blog.playstation.com/2019/01/18/the-drop-new-playstation-games-for-january-22-2019/",
+    "locator": "The Drop, January 22, 2019, Resident Evil 2",
+    "kind": "behavior",
+    "observation": "The original game framed its rooms with fixed camera angles as the survivors moved through them.",
+    "reviewed": "2026-12-18"
+  },
+  "monument-valley": {
+    "title": "Monument Valley",
+    "url": "https://mcvuk.com/development-news/unity-focus-monument-valley/",
+    "locator": "Unity Focus, developer discussion of navigation",
+    "kind": "production",
+    "observation": "The team used one orthographic view to make paths that were physically separate in 3D appear connected on screen.",
+    "reviewed": "2026-12-18"
+  },
+  "prince-of-persia-sdlpop-port": {
+    "title": "Prince of Persia (SDLPoP port)",
+    "url": "https://raw.githubusercontent.com/NagyD/SDLPoP/master/src/seg000.c",
+    "locator": "seg000.c, exit_room call and check_the_end, drawn_room and load_room_links",
+    "kind": "implementation",
+    "observation": "After a room exit, the game switches the displayed room when the next room number is nonzero and different, then loads the new room's links to its neighbors.",
+    "reviewed": "2026-12-18"
+  },
+  "project-zomboid": {
+    "title": "Project Zomboid",
+    "url": "https://projectzomboid.com/blog/news/2026/09/42-21-stable-released/",
+    "locator": "Build 42.21 stable notes, XXL tree cutaway",
+    "kind": "behavior",
+    "observation": "Large trees become less obstructive when players drive behind them. The update adjusted canopy transparency and cutaway behavior.",
+    "reviewed": "2026-12-18"
+  },
+  "dead-rising-2006": {
+    "title": "Dead Rising (2006)",
+    "url": "https://medium.com/%40nduckwiler/filmed-messages-cinematic-techniques-in-dead-rising-2006-8cad86643d33",
+    "locator": "Nick Duckwiler, Cinematic Techniques in Dead Rising, Dolly Zoom",
+    "kind": "behavior",
+    "observation": "During Steven's rant the camera moves toward his face while zooming out, then matches that effect on Frank's reaction.",
+    "reviewed": "2026-12-18"
+  },
+  "call-of-duty-warzone": {
+    "title": "Call of Duty: Warzone",
+    "url": "https://www.callofduty.com/patchnotes/2024/02/call-of-duty-mwiii-warzone-season-2-patch-notes",
+    "locator": "Season 2 patch notes, Final Elimination Cam",
+    "kind": "behavior",
+    "observation": "The match-ending camera shows the final elimination in supported modes, with Lockdown and Plunder excluded in this update.",
+    "reviewed": "2026-12-18"
+  },
+  "street-fighter-iv": {
+    "title": "Street Fighter IV",
+    "url": "https://glossary.infil.net/?t=Block%20Stun",
+    "locator": "Infil’s Fighting Game Glossary, Block Stun",
+    "kind": "behavior",
+    "observation": "Blocking Gouken's standing heavy punch holds the defender in guard recovery for a short interval.",
+    "reviewed": "2026-12-18"
+  },
+  "tekken-7": {
+    "title": "Tekken 7",
+    "url": "https://glossary.infil.net/?t=Whiff%20Punish",
+    "locator": "Infil’s Fighting Game Glossary, Whiff Punish",
+    "kind": "behavior",
+    "observation": "A sidestep can take a fighter out of the attack line and leave time to strike the opponent during recovery.",
+    "reviewed": "2026-12-18"
+  },
+  "marvel-vs-capcom-3": {
+    "title": "Marvel vs. Capcom 3",
+    "url": "https://glossary.infil.net/?t=Zoning",
+    "locator": "Infil’s Fighting Game Glossary, Zoning",
+    "kind": "behavior",
+    "observation": "Morrigan can keep filling the opponent's approach path with Soul Fist projectiles to hold them at range.",
+    "reviewed": "2026-12-18"
+  },
+  "guilty-gear-strive": {
+    "title": "Guilty Gear Strive",
+    "url": "https://glossary.infil.net/?t=Jump%20Cancel",
+    "locator": "Infil’s Fighting Game Glossary, Jump Cancel",
+    "kind": "behavior",
+    "observation": "Millia can interrupt a grounded anti-air with a jump to continue attacking the airborne opponent.",
+    "reviewed": "2026-12-18"
+  },
+  "ghost-of-tsushima": {
+    "title": "Ghost of Tsushima",
+    "url": "https://blog.playstation.com/2020/06/23/ghost-of-tsushima-mastering-the-katana/",
+    "locator": "Mastering the katana, switching stances",
+    "kind": "behavior",
+    "observation": "Jin finishes a swordsman with Stone Stance, then switches to Water Stance to open up a shieldman's defenses.",
+    "reviewed": "2026-12-18"
+  },
+  "guilty-gear-xrd": {
+    "title": "Guilty Gear Xrd",
+    "url": "https://glossary.infil.net/?t=Clash",
+    "locator": "Infil’s Fighting Game Glossary, Clash",
+    "kind": "behavior",
+    "observation": "When attacks collide without touching either fighter, the clash can trigger Danger Time.",
+    "reviewed": "2026-12-18"
+  },
+  "stellar-blade": {
+    "title": "Stellar Blade",
+    "url": "https://www.playstation.com/en-us/games/stellar-blade/stellar-blade-beginners-guide-to-combat/",
+    "locator": "Combat guide, Perfect Dodge",
+    "kind": "behavior",
+    "observation": "Evading at the last moment lets Eve pass through the incoming strike and stay close enough to retaliate.",
+    "reviewed": "2026-12-18"
+  },
+  "pokemon-trading-card-game": {
+    "title": "Pokémon Trading Card Game",
+    "url": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/rulebook/ssp_rulebook_en.pdf#page=14",
+    "locator": "Rulebook, page 14, Damage and Weakness diagram",
+    "kind": "behavior",
+    "observation": "Sprigatito's Fire weakness doubles the damage of Fuecoco's example attack from 10 to 20.",
+    "reviewed": "2026-12-18"
+  },
+  "world-of-warcraft": {
+    "title": "World of Warcraft",
+    "url": "https://worldofwarcraft.blizzard.com/en-us/news/24244455",
+    "locator": "Midnight pre-expansion notes, Diminishing Returns",
+    "kind": "behavior",
+    "observation": "Under the updated PvP rules, two stuns on the same target within the diminishing-returns period grant immunity to further stuns.",
+    "reviewed": "2026-12-18"
+  },
+  "dota-2": {
+    "title": "Dota 2",
+    "url": "https://www.dota2.com/datafeed/herodata?language=english&hero_id=22",
+    "locator": "Dota 2 hero data, Zeus (22), Arc Lightning, desc_loc",
+    "kind": "behavior",
+    "observation": "Zeus's Arc Lightning sends a bolt that jumps through nearby enemy units.",
+    "reviewed": "2026-12-18"
+  },
+  "battlefield-6": {
+    "title": "Battlefield 6",
+    "url": "https://www.ea.com/games/battlefield/battlefield-6/news/bf-combat-gunplay",
+    "locator": "Battlefield Combat, Gunplay, long-range engagements",
+    "kind": "behavior",
+    "observation": "The developers describe bullets losing speed and dropping more sharply beyond 150 meters, changing long-range aim.",
+    "reviewed": "2026-12-18"
+  },
+  "half-life-2-source-sdk-2013": {
+    "title": "Half-Life 2 (Source SDK 2013)",
+    "url": "https://raw.githubusercontent.com/ValveSoftware/source-sdk-2013/master/src/game/server/hl2/weapon_pistol.cpp",
+    "locator": "weapon_pistol.cpp, GetBulletSpread, PrimaryAttack and UpdatePenaltyTime",
+    "kind": "implementation",
+    "observation": "With the default accuracy setting, each pistol shot adds a penalty that widens the player's spread cone from one degree toward six. Pausing between shots lets the penalty decay.",
+    "reviewed": "2026-12-18"
+  },
+  "call-of-duty-black-ops-6": {
+    "title": "Call of Duty: Black Ops 6",
+    "url": "https://www.callofduty.com/blog/2024/10/call-of-duty-black-ops-6-launch-comms-weapons-attachments-intel",
+    "locator": "Sniper Rifles, LW3A1 Frostline",
+    "kind": "behavior",
+    "observation": "The Frostline kicks hard after firing despite its relatively quick handling for a bolt-action sniper rifle.",
+    "reviewed": "2026-12-18"
+  },
+  "destiny-2": {
+    "title": "Destiny 2",
+    "url": "https://origin-static01.bungie.net/7/en/News/Article/weapon_tuning_preview_ashiron",
+    "locator": "Sandbox Tuning Preview for Ash and Iron, Deterministic Recoil",
+    "kind": "behavior",
+    "observation": "Before Ash and Iron, weapons with deterministic recoil followed repeatable changes of direction that players could learn.",
+    "reviewed": "2026-12-18"
+  },
+  "arma-3": {
+    "title": "Arma 3",
+    "url": "https://arma3.com/news/arma-3-marksmen-dlc",
+    "locator": "Marksmen DLC, Suppression Mechanics",
+    "kind": "behavior",
+    "observation": "Shots passing or striking nearby hamper an AI enemy's movement and ability to return fire.",
+    "reviewed": "2026-12-18"
+  },
+  "xenoraid": {
+    "title": "Xenoraid",
+    "url": "https://blog.playstation.com/2016/02/29/introducing-scrolling-shoot-em-up-xenoraid-on-ps4-ps-vita/",
+    "locator": "Introducing Xenoraid, weapon overheat system",
+    "kind": "behavior",
+    "observation": "Continuous fire overheats the fighter's guns and locks them for several seconds while they cool.",
+    "reviewed": "2026-12-18"
+  },
+  "gosh-jam-it": {
+    "title": "Gosh Jam It",
+    "url": "https://store.steampowered.com/app/4788440/Gosh_Jam_It/",
+    "locator": "Steam, About This Game, Jamming Mechanic",
+    "kind": "behavior",
+    "observation": "Firing can jam a gunslinger's weapon during a duel, forcing the player to clear it before shooting again.",
+    "reviewed": "2026-12-18"
+  },
+  "zap-blastum": {
+    "title": "Zap Blastum",
+    "url": "https://store.steampowered.com/app/696850/Zap_Blastum",
+    "locator": "Steam, game description",
+    "kind": "behavior",
+    "observation": "Zap can snap into cover during a top-down firefight with robots and lock onto targets.",
+    "reviewed": "2026-12-18"
+  },
+  "tom-clancys-rainbow-six-siege": {
+    "title": "Tom Clancy’s Rainbow Six Siege",
+    "url": "https://www.ubisoft.com/en-ca/game/rainbow-six/siege/news-updates/4MERFPCTtVYWfVgtrZX6iu/behind-the-wall-series-cover-and-lean",
+    "locator": "Behind the Wall, Cover and Lean",
+    "kind": "behavior",
+    "observation": "An operator can lean left or right in any stance while aiming down sights or holding a grenade.",
+    "reviewed": "2026-12-18"
+  },
+  "gears-of-war-e-day": {
+    "title": "Gears of War: E-Day",
+    "url": "https://news.xbox.com/en-us/2026/10/06/gears-of-war-e-day-global-launch-tips-guide/",
+    "locator": "Surviving the First Night of Emergence, blind fire from cover",
+    "kind": "behavior",
+    "observation": "A wounded Gear can shoot from cover to hold back a close attacker while recovering.",
+    "reviewed": "2026-12-18"
+  },
+  "payday-3": {
+    "title": "PAYDAY 3",
+    "url": "https://store.playstation.com/en-us/product/UP8268-PPSA14410_00-PAYDAY3CRIME02NA",
+    "locator": "Guns Blazin' Crimebond, Primary weapons",
+    "kind": "behavior",
+    "observation": "The Dual Outlaw revolvers let a heister fight with a revolver in each hand.",
+    "reviewed": "2026-12-18"
+  },
+  "gran-turismo-7": {
+    "title": "Gran Turismo 7",
+    "url": "https://www.gran-turismo.com/gb/gt7/manual/carsettings/02",
+    "locator": "Suspension, Anti-Roll Bar",
+    "kind": "behavior",
+    "observation": "A stiffer front anti-roll bar makes the car more likely to run wide in a turn.",
+    "reviewed": "2026-12-18"
+  },
+  "iracing": {
+    "title": "iRacing",
+    "url": "https://ir-core-sites.iracing.com/members/pdfs/Skippy_Tuning_Guide_2011_S3_080311.pdf#page=17",
+    "locator": "Skippy Tuning Guide, Tire Pressures, page 17",
+    "kind": "behavior",
+    "observation": "The Skip Barber car loads its front tires under braking, a reason the tuning guide discusses running more pressure at the front.",
+    "reviewed": "2026-12-18"
+  },
+  "flightgear": {
+    "title": "FlightGear",
+    "url": "https://flightgear.sourceforge.net/manual/2020.3/en/getstart-ench8.html",
+    "locator": "FlightGear 2020.3 manual, 8.4 Basic Turns",
+    "kind": "behavior",
+    "observation": "Banking the simulated Cessna 172P to the right turns it right. Holding a standard-rate turn changes its heading by 180 degrees in a minute.",
+    "reviewed": "2026-12-18"
+  },
+  "pioneer": {
+    "title": "Pioneer",
+    "url": "https://raw.githubusercontent.com/pioneerspacesim/pioneer/master/src/ship/PlayerShipController.cpp",
+    "locator": "PlayerShipController, rotation damping and AIMatchAngVelObjSpace",
+    "kind": "implementation",
+    "observation": "The pilot can toggle rotation damping to have the ship correct its angular velocity toward the commanded turn rate.",
+    "reviewed": "2026-12-18"
+  },
+  "halo-2": {
+    "title": "Halo 2",
+    "url": "https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai",
+    "locator": "Damian Isla, Behavior Tagging",
+    "kind": "implementation",
+    "observation": "Taking a passenger seat makes entire branches such as fleeing and searching unavailable in the character's behavior tree.",
+    "reviewed": "2026-12-18"
+  },
+  "the-sims": {
+    "title": "The Sims",
+    "url": "https://gmtk.substack.com/p/the-genius-ai-behind-the-sims",
+    "locator": "The Genius AI Behind The Sims, interaction advertisements",
+    "kind": "implementation",
+    "observation": "A tired Sim rates a bed's advertised energy gain more highly, moving sleep up the list of candidate actions.",
+    "reviewed": "2026-12-18"
+  },
+  "f-e-a-r-video-game": {
+    "title": "F.E.A.R. (video game)",
+    "url": "https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf#page=9",
+    "locator": "Jeff Orkin, Three States and a Plan, p. 9, Cover and KillEnemy goals",
+    "kind": "implementation",
+    "observation": "At runtime a soldier can use GotoNode to reach cover, then AttackFromCover to satisfy the KillEnemy goal.",
+    "reviewed": "2026-12-18"
+  },
+  "guild-wars-2": {
+    "title": "Guild Wars 2",
+    "url": "https://wiki.guildwars2.com/wiki/Aggro",
+    "locator": "Threat table and Gaining threat",
+    "kind": "behavior",
+    "observation": "Enemies rank potential targets by threat. Toughness, distance and damage can each affect that ranking.",
+    "reviewed": "2026-12-18"
+  },
+  "old-school-runescape": {
+    "title": "Old School RuneScape",
+    "url": "https://oldschool.runescape.wiki/w/Retreat",
+    "locator": "Retreat, Mechanics",
+    "kind": "behavior",
+    "observation": "Attacking from beyond a monster's roaming area can make it retreat into a limited radius around its spawn point.",
+    "reviewed": "2026-12-18"
+  },
+  "rimworld": {
+    "title": "RimWorld",
+    "url": "https://rimworldwiki.com/wiki/Raid",
+    "locator": "“Victory” Conditions",
+    "kind": "behavior",
+    "observation": "Each group of human raiders attempts to flee when the fraction of its own members downed or killed reaches its threshold of 40% to 70%.",
+    "reviewed": "2026-12-18"
+  },
+  "minecraft": {
+    "title": "Minecraft",
+    "url": "https://minecraft.wiki/w/Wolf",
+    "locator": "Behavior, Tamed",
+    "kind": "behavior",
+    "observation": "A standing tame wolf can follow its owner and attack an enemy that injures them. Ordering it to sit leaves it behind.",
+    "reviewed": "2026-12-18"
+  },
+  "uncharted-2-among-thieves": {
+    "title": "Uncharted 2: Among Thieves",
+    "url": "https://www.gamedeveloper.com/design/the-secrets-of-enemy-ai-in-i-uncharted-2-i-",
+    "locator": "Under The Influence, Combat Behavior and midrange weights",
+    "kind": "implementation",
+    "observation": "Once per second each AI scores grid positions and cover points using weights for target distance, cover and whether it can see the target.",
+    "reviewed": "2026-12-18"
+  },
+  "baldur-s-gate-3": {
+    "title": "Baldur's Gate 3",
+    "url": "https://bg3.wiki/wiki/Stealth",
+    "locator": "Stealth, Show Sneak Cones",
+    "kind": "behavior",
+    "observation": "Holding Left Shift by default reveals where non-party creatures are looking. A distraction can turn those cones away.",
+    "reviewed": "2026-12-18"
+  },
+  "assassin-s-creed-brotherhood": {
+    "title": "Assassin's Creed: Brotherhood",
+    "url": "https://primagames.com/eguides/assassins-creed-brotherhood-eguide/walkthrough/walkthrough/sequence-2",
+    "locator": "Sequence 2, Detection Meters, Stage 1",
+    "kind": "behavior",
+    "observation": "Ezio's yellow gauge fills faster as he approaches an observer or behaves conspicuously. Breaking sight clears it at this stage.",
+    "reviewed": "2026-12-18"
+  },
+  "metal-gear-solid": {
+    "title": "Metal Gear Solid",
+    "url": "https://en.wikipedia.org/wiki/Metal_Gear_Solid_(1998_video_game)",
+    "locator": "Gameplay, alert, evasion and infiltration modes",
+    "kind": "behavior",
+    "observation": "An enemy spotting Snake triggers alert mode and draws other enemies. Hiding starts evasion mode, and the countdown restores infiltration mode when it reaches zero.",
+    "reviewed": "2026-12-18"
+  },
+  "doom-video-game": {
+    "title": "Doom (video game)",
+    "url": "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/p_enemy.c",
+    "locator": "P_RecursiveSound, ML_SOUNDBLOCK",
+    "kind": "implementation",
+    "observation": "Noise spreads between connected sectors. A path can cross one sound-blocking boundary before another stops it.",
+    "reviewed": "2026-12-18"
+  },
+  "hitman-2016": {
+    "title": "Hitman (2016)",
+    "url": "https://www.feralinteractive.com/en/manuals/hitman/latest/linux/",
+    "locator": "Manual, Distractions",
+    "kind": "behavior",
+    "observation": "Throwing a coin draws attention to its landing area. A remote audio device can attract people within earshot.",
+    "reviewed": "2026-12-18"
+  },
+  "assassin-s-creed": {
+    "title": "Assassin's Creed",
+    "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_(video_game)",
+    "locator": "Gameplay, low-profile actions",
+    "kind": "behavior",
+    "observation": "Altaïr can adopt low-profile behavior and disappear into a crowd of citizens.",
+    "reviewed": "2026-12-18"
+  },
+  "alien-isolation": {
+    "title": "Alien: Isolation",
+    "url": "https://gamestudies.org/2002/articles/jaroslav_svelch",
+    "locator": "Engineering the Alien, foreground AI and locker searches",
+    "kind": "behavior",
+    "observation": "The Alien hunts for prey on the station and may inspect lockers after Ripley has repeatedly hidden in them.",
+    "reviewed": "2026-12-18"
+  },
+  "new-super-mario-bros-wii": {
+    "title": "New Super Mario Bros. Wii",
+    "url": "https://www.mariowiki.com/New_Super_Mario_Bros._Wii",
+    "locator": "Story, fortress and castle battles",
+    "kind": "behavior",
+    "observation": "The Koopalings first challenge Mario's group in fortresses before the later castle confrontations.",
+    "reviewed": "2026-12-18"
+  },
+  "diablo-iii": {
+    "title": "Diablo III",
+    "url": "https://www.diablowiki.net/Elite",
+    "locator": "Overview, Special Attributes and Elite Types, Rare",
+    "kind": "behavior",
+    "observation": "A rare elite has more health than its minions and can gain a special ability such as Jailer that its minions lack.",
+    "reviewed": "2026-12-18"
+  },
+  "pokemon-red-and-blue": {
+    "title": "Pokémon Red and Blue",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Kanto_Route_1",
+    "locator": "Pokémon, Generation I, grass encounters",
+    "kind": "behavior",
+    "observation": "Route 1's grass encounters split evenly between Pidgey and Rattata in Red and Blue.",
+    "reviewed": "2026-12-18"
+  },
+  "metroid-zero-mission": {
+    "title": "Metroid: Zero Mission",
+    "url": "https://www.metroidwiki.org/wiki/Deorem",
+    "locator": "Deorem, optional Charge Beam encounter",
+    "kind": "behavior",
+    "observation": "Players can skip the early fight against Deorem because finishing the game does not require the Charge Beam.",
+    "reviewed": "2026-12-18"
+  },
+  "gears-of-war-2": {
+    "title": "Gears of War 2",
+    "url": "https://en.wikipedia.org/wiki/Gears_of_War_2",
+    "locator": "Multiplayer, Horde Mode",
+    "kind": "behavior",
+    "observation": "Up to five players cooperate against increasingly difficult waves of Locust.",
+    "reviewed": "2026-12-18"
+  },
+  "papers-please": {
+    "title": "Papers, Please",
+    "url": "https://en.wikipedia.org/wiki/Papers,_Please",
+    "locator": "Gameplay, entrant processing and pay",
+    "kind": "behavior",
+    "observation": "Inspect each entrant's documents, decide whether to admit them and repeat. Correct processing supplies the family's daily income.",
+    "reviewed": "2026-12-18"
+  },
+  "cookie-clicker": {
+    "title": "Cookie Clicker",
+    "url": "https://en.wikipedia.org/wiki/Cookie_Clicker",
+    "locator": "Gameplay, asset purchases and upgrades",
+    "kind": "behavior",
+    "observation": "Each new producer generates cookies that bring the next upgrade within reach, giving players a recurring purchase goal.",
+    "reviewed": "2026-12-18"
+  },
+  "plants-vs-zombies": {
+    "title": "Plants vs. Zombies",
+    "url": "https://en.wikipedia.org/wiki/Plants_vs._Zombies_(video_game)",
+    "locator": "Gameplay, sun and seed packets",
+    "kind": "behavior",
+    "observation": "Spending sun on Sunflowers creates more sources of sun, which can fund still more Sunflowers.",
+    "reviewed": "2026-12-18"
+  },
+  "journey": {
+    "title": "Journey",
+    "url": "https://www.shacknews.com/article/72719/journey-dev-considered-forest-city-settings",
+    "locator": "Jenova Chen interview, game length",
+    "kind": "production",
+    "observation": "Chen designed the two-to-three-hour journey so players could experience its full arc in one sitting.",
+    "reviewed": "2026-12-18"
+  },
+  "dark-souls": {
+    "title": "Dark Souls",
+    "url": "https://electronicbookreview.com/publications/dark-souls-as-networked-hyperlinked-videogame/",
+    "locator": "Dark Souls as Networked Hyperlinked Videogame, Ornstein and Smough",
+    "kind": "behavior",
+    "observation": "Facing Ornstein and Smough together marks an abrupt jump in difficulty compared with the preceding challenges.",
+    "reviewed": "2026-12-18"
+  },
+  "flow": {
+    "title": "flOw",
+    "url": "https://jenovachen.info/implement-flow",
+    "locator": "Jenova Chen, Adjust Flow, Embed DDA Choices into Gameplay and Test Result",
+    "kind": "production",
+    "observation": "In the Flash prototype, Chen embedded difficulty choices in feeding. Players could eat different food to move to easier or harder levels without interrupting play.",
+    "reviewed": "2026-12-18"
+  },
+  "the-witness": {
+    "title": "The Witness",
+    "url": "https://en.wikipedia.org/wiki/The_Witness_(2016_video_game)",
+    "locator": "Development, introductory area",
+    "kind": "behavior",
+    "observation": "The opening area teaches the switch between walking the island and tracing solutions on puzzle panels.",
+    "reviewed": "2026-12-18"
+  },
+  "shattered-planet": {
+    "title": "Shattered Planet",
+    "url": "https://www.gamedeveloper.com/design/level-design-in-procedural-generation",
+    "locator": "Critical Path, side-room rewards",
+    "kind": "behavior",
+    "observation": "Leaving the route to the teleporter can expose the player to tougher monsters guarding bigger coin piles.",
+    "reviewed": "2026-12-18"
+  },
+  "the-walking-dead-season-one": {
+    "title": "The Walking Dead (Season One)",
+    "url": "https://en.wikipedia.org/wiki/The_Walking_Dead_(video_game)",
+    "locator": "Writing, Choice, Episode 1 rescue statistics",
+    "kind": "behavior",
+    "observation": "When walkers attack Carley and Doug, the player can choose which of the two to save.",
+    "reviewed": "2026-12-18"
+  },
+  "zero-escape-virtue-s-last-reward": {
+    "title": "Zero Escape: Virtue's Last Reward",
+    "url": "https://www.thonky.com/virtues-last-reward/faq",
+    "locator": "Thonky walkthrough, Ambidex Game, How does the scoring work?",
+    "kind": "behavior",
+    "observation": "For bracelet points in a single Ambidex round, Betray beats Ally against either vote. It earns three points instead of two against Ally and loses none instead of two against Betray.",
+    "reviewed": "2026-12-18"
+  },
+  "can-t-stop": {
+    "title": "Can't Stop",
+    "url": "https://www.ultraboardgames.com/cant-stop/game-rules.php",
+    "locator": "Turn rules, runner example",
+    "kind": "behavior",
+    "observation": "Stopping banks the runners' progress. A roll that leaves no legal move forfeits the whole turn's gains.",
+    "reviewed": "2026-12-18"
+  },
+  "teamfight-tactics": {
+    "title": "Teamfight Tactics",
+    "url": "https://en.wikipedia.org/wiki/Teamfight_Tactics",
+    "locator": "Gameplay, eight-player contest",
+    "kind": "behavior",
+    "observation": "Players lose health when defeated in rounds. The last survivor wins the match.",
+    "reviewed": "2026-12-18"
+  },
+  "chrono-trigger": {
+    "title": "Chrono Trigger",
+    "url": "https://en.wikipedia.org/wiki/Chrono_Trigger",
+    "locator": "Gameplay, New Game Plus",
+    "kind": "behavior",
+    "observation": "After finishing the story, players can restart with their characters' levels and learned techniques.",
+    "reviewed": "2026-12-18"
+  },
+  "neon-white": {
+    "title": "Neon White",
+    "url": "https://book.leveldesignbook.com/process/blockout",
+    "locator": "The Level Design Book, Blockout, early Smackdown image and Game Informer excerpt",
+    "kind": "production",
+    "observation": "The early blockout of Smackdown shows the level before its final art pass. The team made more than fifty changes to the level before shipping it.",
+    "reviewed": "2026-12-18"
+  },
+  "the-vanishing-of-ethan-carter": {
+    "title": "The Vanishing of Ethan Carter",
+    "url": "https://www.gamedeveloper.com/design/guiding-the-player-leading-lines-in-quot-the-vanishing-of-ethan-carter-quot-",
+    "locator": "Opening frame, tracks and power line",
+    "kind": "behavior",
+    "observation": "Parallel rails and a nearby power line direct attention toward the bright patch of fog ahead.",
+    "reviewed": "2026-12-18"
+  },
+  "resident-evil": {
+    "title": "Resident Evil",
+    "url": "https://en.wikipedia.org/wiki/Resident_Evil_(1996_video_game)",
+    "locator": "Gameplay, mansion doors",
+    "kind": "behavior",
+    "observation": "Chris encounters locked mansion doors that require him to search for keys.",
+    "reviewed": "2026-12-18"
+  },
+  "pokemon-firered-and-leafgreen": {
+    "title": "Pokémon FireRed and LeafGreen",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Cinnabar_Island",
+    "locator": "Cinnabar Island, Generation III stranding scenario",
+    "kind": "behavior",
+    "observation": "Losing access to Surf and exhausting the remaining ways to acquire a replacement can strand the player on Cinnabar Island.",
+    "reviewed": "2026-12-18"
+  },
+  "the-legend-of-zelda-breath-of-the-wild": {
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild",
+    "locator": "Gameplay, climbing and gliding",
+    "kind": "behavior",
+    "observation": "Link can climb to higher terrain and glide away on the paraglider, with stamina limiting both actions.",
+    "reviewed": "2026-12-18"
+  },
+  "super-mario-3d-world": {
+    "title": "Super Mario 3D World",
+    "url": "https://www.nintendolife.com/news/2015/03/video_nintendos_four_step_stage_design_is_why_you_love_super_mario_games_so_much",
+    "locator": "Nintendo Life, four-step stage design",
+    "kind": "behavior",
+    "observation": "A stage can introduce a move safely, add danger, combine it with another threat and end with a flagpole test.",
+    "reviewed": "2026-12-18"
+  },
+  "the-elder-scrolls-iv-oblivion": {
+    "title": "The Elder Scrolls IV: Oblivion",
+    "url": "https://en.wikipedia.org/wiki/The_Elder_Scrolls_IV:_Oblivion",
+    "locator": "Gameplay, level scaling",
+    "kind": "behavior",
+    "observation": "Enemies grow stronger as the player gains levels, and recovered weapons and armor become more effective.",
+    "reviewed": "2026-12-18"
+  },
+  "metroid-dread": {
+    "title": "Metroid Dread",
+    "url": "https://metroid.nintendo.com/dread/news/metroid-dread-report-vol-11/",
+    "locator": "Report vol. 11, question about using a new ability",
+    "kind": "behavior",
+    "observation": "Acquiring a new ability can send Samus back to earlier regions, where map highlights help locate newly accessible paths.",
+    "reviewed": "2026-12-18"
+  },
+  "grand-theft-auto-san-andreas": {
+    "title": "Grand Theft Auto: San Andreas",
+    "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_San_Andreas",
+    "locator": "Gameplay, gang wars",
+    "kind": "behavior",
+    "observation": "Attacking rival gang members can start a fight for ownership of their neighborhood.",
+    "reviewed": "2026-12-18"
+  },
+  "minecraft-java-edition": {
+    "title": "Minecraft: Java Edition",
+    "url": "https://minecraft.wiki/w/Heightmap",
+    "locator": "introduction and Types, WORLD_SURFACE",
+    "kind": "implementation",
+    "observation": "A chunk’s WORLD_SURFACE heightmap records the highest non-air block’s Y coordinate at each horizontal position.",
+    "reviewed": "2026-12-18"
+  },
+  "brogue": {
+    "title": "Brogue",
+    "url": "https://brogue.wiki/wiki/Level_generation",
+    "locator": "Lakes, B5678/S45678 rule",
+    "kind": "implementation",
+    "observation": "Five updates of a randomly seeded grid create candidate shapes for lakes and chasms.",
+    "reviewed": "2026-12-18"
+  },
+  "infinite-trash-fortress-of-death": {
+    "title": "Infinite Trash Fortress of Death",
+    "url": "https://iamhardcode.itch.io/trashfortress",
+    "locator": "Developer feature list, procedural tilemap generation",
+    "kind": "implementation",
+    "observation": "This playable dungeon crawler prototype uses binary space partitioning to generate its tile map.",
+    "reviewed": "2026-12-18"
+  },
+  "townscaper": {
+    "title": "Townscaper",
+    "url": "https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making",
+    "locator": "How Townscaper Works, garden modules",
+    "kind": "implementation",
+    "observation": "Wave function collapse restricts garden edges to tiles beside walls, allowing a garden only in an enclosed space.",
+    "reviewed": "2026-12-18"
+  },
+  "musanovus": {
+    "title": "MusaNovus",
+    "url": "https://bjerno.net/musanovus.html",
+    "locator": "Procedural Generation, Random Walk",
+    "kind": "implementation",
+    "observation": "The generator steps in random directions and marks each visited area as walkable ground.",
+    "reviewed": "2026-12-18"
+  },
+  "vororogue": {
+    "title": "VoroRogue",
+    "url": "https://martenhilhorst.com/?p=492",
+    "locator": "Responsibilities, Voronoi map and environment meshes",
+    "kind": "implementation",
+    "observation": "The game builds its environment meshes and textures from a generated Voronoi map.",
+    "reviewed": "2026-12-18"
+  },
+  "spelunky": {
+    "title": "Spelunky",
+    "url": "https://tinysubversions.com/spelunkyGen2/",
+    "locator": "Generator Lessons Part 2, Room Templates",
+    "kind": "implementation",
+    "observation": "The generator picks a prepared layout for each room type, mixing fixed tiles with randomized obstacles.",
+    "reviewed": "2026-12-18"
+  },
+  "brogue-ce": {
+    "title": "Brogue CE",
+    "url": "https://github.com/tmewett/BrogueCE/blob/66231522a04d5fc71f91e338582e295b1c680ab7/src/brogue/Architect.c#L2672-L2699",
+    "locator": "designLakes, k < 20 loop and lakeDisruptsPassability",
+    "kind": "implementation",
+    "observation": "The generator tries up to twenty placements per lake, accepting a position only if the level remains connected.",
+    "reviewed": "2026-12-18"
+  },
+  "fortnite-re-imagine-london": {
+    "title": "Fortnite (Re: Imagine London)",
+    "url": "https://dev.epicgames.com/documentation/en-us/fortnite/procedural-building-template-in-unreal-editor-for-fortnite",
+    "locator": "Procedural Building template, Shape Grammar",
+    "kind": "implementation",
+    "observation": "The island's building system groups voxels into boxes and applies rules that subdivide them into floors, walls and corners.",
+    "reviewed": "2026-12-18"
+  },
+  "unexplored": {
+    "title": "Unexplored",
+    "url": "https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/",
+    "locator": "Designing the overall layout and ThreeLeverHub",
+    "kind": "implementation",
+    "observation": "Replacement rules develop a simple dungeon loop into structures such as a guarded exit with three scattered keys.",
+    "reviewed": "2026-12-18"
+  },
+  "tetris-the-grand-master-ace": {
+    "title": "Tetris The Grand Master Ace",
+    "url": "https://tetris.wiki/Random_Generator",
+    "locator": "Random Generator, opening exception",
+    "kind": "behavior",
+    "observation": "The game deals shuffled sets of seven tetrominoes and limits the first piece of the opening bag to I, J, L or T.",
+    "reviewed": "2026-12-18"
+  },
+  "dragon-age-ii": {
+    "title": "Dragon Age II",
+    "url": "https://en.wikipedia.org/wiki/Dragon_Age_II",
+    "locator": "Synopsis, Varric's account",
+    "kind": "behavior",
+    "observation": "Hawke's rise unfolds in three acts separated by time jumps of roughly three years.",
+    "reviewed": "2026-12-18"
+  },
+  "assassin-s-creed-ii": {
+    "title": "Assassin's Creed II",
+    "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_II",
+    "locator": "Plot, confrontation with Rodrigo",
+    "kind": "behavior",
+    "observation": "Ezio spends years pursuing revenge for his family's murders but ultimately chooses to spare Rodrigo.",
+    "reviewed": "2026-12-18"
+  },
+  "bioshock": {
+    "title": "BioShock",
+    "url": "https://en.wikipedia.org/wiki/BioShock",
+    "locator": "Plot, encounter in Ryan's office",
+    "kind": "behavior",
+    "observation": "Atlas repeatedly uses a polite request that later proves to be a trigger for Jack's conditioning.",
+    "reviewed": "2026-12-18"
+  },
+  "nine-hours-nine-persons-nine-doors": {
+    "title": "Nine Hours, Nine Persons, Nine Doors",
+    "url": "https://en.wikipedia.org/wiki/Nine_Hours,_Nine_Persons,_Nine_Doors",
+    "locator": "Overview, story choices",
+    "kind": "behavior",
+    "observation": "Choices during the story lead toward six possible endings.",
+    "reviewed": "2026-12-18"
+  },
+  "bioshock-infinite": {
+    "title": "BioShock Infinite",
+    "url": "https://the-artifice.com/bioshock-and-the-illusion-of-choice-in-gaming/",
+    "locator": "The Artifice, BioShock and the Illusion of Choice in Gaming, Booker and Elizabeth’s pendant choice",
+    "kind": "behavior",
+    "observation": "Choosing the bird or cage pendant changes the keepsake but leaves subsequent gameplay unchanged.",
+    "reviewed": "2026-12-18"
+  },
+  "the-stanley-parable": {
+    "title": "The Stanley Parable",
+    "url": "https://en.wikipedia.org/wiki/The_Stanley_Parable",
+    "locator": "Development, two-door choice",
+    "kind": "behavior",
+    "observation": "When the narrator announces that Stanley took the left door, the player can contradict him by taking the right one.",
+    "reviewed": "2026-12-18"
+  },
+  "portal-original": {
+    "title": "Portal",
+    "url": "https://en.wikipedia.org/wiki/Portal_(video_game)",
+    "locator": "Synopsis, Chell and GLaDOS",
+    "kind": "behavior",
+    "observation": "Chell works through the test chambers silently while GLaDOS delivers spoken instructions.",
+    "reviewed": "2026-12-18"
+  },
+  "mass-effect": {
+    "title": "Mass Effect",
+    "url": "https://en.wikipedia.org/wiki/Mass_Effect_(video_game)",
+    "locator": "References, in-game Codex entry on Mass Relays",
+    "kind": "behavior",
+    "observation": "The Mass Relays entry supplies background on the engineering attributed to the Protheans.",
+    "reviewed": "2026-12-18"
+  },
+  "fallen-sword": {
+    "title": "Fallen Sword",
+    "url": "https://wiki.fallensword.com/index.php/Bounty_Board",
+    "locator": "Fallen Sword Wiki, Bounty Board and Taking on a Bounty",
+    "kind": "behavior",
+    "observation": "Players accept bounties posted by other players. The first hunter to defeat the target the requested number of times earns the reward set by the poster.",
+    "reviewed": "2026-12-18"
+  },
+  "fallout-3": {
+    "title": "Fallout 3",
+    "url": "https://en.wikipedia.org/wiki/Fallout_3",
+    "locator": "Gameplay, karma examples",
+    "kind": "behavior",
+    "observation": "Giving water to a beggar raises karma while breaking into a home lowers it.",
+    "reviewed": "2026-12-18"
+  },
+  "l-a-noire": {
+    "title": "L.A. Noire",
+    "url": "https://en.wikipedia.org/wiki/L.A._Noire",
+    "locator": "Gameplay, interrogations and note c on the original versions",
+    "kind": "behavior",
+    "observation": "In the original PlayStation 3, Xbox 360 and Windows versions, an interviewer can choose Truth, Doubt or Lie. Accusing a witness of lying requires supporting evidence.",
+    "reviewed": "2026-12-18"
+  },
+  "alan-wake-2": {
+    "title": "Alan Wake 2",
+    "url": "https://en.wikipedia.org/wiki/Alan_Wake_2",
+    "locator": "Gameplay, Mind Place",
+    "kind": "behavior",
+    "observation": "Saga connects clues on a pinboard in her Mind Place to reconstruct the central mystery.",
+    "reviewed": "2026-12-18"
+  },
+  "borderlands-2": {
+    "title": "Borderlands 2",
+    "url": "https://en.wikipedia.org/wiki/Borderlands_2",
+    "locator": "Gameplay, Vault Hunter progression",
+    "kind": "behavior",
+    "observation": "Unlocking a Vault Hunter's Action Skill opens three different skill trees for further specialization.",
+    "reviewed": "2026-12-18"
+  },
+  "chrono-cross": {
+    "title": "Chrono Cross",
+    "url": "https://en.wikipedia.org/wiki/Chrono_Cross",
+    "locator": "Wikipedia, Chrono Cross, Battle and Elements, boss stars",
+    "kind": "behavior",
+    "observation": "Defeating a boss awards a star and opens another round of stat growth without accumulating experience points.",
+    "reviewed": "2026-12-18"
+  },
+  "mario-tennis-open": {
+    "title": "Mario Tennis Open",
+    "url": "https://www.mariowiki.com/Tanooki_Mario",
+    "locator": "Tanooki Mario, Mario Tennis Open",
+    "kind": "behavior",
+    "observation": "Making fifteen characters into star characters unlocks the Tanooki Mario outfit for a Mii.",
+    "reviewed": "2026-12-18"
+  },
+  "red-dead-redemption-2": {
+    "title": "Red Dead Redemption 2",
+    "url": "https://store.steampowered.com/app/1174180/",
+    "locator": "Steam snapshot 6acd6844, AppID 1174180, Categories / Steam Achievements and Achievements",
+    "kind": "behavior",
+    "observation": "The Steam listing for Red Dead Redemption 2 advertises 51 Steam achievements.",
+    "reviewed": "2026-12-18"
+  },
+  "hearthstone": {
+    "title": "Hearthstone",
+    "url": "https://blizzardwatch.com/2015/09/10/hearthstones-ben-brode-player-accessibility-power-creep/",
+    "locator": "Ben Brode discussion, Magma Rager versus Ice Rager",
+    "kind": "behavior",
+    "observation": "The addition of Ice Rager gave players a stronger counterpart to the older Magma Rager.",
+    "reviewed": "2026-12-18"
+  },
+  "candy-crush-saga": {
+    "title": "Candy Crush Saga",
+    "url": "https://en.wikipedia.org/wiki/Candy_Crush_Saga",
+    "locator": "Gameplay, level completion",
+    "kind": "behavior",
+    "observation": "Meeting the level objective advances the player, while the score determines the stars awarded.",
+    "reviewed": "2026-12-18"
+  },
+  "king-of-tokyo": {
+    "title": "King of Tokyo",
+    "url": "https://www.ultraboardgames.com/king-of-tokyo/game-rules.php",
+    "locator": "I. Roll Dice",
+    "kind": "behavior",
+    "observation": "Each monster starts a turn by rolling six black dice together and may keep selected results through two rerolls.",
+    "reviewed": "2026-12-18"
+  },
+  "xcom-enemy-unknown": {
+    "title": "XCOM: Enemy Unknown",
+    "url": "https://en.wikipedia.org/wiki/XCOM:_Enemy_Unknown",
+    "locator": "Gameplay, soldier classes",
+    "kind": "behavior",
+    "observation": "A squad can combine a Support soldier's improved healing with a Sniper's long-range fire and a Heavy's rockets.",
+    "reviewed": "2026-12-18"
+  },
+  "eve-online": {
+    "title": "EVE Online",
+    "url": "https://www.eveonline.com/news/view/eve-economy-update-eve-vegas-2015-report",
+    "locator": "EVE Vegas 2015 report, Mineral Price Index",
+    "kind": "production",
+    "observation": "CCP documented sustained price rises across low-end minerals before Escalation, reducing how much ore-derived material a given ISK budget bought.",
+    "reviewed": "2026-12-18"
+  },
+  "catan": {
+    "title": "Catan",
+    "url": "https://www.ultraboardgames.com/catan/game-rules.php",
+    "locator": "Domestic Trade",
+    "kind": "behavior",
+    "observation": "The active player can offer resource cards to other players in exchange for resources they need.",
+    "reviewed": "2026-12-18"
+  },
+  "monopoly-board-game": {
+    "title": "Monopoly (board game)",
+    "url": "https://www.ultraboardgames.com/monopoly/game-rules.php",
+    "locator": "Mortgages",
+    "kind": "behavior",
+    "observation": "An owner can borrow against an undeveloped property. Clearing the mortgage costs the principal plus 10% interest.",
+    "reviewed": "2026-12-18"
+  },
+  "pokemon-brilliant-diamond-and-shining-pearl": {
+    "title": "Pokémon Brilliant Diamond and Shining Pearl",
+    "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Dollar",
+    "locator": "Pokémon Dollar, core series wallet limits",
+    "kind": "behavior",
+    "observation": "The wallet holds at most 999,999 Pokémon Dollars in these remakes.",
+    "reviewed": "2026-12-18"
+  },
+  "age-of-empires-ii-the-age-of-kings": {
+    "title": "Age of Empires II: The Age of Kings",
+    "url": "https://en.wikipedia.org/wiki/Age_of_Empires_II",
+    "locator": "Gameplay, market and dock trade",
+    "kind": "behavior",
+    "observation": "Trade carts visit foreign markets and trade cogs sail to foreign ports to generate gold.",
+    "reviewed": "2026-12-18"
+  },
+  "genshin-impact": {
+    "title": "Genshin Impact",
+    "url": "https://en.wikipedia.org/wiki/Genshin_Impact",
+    "locator": "Gameplay, banner pulls",
+    "kind": "behavior",
+    "observation": "Repeated banner pulls eventually guarantee a rare reward once the pity threshold is reached.",
+    "reviewed": "2026-12-18"
+  },
+  "path-of-exile": {
+    "title": "Path of Exile",
+    "url": "https://poedb.tw/us/Rarity",
+    "locator": "PoEDB community wiki, Rarity, Magic",
+    "kind": "behavior",
+    "observation": "An Orb of Alteration rerolls a magic item's affixes. Its base type and item level help determine which prefix and suffix it can receive.",
+    "reviewed": "2026-12-18"
+  },
+  "the-legend-of-zelda-ocarina-of-time": {
+    "title": "The Legend of Zelda: Ocarina of Time",
+    "url": "https://www.zeldadungeon.net/wiki/Walkthrough%3AForest_Temple_%28Ocarina_of_Time%29",
+    "locator": "Forest Temple walkthrough, Boss Key and final locked door",
+    "kind": "behavior",
+    "observation": "Link retrieves the Boss Key from a chest and uses it on the locked door leading to the temple boss.",
+    "reviewed": "2026-12-18"
+  },
+  "don-t-starve": {
+    "title": "Don't Starve",
+    "url": "https://en.wikipedia.org/wiki/Don%27t_Starve",
+    "locator": "Gameplay, three status gauges",
+    "kind": "behavior",
+    "observation": "Sanity falls at dusk and night, and eating spoiled food can drain it further.",
+    "reviewed": "2026-12-18"
+  },
+  "five-nights-at-freddy-s": {
+    "title": "Five Nights at Freddy's",
+    "url": "https://en.wikipedia.org/wiki/Five_Nights_at_Freddy%27s_(video_game)",
+    "locator": "Gameplay, electricity",
+    "kind": "behavior",
+    "observation": "Cameras and security doors draw on the same limited power supply. Running out disables both defenses.",
+    "reviewed": "2026-12-18"
+  },
+  "simcity-1989": {
+    "title": "SimCity (1989)",
+    "url": "https://en.wikipedia.org/wiki/SimCity_(1989_video_game)",
+    "locator": "Gameplay, land use",
+    "kind": "behavior",
+    "observation": "Players designate land for residential, commercial or industrial development while planning transport and power.",
+    "reviewed": "2026-12-18"
+  },
+  "sid-meier-s-civilization-vi": {
+    "title": "Sid Meier's Civilization VI",
+    "url": "https://www.civilopedia.net/en-US/standard-rules/districts/district_campus/",
+    "locator": "Civilopedia, Standard Rules, Campus, Adjacency Bonus",
+    "kind": "behavior",
+    "observation": "A Campus gains 1 Science for each adjacent mountain and 1 Science for every two adjacent rainforest tiles.",
+    "reviewed": "2026-12-18"
+  },
+  "adventure-capitalist": {
+    "title": "AdVenture Capitalist",
+    "url": "https://en.wikipedia.org/wiki/AdVenture_Capitalist",
+    "locator": "Gameplay, investment managers",
+    "kind": "behavior",
+    "observation": "Hiring managers automates investments so they continue producing income while the player is offline.",
+    "reviewed": "2026-12-18"
+  },
+  "rain-world": {
+    "title": "Rain World",
+    "url": "https://en.wikipedia.org/wiki/Rain_World",
+    "locator": "Gameplay, predator behavior",
+    "kind": "behavior",
+    "observation": "Creatures roam and hunt each other independently of the slugcat, making predator encounters unpredictable.",
+    "reviewed": "2026-12-18"
+  },
+  "crusader-kings-iii": {
+    "title": "Crusader Kings III",
+    "url": "https://en.wikipedia.org/wiki/Crusader_Kings_III",
+    "locator": "Gameplay, succession",
+    "kind": "behavior",
+    "observation": "When a ruler dies or is deposed, play continues as the heir if the dynasty has an eligible successor.",
+    "reviewed": "2026-12-18"
+  },
+  "sushi-go": {
+    "title": "Sushi Go!",
+    "url": "https://www.ultraboardgames.com/sushi-go/game-rules.php",
+    "locator": "Game play, simultaneous selection",
+    "kind": "behavior",
+    "observation": "Everyone chooses a card face down before the table reveals its choices together.",
+    "reviewed": "2026-12-18"
+  },
+  "age-of-empires-ii-definitive-edition": {
+    "title": "Age of Empires II: Definitive Edition",
+    "url": "https://www.ageofempires.com/news/mods-122020/",
+    "locator": "Interactive Build Order Guide by Cicero",
+    "kind": "behavior",
+    "observation": "Cicero's tutorial mod walks players through competitive opening sequences and ranks how well they execute each one.",
+    "reviewed": "2026-12-18"
+  },
+  "openra": {
+    "title": "OpenRA",
+    "url": "https://raw.githubusercontent.com/OpenRA/OpenRA/bleed/OpenRA.Mods.Common/Traits/Production.cs",
+    "locator": "OpenRA bleed branch, Production.DoProduction, RallyPointInit",
+    "kind": "implementation",
+    "observation": "When a building with a defined exit produces a unit that occupies space, it passes the rally path to the unit. An empty or missing path defaults to the exit cell.",
+    "reviewed": "2026-12-18"
+  },
+  "napoleon-total-war": {
+    "title": "Napoleon: Total War",
+    "url": "https://wiki.totalwar.com/w/Loading_Screen_Advice_%28NTW%29.html",
+    "locator": "Loading Screen Advice, attrition and seasonal conditions",
+    "kind": "behavior",
+    "observation": "Ordinary troops can lose men after ending a turn exposed to winter or desert conditions. Local armies have regional exemptions.",
+    "reviewed": "2026-12-18"
+  },
+  "civilization-vi-standard-rules": {
+    "title": "Civilization VI (Standard Rules)",
+    "url": "https://civilopedia.app/civilization/6/standard/en-US/concepts/combat-9/",
+    "locator": "City Combat, final paragraph",
+    "kind": "behavior",
+    "observation": "When attackers occupy or control all six tiles around a city center, the siege prevents the city center from recovering health each turn.",
+    "reviewed": "2026-12-18"
+  },
+  "sokoban": {
+    "title": "Sokoban",
+    "url": "https://en.wikipedia.org/wiki/Sokoban",
+    "locator": "Gameplay, box movement",
+    "kind": "behavior",
+    "observation": "The warehouse worker can push boxes but cannot pull them back out of dead ends.",
+    "reviewed": "2026-12-18"
+  },
+  "fifteen-simon-tatham-s-portable-puzzle-collection": {
+    "title": "Fifteen (Simon Tatham's Portable Puzzle Collection)",
+    "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/fifteen.html",
+    "locator": "Chapter 5, Fifteen",
+    "kind": "behavior",
+    "observation": "A four-by-four grid leaves one square vacant. An adjacent numbered tile can slide into that space.",
+    "reviewed": "2026-12-18"
+  },
+  "murdle": {
+    "title": "Murdle",
+    "url": "https://vaultdle.com/games/murdle",
+    "locator": "Start a Murdle case with the categories and Turn Murdle clues into grid marks",
+    "kind": "behavior",
+    "observation": "Players cross out impossible suspect, weapon and location pairings on a grid until the remaining matches identify the murder.",
+    "reviewed": "2026-12-18"
+  },
+  "pipe-mania-1990-arcade-version": {
+    "title": "Pipe Mania (1990 arcade version)",
+    "url": "https://en.wikipedia.org/wiki/Pipe_Mania",
+    "locator": "introduction, Video System arcade adaptation",
+    "kind": "behavior",
+    "observation": "Players connect a source to a drain using randomly supplied pipe pieces.",
+    "reviewed": "2026-12-18"
+  },
+  "mystery-case-files-huntsville": {
+    "title": "Mystery Case Files: Huntsville",
+    "url": "https://en.wikipedia.org/wiki/Mystery_Case_Files:_Huntsville",
+    "locator": "Gameplay, introduction of Huntsville",
+    "kind": "behavior",
+    "observation": "Players search a cluttered scene for listed objects and advance once they find the entire list.",
+    "reviewed": "2026-12-18"
+  },
+  "braid": {
+    "title": "Braid",
+    "url": "https://en.wikipedia.org/wiki/Braid_(video_game)",
+    "locator": "Plot, final level in reverse",
+    "kind": "behavior",
+    "observation": "The princess seems to be escaping a knight alongside Tim until forward playback reveals whom she was fleeing.",
+    "reviewed": "2026-12-18"
+  },
+  "professor-layton-and-the-curious-village": {
+    "title": "Professor Layton and the Curious Village",
+    "url": "https://en.wikipedia.org/wiki/Professor_Layton_and_the_Curious_Village",
+    "locator": "Gameplay, hint coins",
+    "kind": "behavior",
+    "observation": "Each puzzle has three hints, and revealing each one costs a scarce hint coin.",
+    "reviewed": "2026-12-18"
+  },
+  "pandemic": {
+    "title": "Pandemic",
+    "url": "https://www.ultraboardgames.com/pandemic/game-rules.php",
+    "locator": "Turn sequence, Draw 2 cards",
+    "kind": "behavior",
+    "observation": "After taking actions, the active player draws two cards before the infection step.",
+    "reviewed": "2026-12-18"
+  },
+  "magic-the-gathering": {
+    "title": "Magic: The Gathering",
+    "url": "https://en.wikipedia.org/wiki/Magic:_The_Gathering_rules",
+    "locator": "Beginning and ending the game, London Mulligan",
+    "kind": "behavior",
+    "observation": "Players may redraw seven, then put one card on the bottom of their library for each mulligan taken.",
+    "reviewed": "2026-12-18"
+  },
+  "dominion": {
+    "title": "Dominion",
+    "url": "https://www.ultraboardgames.com/dominion/game-rules.php",
+    "locator": "Cleanup",
+    "kind": "behavior",
+    "observation": "Played cards and unplayed cards from the hand go into the discard pile before the next five-card hand is drawn.",
+    "reviewed": "2026-12-18"
+  },
+  "spades": {
+    "title": "Spades",
+    "url": "https://www.pagat.com/auctionwhist/spades.html",
+    "locator": "The Play of the Hand, following suit and leading",
+    "kind": "behavior",
+    "observation": "Each player must follow the led suit if able. The winner of the trick leads the next one.",
+    "reviewed": "2026-12-18"
+  },
+  "agricola": {
+    "title": "Agricola",
+    "url": "https://www.ultraboardgames.com/agricola/game-rules.php",
+    "locator": "Work phase, unoccupied spaces",
+    "kind": "behavior",
+    "observation": "Placing a family member on an open action space performs the action and blocks that space for later workers.",
+    "reviewed": "2026-12-18"
+  },
+  "wingspan": {
+    "title": "Wingspan",
+    "url": "https://www.ultraboardgames.com/wingspan/game-rules.php",
+    "locator": "Habitat actions, brown bird powers",
+    "kind": "behavior",
+    "observation": "One habitat action can trigger a whole row of acquired birds from right to left, combining their optional powers.",
+    "reviewed": "2026-12-18"
+  },
+  "carcassonne": {
+    "title": "Carcassonne",
+    "url": "https://www.ultraboardgames.com/carcassonne/game-rules.php",
+    "locator": "Scoring completed roads and cities",
+    "kind": "behavior",
+    "observation": "The player with the most knights in a completed city scores it. Tied leaders each receive the points.",
+    "reviewed": "2026-12-18"
+  },
+  "secret-hitler": {
+    "title": "Secret Hitler",
+    "url": "https://www.ultraboardgames.com/secret-hitler/game-rules.php",
+    "locator": "Overview, secret roles",
+    "kind": "behavior",
+    "observation": "Each player privately receives one of three roles. Hitler belongs to the fascist team.",
+    "reviewed": "2026-12-18"
+  },
+  "coup": {
+    "title": "Coup",
+    "url": "https://www.ultraboardgames.com/coup/game-rules.php",
+    "locator": "Character Actions, claims and challenges",
+    "kind": "behavior",
+    "observation": "A player can claim a character action without holding that card, risking a challenge from another player.",
+    "reviewed": "2026-12-18"
+  },
+  "osu": {
+    "title": "osu!",
+    "url": "https://osu.ppy.sh/wiki/en/Beatmap",
+    "locator": "Beatmap, difficulties and hit objects",
+    "kind": "behavior",
+    "observation": "One song can have multiple difficulty arrangements, each with its own set of hit objects.",
+    "reviewed": "2026-12-18"
+  },
+  "ddrmax-dance-dance-revolution-6thmix": {
+    "title": "DDRMAX Dance Dance Revolution 6thMix",
+    "url": "https://en.wikipedia.org/wiki/Dance_Dance_Revolution",
+    "locator": "Gameplay, Freeze Arrows and arcade releases, 2001",
+    "kind": "behavior",
+    "observation": "A long green Freeze Arrow requires the player to keep the corresponding floor panel pressed through its tail.",
+    "reviewed": "2026-12-18"
+  },
+  "dance-dance-revolution": {
+    "title": "Dance Dance Revolution",
+    "url": "https://en.wikipedia.org/wiki/Dance_Dance_Revolution",
+    "locator": "Groove Radar, Stream and Voltage",
+    "kind": "behavior",
+    "observation": "Stream reports overall step density while Voltage captures the busiest burst of arrows.",
+    "reviewed": "2026-12-18"
+  },
+  "guitar-hero": {
+    "title": "Guitar Hero",
+    "url": "https://en.wikipedia.org/wiki/Guitar_Hero_(video_game)",
+    "locator": "Gameplay, Star Power",
+    "kind": "behavior",
+    "observation": "Consecutive successful notes raise the score multiplier. Activating Star Power doubles it.",
+    "reviewed": "2026-12-18"
+  },
+  "parappa-the-rapper": {
+    "title": "PaRappa the Rapper",
+    "url": "https://en.wikipedia.org/wiki/PaRappa_the_Rapper",
+    "locator": "Gameplay, teacher phrases",
+    "kind": "behavior",
+    "observation": "The teacher raps a line first, then the player presses the matching buttons to rap a response.",
+    "reviewed": "2026-12-18"
+  },
+  "mario-kart-64": {
+    "title": "Mario Kart 64",
+    "url": "https://www.mariowiki.com/Mario_Kart_64",
+    "locator": "Super Mario Wiki, Gameplay, lap signals",
+    "kind": "behavior",
+    "observation": "A standard race lasts three laps. Lakitu shows a green sign as the player begins lap two and a blue sign at the start of the final lap.",
+    "reviewed": "2026-12-18"
+  },
+  "basketball-gm": {
+    "title": "Basketball GM",
+    "url": "https://basketball-gm.com/manual/",
+    "locator": "Manual, Salary cap",
+    "kind": "behavior",
+    "observation": "Teams over the salary cap can still draft players, re-sign their own players and offer minimum contracts.",
+    "reviewed": "2026-12-18"
+  },
+  "jetpack-joyride": {
+    "title": "Jetpack Joyride",
+    "url": "https://en.wikipedia.org/wiki/Jetpack_Joyride",
+    "locator": "Gameplay, one-touch flight",
+    "kind": "behavior",
+    "observation": "Barry keeps moving forward while the player alternates jetpack thrust and falling to avoid hazards.",
+    "reviewed": "2026-12-18"
+  },
+  "mario-kart-8-deluxe": {
+    "title": "Mario Kart 8 Deluxe",
+    "url": "https://www.mariowiki.com/Mario_Kart_8_Deluxe",
+    "locator": "Differences from Mario Kart 8, 200cc Time Trials",
+    "kind": "behavior",
+    "observation": "The game records 200cc times separately from 150cc and provides new staff ghosts for that speed.",
+    "reviewed": "2026-12-18"
+  },
+  "killer-instinct": {
+    "title": "Killer Instinct",
+    "url": "https://glossary.infil.net/json/glossary.json",
+    "locator": "Infil community glossary, Block String, Jago video caption",
+    "kind": "behavior",
+    "observation": "Jago strings attacks together against guard even though small gaps separate some hits.",
+    "reviewed": "2026-12-18"
+  },
+  "granblue-fantasy-versus": {
+    "title": "Granblue Fantasy Versus",
+    "url": "https://glossary.infil.net/json/glossary.json",
+    "locator": "Infil community glossary, Safe Jump, Gran video caption",
+    "kind": "behavior",
+    "observation": "After sweeping Katalina, Gran can threaten a jumping strike and still land in time to guard her reversal.",
+    "reviewed": "2026-12-18"
+  },
+  "street-fighter-6": {
+    "title": "Street Fighter 6",
+    "url": "https://glossary.infil.net/json/glossary.json",
+    "locator": "Infil community glossary, Throw Loop, Ryu corner example in video caption",
+    "kind": "behavior",
+    "observation": "Ryu stays close enough after a corner throw to grab again before the defender can interrupt with a normal.",
+    "reviewed": "2026-12-18"
+  },
+  "the-king-of-fighters-xiii": {
+    "title": "The King of Fighters XIII",
+    "url": "https://glossary.infil.net/json/glossary.json",
+    "locator": "Infil community glossary, Guard Cancel, Iori video caption",
+    "kind": "behavior",
+    "observation": "Iori can respond to a blocked jump-in with a directional A+B roll or a C+D knockdown attack.",
+    "reviewed": "2026-12-18"
+  },
+  "street-fighter-alpha-3": {
+    "title": "Street Fighter Alpha 3",
+    "url": "https://glossary.infil.net/json/glossary.json",
+    "locator": "Infil community glossary, Guard Crush, Cody video caption",
+    "kind": "behavior",
+    "observation": "Cody's meter below his health tracks repeated blocks until his guard breaks and leaves him exposed.",
+    "reviewed": "2026-12-18"
+  },
+  "street-fighter-iv-series-super-street-fighter-iv-onward": {
+    "title": "Street Fighter IV series (Super Street Fighter IV onward)",
+    "url": "https://glossary.infil.net/json/glossary.json",
+    "locator": "Infil community glossary, Armor Break, Gouken video caption",
+    "kind": "behavior",
+    "observation": "Gouken can break through Dudley's Focus Attack armor even though it absorbs ordinary fireballs.",
+    "reviewed": "2026-12-18"
+  },
+  "2xko-alpha-lab-2": {
+    "title": "2XKO (Alpha Lab 2)",
+    "url": "https://2xko.riotgames.com/en-gb/news/game-updates/whats-new-in-alpha-lab-2/",
+    "locator": "Riot Games, What's New in Alpha Lab 2, Pulse Combo",
+    "kind": "behavior",
+    "observation": "With Pulse Combo enabled at champion select, repeated presses of light, medium or heavy produce an automatic combo.",
+    "reviewed": "2026-12-18"
+  },
+  "skullgirls": {
+    "title": "Skullgirls",
+    "url": "https://glossary.infil.net/json/glossary.json",
+    "locator": "Infil community glossary, Reset, Double video caption",
+    "kind": "behavior",
+    "observation": "Double breaks off a seven-hit sequence to threaten a cross-up, a frontal attack or an air throw.",
+    "reviewed": "2026-12-18"
+  },
+  "ultimate-marvel-vs-capcom-3": {
+    "title": "Ultimate Marvel vs. Capcom 3",
+    "url": "https://glossary.infil.net/json/glossary.json",
+    "locator": "Infil community glossary, Hit Stun Deterioration, video caption",
+    "kind": "behavior",
+    "observation": "Repeating a combo loop progressively reduces hitstun until the target can escape.",
+    "reviewed": "2026-12-18"
+  },
+  "guilty-gear-xx-accent-core-plus-r": {
+    "title": "Guilty Gear XX Accent Core Plus R",
+    "url": "https://glossary.infil.net/json/glossary.json",
+    "locator": "Infil community glossary, Rejump, Sol video caption",
+    "kind": "behavior",
+    "observation": "Sol lands during his dust loop and jumps again to catch the opponent before they touch down.",
+    "reviewed": "2026-12-18"
+  },
+  "guilty-gear-xrd-rev-2": {
+    "title": "Guilty Gear Xrd Rev 2",
+    "url": "https://mail.dustloop.com/w/GGXRD-R2/Mechanics",
+    "locator": "Dustloop community wiki, System Mechanics, Air Recovery and Regaining Air Options",
+    "kind": "behavior",
+    "observation": "Recovering in the air lets the defender escape a loose combo and restores their aerial options.",
+    "reviewed": "2026-12-18"
+  },
+  "blazblue-cross-tag-battle": {
+    "title": "BlazBlue: Cross Tag Battle",
+    "url": "https://glossary.infil.net/json/glossary.json",
+    "locator": "Infil community glossary, Active Tag, final video caption sentence",
+    "kind": "behavior",
+    "observation": "Control can switch directly to an assist already fighting on screen at its current location.",
+    "reviewed": "2026-12-18"
+  },
+  "2xko": {
+    "title": "2XKO",
+    "url": "https://glossary.infil.net/json/glossary.json",
+    "locator": "Infil community glossary, Point Character and Sidekick Fuse, opening paragraphs",
+    "kind": "behavior",
+    "observation": "With Sidekick Fuse, the player controls the opening fighter throughout the match. The partner can assist but cannot tag in.",
+    "reviewed": "2026-12-18"
+  },
+  "marvel-vs-capcom-2": {
+    "title": "Marvel vs. Capcom 2",
+    "url": "https://glossary.infil.net/json/glossary.json",
+    "locator": "Infil community glossary, Double Snap, Captain Commando video caption",
+    "kind": "behavior",
+    "observation": "After Sentinel is forced out, the exposed Captain Commando assist can be juggled until defeated.",
+    "reviewed": "2026-12-18"
+  },
+  "soulcalibur-vi": {
+    "title": "Soulcalibur VI",
+    "url": "https://glossary.infil.net/json/glossary.json",
+    "locator": "Infil community glossary, Ring Out, Maxi video caption",
+    "kind": "behavior",
+    "observation": "Maxi can win by knocking Kilik over the edge of the arena.",
+    "reviewed": "2026-12-18"
+  },
+  "super-street-fighter-ii-turbo-revival": {
+    "title": "Super Street Fighter II Turbo Revival",
+    "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/game_boy_advance_8/Manual_GameBoyAdvance_SuperStreetFighterIITurboRevival_EN_DE_FR_ES_IT.pdf#page=5",
+    "locator": "Game Boy Advance manual, Arcade Mode, Rules, Round",
+    "kind": "behavior",
+    "observation": "When the timer expires the fighter with more vitality wins the round.",
+    "reviewed": "2026-12-18"
+  },
+  "tekken-8": {
+    "title": "Tekken 8",
+    "url": "https://www.xboxachievements.com/game/tekken-8/guide/",
+    "locator": "XboxAchievements community guide, That was too easy!",
+    "kind": "behavior",
+    "observation": "Winning a single round without taking damage qualifies for the perfect victory achievement outside local versus.",
+    "reviewed": "2026-12-18"
+  },
+  "mortal-kombat": {
+    "title": "Mortal Kombat",
+    "url": "https://glossary.infil.net/json/glossary.json",
+    "locator": "Infil community glossary, Mirror Match, arcade ladder example",
+    "kind": "behavior",
+    "observation": "Near the top of the original arcade ladder the player has to fight their own character.",
+    "reviewed": "2026-12-18"
+  },
+  "battlefield-2042": {
+    "title": "Battlefield 2042",
+    "url": "https://forums.ea.com/discussions/battlefield-2042-general-discussion-en/can-we-talk-about-the-mcs-880-ammo-types/6874875/replies/6874889",
+    "locator": "EA community forums, MCS-880 ammo types, reply 6874889, Slugs",
+    "kind": "behavior",
+    "observation": "The MCS-880 fires one projectile with slug ammunition instead of the buckshot spread.",
+    "reviewed": "2026-12-18"
+  },
+  "counter-strike-global-offensive": {
+    "title": "Counter-Strike: Global Offensive",
+    "url": "https://blog.counter-strike.net/2014/02/8644/",
+    "locator": "Introducing the CZ75-Auto, February 12 2014, stock weapon announcement",
+    "kind": "behavior",
+    "observation": "At its February 2014 debut, the CZ75-Auto gave both teams a fully automatic pistol with less ammunition than the P250.",
+    "reviewed": "2026-12-18"
+  },
+  "overwatch-2": {
+    "title": "Overwatch 2",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/zarya/",
+    "locator": "Blizzard hero page, Zarya, Particle Cannon primary fire",
+    "kind": "behavior",
+    "observation": "Zarya's Particle Cannon projects a short-range beam in a straight line.",
+    "reviewed": "2026-12-18"
+  },
+  "desecrators": {
+    "title": "Desecrators",
+    "url": "https://store.steampowered.com/app/1311570/",
+    "locator": "Steam About the Game (Fronkon snapshot 6acd6844), Arsenal of mass destruction",
+    "kind": "behavior",
+    "observation": "The ship's explosive railgun can pick off distant targets.",
+    "reviewed": "2026-12-18"
+  },
+  "halo-3": {
+    "title": "Halo 3",
+    "url": "https://www.halopedia.org/Type-25_Plasma_Rifle",
+    "locator": "Halopedia community wiki, Type-25 Plasma Rifle, Halo 3 comparison to Halo 2",
+    "kind": "behavior",
+    "observation": "The rifle's plasma bolts travel faster than in Halo 2 so players need less lead at range.",
+    "reviewed": "2026-12-18"
+  },
+  "insurgency-sandstorm": {
+    "title": "Insurgency: Sandstorm",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1617527964",
+    "locator": "Steam community guide Obscure stuff, sprinting during staged reloads",
+    "kind": "behavior",
+    "observation": "Interrupting a reload after magazine removal can leave one chambered shot available.",
+    "reviewed": "2026-12-18"
+  },
+  "ready-or-not": {
+    "title": "Ready or Not",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2769275758",
+    "locator": "Steam community In-Depth Weapon Customization and Recoil Guide, TLDR and Underbarrel",
+    "kind": "behavior",
+    "observation": "Players can fit a vertical grip in the underbarrel slot.",
+    "reviewed": "2026-12-18"
+  },
+  "the-nest": {
+    "title": "The Nest",
+    "url": "https://store.steampowered.com/app/473910/",
+    "locator": "Steam About the Game (Fronkon snapshot 6acd6844), Multiple classes, Sniper",
+    "kind": "behavior",
+    "observation": "The Sniper class carries a scope with adjustable magnification alongside its grappling hook.",
+    "reviewed": "2026-12-18"
+  },
+  "pubg-battlegrounds": {
+    "title": "PUBG: Battlegrounds",
+    "url": "https://pubg.com/en/news/1728",
+    "locator": "Console Update 3 to 5, New Attachment, Canted Sight and ADS keybind",
+    "kind": "behavior",
+    "observation": "The Canted Sight fits a secondary scope slot and can be selected while aiming down sights.",
+    "reviewed": "2026-12-18"
+  },
+  "gross": {
+    "title": "GROSS",
+    "url": "https://store.steampowered.com/app/1647420/",
+    "locator": "Steam About the Game (Fronkon snapshot 6acd6844), ammunition paragraph after construction phase",
+    "kind": "behavior",
+    "observation": "Incendiary rounds set zombies alight and leave them burning after impact.",
+    "reviewed": "2026-12-18"
+  },
+  "world-of-tanks": {
+    "title": "World of Tanks",
+    "url": "https://worldoftanks.com/en/content/guide/newcomers-guide/upgrading_vehicles/",
+    "locator": "Newcomer's Guide, Upgrading Vehicles, ammunition, AP and APCR descriptions",
+    "kind": "behavior",
+    "observation": "Standard AP shells damage tanks on penetration and the composite-rigid variant offers higher penetration.",
+    "reviewed": "2026-12-18"
+  },
+  "counter-strike-2": {
+    "title": "Counter-Strike 2",
+    "url": "https://gamewiki365.com/cs2/gameplay/glossary/index.html",
+    "locator": "Community wiki, GameWiki365 CS2 glossary, Combat terms, Wallbang",
+    "kind": "behavior",
+    "observation": "The guide singles out rifles and the AWP for killing opponents through penetrable cover.",
+    "reviewed": "2026-12-18"
+  },
+  "halo-infinite": {
+    "title": "Halo Infinite",
+    "url": "https://www.halopedia.org/Double_Kill",
+    "locator": "Halopedia, Double Kill, timing comparison",
+    "kind": "behavior",
+    "observation": "Halo Infinite allows 4.5 seconds between two eliminations for a Double Kill medal.",
+    "reviewed": "2026-12-18"
+  },
+  "the-elder-scrolls-iii-morrowind": {
+    "title": "The Elder Scrolls III: Morrowind",
+    "url": "https://en.uesp.net/wiki/Morrowind:Combat",
+    "locator": "Community wiki, Combat, Spears, thrust attacks and range",
+    "kind": "behavior",
+    "observation": "Two-handed spears excel at thrusts and let the wielder attack from farther away than other melee weapons.",
+    "reviewed": "2026-12-18"
+  },
+  "the-elder-scrolls-online": {
+    "title": "The Elder Scrolls Online",
+    "url": "https://en.uesp.net/wiki/Online:Combat",
+    "locator": "Community wiki, Combat, Light Attacks",
+    "kind": "behavior",
+    "observation": "Tapping the attack button delivers a fast weapon strike without spending Stamina or Magicka.",
+    "reviewed": "2026-12-18"
+  },
+  "monster-hunter-generations": {
+    "title": "Monster Hunter Generations",
+    "url": "https://game.capcom.com/manual/MH_Gen/en/page-132.html",
+    "locator": "Official Web Manual, Prowler controls, X button",
+    "kind": "behavior",
+    "observation": "Pressing X while moving lets a Prowler draw its weapon into an attack.",
+    "reviewed": "2026-12-18"
+  },
+  "devil-may-cry-5": {
+    "title": "Devil May Cry 5",
+    "url": "https://www.gamesradar.com/devil-may-cry-5-review/",
+    "locator": "GamesRadar review, Dante paragraph after Nero's Devil Breakers",
+    "kind": "behavior",
+    "observation": "Dante can switch between guns and melee weapons while continuing a combo.",
+    "reviewed": "2026-12-18"
+  },
+  "devil-may-cry-4": {
+    "title": "Devil May Cry 4",
+    "url": "https://www.gamepressure.com/devilmaycry4/skills/zb115d",
+    "locator": "Gamepressure Skills, Red Queen Combo B and C",
+    "kind": "behavior",
+    "observation": "Pausing after the first Y input leads into Combo B, while pausing after two Y inputs branches into Combo C.",
+    "reviewed": "2026-12-18"
+  },
+  "the-elder-scrolls-v-skyrim": {
+    "title": "The Elder Scrolls V: Skyrim",
+    "url": "https://en.uesp.net/wiki/Skyrim:Horses",
+    "locator": "Community wiki, Horses, mounted combat from patch 1.6",
+    "kind": "behavior",
+    "observation": "Riders can attack with melee or ranged weapons from horseback but cannot cast magic while mounted.",
+    "reviewed": "2026-12-18"
+  },
+  "dungeons-dragons-online": {
+    "title": "Dungeons & Dragons Online",
+    "url": "https://www.ddo.com/update-notes/ddo-update-38-release-notes",
+    "locator": "Update 38, Artificer, Renegade Mastermaker, Tier 3 Battlefist with 15-second cooldown",
+    "kind": "behavior",
+    "observation": "An Artificer needs a Rune Arm for Battlefist, which adds sonic and force damage against a target affected by Mighty Slam.",
+    "reviewed": "2026-12-18"
+  },
+  "warframe": {
+    "title": "Warframe",
+    "url": "https://forums.warframe.com/topic/1422584-damage-and-damage-resistance-calculation/",
+    "locator": "Community forum, Damage and damage resistance calculation, basic weapon Sustained DPS formula",
+    "kind": "behavior",
+    "observation": "The posted weapon calculation divides expected magazine damage by firing time plus the reload interval.",
+    "reviewed": "2026-12-18"
+  },
+  "guild-wars": {
+    "title": "Guild Wars",
+    "url": "https://wiki.guildwars.com/wiki/Damage_per_second",
+    "locator": "Community wiki, Average damage per hit, maximum-damage sword example",
+    "kind": "behavior",
+    "observation": "The guide averages a sword's 15 and 22 damage endpoints to obtain 18.5 damage per hit.",
+    "reviewed": "2026-12-18"
+  },
+  "final-fantasy-vii": {
+    "title": "Final Fantasy VII",
+    "url": "https://gamefaqs.gamespot.com/ps/197341-final-fantasy-vii/faqs/22395",
+    "locator": "GameFAQs community Battle Mechanics FAQ, Berserk on Attacker and Berserk status",
+    "kind": "behavior",
+    "observation": "Berserk takes away player control and multiplies physical damage by 1.5 while the character attacks enemies at random.",
+    "reviewed": "2026-12-18"
+  },
+  "world-of-warcraft-classic": {
+    "title": "World of Warcraft Classic",
+    "url": "https://warcraft.wiki.gg/wiki/Mana_Burn",
+    "locator": "Warcraft Wiki, Mana Burn, priest rank tooltip",
+    "kind": "behavior",
+    "observation": "The displayed rank drains 198 to 211 mana and deals half a point of Shadow damage per mana lost.",
+    "reviewed": "2026-12-18"
+  },
+  "world-of-warcraft-wrath-of-the-lich-king-classic": {
+    "title": "World of Warcraft: Wrath of the Lich King Classic",
+    "url": "https://warcraft.wiki.gg/wiki/Stoicism",
+    "locator": "Warcraft Wiki, Stoicism, Wrath Classic rank descriptions",
+    "kind": "behavior",
+    "observation": "The paladin talent reduces the chance of spell removal by ten percentage points per rank up to thirty percent.",
+    "reviewed": "2026-12-18"
+  },
+  "world-of-warcraft-warlords-of-draenor": {
+    "title": "World of Warcraft: Warlords of Draenor",
+    "url": "https://warcraft.wiki.gg/wiki/Combat_resurrection",
+    "locator": "Warcraft Wiki, Resurrect, Warlords of Draenor combat resurrection changes",
+    "kind": "behavior",
+    "observation": "Raid combat revivals share a pool that starts with one charge when the boss is engaged.",
+    "reviewed": "2026-12-18"
+  },
+  "bleak-sword-dx": {
+    "title": "Bleak Sword DX",
+    "url": "https://store.steampowered.com/news/posts/?enddate=1686065478&feed=steam_community_announcements",
+    "locator": "Steam announcement, June 6 2023, Introducing the Arena and Boss Rush, Boss Rush rules",
+    "kind": "behavior",
+    "observation": "The mode pits players against twelve bosses consecutively without campaign items or leveling up.",
+    "reviewed": "2026-12-18"
+  },
+  "final-fantasy-x-hd-remaster": {
+    "title": "Final Fantasy X HD Remaster",
+    "url": "https://jegged.com/Games/Final-Fantasy-X/Side-Quests/Penance.html",
+    "locator": "Jegged community guide, Penance, Unlocking Penance",
+    "kind": "behavior",
+    "observation": "Defeating all eight Dark Aeons makes Penance appear in the Calm Lands.",
+    "reviewed": "2026-12-18"
+  },
+  "dodonpachi-daioujou": {
+    "title": "DoDonPachi DaiOuJou",
+    "url": "https://shmups.wiki/library/DoDonPachi_DaiOuJou",
+    "locator": "Shmups Wiki, stage progression, Kouryu-2 in stage 2-5",
+    "kind": "behavior",
+    "observation": "Defeating Kouryu-2 at the end of the second loop reveals the final opponent Hibachi.",
+    "reviewed": "2026-12-18"
+  },
+  "dodonpachi": {
+    "title": "DoDonPachi",
+    "url": "https://shmups.wiki/library/DoDonPachi",
+    "locator": "Shmups Wiki, introduction and Laser movement description",
+    "kind": "behavior",
+    "observation": "Enemy shot counts reach into the hundreds and the laser slows the ship for maneuvering through dense patterns.",
+    "reviewed": "2026-12-18"
+  },
+  "gogo-cirno-touhou-fan-game": {
+    "title": "GOGO!! CIRNO (Touhou fan game)",
+    "url": "https://store.steampowered.com/app/2135880/",
+    "locator": "Steam About This Game, Freeze your way out, scoring paragraph",
+    "kind": "behavior",
+    "observation": "Passing close enough to graze hostile bullets awards points.",
+    "reviewed": "2026-12-18"
+  },
+  "ikaruga": {
+    "title": "Ikaruga",
+    "url": "https://shmups.wiki/library/Ikaruga",
+    "locator": "Shmups Wiki, Enemies First Encountered in Chapter 1, Utatsugumi",
+    "kind": "behavior",
+    "observation": "The small Song Thrush enemies can fire individual bullets aimed at the player.",
+    "reviewed": "2026-12-18"
+  },
+  "touhou-6-embodiment-of-scarlet-devil": {
+    "title": "Touhou 6: Embodiment of Scarlet Devil",
+    "url": "https://www.reddit.com/r/touhou/comments/hz3nn0",
+    "locator": "Community discussion on r/touhou, EoSD Extra Stage tips, Royal Flare bullet",
+    "kind": "behavior",
+    "observation": "The guide recommends memorizing Patchouli's Royal Flare because the barrage stays the same each attempt.",
+    "reviewed": "2026-12-18"
+  },
+  "dodonpachi-daifukkatsu-ver-1-5": {
+    "title": "DoDonPachi DaiFukkatsu Ver 1.5",
+    "url": "https://shmups.wiki/library/DoDonPachi_DaiFukkatsu_Ver_1.5",
+    "locator": "Shmups Wiki, Hyper rank, Danger Lasers",
+    "kind": "behavior",
+    "observation": "Destroying a Danger Laser orb at rank five replaces its beam with a three-way aimed spread.",
+    "reviewed": "2026-12-18"
+  },
+  "touhou-13-ten-desires": {
+    "title": "Touhou 13: Ten Desires",
+    "url": "https://www.reddit.com/r/touhou/comments/kh0jbx",
+    "locator": "Community Weekly Danmaku Dodging thread, December 20 2020, Mamizou's False Exorcism reply, 00:24 and 00:29",
+    "kind": "behavior",
+    "observation": "The player times direction changes during the transformation of red bullets into frogs to escape the amulet stream.",
+    "reviewed": "2026-12-18"
+  },
+  "touhou-11-subterranean-animism": {
+    "title": "Touhou 11: Subterranean Animism",
+    "url": "https://www.reddit.com/r/touhou/comments/1brchp8",
+    "locator": "Community thread What am I supposed to do here?, March 30 2024, Parsee first spell, left feint reply",
+    "kind": "behavior",
+    "observation": "After drawing Parsee's shots left the player makes small rightward movements between the flower gaps.",
+    "reviewed": "2026-12-18"
+  },
+  "hellsinker": {
+    "title": "Hellsinker",
+    "url": "https://shmups.wiki/library/Hellsinker",
+    "locator": "Shmups Wiki, Sealing Enemies",
+    "kind": "behavior",
+    "observation": "Approaching eligible enemies suppresses their fire while nearby and for another 55 frames afterward.",
+    "reviewed": "2026-12-18"
+  },
+  "strikers-1945-ii": {
+    "title": "Strikers 1945 II",
+    "url": "https://shmups.wiki/library/Strikers_1945_II",
+    "locator": "Shmups Wiki, second loop overview after the results screen",
+    "kind": "behavior",
+    "observation": "Most airborne enemies in the second loop release bullets when killed.",
+    "reviewed": "2026-12-18"
+  },
+  "dodonpachi-daifukkatsu-black-label": {
+    "title": "DoDonPachi DaiFukkatsu Black Label",
+    "url": "https://shmups.wiki/library/DoDonPachi_DaiFukkatsu",
+    "locator": "Shmups Wiki, DoDonPachi DaiFukkatsu, bee items, Black Label note",
+    "kind": "behavior",
+    "observation": "Hidden bee items clear all enemy bullets on screen and convert them into stars.",
+    "reviewed": "2026-12-18"
+  },
+  "touhou-makuka-sai-fantastic-danmaku-festival-part-ii": {
+    "title": "TouHou Makuka Sai: Fantastic Danmaku Festival Part II",
+    "url": "https://steamcommunity.com/app/1031480/discussions/0/3382788361521590339/",
+    "locator": "Steam community discussion on spell card capture, survival cards reply",
+    "kind": "behavior",
+    "observation": "A survival card is captured by lasting until the timer runs out without a hit or bomb.",
+    "reviewed": "2026-12-18"
+  },
+  "touhou-makuka-sai-fantastic-danmaku-festival": {
+    "title": "TouHou Makuka Sai: Fantastic Danmaku Festival",
+    "url": "https://steamcommunity.com/app/882710/discussions/0/3042731710364632312/",
+    "locator": "Steam community discussion on capturing spell cards, August 22 2021, Renka's deathbomb reply",
+    "kind": "behavior",
+    "observation": "The player describes a brief opportunity to activate a bomb in the first frames after a hit.",
+    "reviewed": "2026-12-18"
+  },
+  "battle-garegga": {
+    "title": "Battle Garegga",
+    "url": "https://shmups.wiki/library/Battle_Garegga",
+    "locator": "Shmups Wiki, Special Weapon, small weapon fragments",
+    "kind": "behavior",
+    "observation": "Collecting forty small fragments from ground enemies supplies one full special weapon charge.",
+    "reviewed": "2026-12-18"
+  },
+  "dodonpachi-daioujou-white-label": {
+    "title": "DoDonPachi DaiOuJou White Label",
+    "url": "https://shmups.wiki/library/DoDonPachi_DaiOuJou",
+    "locator": "Shmups Wiki, Extends, default scoring thresholds",
+    "kind": "behavior",
+    "observation": "The player earns extra lives at ten million and thirty million points.",
+    "reviewed": "2026-12-18"
+  },
+  "waves": {
+    "title": "Waves",
+    "url": "https://steamcommunity.com/stats/Waves/achievements/",
+    "locator": "Steam Global Achievements, Needs More Gun",
+    "kind": "behavior",
+    "observation": "Needs More Gun requires finishing a game with more than ten million points without using a bomb during the run.",
+    "reviewed": "2026-12-18"
+  },
+  "galaga": {
+    "title": "Galaga",
+    "url": "https://shmups.wiki/library/Boghog%27s_bullet_hell_shmup_101",
+    "locator": "Shmups Wiki community design guide by Boghog, Shot Limit, Galaga example",
+    "kind": "behavior",
+    "observation": "Only two player shots can remain on screen at once.",
+    "reviewed": "2026-12-18"
+  },
+  "battle-garegga-premium-mode": {
+    "title": "Battle Garegga Premium Mode",
+    "url": "https://shmups.wiki/library/Battle_Garegga",
+    "locator": "Shmups Wiki, Blast Branch Mode, changes from stage two",
+    "kind": "behavior",
+    "observation": "While Blast Branch is active from stage two onward each defeated boss or midboss adds 200,000 bonus points.",
+    "reviewed": "2026-12-18"
+  },
+  "sid-meier-s-civilization-v": {
+    "title": "Sid Meier's Civilization V",
+    "url": "https://civilopedia.app/civilization/5/base/en-US/concepts/concept-diplomacy-who-can-conduct/",
+    "locator": "Civilopedia mirror, Who Can Conduct Diplomacy",
+    "kind": "behavior",
+    "observation": "Contact between the two sides' cities or units automatically establishes diplomatic relations.",
+    "reviewed": "2026-12-18"
+  },
+  "sid-meier-s-civilization-v-brave-new-world": {
+    "title": "Sid Meier's Civilization V: Brave New World",
+    "url": "https://civilopedia.app/civilization/5/brave-new-world/en-US/concepts/concept-diplomacy-embassy/",
+    "locator": "Civilopedia mirror, Embassy, Writing prerequisite",
+    "kind": "behavior",
+    "observation": "After Writing, players can establish an embassy to unlock negotiations over borders and defensive pacts.",
+    "reviewed": "2026-12-18"
+  },
+  "sid-meier-s-civilization-iv": {
+    "title": "Sid Meier's Civilization IV",
+    "url": "https://www.knightdiscounts.com/downloads/Civilization_IV_-_Manual_-_PC.pdf#page=52",
+    "locator": "Manual, Technical Requirements for Trade, Alphabet",
+    "kind": "behavior",
+    "observation": "At least one negotiator must know Alphabet before technologies become tradeable.",
+    "reviewed": "2026-12-18"
+  },
+  "stellaris": {
+    "title": "Stellaris",
+    "url": "https://gamerofpassion.com/stellaris-vassals/",
+    "locator": "Gamer of Passion community guide, Make Tributary",
+    "kind": "behavior",
+    "observation": "The guide gives the default tribute as 30 percent of the subject's energy, minerals and food.",
+    "reviewed": "2026-12-18"
+  },
+  "victoria-3": {
+    "title": "Victoria 3",
+    "url": "https://www.paradoxinteractive.com/games/victoria-3/news/dev-diary-78-update-1-2-changelog",
+    "locator": "Developer diary 78, Update 1.2 changelog, American Civil War claims",
+    "kind": "behavior",
+    "observation": "At the outbreak of civil war the United States gains claims on every state of the seceding country.",
+    "reviewed": "2026-12-18"
+  },
+  "europa-universalis-iv": {
+    "title": "Europa Universalis IV",
+    "url": "https://www.reddit.com/r/eu4/comments/1l1i5hd",
+    "locator": "Community discussion of French appanages, Influence tab instructions",
+    "kind": "behavior",
+    "observation": "France can integrate an appanage through Annex Vassal and must seize estate land between integrations.",
+    "reviewed": "2026-12-18"
+  },
+  "sid-meier-s-civilization-vi-gathering-storm": {
+    "title": "Sid Meier's Civilization VI: Gathering Storm",
+    "url": "https://www.civilopedia.net/en-US/gathering-storm/concepts/world_congress/",
+    "locator": "Civilopedia, World Congress, Diplomatic Favor uses",
+    "kind": "behavior",
+    "observation": "Players can spend political credit earned through diplomacy to influence Congress or obtain promises.",
+    "reviewed": "2026-12-18"
+  },
+  "humankind-together-we-rule": {
+    "title": "Humankind: Together We Rule",
+    "url": "https://community.amplitude-studios.com/amplitude-studios/humankind/blogs/840-together-we-rule-embassies-and-reinforcements",
+    "locator": "Embassy actions, Diplomatic Ultimatum bullet",
+    "kind": "behavior",
+    "observation": "The target must accept or reject outstanding demands within the current turn, losing the option to delay.",
+    "reviewed": "2026-12-18"
+  },
+  "eco": {
+    "title": "Eco",
+    "url": "https://ecommunaute.fr/blog/eco-declencheur-condition-effet/",
+    "locator": "French community guide, Comment regler le vote, le quorum et la duree, participation threshold",
+    "kind": "behavior",
+    "observation": "A proposed law can receive more votes for than against and still fail because too few citizens voted.",
+    "reviewed": "2026-12-18"
+  },
+  "command-conquer-red-alert-3": {
+    "title": "Command & Conquer: Red Alert 3",
+    "url": "https://www.cnclabs.com/redalert3/factions/allies/",
+    "locator": "CNC Labs community guide, Allies, Construction Yard radius",
+    "kind": "behavior",
+    "observation": "Allied construction starts within the yard's radius and a Prospector can extend the buildable area.",
+    "reviewed": "2026-12-18"
+  },
+  "the-gilded-city": {
+    "title": "The Gilded City",
+    "url": "https://steamcommunity.com/app/5175590/allnews/",
+    "locator": "Developer Steam community post, modular buildings, three setback types",
+    "kind": "behavior",
+    "observation": "Players can adjust a building footprint by setting separate front, side and rear distances from parcel boundaries.",
+    "reviewed": "2026-12-18"
+  },
+  "the-settlers-online": {
+    "title": "The Settlers Online",
+    "url": "https://en.tsomaps.com/handbook/chathelp/",
+    "locator": "TSO Maps community handbook, building license exceptions",
+    "kind": "behavior",
+    "observation": "Each building outside the exempt group consumes one construction license.",
+    "reviewed": "2026-12-18"
+  },
+  "space-station-13-goonstation": {
+    "title": "Space Station 13 (Goonstation)",
+    "url": "https://wiki.ss13.co/Construction",
+    "locator": "Community wiki, Construction, reinforced wall girders",
+    "kind": "behavior",
+    "observation": "Builders first create wall girders and then apply a reinforced metal sheet to strengthen the frame.",
+    "reviewed": "2026-12-18"
+  },
+  "cardinal-clash": {
+    "title": "Cardinal Clash",
+    "url": "https://riscoss63.itch.io/cardinal-clash-rts-mmo-2026/devlog/1378141/patch-v061-demolition-polish",
+    "locator": "Developer patch v0.6.1, Building Demolition, refund bullet",
+    "kind": "behavior",
+    "observation": "Demolition returns half the resources spent on both initial construction and upgrades.",
+    "reviewed": "2026-12-18"
+  },
+  "manor-lords": {
+    "title": "Manor Lords",
+    "url": "https://wiki.hoodedhorse.com/Manor_Lords/Burgage_plot/en",
+    "locator": "Hooded Horse wiki, Burgage plot, level two artisan extensions",
+    "kind": "behavior",
+    "observation": "Converting a level two home to an artisan workshop commits its inhabitants to that trade.",
+    "reviewed": "2026-12-18"
+  },
+  "cities-skylines-ii": {
+    "title": "Cities: Skylines II",
+    "url": "https://www.paradoxinteractive.com/games/cities-skylines-ii/features/city-services-districts-policies",
+    "locator": "City services diary, Elementary School upgrades",
+    "kind": "behavior",
+    "observation": "An extension wing lets an elementary school enroll additional students.",
+    "reviewed": "2026-12-18"
+  },
+  "simcity-2013": {
+    "title": "SimCity (2013)",
+    "url": "https://akamai.cdn.ea.com/eadownloads/u/f/manuals/GAME-SIMCITY/SimCity_2013.pdf#page=11",
+    "locator": "EA manual, PDF p. 11, Department of Finance",
+    "kind": "behavior",
+    "observation": "Installing the finance module in City Hall expands the city's taxation options.",
+    "reviewed": "2026-12-18"
+  },
+  "prison-architect": {
+    "title": "Prison Architect",
+    "url": "https://steamcommunity.com/app/233450/discussions/0/3034851135407473361/",
+    "locator": "Steam community explanation, drawing a Room with the mouse",
+    "kind": "behavior",
+    "observation": "Dragging over an area with the selected room type assigns that function to the space.",
+    "reviewed": "2026-12-18"
+  },
+  "europa-universalis-iv-common-sense": {
+    "title": "Europa Universalis IV: Common Sense",
+    "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/338163/manuals/EUIV_Common_Sense_Manual_EN.pdf?t=1729181052#page=16",
+    "locator": "Manual, PDF p. 16, Forts, garrison management",
+    "kind": "behavior",
+    "observation": "A mothballed fort retains a token garrison that replenishes slowly when the fort returns to service.",
+    "reviewed": "2026-12-18"
+  },
+  "frostpunk": {
+    "title": "Frostpunk",
+    "url": "https://www.pwrdown.com/gaming/frostpunk-how-to-use-emergency-shift-extended-hours/",
+    "locator": "PwrDown guide, Extended Hours comparison",
+    "kind": "behavior",
+    "observation": "Extended Hours expands the workday from 8 am through 6 pm to 6 am through 8 pm.",
+    "reviewed": "2026-12-18"
+  },
+  "big-ambitions-v1rtu5-big-careers-mod": {
+    "title": "Big Ambitions (V1RTU5 Big Careers mod)",
+    "url": "https://catalogue.smods.ru/archives/554352",
+    "locator": "Skymods mirror, Big Careers description, home computer and hourly pay bullet",
+    "kind": "behavior",
+    "observation": "The mod allows up to two hours of overtime per day at one and a half times the normal hourly rate.",
+    "reviewed": "2026-12-18"
+  },
+  "cities-skylines": {
+    "title": "Cities: Skylines",
+    "url": "https://guidestrats.com/cities-skylines-get-more-workers/",
+    "locator": "GuideStrats community guide, opening shortage diagnosis",
+    "kind": "behavior",
+    "observation": "Shops and factories can lack staff when too few residents have the required education.",
+    "reviewed": "2026-12-18"
+  },
+  "tropico-6": {
+    "title": "Tropico 6",
+    "url": "https://www.gamepressure.com/tropico-6/eras/z6c003",
+    "locator": "Gamepressure guide, Eras, High School and College paragraph",
+    "kind": "behavior",
+    "observation": "Advanced industrial and medical jobs require employees who have attained particular education levels.",
+    "reviewed": "2026-12-18"
+  },
+  "medieval-dynasty": {
+    "title": "Medieval Dynasty",
+    "url": "https://steamcommunity.com/app/1129580/discussions/0/4630358979043657695/",
+    "locator": "Steam community apprenticeship discussion, reply on skill gains",
+    "kind": "behavior",
+    "observation": "Apprentices gain workplace skills during assignments without adding to production.",
+    "reviewed": "2026-12-18"
+  },
+  "icorp": {
+    "title": "iCorp",
+    "url": "https://store.steampowered.com/app/1537630/iCorp/",
+    "locator": "Steam game description, wages and working environment paragraph",
+    "kind": "behavior",
+    "observation": "The game warns that poor pay and working conditions can provoke employee strikes.",
+    "reviewed": "2026-12-18"
+  },
+  "stronghold-definitive-edition": {
+    "title": "Stronghold: Definitive Edition",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2140020/manuals/Stronghold_Definitive_Edition_Manual_-_English_v1.01.pdf?t=1765193939#page=9",
+    "locator": "Manual v1.01, PDF p. 9, granary shortage advice",
+    "kind": "behavior",
+    "observation": "The manual recommends cutting rations in half while restocking and offsetting lost popularity with bribes.",
+    "reviewed": "2026-12-18"
+  },
+  "stronghold-hd": {
+    "title": "Stronghold HD",
+    "url": "https://steamcdn-a.akamaihd.net/steam/apps/40950/manuals/Stronghold%20HD%20Manual%20-%20English.pdf#page=10",
+    "locator": "Manual, PDF p. 10, food bonus paragraph",
+    "kind": "behavior",
+    "observation": "The food contribution to popularity depends on the number of foods eaten as well as ration size.",
+    "reviewed": "2026-12-18"
+  },
+  "banished": {
+    "title": "Banished",
+    "url": "https://www.banished-wiki.com/wiki/Housing",
+    "locator": "Community wiki, Housing, Wooden House capacity",
+    "kind": "behavior",
+    "observation": "A wooden house accommodates one family of up to eight residents.",
+    "reviewed": "2026-12-18"
+  },
+  "workers-resources-soviet-republic": {
+    "title": "Workers & Resources: Soviet Republic",
+    "url": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Units",
+    "locator": "Hooded Horse wiki, Citizens, health and population growth",
+    "kind": "behavior",
+    "observation": "Citizen health affects the republic's birth rate alongside its death rate.",
+    "reviewed": "2026-12-18"
+  },
+  "simcity-4-rush-hour": {
+    "title": "SimCity 4: Rush Hour",
+    "url": "https://sim.mastrosim.one/SimCity_4_Rush_Hour_Prima_Official_eGuide_edit-v2.pdf#page=273",
+    "locator": "Prima guide mirror, PDF p. 273, Health Quotient and Life Expectancy",
+    "kind": "behavior",
+    "observation": "The simulation links projected lifespan to average health, which improves under effective medical coverage.",
+    "reviewed": "2026-12-18"
+  },
+  "frostpunk-2": {
+    "title": "Frostpunk 2",
+    "url": "https://www.dexerto.com/gaming/frostpunk-2-council-best-laws-to-pass-first-2908202/",
+    "locator": "Dexerto law guide, selecting a faction for negotiations",
+    "kind": "behavior",
+    "observation": "Factions can favor or oppose the same proposed law before negotiations begin.",
+    "reviewed": "2026-12-18"
+  },
+  "quarantine-zone-the-last-check": {
+    "title": "Quarantine Zone: The Last Check",
+    "url": "https://www.destructoid.com/all-quarantine-zone-the-last-check-endings-and-how-to-get-them/",
+    "locator": "Destructoid endings guide, checkpoint sorting advice",
+    "kind": "behavior",
+    "observation": "Sick arrivals can be isolated for rechecking while people without symptoms enter the Survivor Block.",
+    "reviewed": "2026-12-18"
+  },
+  "benerits-city-kentsel-donusum": {
+    "title": "Benerits City: Kentsel Dönüşüm",
+    "url": "https://benelgames.com/en/g/benerits-city",
+    "locator": "Developer description, urban renewal premise",
+    "kind": "behavior",
+    "observation": "Players replace aging apartment blocks with new construction on the same sites.",
+    "reviewed": "2026-12-18"
+  },
+  "cities-skylines-ii-demand-master-control-mod": {
+    "title": "Cities: Skylines II (Demand Master Control mod)",
+    "url": "https://github.com/qstar-inc/cities2-DemandMasterControl/blob/a18eead1213defa417f292926854cd0b6a78d7f7/LocaleEN.cs",
+    "locator": "LocaleEN.cs at a18eead, PercentUnoccupied and FreeResidentialProportion_Low",
+    "kind": "behavior",
+    "observation": "The mod describes the low density residential demand threshold as a percentage of vacant households.",
+    "reviewed": "2026-12-18"
+  },
+  "timberborn": {
+    "title": "Timberborn",
+    "url": "https://timberborn.wiki.gg/wiki/Reservoir",
+    "locator": "Community wiki, Reservoir, purpose paragraph",
+    "kind": "behavior",
+    "observation": "Beavers can impound freshwater to maintain drinking supplies and irrigation during droughts.",
+    "reviewed": "2026-12-18"
+  },
+  "powerstate": {
+    "title": "Powerstate",
+    "url": "https://www.powerstate-game.com/glossary",
+    "locator": "Game glossary, Peak demand",
+    "kind": "behavior",
+    "observation": "Heating, lighting and cooking together usually produce the town's highest demand on cold winter evenings.",
+    "reviewed": "2026-12-18"
+  },
+  "factorio-all-one-grid-mod": {
+    "title": "Factorio (All One Grid mod)",
+    "url": "https://mods.factorio.com/mod/WePlayAllOneGrid",
+    "locator": "Factorio mod portal, network linking and power switch caveat",
+    "kind": "behavior",
+    "observation": "The mod reconnects isolated electrical networks into a shared grid even when a switch separates them.",
+    "reviewed": "2026-12-18"
+  },
+  "power-line-phisicos-educational-game": {
+    "title": "Power Line (Phisicos educational game)",
+    "url": "https://phisicos.com/games/electric-circuits/power-line/",
+    "locator": "Simulation introduction, transmission heat loss equation",
+    "kind": "behavior",
+    "observation": "The line loses power as heat in proportion to resistance and the square of the current.",
+    "reviewed": "2026-12-18"
+  },
+  "orano-energy-mix-game": {
+    "title": "Orano energy mix game",
+    "url": "https://www.orano.group/en/en/rulesofthegame",
+    "locator": "Rules of the game, energy gauge and 2050 objective",
+    "kind": "behavior",
+    "observation": "Selecting a source adds its share of available energy to the gauge as players pursue the 2050 supply target.",
+    "reviewed": "2026-12-18"
+  },
+  "cities-skylines-snowfall": {
+    "title": "Cities: Skylines - Snowfall",
+    "url": "https://guidestrats.com/cities-skylines-the-christmas-tree/",
+    "locator": "GuideStrats heating guide, boilers and pipes",
+    "kind": "behavior",
+    "observation": "A boiler station or geothermal plant can supply buildings through upgraded heating pipes.",
+    "reviewed": "2026-12-18"
+  },
+  "rollercoaster-tycoon-wonderworks": {
+    "title": "RollerCoaster Tycoon Wonderworks",
+    "url": "https://www.youtube.com/watch?v=rpCHvEyeEf8",
+    "locator": "Developer update 2, Ticket Pricing, park entrance settings",
+    "kind": "behavior",
+    "observation": "The entrance settings let players set the price visitors pay to enter the park.",
+    "reviewed": "2026-12-18"
+  },
+  "tactico-manager": {
+    "title": "Tactico Manager",
+    "url": "https://tacticomanager.com/learn/finances",
+    "locator": "Game guide, Finances, Income table, Season tickets row",
+    "kind": "behavior",
+    "observation": "Season tickets go on sale in the first paid week of the season and give holders a seat at every home league match.",
+    "reviewed": "2026-12-18"
+  },
+  "hotel-manager-simulator": {
+    "title": "Hotel Manager Simulator",
+    "url": "https://store.steampowered.com/app/3507460/Hotel_Manager_Simulator/?l=english",
+    "locator": "Steam description, happy guests and popularity",
+    "kind": "behavior",
+    "observation": "Satisfied guests leave better reviews and contribute more income for expansion.",
+    "reviewed": "2026-12-18"
+  },
+  "local-game-store-simulator": {
+    "title": "Local Game Store Simulator",
+    "url": "https://store.steampowered.com/app/5322900/",
+    "locator": "Steam description, pricing and regulars",
+    "kind": "behavior",
+    "observation": "The store attracts regulars who return to shop as the player sets prices.",
+    "reviewed": "2026-12-18"
+  },
+  "mobile-phone-subscribers-microworld": {
+    "title": "Mobile Phone Subscribers Microworld",
+    "url": "https://sdgamesonline.com/game-info/Mobile-Phone-Subscribers",
+    "locator": "SD Games Online, simulation overview",
+    "kind": "behavior",
+    "observation": "The subscriber simulation models customer losses alongside growth from word of mouth and constraints on service capacity.",
+    "reviewed": "2026-12-18"
+  },
+  "simventure": {
+    "title": "SimVenture",
+    "url": "https://simventure.com/wp-content/uploads/2022/02/Guidance-for-a-new-business-startup.pdf#page=11",
+    "locator": "Guidance for a New Business Startup, PDF p. 11, Market Research",
+    "kind": "behavior",
+    "observation": "A research report separates customers by preferences and group size so players can target their marketing.",
+    "reviewed": "2026-12-18"
+  },
+  "big-ambitions": {
+    "title": "Big Ambitions",
+    "url": "https://forum.bigambitionsgame.com/t/building-limit/1100",
+    "locator": "Community forum, Building Limit, traffic index clarification",
+    "kind": "behavior",
+    "observation": "A building with more passing traffic needs less marketing to draw customers.",
+    "reviewed": "2026-12-18"
+  },
+  "blockland": {
+    "title": "Blockland",
+    "url": "https://forum.blockland.us/index.php?topic=233701.0",
+    "locator": "Blockland Sales Data, June 1, 2013, Badspot on unique website visitors",
+    "kind": "production",
+    "observation": "The developer estimated a purchase conversion rate of 1.18 percent by comparing copies sold with 3,462,063 unique website visitors.",
+    "reviewed": "2026-12-18"
+  },
+  "another-brick-in-the-mall": {
+    "title": "Another Brick in The Mall",
+    "url": "https://store.steampowered.com/app/521150/Another_Brick_in_the_Mall/",
+    "locator": "Steam About This Game, staple goods and cravings bullet",
+    "kind": "behavior",
+    "observation": "Stores can attract shoppers with staple goods and trigger impulse purchases by appealing to their cravings.",
+    "reviewed": "2026-12-18"
+  },
+  "openrct2": {
+    "title": "OpenRCT2",
+    "url": "https://github.com/OpenRCT2/OpenRCT2/blob/a0f707dd905d5cab31921201d0b7764bfab76d45/src/openrct2/entity/Guest.cpp#L5730-L5740",
+    "locator": "Guest.cpp at a0f707d, lines 5730-5740, give up queueing branch",
+    "kind": "implementation",
+    "observation": "Once the queue timer reaches 4300, a guest with happiness at most 65 can leave the line on a random check.",
+    "reviewed": "2026-12-18"
+  },
+  "rollercoaster-tycoon-2": {
+    "title": "RollerCoaster Tycoon 2",
+    "url": "https://outof.games/realms/rollercoastertycoon/guides/487-guide-to-building-space-rings-in-rollercoaster-tycoon-1-2/",
+    "locator": "Out of Games, Guide to Building a Car Ride in RollerCoaster Tycoon 1 & 2, Queue time comparison",
+    "kind": "behavior",
+    "observation": "The displayed wait estimate uses the current line length and how long recent riders waited to board.",
+    "reviewed": "2026-12-18"
+  },
+  "inn-or-out": {
+    "title": "Inn or Out",
+    "url": "https://news.smu.edu.sg/news/2022/10/04/inn-or-out-simulation-game-yield-management-hotels",
+    "locator": "Singapore Management University, Phase 1 advance bookings",
+    "kind": "behavior",
+    "observation": "Before the holiday season the player decides which requests to accept for future stays.",
+    "reviewed": "2026-12-18"
+  },
+  "fill-your-hotel": {
+    "title": "Fill Your Hotel",
+    "url": "https://ecornell-impact.cornell.edu/100-occupancy-lets-see-if-you-can-achieve-it/",
+    "locator": "eCornell, simulation challenge and length of stay controls",
+    "kind": "behavior",
+    "observation": "Players use length of stay controls to try to achieve full room occupancy.",
+    "reviewed": "2026-12-18"
+  },
+  "rollercoaster-tycoon-xbox": {
+    "title": "RollerCoaster Tycoon (Xbox)",
+    "url": "https://gamefaqs.gamespot.com/xbox/589523-rollercoaster-tycoon/faqs/23004",
+    "locator": "GameFAQs community guide, finance menu, Advertise Park",
+    "kind": "behavior",
+    "observation": "Players can run a park advertising campaign for two to six weeks to draw more visitors.",
+    "reviewed": "2026-12-18"
+  },
+  "capsim-foundation": {
+    "title": "Capsim Foundation",
+    "url": "https://ww3.capsim.com/modules/GIA/files/2016F_0/0/Foundation/EN/PDF/FoundationBook2016e-version.pdf#page=55",
+    "locator": "Foundation book, PDF p. 55, Actual Market Share",
+    "kind": "behavior",
+    "observation": "The report compares a firm's share of segment sales with the share it could have won if customers received their first choices.",
+    "reviewed": "2026-12-18"
+  },
+  "franchise-world-idle-tycoon": {
+    "title": "Franchise World: Idle Tycoon",
+    "url": "https://apps.apple.com/us/app/franchise-world-idle-tycoon/id6825624920",
+    "locator": "App Store description, Franchise Your Brand, partner contracts",
+    "kind": "behavior",
+    "observation": "Players sign contracts with partners who run stores under their brand and earn fees and royalties from those agreements.",
+    "reviewed": "2026-12-18"
+  },
+  "sim-companies": {
+    "title": "Sim Companies",
+    "url": "https://www.simcompanies.com/library/0/newspaper/205/",
+    "locator": "Sim Companies Times issue 205, cash flow statement breakdown",
+    "kind": "behavior",
+    "observation": "The statement separates cash movements from operations, investing and financing.",
+    "reviewed": "2026-12-18"
+  },
+  "capsim-capstone": {
+    "title": "Capsim Capstone",
+    "url": "https://ww3.capsim.com/modules/capstoneCourseBundle/files/Comprehensive_Business_Review_v2019.pdf?v=1#page=48",
+    "locator": "Comprehensive Business Review, PDF p. 48, EBIT row",
+    "kind": "behavior",
+    "observation": "The income statement calculates earnings before interest and tax by subtracting variable and period costs from revenue.",
+    "reviewed": "2026-12-18"
+  },
+  "capsimcore": {
+    "title": "CapsimCore",
+    "url": "https://ww3.capsim.com/PDF/CapsimCoreBusinessPrimer.pdf#page=41",
+    "locator": "Business Primer, PDF p. 41, rising output",
+    "kind": "behavior",
+    "observation": "The primer holds fixed expenses constant as production increases, spreading the initial investment over more units.",
+    "reviewed": "2026-12-18"
+  },
+  "bizcafe": {
+    "title": "BizCafe",
+    "url": "https://studylib.net/doc/8357517/bizcafe-student-manual---pace-university-webspace",
+    "locator": "Student manual mirror, pricing exercise, break even units",
+    "kind": "behavior",
+    "observation": "The pricing exercise asks how many cups the cafe must sell at the chosen price to cover costs.",
+    "reviewed": "2026-12-18"
+  },
+  "capsimglobal": {
+    "title": "CapsimGlobal",
+    "url": "https://ww3.capsim.com/modules/GIA/files/1_0/0/CapsimGlobal/EN/PDF/FinanceHelpSheet.pdf#page=1",
+    "locator": "Finance Help Sheet, Common Stock",
+    "kind": "behavior",
+    "observation": "The finance guidance recommends using equity to fund added production capacity and automation.",
+    "reviewed": "2026-12-18"
+  },
+  "transport-tycoon-deluxe": {
+    "title": "Transport Tycoon Deluxe",
+    "url": "https://manualmachine.com/gamespc/pctransporttycoondeluxe/1118026-user-manual/",
+    "locator": "Manual mirror, maximum loan and difficulty settings",
+    "kind": "behavior",
+    "observation": "Difficulty settings allow the borrowing ceiling to rise to 500,000 pounds.",
+    "reviewed": "2026-12-18"
+  },
+  "farming-simulator-25-farms-bank-credit-system-mod": {
+    "title": "Farming Simulator 25 (Farms Bank Credit System mod)",
+    "url": "https://www.kingmods.net/en/fs25/mods/85010/farms-bank-credit-system",
+    "locator": "KingMods mod description, automatic payments",
+    "kind": "behavior",
+    "observation": "The mod deducts principal and interest daily at 00:01 game time and extra repayments shorten the term.",
+    "reviewed": "2026-12-18"
+  },
+  "microfinance-experiment-individual-games-with-dynamic-incentives": {
+    "title": "Microfinance experiment (Individual Games with Dynamic Incentives)",
+    "url": "https://nyudri.wordpress.com/wp-content/uploads/2011/11/microfinancegames2010.pdf#page=33",
+    "locator": "Experimental instructions, PDF p. 33, Project Triangle",
+    "kind": "behavior",
+    "observation": "Failure of the Triangle project leaves the player unable to repay and disqualifies them from further loans.",
+    "reviewed": "2026-12-18"
+  },
+  "openttd": {
+    "title": "OpenTTD",
+    "url": "https://github.com/OpenTTD/OpenTTD/blob/b3fc0beefeee4861147f0501630b9246d5c9d59f/src/economy.cpp#L576-L602",
+    "locator": "economy.cpp at b3fc0be, CompanyCheckBankrupt, cases 7 and 10",
+    "kind": "implementation",
+    "observation": "The bankruptcy routine offers a company for sale after six months and exempts the local single player company from eventual removal.",
+    "reviewed": "2026-12-18"
+  },
+  "capitalism-lab": {
+    "title": "Capitalism Lab",
+    "url": "https://www.capitalismlab.com/playing-without-company/",
+    "locator": "Playing Without a Company, hostile takeover rule",
+    "kind": "behavior",
+    "observation": "A rival can seize control by buying more than half of the company's shares on the exchange.",
+    "reviewed": "2026-12-18"
+  },
+  "citystate-ii": {
+    "title": "Citystate II",
+    "url": "https://steamcommunity.com/app/1352850/discussions/0/3186862118570455168/",
+    "locator": "Steam community land value discussion, property tax reply",
+    "kind": "behavior",
+    "observation": "Players report that higher land values increase the property tax burden.",
+    "reviewed": "2026-12-18"
+  },
+  "the-simexchange": {
+    "title": "The simExchange",
+    "url": "https://www.thesimexchange.com/help-trading.php",
+    "locator": "Trading help, Advanced Trading, order book sides",
+    "kind": "behavior",
+    "observation": "The order book places bids on the left and sellers' asks on the right.",
+    "reviewed": "2026-12-18"
+  },
+  "buy-sell-game": {
+    "title": "Buy Sell Game",
+    "url": "https://carefuldream.com/projects/buy-sell-game",
+    "locator": "Market maker explanation, bid and ask definitions",
+    "kind": "behavior",
+    "observation": "Players quote both purchase and sale prices for an unknown commodity and seek to profit from the gap.",
+    "reviewed": "2026-12-18"
+  },
+  "black-desert": {
+    "title": "Black Desert",
+    "url": "https://blackdesert.pearlabyss.com/TR/en-US/News/Notice/Detail?_boardNo=14403",
+    "locator": "Pearl Abyss notice 14403, Central Market price limits",
+    "kind": "behavior",
+    "observation": "The Central Market prevents a seller from setting a price above the item's maximum.",
+    "reviewed": "2026-12-18"
+  },
+  "caesar-iii": {
+    "title": "Caesar III",
+    "url": "https://manualmachine.com/gamespc/caesariii/1119684-user-manual/",
+    "locator": "Manual mirror, Empire map, basket symbols and annual trade quantities",
+    "kind": "behavior",
+    "observation": "A trading city's basket icons indicate annual limits for each good, with three baskets representing forty cartloads per year.",
+    "reviewed": "2026-12-18"
+  },
+  "software-inc": {
+    "title": "Software Inc.",
+    "url": "https://steamcommunity.com/app/362620/discussions/0/1473095965293349505/",
+    "locator": "Steam community marketing discussion, sales drop paragraph",
+    "kind": "behavior",
+    "observation": "A player identifies market saturation and a strong competing release as possible causes of a sudden drop in sales.",
+    "reviewed": "2026-12-18"
+  },
+  "ceteris-paribus-learnbiz-simulation": {
+    "title": "Ceteris Paribus (LearnBiz simulation)",
+    "url": "https://learnbiz.s3.amazonaws.com/static/downloads/Manual%20Ceteris%20Paribus.pdf#page=2",
+    "locator": "Manual, PDF p. 2, Description of Game Decisions, Price",
+    "kind": "behavior",
+    "observation": "Players see last quarter's elasticity. The example pairs a one percent price rise with a 2.86 percent drop in quantity demanded.",
+    "reviewed": "2026-12-18"
+  },
+  "supply-and-demand-market-simulator-educational-simulation": {
+    "title": "Supply and Demand Market Simulator (educational simulation)",
+    "url": "https://kanekarsanket.github.io/DrKanekarSanket.github.io/micro/games/supply-demand.html",
+    "locator": "Chapter 4, demand shifters, prices of complements",
+    "kind": "behavior",
+    "observation": "The simulation lesson pairs computers with software and explains that raising one price reduces demand for the other product.",
+    "reviewed": "2026-12-18"
+  },
+  "beat-the-market": {
+    "title": "Beat The Market",
+    "url": "https://www.btmgame.com/manuals/StudentManual.pdf#page=4",
+    "locator": "Student manual, PDF p. 4, monopoly markets",
+    "kind": "behavior",
+    "observation": "The simulated monopolist retains the entire market throughout play.",
+    "reviewed": "2026-12-18"
+  },
+  "commodity-challenge-south-dakota-corn-game": {
+    "title": "Commodity Challenge (South Dakota Corn game)",
+    "url": "https://www.farmprogress.com/corn/sd-corn-launches-commodity-marketing-game",
+    "locator": "Farm Progress launch article, permitted contracts",
+    "kind": "behavior",
+    "observation": "Players can sell corn through cash forward contracts while soybeans lack that option in this game.",
+    "reviewed": "2026-12-18"
+  },
+  "elite-dangerous": {
+    "title": "Elite Dangerous",
+    "url": "https://kurultaysc.com/en/guide/elite/black-market",
+    "locator": "Community guide, Black Market, station services",
+    "kind": "behavior",
+    "observation": "Smugglers can sell illicit or stolen cargo through a separate service at participating stations.",
+    "reviewed": "2026-12-18"
+  },
+  "inventory-management-simulation-game": {
+    "title": "Inventory Management Simulation Game",
+    "url": "https://peer.asee.org/a-gamification-approach-for-experiential-education-of-inventory-control.pdf#page=5",
+    "locator": "ASEE paper, PDF p. 5, IMSG continuous review rule",
+    "kind": "behavior",
+    "observation": "Under continuous review the model automatically decides when to order using the reorder point.",
+    "reviewed": "2026-12-18"
+  },
+  "beer-game-zensimu": {
+    "title": "Beer Game (Zensimu)",
+    "url": "https://docs.zensimu.com/article/20-what-is-the-beer-game",
+    "locator": "Zensimu guide, stage timing rule",
+    "kind": "behavior",
+    "observation": "Each stage waits three weeks between ordering and receiving a shipment.",
+    "reviewed": "2026-12-18"
+  },
+  "home-store-simulator": {
+    "title": "Home Store Simulator",
+    "url": "https://store.steampowered.com/news/posts/?enddate=1787125489&feed=steam_community_announcements",
+    "locator": "Steam patch notes, Out-of-Stock Product Requests",
+    "kind": "behavior",
+    "observation": "The update reduced the chance of customers requesting an unavailable product from ten to seven percent.",
+    "reviewed": "2026-12-18"
+  },
+  "spare-parts-forecasting-inventory-mgmt-eon-xr-training-simulation": {
+    "title": "Spare Parts Forecasting & Inventory Mgmt (EON XR training simulation)",
+    "url": "https://docs.eon-xr.com/PremiumCourse/10_mining_workforce_segment/10_050_spare_parts_forecasting_inventory_mgmt/10_050_spare_parts_forecasting_inventory_mgmt.html",
+    "locator": "Course exercise, Cycle Count Reconciliation & Inventory Adjustment, three storage zones",
+    "kind": "behavior",
+    "observation": "A simulated audit across three storage zones reveals two seal kits in a field trailer that were never scanned into inventory.",
+    "reviewed": "2026-12-18"
+  },
+  "travellers-rest": {
+    "title": "Travellers Rest",
+    "url": "https://steamcommunity.com/app/1139980/discussions/0/84031737849607217/",
+    "locator": "Steam community inventory sorting discussion, FIFO reply",
+    "kind": "behavior",
+    "observation": "A player reports that chests and inventory release items in the order they arrived.",
+    "reviewed": "2026-12-18"
+  },
+  "supermarket-simulator-smart-expiration-and-sales-stats-mod": {
+    "title": "Supermarket Simulator (Smart Expiration and Sales Stats mod)",
+    "url": "https://www.nexusmods.com/supermarketsimulator/mods/1460",
+    "locator": "Nexus Mods, FEFO change note",
+    "kind": "behavior",
+    "observation": "The mod removes products with the least shelf life remaining from shelves first.",
+    "reviewed": "2026-12-18"
+  },
+  "cross-docking-universidad-tecnologica-de-pereira-teaching-game": {
+    "title": "Cross Docking (Universidad Tecnologica de Pereira teaching game)",
+    "url": "https://acofipapers.org/index.php/eiei/article/download/1436/1441/2842#page=2",
+    "locator": "ACOFI paper, PDF p. 2, second phase of the logistics game",
+    "kind": "behavior",
+    "observation": "After the inventory exercise, dealers coordinate customer deliveries through indirect cross-docking using RFID tags.",
+    "reviewed": "2026-12-18"
+  },
+  "marklog": {
+    "title": "MARKLOG",
+    "url": "https://labsag.co.uk/manuales_v6/Manual_Marklog_MX_EN_User.pdf#page=9",
+    "locator": "User manual, PDF p. 9, Freight Forwarder Agent",
+    "kind": "behavior",
+    "observation": "The forwarding option combines consignments from multiple customers into shared freight.",
+    "reviewed": "2026-12-18"
+  },
+  "cargo-boss-truck-tycoon": {
+    "title": "Cargo Boss: Truck Tycoon",
+    "url": "https://apps.apple.com/us/app/cargo-boss-truck-tycoon/id6840316817?platform=mac",
+    "locator": "App Store description, post-delivery location",
+    "kind": "behavior",
+    "observation": "A truck stays at its destination so the player can find a profitable return load there.",
+    "reviewed": "2026-12-18"
+  },
+  "vehicle-routing-problem-omgames-alpha-simulation": {
+    "title": "Vehicle Routing Problem (OMGames alpha simulation)",
+    "url": "https://omgames.app/games/vehicle-routing-problem",
+    "locator": "Simulator v1.0, Game Information, customer time windows",
+    "kind": "behavior",
+    "observation": "Players plan routes subject to customers' delivery intervals as well as vehicle capacity constraints.",
+    "reviewed": "2026-12-18"
+  },
+  "the-last-mile-delivery-simulator": {
+    "title": "The Last Mile: Delivery Simulator",
+    "url": "https://store.steampowered.com/app/4351080/The_Last_Mile_Delivery_Simulator/",
+    "locator": "Steam description, door-to-door drop-offs",
+    "kind": "behavior",
+    "observation": "Players deliver individual parcels to recipients while dealing with wrong addresses and fragile contents.",
+    "reviewed": "2026-12-18"
+  },
+  "wilmot-s-warehouse": {
+    "title": "Wilmot's Warehouse",
+    "url": "https://longhaul.tech/can-you-gamefy-your-warehouse/",
+    "locator": "Longhaul gameplay analysis, reducing touches, joint picks",
+    "kind": "behavior",
+    "observation": "The guide recommends storing goods that often ship together near each other to reduce handling during picks.",
+    "reviewed": "2026-12-18"
+  },
+  "airport-ceo": {
+    "title": "Airport CEO",
+    "url": "https://airportceo.wiki.gg/wiki/Flight_monitor",
+    "locator": "Official wiki, Flight Monitor, blue schedule and red service columns",
+    "kind": "behavior",
+    "observation": "The monitor shows turnaround time between arrival and departure and tracks baggage, refueling, catering and cleaning progress.",
+    "reviewed": "2026-12-18"
+  },
+  "nimby-rails": {
+    "title": "NIMBY Rails",
+    "url": "https://wiki.nimbyrails.com/Transfer_hub_strategy",
+    "locator": "Community wiki, Transfer hub strategy, two-way exchange",
+    "kind": "behavior",
+    "observation": "The guide recommends partially overlapping two- to three-minute stops so passengers can change trains in both directions.",
+    "reviewed": "2026-12-18"
+  },
+  "bus-bunching-headway-instability-interactive-simulation": {
+    "title": "Bus Bunching — Headway Instability (interactive simulation)",
+    "url": "https://www.mysimulator.uk/transport/bus-bunching/",
+    "locator": "MySimulator, How to Use and About Bus Bunching",
+    "kind": "behavior",
+    "observation": "A delayed bus spends longer boarding accumulated riders while the following bus catches up. Players can toggle holding at timing points to reduce bunching.",
+    "reviewed": "2026-12-18"
+  },
+  "simcity-4-deluxe-edition": {
+    "title": "SimCity 4: Deluxe Edition",
+    "url": "https://cdn.akamai.steamstatic.com/steam/apps/24780/manuals/SIMC4DpcMAN%28ukeng%29_DDAM.pdf",
+    "locator": "PC manual, Public Parking Garage, residential station example",
+    "kind": "behavior",
+    "observation": "A public parking garage beside a suburban transit station lets Sims drive to the station and continue their commute by public transport.",
+    "reviewed": "2026-12-18"
+  },
+  "minecraft-immersive-railroading-mod": {
+    "title": "Minecraft (Immersive Railroading mod)",
+    "url": "https://github.com/TeamOpenIndustry/ImmersiveRailroading/blob/027ec06ef6539622425c7b44751b62329d526fac/src/main/java/cam72cam/immersiverailroading/util/SpawnUtil.java",
+    "locator": "Revision 027ec06, SpawnUtil.placeStock, lines 34–42",
+    "kind": "implementation",
+    "observation": "Outside creative mode the mod rejects vehicle placement when the held stock and the selected track have different gauges.",
+    "reviewed": "2026-12-18"
+  },
+  "train-sim-world-2020": {
+    "title": "Train Sim World 2020",
+    "url": "https://steamcommunity.com/app/530070/discussions/0/2792745783001484344/",
+    "locator": "Steam community, opening certain doors, Long Island Rail Road example and Door End Zone reply",
+    "kind": "behavior",
+    "observation": "For an eight-coach train at a four-coach platform, players describe manually setting door zones so only platformed coaches open.",
+    "reviewed": "2026-12-18"
+  },
+  "vintage-story": {
+    "title": "Vintage Story",
+    "url": "https://wiki.vintagestory.at/Cooking",
+    "locator": "Vintage Story wiki, cooking pot, multiple servings",
+    "kind": "behavior",
+    "observation": "A single pot can cook up to six servings together.",
+    "reviewed": "2026-12-18"
+  },
+  "oxygen-not-included": {
+    "title": "Oxygen Not Included",
+    "url": "https://oxygennotincluded.wiki.gg/wiki/Electrolyzer",
+    "locator": "Community wiki, Electrolyzer, input and output rates",
+    "kind": "behavior",
+    "observation": "During operation the electrolyzer consumes one kilogram of water per second and outputs oxygen and hydrogen, including 888 grams of oxygen per second.",
+    "reviewed": "2026-12-18"
+  },
+  "smedmachine-training-simulation": {
+    "title": "SMEDMachine (training simulation)",
+    "url": "https://www.gry.lean.info.pl/en/gry/changeover-time-reduction-game-smedmachine/",
+    "locator": "LeanQTeam, Changeover Time Reduction Game, successive rounds",
+    "kind": "behavior",
+    "observation": "Switching products requires refitting the machine and players aim to shorten the refit each round.",
+    "reviewed": "2026-12-18"
+  },
+  "factory-town-idle": {
+    "title": "Factory Town Idle",
+    "url": "https://steamdb.info/patchnotes/11416034/",
+    "locator": "Patch notes 1.76, per-recipe production limits",
+    "kind": "behavior",
+    "observation": "A per-second recipe cap holds even after production capacity or upgrades increase.",
+    "reviewed": "2026-12-18"
+  },
+  "little-big-workshop": {
+    "title": "Little Big Workshop",
+    "url": "https://medium.com/mindmine/workshop-ception-62292228acef",
+    "locator": "MindMine, Workshop-ception, taking orders and building plans",
+    "kind": "behavior",
+    "observation": "For a client order players select components and assign workstations to satisfy durability, style and timing requirements.",
+    "reviewed": "2026-12-18"
+  },
+  "dwarf-fortress": {
+    "title": "Dwarf Fortress",
+    "url": "https://www.dwarffortresswiki.org/index.php/DF2014_Talk%3AManager",
+    "locator": "Community wiki, DF2014 Talk Manager, Brew Drink from Plant example",
+    "kind": "behavior",
+    "observation": "A work order for ten brewing jobs checks stock daily and restarts after completion if fewer than fifty drinks are available.",
+    "reviewed": "2026-12-18"
+  },
+  "practice-operations-mcgraw-hill-business-simulation": {
+    "title": "Practice Operations (McGraw-Hill business simulation)",
+    "url": "https://www.studocu.vn/vn/document/truong-dai-hoc-kinh-te-thanh-pho-ho-chi-minh/supply-chain-management-p2/practice-operations-student-manual/72703494",
+    "locator": "Student manual, March 2019, Module 2, Lean or Just-In-Time Strategy, slacks and shorts example",
+    "kind": "behavior",
+    "observation": "For the slacks and shorts orders, the player chooses a three-week fabric lead time so materials arrive when production needs to start.",
+    "reviewed": "2026-12-18"
+  },
+  "production-line": {
+    "title": "Production Line",
+    "url": "https://forums.positech.co.uk/t/car-queuing-between-slots-doesnt-work-right/10545",
+    "locator": "Positech community, Car queuing between slots, opening report, October 2017",
+    "kind": "behavior",
+    "observation": "A player reports multiple unfinished cars queuing at one occupied body-fitting station while a parallel station stands empty.",
+    "reviewed": "2026-12-18"
+  },
+  "captain-of-industry": {
+    "title": "Captain of Industry",
+    "url": "https://coigame.com/Blog/cd-57",
+    "locator": "Captain’s Diary 57, productivity overlay, advanced refinery caption",
+    "kind": "behavior",
+    "observation": "The preview uses green for a machine busy all the time and red for one sitting idle.",
+    "reviewed": "2026-12-18"
+  },
+  "flow-simulation-paper-airplane-exercise": {
+    "title": "Flow Simulation (paper airplane exercise)",
+    "url": "https://www.kunstsolutions.com/post/flow-simulation-the-power-of-single-piece-flow",
+    "locator": "Kunst Solutions, customer instructions, takt time",
+    "kind": "behavior",
+    "observation": "The customer takes at most one plane every fifteen seconds, setting the pace the line needs to match.",
+    "reviewed": "2026-12-18"
+  },
+  "minecraft-fruitful-fun-mod": {
+    "title": "Minecraft (Fruitful Fun mod)",
+    "url": "https://modrinth.com/mod/fruitful-fun",
+    "locator": "Modrinth project description, fruit trees before Pollination and Crossbreeding",
+    "kind": "behavior",
+    "observation": "Certain trees in the mod need bees to pollinate them before they can bear fruit.",
+    "reviewed": "2026-12-18"
+  },
+  "farming-simulator-22": {
+    "title": "Farming Simulator 22",
+    "url": "https://www.farming-simulator.com/newsArticle.php?country=za&lang=en&news_id=293",
+    "locator": "Farming Simulator Academy, weed removal, competition for resources",
+    "kind": "behavior",
+    "observation": "Weeds compete for water, light, space and nutrients, so the lesson recommends early removal to protect yield.",
+    "reviewed": "2026-12-18"
+  },
+  "minetest-game": {
+    "title": "Minetest Game",
+    "url": "https://github.com/luanti-org/minetest_game/blob/5.8.0/mods/default/chests.lua",
+    "locator": "Version 5.8.0, chests.lua lines 363–367",
+    "kind": "implementation",
+    "observation": "A shapeless recipe combines an ordinary chest with a steel ingot to make a locked chest.",
+    "reviewed": "2026-12-18"
+  },
+  "space-station-13-nova-sector-13": {
+    "title": "Space Station 13 (Nova Sector 13)",
+    "url": "https://wiki.novasector13.com/wiki/Chemistry",
+    "locator": "Nova Sector 13 wiki, Guide to chemistry, Optional catalysts and Catalysts",
+    "kind": "behavior",
+    "observation": "Palladium synthate can accelerate medicine reactions at the required volume and reagents marked as catalysts are not consumed.",
+    "reviewed": "2026-12-18"
+  },
+  "rust": {
+    "title": "Rust",
+    "url": "https://wiki.facepunch.com/rust/item/research.table",
+    "locator": "Facepunch wiki, Research Table, description",
+    "kind": "behavior",
+    "observation": "Players spend scrap at the table to learn how to craft an item they found.",
+    "reviewed": "2026-12-18"
+  },
+  "factorio-space-age": {
+    "title": "Factorio: Space Age",
+    "url": "https://wiki.factorio.com/Recycler",
+    "locator": "Factorio wiki, Recycler, ingredient recovery",
+    "kind": "behavior",
+    "observation": "Recycling most products returns a fraction of their recipe components with an average loss of three quarters.",
+    "reviewed": "2026-12-18"
+  },
+  "cataclysm-dark-days-ahead": {
+    "title": "Cataclysm: Dark Days Ahead",
+    "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/0.H/src/display.cpp",
+    "locator": "Version 0.H, display.cpp lines 672–696, thirst_text_color",
+    "kind": "implementation",
+    "observation": "The display shows a yellow Thirsty label for instant thirst from 41 through 80 and a light red Parched label above 520.",
+    "reviewed": "2026-12-18"
+  },
+  "stranded-deep": {
+    "title": "Stranded Deep",
+    "url": "https://www.gamepur.com/guides/how-to-cool-off-and-increase-spf-in-stranded-deep",
+    "locator": "Gamepur cooling guide, watch and trees",
+    "kind": "behavior",
+    "observation": "The guide directs overheated survivors under trees to cool off and avoid further damage.",
+    "reviewed": "2026-12-18"
+  },
+  "the-serengeti-game-classroom-simulation": {
+    "title": "The Serengeti Game (classroom simulation)",
+    "url": "https://knowledge.carolina.com/wp-content/uploads/2025/10/CASE-2025-Exploring-OpenSciEd-High-School-Fall_F.pdf#page=36",
+    "locator": "Carolina teaching packet, page 36, turn sequence step a",
+    "kind": "behavior",
+    "observation": "Wildebeest move to their new seasonal location each turn after the first.",
+    "reviewed": "2026-12-18"
+  },
+  "play-room-0g": {
+    "title": "Play Room 0g",
+    "url": "https://store.steampowered.com/app/959760/",
+    "locator": "Steam description, first-person free play",
+    "kind": "behavior",
+    "observation": "The player chooses what to do in a zero-gravity sandbox with unrestricted movement in three dimensions.",
+    "reviewed": "2026-12-18"
+  },
+  "uno": {
+    "title": "UNO",
+    "url": "https://www.ultraboardgames.com/uno/game-rules.php",
+    "locator": "UltraBoardGames, setup, remaining cards",
+    "kind": "behavior",
+    "observation": "The undealt cards form a face-down stack whose top card starts the discard pile.",
+    "reviewed": "2026-12-18"
+  },
+  "ticket-to-ride": {
+    "title": "Ticket to Ride",
+    "url": "https://www.ultraboardgames.com/ticket-to-ride/game-rules.php",
+    "locator": "UltraBoardGames, drawing train cards, empty deck and no discards",
+    "kind": "behavior",
+    "observation": "When both supplies run out, players must claim a route or draw tickets instead of drawing train cards.",
+    "reviewed": "2026-12-18"
+  },
+  "star-realms": {
+    "title": "Star Realms",
+    "url": "https://www.ultraboardgames.com/star-realms/game-rules.php",
+    "locator": "UltraBoardGames, Scrap Abilities, scrap heap",
+    "kind": "behavior",
+    "observation": "Using a card’s scrap ability takes it out of the deck permanently, reducing the cards in future circulation.",
+    "reviewed": "2026-12-18"
+  },
+  "san-juan": {
+    "title": "San Juan",
+    "url": "https://www.ultraboardgames.com/san-juan/game-rules.php",
+    "locator": "UltraBoardGames, Builder phase, building placement",
+    "kind": "behavior",
+    "observation": "Built cards stay face up in their owner’s play area for the rest of the game.",
+    "reviewed": "2026-12-18"
+  },
+  "rubber-bridge": {
+    "title": "Rubber Bridge",
+    "url": "https://www.pagat.com/auctionwhist/bridge.html",
+    "locator": "Pagat, Deal, first paragraph",
+    "kind": "behavior",
+    "observation": "The deal passes clockwise after each player receives thirteen cards.",
+    "reviewed": "2026-12-18"
+  },
+  "five-hundred": {
+    "title": "Five Hundred",
+    "url": "https://www.pagat.com/euchre/500.html",
+    "locator": "Pagat, Australian game, contractor’s exchange",
+    "kind": "behavior",
+    "observation": "The contractor takes the three concealed kitty cards and puts three cards back face down.",
+    "reviewed": "2026-12-18"
+  },
+  "french-tarot": {
+    "title": "French Tarot",
+    "url": "https://www.pagat.com/tarot/frtarot.html",
+    "locator": "Pagat, Play, trump obligation and Playing the excuse",
+    "kind": "behavior",
+    "observation": "A player void in the ordinary suit led must play a trump if available unless they play the Excuse. The highest trump wins the trick.",
+    "reviewed": "2026-12-18"
+  },
+  "straight-rummy": {
+    "title": "Straight Rummy",
+    "url": "https://www.pagat.com/rummy/rummy.html",
+    "locator": "Pagat, Melding step",
+    "kind": "behavior",
+    "observation": "A player may put one valid group or sequence face up during the normal melding step.",
+    "reviewed": "2026-12-18"
+  },
+  "imperial": {
+    "title": "Imperial",
+    "url": "https://www.ultraboardgames.com/imperial/game-rules.php",
+    "locator": "UltraBoardGames, Selecting a space on the rondel",
+    "kind": "behavior",
+    "observation": "A nation chooses its initial rondel space freely, then can advance up to three spaces for free or pay to go farther.",
+    "reviewed": "2026-12-18"
+  },
+  "mancala-ultraboardgames-rules": {
+    "title": "Mancala (UltraBoardGames rules)",
+    "url": "https://www.ultraboardgames.com/mancala/game-rules.php",
+    "locator": "UltraBoardGames, Game Play, starting pit",
+    "kind": "behavior",
+    "observation": "Empty a pit on your side and distribute the stones counterclockwise one per pit, skipping the opposing store.",
+    "reviewed": "2026-12-18"
+  },
+  "orleans": {
+    "title": "Orléans",
+    "url": "https://www.ultraboardgames.com/orleans/game-rules.php",
+    "locator": "UltraBoardGames, Followers and Trader action",
+    "kind": "behavior",
+    "observation": "Recruiting a trader adds that tile to the player’s bag for later follower draws.",
+    "reviewed": "2026-12-18"
+  },
+  "sagrada": {
+    "title": "Sagrada",
+    "url": "https://www.ultraboardgames.com/sagrada/game-rules.php",
+    "locator": "UltraBoardGames, die placement, space restrictions",
+    "kind": "behavior",
+    "observation": "A die placed on a numbered window space must match its specified value.",
+    "reviewed": "2026-12-18"
+  },
+  "yahtzee": {
+    "title": "Yahtzee",
+    "url": "https://www.ultraboardgames.com/yahtzee/game-rules.php",
+    "locator": "UltraBoardGames, second and third rolls",
+    "kind": "behavior",
+    "observation": "Players set aside chosen dice on the second roll and can reconsider those dice on the third.",
+    "reviewed": "2026-12-18"
+  },
+  "santorini": {
+    "title": "Santorini",
+    "url": "https://www.ultraboardgames.com/santorini/game-rules.php",
+    "locator": "UltraBoardGames, Move, unoccupied destination",
+    "kind": "behavior",
+    "observation": "A worker cannot enter a space already containing another worker.",
+    "reviewed": "2026-12-18"
+  },
+  "age-of-steam": {
+    "title": "Age of Steam",
+    "url": "https://www.ultraboardgames.com/age-of-steam/game-rules.php",
+    "locator": "UltraBoardGames, Move Goods, completed railroad links",
+    "kind": "behavior",
+    "observation": "Transport a goods cube over finished links and stop at the first city matching its color.",
+    "reviewed": "2026-12-18"
+  },
+  "new-york-slice": {
+    "title": "New York Slice",
+    "url": "https://www.ultraboardgames.com/new-york-slice/game-rules.php",
+    "locator": "UltraBoardGames, overview, slicer and portions",
+    "kind": "behavior",
+    "observation": "One player divides the pizza into as many portions as players and takes the last choice.",
+    "reviewed": "2026-12-18"
+  },
+  "hearts": {
+    "title": "Hearts",
+    "url": "https://www.pagat.com/reverse/hearts.html",
+    "locator": "Pagat, scoring, 100-point threshold",
+    "kind": "behavior",
+    "observation": "When a hand brings someone to at least one hundred points, the lowest total wins.",
+    "reviewed": "2026-12-18"
+  },
+  "terra-mystica": {
+    "title": "Terra Mystica",
+    "url": "https://www.ultraboardgames.com/terra-mystica/game-rules.php",
+    "locator": "UltraBoardGames, passing, Starting player token",
+    "kind": "behavior",
+    "observation": "The first person to pass receives the token and opens the next round.",
+    "reviewed": "2026-12-18"
+  },
+  "patchwork": {
+    "title": "Patchwork",
+    "url": "https://www.ultraboardgames.com/patchwork/game-rules.php",
+    "locator": "UltraBoardGames, time board, furthest behind",
+    "kind": "behavior",
+    "observation": "The trailing time token acts next, so the same player can take consecutive turns.",
+    "reviewed": "2026-12-18"
+  },
+  "pictionary": {
+    "title": "Pictionary",
+    "url": "https://www.ultraboardgames.com/pictionary/game-rules.php",
+    "locator": "UltraBoardGames, Picturist, sand timer",
+    "kind": "behavior",
+    "observation": "The team has one minute to identify the word from its player’s sketches.",
+    "reviewed": "2026-12-18"
+  },
+  "chess": {
+    "title": "Chess",
+    "url": "https://handbook.fide.com/chapter/E012023",
+    "locator": "FIDE Laws effective January 2023, article 6.3.1",
+    "kind": "behavior",
+    "observation": "A clock period covers a specified number of moves or the entire game, with any increments specified in advance.",
+    "reviewed": "2026-12-18"
+  },
+  "colt-express": {
+    "title": "Colt Express",
+    "url": "https://www.ultraboardgames.com/colt-express/game-rules.php",
+    "locator": "UltraBoardGames, Stealin’ phase, action deck",
+    "kind": "behavior",
+    "observation": "The first player turns over the planned action stack and resolves the cards in the order submitted.",
+    "reviewed": "2026-12-18"
+  },
+  "century-spice-road": {
+    "title": "Century: Spice Road",
+    "url": "https://www.ultraboardgames.com/century/game-rules.php",
+    "locator": "UltraBoardGames, Game Play, Play A Card and Rest",
+    "kind": "behavior",
+    "observation": "A player can spend a turn resting to return all previously played trader cards to hand for reuse.",
+    "reviewed": "2026-12-18"
+  },
+  "hex": {
+    "title": "Hex",
+    "url": "https://en.wikipedia.org/wiki/Hex_(board_game)",
+    "locator": "Wikipedia, strategy-stealing argument, square boards",
+    "kind": "behavior",
+    "observation": "On a square board without swapping, the opening player has a theoretical winning strategy.",
+    "reviewed": "2026-12-18"
+  },
+  "rock-paper-scissors": {
+    "title": "Rock Paper Scissors",
+    "url": "https://en.wikipedia.org/wiki/Rock_paper_scissors",
+    "locator": "Wikipedia, opening description, outcomes and ties",
+    "kind": "behavior",
+    "observation": "Both players have the same three signs and exchanging their choices exchanges the results, with identical signs tying.",
+    "reviewed": "2026-12-18"
+  },
+  "starcraft-ii": {
+    "title": "StarCraft II",
+    "url": "https://news.blizzard.com/en-us/article/1136961/starcraft-ii-the-balancing-act",
+    "locator": "Blizzard, The Balancing Act, adjusted win percentages and acceptable range",
+    "kind": "behavior",
+    "observation": "Blizzard adjusted race matchup results for skill and matchmaking and considered a 55 to 45 split acceptable in this analysis.",
+    "reviewed": "2026-12-18"
+  },
+  "prisoners-dilemma-payoff-matrix": {
+    "title": "Prisoner’s Dilemma (payoff matrix)",
+    "url": "https://en.wikipedia.org/wiki/Prisoner%27s_dilemma",
+    "locator": "Wikipedia, prison sentences, three cases",
+    "kind": "behavior",
+    "observation": "Staying silent costs one year instead of zero against silence and three instead of two against testimony.",
+    "reviewed": "2026-12-18"
+  },
+  "matching-pennies": {
+    "title": "Matching Pennies",
+    "url": "https://en.wikipedia.org/wiki/Matching_pennies",
+    "locator": "Wikipedia, payoff matrix from Even’s perspective",
+    "kind": "behavior",
+    "observation": "Each cell records both players’ payoffs for a heads or tails pairing, with matches paying Even and mismatches paying Odd.",
+    "reviewed": "2026-12-18"
+  },
+  "stag-hunt": {
+    "title": "Stag Hunt",
+    "url": "https://en.wikipedia.org/wiki/Stag_hunt",
+    "locator": "Wikipedia, two hunters, stag versus hare",
+    "kind": "behavior",
+    "observation": "A hare can be taken alone, but the more rewarding stag requires both hunters to pursue it.",
+    "reviewed": "2026-12-18"
+  },
+  "sonic-sega-all-stars-racing": {
+    "title": "Sonic & Sega All-Stars Racing",
+    "url": "https://en.wikipedia.org/wiki/Sandbagging_(racing)",
+    "locator": "Wikipedia, Sandbagging (racing), Video games, All-Star Moves",
+    "kind": "behavior",
+    "observation": "Racers may hang back deliberately to obtain powerful All-Star Moves for use against competitors.",
+    "reviewed": "2026-12-18"
   }
 }

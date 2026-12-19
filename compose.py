@@ -88,7 +88,8 @@ def landing_mode(text):
 
 def resolve_request(text, terms, games, index=None):
     # Preserve a whole authored request before considering clause boundaries.
-    owners = gamedev._phrase_owners(text, terms)
+    owners = (index._owners.get(gamedev._phrase_key(text), ()) if index is not None
+              else gamedev._phrase_owners(text, terms))
     for pattern, ids, question in DECISIONS:
         if re.search(pattern, text):
             return [], ids, [question]
@@ -100,7 +101,7 @@ def resolve_request(text, terms, games, index=None):
             return [], sorted(named), ["Which behavior should take priority?"]
     if re.search(r"\b(?:jump|press|tap).*\bbefore\b.*\bland", text):
         return [], ["jump-buffering", "double-jump"], ["Store an early press until touchdown, or jump in midair?"]
-    if re.search(r"\b(?:land(?:ing|s)?|touch ?down|hit the ground)\b", text) and (
+    if re.search(r"\b(?:land(?:ings?|s)?|touch ?down|hit the ground)\b", text) and (
             POSE.search(text) or re.search(r"\b(?:slow|brak\w*|heav\w*|jump\w*|weight|recovery)\b", text)
             ) and not re.search(r"\b(?:plane|aircraft|ship|punch|blow|strike)\b", text):
         if re.match(r"(?:no |remove |disable |don't add |do not add )landing (?:recovery|lag|penalty)", text):
@@ -152,9 +153,14 @@ def compose(query, include=(), exclude=(), engine=None, project=None, *, catalog
         fragment = re.split(r"[,;.]|\b(?:but|and add)\b", text[m.end():])[0]
         veto.update(gamedev._mentioned(fragment, terms))
     positive = NEG.split(text, 1)[0].rstrip(" ,").removesuffix(" with").removesuffix(" but")
-    if not positive or LAND in gamedev._mentioned(text, terms) or POSE.search(text):
+    # "Avoid" and "remove" can describe the requested action itself. Keep a
+    # complete catalog phrase intact, while honoring separate explicit vetoes.
+    index = index or gamedev.LookupIndex(terms, games)
+    owners = index._owners.get(gamedev._phrase_key(text), ())
+    if owners or not positive or LAND in gamedev._mentioned_ids(text, index._mentions) or POSE.search(text):
         positive = text
-    exact = gamedev._term_named(text, terms)
+    names = index._names.get(gamedev._joined(text))
+    exact = terms[names[0][0]] if names else None
     if exact:
         ids, choices, questions = [exact["id"]], [], []
     else:
@@ -234,7 +240,7 @@ def compose(query, include=(), exclude=(), engine=None, project=None, *, catalog
             if "jump-buffering" not in veto:
                 tests.append("If a buffered jump is legal, it takes priority over recovery.")
         parts[key] = dict(id=key, term=term["term"], selected=key in selected, rule=rule, tests=tests,
-                          examples=[games[k] for k in term["examples"]])
+                          examples=[gamedev._example(term, games, k) for k in term["examples"]])
         if engine:
             for technique in node.get("techniques", []):
                 techniques[technique] = graph["techniques"][technique]["engines"][engine]
@@ -286,9 +292,19 @@ def markdown(result):
         lines += ["- {advice} {url}".format(**t) for t in result["techniques"].values()]
     if result["components"]:
         lines += ["", "## Verify"] + ["- " + test for c in result["components"] for test in c["tests"]]
-    examples = {g["url"]: g for c in result["components"] if c["selected"] for g in c["examples"]}
+    # Keep one general overview per URL, but preserve distinct claims within a document.
+    examples = {}
+    for part in result["components"]:
+        if part["selected"]:
+            for game in part["examples"]:
+                key = (game["title"], game["url"], game["observation"]) if "locator" in game else game["url"]
+                examples[key] = game
     if examples:
-        lines += ["", "## Observed in games"] + ["- [{title}]({url}) — {observation}".format(**g) for g in examples.values()]
+        lines += ["", "## Observed in games"]
+        for game in examples.values():
+            lines.append("- [{title}]({url}) — {observation}".format(**game))
+            if "locator" in game or "kind" in game:
+                lines.append("  " + gamedev._source_note(game))
     return "\n".join(lines)
 
 

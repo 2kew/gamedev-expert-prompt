@@ -25,7 +25,9 @@ Start with the question and choose an outcome. Run the setup and steps, adjust o
 
 The original data has 1,198 glossary entries in 80 topics and 99 mechanics. Twelve glossary entries have dedicated experiments. Another 574 combine individually authored A/B pairs with the term-specific implementation, check and reset procedure. The remaining 612 combine an unchanged baseline with the term's suggested intervention and fixed starting conditions. The counts in `check` distinguish unique authored option pairs from distinct combinations of steps and tests. Matching text alone cannot establish whether a trial works in a particular project.
 
-The atlas connects 5,428 glossary terms and 99 mechanics. The additional 4,212 specialist and 18 arcade entries carry shorter proposals. Each includes a suggested change, a check and a named comparison. Follow links to find other systems to test. A link describes a possible interaction in your design and makes no claim about how a cited game is implemented.
+The expanded atlas includes 5,441 glossary terms. A term with a gameplay record shares one node across both catalogs. Its `plan` describes the mechanic and its `trial` keeps the glossary experiment. For example, the **Behavior tree** trial probes cover reservations, while its worked plan compares when to recheck priority. Run `python gamedev.py plan behavior-tree` to inspect both the proposed behavior and its boundary tests.
+
+The 4,212 specialist, 18 arcade and 13 platform entries each include a suggested change, a check and a named comparison. Follow links to find other systems to test. A link describes a possible interaction in your design and makes no claim about how a cited game is implemented.
 
 ## Python interface
 
@@ -36,14 +38,14 @@ import vocabulary
 
 terms, games = gamedev.load(gamedev.DATA_DIR)
 graph = gamedev.load_graph(gamedev.DATA_DIR, terms)
-index = atlas.build(vocabulary.load(), terms, graph)
+index = atlas.build(vocabulary.load(), terms, graph, games=games)
 entry = index.describe("god rays")
 steps = entry["plan"]["steps"]
 route = index.path("Ground normal", "Impact speed")
 counts = index.stats()
 ```
 
-`index.terms` lists canonical names. `describe` returns a JSON-compatible dictionary or `None`. Each entry contains its name in `term`, a list of `links` and a `plan` with `kind`, `steps`, `tests` and `pitfalls`. Glossary records retain their original fields including `note` and `examples` when available. Mechanic records keep `id`, `game_ids` and graph technique IDs. Look up observations by game ID in `games`. A path never transfers an observation to a different term.
+`index.terms` lists canonical names. `describe` returns a JSON-compatible dictionary or `None`. Each entry contains its name in `term`, a list of `links` and a `plan` with `kind`, `steps`, `tests` and `pitfalls`. Glossary records retain their original fields including `note` and `examples` when available. Mechanic records keep `id`, `game_ids` and graph technique IDs. The CLI and MCP pass `games` to fill `examples` from the mechanic when a glossary example is unavailable. For all of a mechanic's game-specific observations, use `gamedev.py graph` with the mechanic ID. When reading raw records, overlay the term’s `observations[game_id]` on the corresponding `games` entry when present. A path never transfers an observation to a different term.
 
 | Plan kind | Available guidance |
 | --- | --- |

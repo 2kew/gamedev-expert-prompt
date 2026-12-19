@@ -89,8 +89,9 @@ def pool(root, today):
     original_files = {"vocabulary/" + name + ".md" for name in
                       ("action", "systems", "graphics", "technology", "production")}
     first_edition = _evidence_counts([r for r in glossary if r["source"] in original_files])
-    machine_links = sum(1 for row in glossary for item in row.get("examples", [])
-                        if item["locator"].startswith("MAME 0.289 emulation,"))
+    observations = [example for row in glossary for example in row.get("examples", [])]
+    machine_links = sum(e["locator"].startswith("MAME 0.289 emulation,") for e in observations)
+    store_links = sum(e["locator"].startswith("Steam snapshot ") for e in observations)
     evidence["by_topic"] = {topic: _evidence_counts(group) for topic, group in topics.items()}
     rows = vocabulary.visible(original, terms, retain_evidence=False)
     complete = sum("definition" in r for r in rows)
@@ -141,6 +142,8 @@ def pool(root, today):
                  "due": research._overdue(terms, games, graph, today)},
         "glossary": {"game_evidence": evidence, "original": first_edition,
                      "emulated_configuration_links": machine_links,
+                     "advertised_feature_links": store_links,
+                     "other_links": len(observations) - machine_links - store_links,
                      "by_topic": dict(Counter(r["topic"] for r in rows if "definition" in r)),
                      "technical_notes": sum("note" in r and "definition" in r for r in rows)},
         "candidates": {"game_leads": len(leads), "concepts": len(rows) - complete,
@@ -248,12 +251,13 @@ def dashboard(report):
     output = ["Game Dev Translator | " + report["date"],
               "{games} published games | {reviewed} reviewed terms | {with_game_evidence} linked to games | "
               "{plans} worked plans | {graph_links} graph links".format(**published),
-              "{glossary} glossary entries | {total_terms} total terms".format(**published),
+              "{glossary} additional glossary entries | {total_terms} total terms".format(**published),
               "Glossary evidence: {verified}/{total} verified | {missing} missing | "
               "{with_two_or_more_games} with 2+ games | {distinct_games} games | "
               "{distinct_sources} sources | {links} links".format(**report["glossary"]["game_evidence"]),
               "Original edition: {verified}/{total} covered".format(**report["glossary"]["original"]),
               f"Emulated configurations: {report['glossary']['emulated_configuration_links']} of the above links",
+              f"Store feature listings: {report['glossary']['advertised_feature_links']} of the above links",
               "{game_leads} game leads | {concepts} candidate concepts"
               .format(**report["candidates"]), "", "Today's research (leads only)"]
     for k, stats in report["today"].items():

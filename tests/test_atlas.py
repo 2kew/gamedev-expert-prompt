@@ -35,7 +35,10 @@ class PublishedAtlas(unittest.TestCase):
                 self.assertIn(row["related"], [e["target"] for e in node["links"]])
             for name in row.get("note", {}).get("compare", []):
                 self.assertIn(name, [e["target"] for e in node["links"]])
-            plan = node["plan"]
+            plan = node.get("trial", node["plan"])
+            if "id" in node:
+                self.assertIn("trial", node)
+                self.assertIn(node["plan"]["kind"], ("worked", "mechanic"))
             if plan["kind"] not in ("experiment", "detailed", "topic"):
                 continue
             self.assertTrue(plan["fixed"] and plan["knobs"] and plan["pitfalls"])
@@ -60,7 +63,11 @@ class PublishedAtlas(unittest.TestCase):
             f"vocabulary/{file}.md" for file in ("action", "graphics", "production", "systems", "technology")}}
         self.assertEqual(len(originals), 1198)
         self.assertGreaterEqual(len(self.terms), 99)
-        core = originals | {t["term"] for t in self.terms}
+        original_mechanics = {term["term"] for file in (gamedev.DATA_DIR / "terms").glob("*.json")
+                              if not file.name.startswith("design-")
+                              for term in json.loads(file.read_text(encoding="utf-8-sig"))}
+        self.assertGreaterEqual(len(original_mechanics), 99)
+        core = originals | original_mechanics
         todo, seen = ["Landing recovery"], set()
         while todo:
             name = todo.pop()
@@ -75,13 +82,40 @@ class PublishedAtlas(unittest.TestCase):
             todo.extend(new)
         self.assertFalse(names - seen)
 
+    def test_connected_gameplay_mechanics_and_worked_plans(self):
+        # Check the gameplay graph in isolation. Glossary comparison links
+        # must not hide a disconnected or unillustrated mechanic.
+        adjacent = {t["id"]: set() for t in self.terms}
+        for source, node in self.graph["nodes"].items():
+            for link in node["links"]:
+                target = link["target"]
+                adjacent[source].add(target)
+                adjacent[target].add(source)
+        todo, seen = ["landing-recovery"], set()
+        while todo:
+            key = todo.pop()
+            if key not in seen:
+                seen.add(key)
+                todo.extend(adjacent[key] - seen)
+        illustrated = [t for t in self.terms if t["id"] in seen and t["examples"]]
+        self.assertGreaterEqual(len(illustrated), 1198)
+        worked = [t["plan"] for t in illustrated if "plan" in t]
+        self.assertGreaterEqual(len({tuple(plan["steps"]) for plan in worked}), 500)
+        for plan in worked:
+            self.assertGreaterEqual(len(set(plan["options"])), 2)
+            self.assertGreaterEqual(len(set(plan["steps"])), 3)
+            self.assertGreaterEqual(len({case["when"] for case in plan["cases"]}), 2)
+            self.assertTrue(plan["interrupts"])
+            self.assertGreaterEqual(len(set(plan["tests"])), 2)
+
     def test_growth_is_counted_separately_from_core_trials(self):
         counts = {}
         for row in self.rows:
             if row["source"] not in {"vocabulary/arcade.md", "vocabulary/specialists.md"}:
                 continue
             counts[row["source"]] = counts.get(row["source"], 0) + 1
-            plan = self.index.describe(row["term"])["plan"]
+            node = self.index.describe(row["term"])
+            plan = node.get("trial", node["plan"])
             self.assertIn(row["implementation"], plan["steps"])
             self.assertIn(row["check"], plan["tests"])
         self.assertGreaterEqual(counts["vocabulary/specialists.md"], 4212)
@@ -127,10 +161,11 @@ class PublishedAtlas(unittest.TestCase):
     def test_specific_interventions_and_no_mutation(self):
         for name, indicator in (("Light shafts", "canopy"), ("Behavior tree", "reservation"),
                                 ("Audio occlusion", "direct"), ("Hard landing", "speed")):
-            plan = self.index.describe(name)["plan"]
-            self.assertIn(indicator, json.dumps(plan).lower())
-            plan["steps"].clear()
-            self.assertTrue(self.index.describe(name)["plan"]["steps"])
+            node = self.index.describe(name)
+            key = "trial" if "trial" in node else "plan"
+            self.assertIn(indicator, json.dumps(node[key]).lower())
+            node[key]["steps"].clear()
+            self.assertTrue(self.index.describe(name)[key]["steps"])
 
     def test_cli_json(self):
         stream = StringIO()

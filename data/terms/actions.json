@@ -43,8 +43,19 @@
       "cooldown",
       "dodge-roll"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "neon-valley-revenge"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "neon-valley-revenge": {
+        "url": "https://store.steampowered.com/app/793280/",
+        "locator": "Steam About the Game (Fronkon snapshot 6acd6844), Stamina",
+        "kind": "behavior",
+        "observation": "Sprinting, dashing, sliding and wall jumps all draw on stamina. It regenerates after a cooldown.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "action-points",
@@ -155,8 +166,19 @@
       "permadeath",
       "time-loop"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "celeste-64-fragments-of-the-mountain"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "celeste-64-fragments-of-the-mountain": {
+        "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Data/Map.cs",
+        "locator": "Map.cs lines 313–327, named spawn selection",
+        "kind": "implementation",
+        "observation": "The map spawns the player at the checkpoint matching the world entry. If that name is absent from the map, the start spawn handles the entry.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "cooperative-play",

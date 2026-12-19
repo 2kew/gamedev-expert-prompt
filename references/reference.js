@@ -21,19 +21,40 @@
     a.href=url; a.target='_blank'; a.rel='noreferrer'; return a;
   }
   const catalog=new Map(), evidence=[], chosen=new Map();
+  const gamesById=new Map(guideData.games.map(g=>[g.id,g]));
   const aliasesByTitle=new Map(guideData.games.map(g=>[norm(g.title),g.aliases||[]]));
+  const glossaryByTerm=new Map();
+  function sameClaim(a,b){
+    // Promoted game titles may need a qualifier to distinguish an existing alias or term.
+    const title=norm(b.title.replace(/ \((original|video game|board game|payoff matrix)\)$/i,''));
+    return (a.keys[0]===b.keys[0] || a.keys[0]===title) &&
+      a.source.split('#')[0]===b.source.split('#')[0] && a.observation===b.observation;
+  }
   for(const [kind,rows] of [['names',guideData.names],['mechanics',guideData.mechanics]]){
     for(const row of rows){
       const url='../index.html#'+kind+'/'+(row.id||slug(row.term));
       catalog.set(row.term,url);
+      const claims=kind==='mechanics' ? glossaryByTerm.get(row.id)||glossaryByTerm.get(norm(row.term)) : null;
+      const entries=[];
       for(const item of row.examples||[]){
-        const game=typeof item==='string'?guideData.games.find(g=>g.id===item):item;
+        const game=typeof item==='string'?gamesById.get(item):item;
         if(!game)continue;
+        const note=typeof item==='string' ? row.observations?.[item]||game : game;
         const title=game.title||game.game;
-        evidence.push({title,term:row.term,url,source:game.url,observation:game.observation,
-          locator:game.locator||'Game overview',kind:game.kind||'Related game note',reviewed:game.reviewed,
-          keys:[title,row.term,...(row.note?.aliases||[]),...(row.aliases||[]),...(aliasesByTitle.get(norm(title))||game.aliases||[])].map(norm)});
+        const citation={title,term:row.term,url,source:note.url,observation:note.observation,
+          locator:note.locator||'Game overview',kind:note.kind||'Related game note',reviewed:note.reviewed,
+          keys:[title,row.term,...(row.note?.aliases||[]),...(row.aliases||[]),...(aliasesByTitle.get(norm(title))||game.aliases||[])].map(norm)};
+        const prior=claims?.find(c=>sameClaim(c,citation));
+        if(prior){
+          // Keep both sets of searchable aliases and link to the worked mechanic.
+          citation.keys=[...new Set([...citation.keys,...prior.keys])];
+          Object.assign(prior,citation);
+        } else {
+          evidence.push(citation);
+          entries.push(citation);
+        }
       }
+      if(kind==='names' && entries.length)glossaryByTerm.set(row.mechanic||norm(row.term),entries);
     }
   }
   let source=null,objectURL=null,current=null,pin=null,delta=null,shown=0,filtered=[],sample=false;

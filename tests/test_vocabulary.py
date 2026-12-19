@@ -412,8 +412,13 @@ class VocabularyTests(DataCase):
     def test_glossary_coverage_and_comparisons(self):
         rows = vocabulary.load()
         complete = [r for r in rows if "definition" in r]
-        self.assertGreaterEqual(len(complete), 1198)
-        self.assertGreaterEqual(len({r["term"] for r in complete if r.get("examples")}), 1198)
+        # Count each complete name once, regardless of how many editions cite it.
+        evidenced = {r["term"] for r in complete if r.get("examples")}
+        self.assertGreaterEqual(len(evidenced), 5000)
+        claims = {(r["term"], gamedev._joined(e["game"]))
+                  for r in complete for e in r.get("examples", ())}
+        self.assertGreaterEqual(len(claims), 10000)
+        self.assertGreaterEqual(len({game for _, game in claims}), 1000)
         names = {r["term"] for r in complete}
         for r in complete:
             self.assertIn(r["related"], names)

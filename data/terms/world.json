@@ -11,7 +11,8 @@
       "enemies come in bursts depending on how we are doing",
       "spawning waves of enemies feels relentless",
       "give players a breather after a big fight",
-      "space out attacks when the team is hurt"
+      "space out attacks when the team is hurt",
+      "give me a break between waves"
     ],
     "definition": "The game adjusts the timing of pressure in response to play.",
     "implementation": "Estimate recent pressure from damage and nearby enemies. Delay reinforcements above a threshold and resume after a cooldown.",
@@ -77,8 +78,19 @@
     "related": [
       "adaptive-pacing"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "epistory-typing-chronicles"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "epistory-typing-chronicles": {
+        "url": "https://store.steampowered.com/app/398850/",
+        "locator": "Steam About the Game (Fronkon snapshot 6acd6844), dynamic difficulty and typing speed",
+        "kind": "behavior",
+        "observation": "The typing challenge adapts to the skill of the typist, accommodating players who enter words at different speeds.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "spawn-budget",
@@ -96,8 +108,19 @@
     "related": [
       "adaptive-pacing"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "risk-of-rain-2"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "risk-of-rain-2": {
+        "url": "https://riskofrain2.wiki.gg/wiki/Directors",
+        "locator": "Directors, Director Credits and Spawn Cards",
+        "kind": "behavior",
+        "observation": "Continuous Directors accumulate credits over time. Each monster spawn card has a cost that draws on that allowance.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "last-known-position",
@@ -120,7 +143,9 @@
       "npc-schedule",
       "state-machine"
     ],
-    "examples": [],
+    "examples": [
+      "half-life"
+    ],
     "reviewed": "2026-12-17",
     "plan": {
       "question": "After you hide, should guards check only where they saw you, or search nearby hiding spots too?",
@@ -154,6 +179,15 @@
         "Run the same disappearance twice, hiding in different places without new clues. The initial destination should match.",
         "Block the first search point. The guard should still give up on time and reacquire a visible player."
       ]
+    },
+    "observations": {
+      "half-life": {
+        "url": "https://raw.githubusercontent.com/ValveSoftware/halflife/master/dlls/hgrunt.cpp",
+        "locator": "CHGrunt grenade target selection, lines 505–518",
+        "kind": "implementation",
+        "observation": "When choosing a hand grenade target, a grunt can use the enemy's last observed position instead of aiming at the enemy's current feet.",
+        "reviewed": "2026-12-18"
+      }
     }
   },
   {
@@ -172,8 +206,19 @@
     "related": [
       "last-known-position"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "civil-war-battle-of-petersburg"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "civil-war-battle-of-petersburg": {
+        "url": "https://store.steampowered.com/app/584800/",
+        "locator": "Steam About the Game (Fronkon snapshot 6acd6844), attack from behind",
+        "kind": "behavior",
+        "observation": "Attacking an opposing formation from behind awards a 40% flanking bonus.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "npc-schedule",
@@ -242,7 +287,9 @@
       "relationship-system",
       "npc-schedule"
     ],
-    "examples": [],
+    "examples": [
+      "celeste-64-fragments-of-the-mountain"
+    ],
     "reviewed": "2026-12-16",
     "plan": {
       "question": "Should helping someone change what they say later or actually open a different quest?",
@@ -276,6 +323,15 @@
         "Help a merchant, talk twice and reload. Verify one acknowledgment and no duplicate reward.",
         "Walk away halfway through the first line, then return. Check that the line remains available."
       ]
+    },
+    "observations": {
+      "celeste-64-fragments-of-the-mountain": {
+        "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Actors/Granny.cs",
+        "locator": "Granny.cs, Conversation and CheckForDialog, lines 21–34",
+        "kind": "implementation",
+        "observation": "A saved conversation counter selects the next set of lines. Finishing the exchange increments the counter and disables interaction when there are no more lines.",
+        "reviewed": "2026-12-18"
+      }
     }
   },
   {
@@ -297,8 +353,19 @@
       "dialogue-flags",
       "nonlethal-resolution"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "detroit-become-human"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "detroit-become-human": {
+        "url": "https://store.steampowered.com/app/1222140/",
+        "locator": "Steam About the Game (Fronkon snapshot 6acd6844), choices and possible endings",
+        "kind": "behavior",
+        "observation": "Decisions affect which characters survive and lead to different endings for the three protagonists and their city.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "time-loop",
@@ -340,8 +407,19 @@
     "related": [
       "interconnected-world"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "haiku-the-robot"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "haiku-the-robot": {
+        "url": "https://store.steampowered.com/app/1231880/",
+        "locator": "Steam About the Game (Fronkon snapshot 6acd6844), Discover",
+        "kind": "behavior",
+        "observation": "New abilities and items open paths into parts of the world that were previously out of reach.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "interconnected-world",

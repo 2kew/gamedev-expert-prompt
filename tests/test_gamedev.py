@@ -508,7 +508,7 @@ class VocabularyTests(unittest.TestCase):
                 self.assertEqual(match[1]["id"], expected)
 
     def test_plan_avoids_guessing_from_a_game_with_several_mechanics(self):
-        for title in ("Celeste", "Hades", "Last of Us", "in Celeste", "like Hades",
+        for title in ("Celeste", "Hades", "The Last of Us Part II", "in Celeste", "like Hades",
                       "like Dead Cells", "like Stardew Valley"):
             with self.subTest(title=title):
                 self.assertIsNone(gamedev.find_plan(title, self.terms, self.games))
@@ -516,9 +516,14 @@ class VocabularyTests(unittest.TestCase):
     def test_weak_overlap_does_not_promote_unrelated_plan(self):
         for query in ("slow down in mud", "slow down when swimming", "slide under things",
                       "lag when I shoot online", "land a plane", "save my progress",
-                      "grapple hook swing", "play a sound when I land", "wall jump"):
+                      "grapple with the menu", "play a sound when I land", "wall jump"):
             with self.subTest(query=query):
                 self.assertIsNone(gamedev.find_plan(query, self.terms, self.games))
+
+    def test_hook_swing_finds_the_traversal_choice(self):
+        _, term = gamedev.find_plan("grapple hook swing", self.terms, self.games)
+        self.assertEqual(term["id"], "grappling-hook")
+        self.assertIn("swing", " ".join(term["plan"]["options"]))
 
     def test_landing_plan_covers_independent_speed_and_height_choices(self):
         _, term = gamedev.find_plan("landing recovery", self.terms, self.games)
@@ -557,8 +562,9 @@ class VocabularyTests(unittest.TestCase):
     def test_common_short_titles(self):
         for name, term in [("Apex", "ping-system"), ("Smash", "hitstop"),
                            ("Stardew", "npc-schedule"), ("Isaac", "procedural-generation"),
-                           ("Baba", "emergent-gameplay"), ("Portal", "cooperative-play"),
-                           ("Last of Us", "target-lock"), ("The Last of Us", "target-lock")]:
+                           ("Baba", "emergent-gameplay"), ("Portal", "physics-puzzle"),
+                           ("Portal 2", "cooperative-play"), ("The Last of Us 2", "target-lock"),
+                           ("Last of Us", "motion-capture"), ("The Last of Us", "motion-capture")]:
             with self.subTest(name=name):
                 matches = gamedev.search(name, self.terms, self.games)
                 self.assertIn(term, [t["id"] for _, t in matches])

@@ -369,6 +369,8 @@ class ToolTests(GraphCase):
     def test_atlas_path_and_source_pagination(self):
         path = self.call("atlas", query="coyote-time", to="coyote-time")
         self.assertEqual(path["node"]["id"], "coyote-time")
+        self.assertEqual(path["node"]["examples"][0]["game"], "Celeste")
+        self.assertTrue(path["node"]["examples"][0]["observation"])
         self.assertEqual(path["path"], [])
         self.refused("vocabulary", query="jump", example_offset=-1)
         self.refused("atlas", query="jump", path=".")

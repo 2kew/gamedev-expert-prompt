@@ -15,7 +15,7 @@ import re
 import stat
 import sys
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import urlsplit
 
 import gamedev
 import semantic
@@ -27,44 +27,13 @@ DIVIDER = "| --- | --- |"
 GLOSSARY = "Reviewed glossary. Implementation ideas and checks are suggestions for your project."
 FULL_HEADER = HEADER + " Meaning | One way to build it | How to check | Compare |"
 FULL_DIVIDER = DIVIDER + " --- | --- | --- | --- |"
-# "A*" is a real name, so a single asterisk is allowed.
-MARKUP = re.compile(r"`|\*\*|\]\(|</?[A-Za-z][^>]*>")
+MARKUP = gamedev.MARKUP
 NOTE_TEXT = ("definition", "try", "check", "url")
 NOTE_LISTS = {"aliases": 0, "phrases": 1, "compare": 0}
-EVIDENCE_FIELDS = {"term", "game", "url", "locator", "kind", "observation", "reviewed"}
-EVIDENCE_KINDS = ("behavior", "implementation", "production")
-DNS_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
-INVISIBLE = re.compile(r"[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u2800\u3164\ufe00-\ufe0f\uffa0\U000e0100-\U000e01ef]")
-SECRET_PARAM = re.compile(
-    r"(?:^|[/?#&;])[^/?#&;=]*(?:token|password|passwd|passphrase|pwd|secret|signature|sig|"
-    r"key(?:[-_]?id)?|credentials?|session(?:[-_]?id)?|auth(?:orization)?|jwt|bearer|code)\s*=", re.I
-)
-
-
-def _printable(value):
-    # Some blank glyphs and default-ignorable code points pass str.isprintable().
-    return value.isprintable() and not INVISIBLE.search(value)
-
-
-def _source_url(url):
-    """Accept documentation links, including revision queries and source anchors, offline."""
-    if re.search(r'[\s<>"\\{}|^]|%(?![0-9a-fA-F]{2})', url):
-        return False
-    try:
-        parts = urlsplit(url)
-        decoded = unquote(url, errors="strict")
-    except ValueError:
-        return False
-    host = parts.hostname
-    # Only DNS names. Reject userinfo, ports, numeric IPs and local-only hostnames.
-    if (parts.scheme != "https" or not host or host != parts.netloc.lower()
-            or len(host) > 253 or "." not in host
-            or not re.fullmatch("[a-z]{2,63}", host.rsplit(".", 1)[1])
-            or host.endswith((".localhost", ".local", ".internal", ".lan", ".home", ".arpa"))
-            or not all(DNS_LABEL.fullmatch(label) for label in host.split("."))):
-        return False
-    return (_printable(decoded) and "\\" not in decoded and not SECRET_PARAM.search(decoded)
-            and not re.search(r"://[^/?#]*@", decoded))
+EVIDENCE_FIELDS = {"term", "game", *gamedev.OBSERVATION_TEXT}
+EVIDENCE_KINDS = gamedev.EVIDENCE_KINDS
+_source_url = gamedev._source_url
+_printable = gamedev._printable
 
 
 def source_key(address):
@@ -89,22 +58,11 @@ def _attach_examples(rows, located, problems):
         if not isinstance(item, dict) or item.keys() != EVIDENCE_FIELDS:
             problems.append(f"{where}: expected an object with exactly {', '.join(sorted(EVIDENCE_FIELDS))}")
             continue
-        invalid = [k for k, v in item.items() if not gamedev._is_text(v) or v != v.strip()
-                   or not _printable(v) or (k != "url" and (MARKUP.search(v) or not (re.search(r"[^\W_]", v) or gamedev._joined(v))))]
-        if invalid:
-            problems.append(f"{where}: expected plain, non-empty text without control or invisible "
-                            f"characters in {', '.join(invalid)}")
+        if not gamedev._check_evidence(item, where, problems, valid_urls):
             continue
         term = item["term"]
         if term not in glossary:
             problems.append(f"{where}: unknown glossary term {term!r}")
-        if item["kind"] not in EVIDENCE_KINDS:
-            problems.append(f"{where}: expected kind {' or '.join(EVIDENCE_KINDS)}")
-        gamedev._check_date(item, where, problems)
-        if item["url"] not in valid_urls and not _source_url(item["url"]):
-            problems.append(f"{where}: expected a public HTTPS url without credentials or secrets")
-            continue
-        valid_urls.add(item["url"])
         claim = _claim(term, item)
         if claim in seen:
             problems.append(f"{where}: duplicate claim for {term!r} in {item['game']!r}")

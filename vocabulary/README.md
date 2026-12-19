@@ -1,6 +1,8 @@
 # Game development vocabulary
 
-These tables cover **5,428 terms across 296 topics**. The first five tables retain their 1,198 sourced examples. The specialists table contains editorial guidance, with examples added separately as sources pass review. Each includes an everyday request, a plain definition, a way to build it, a concrete test and a comparison. Codex drafted the entries and separate Codex reviewers checked them for meaning and fit. Each [game example](evidence/) cites a source and locator. Multiple observations can share a source. See the [evidence guide](../docs/evidence.md) for the limits of each claim. A reviewer checked its particular claim. Proposed implementation steps and tests still need to be tried in your project. Browse by subject or search from the translator folder. Agents with MCP can call `vocabulary` with the same query.
+All **5,441 terms across 298 topics** include an everyday request, a definition, an implementation idea, a concrete test and a comparison. Each has at least one [game example](evidence/) with a source and locator. Separate Codex reviewers checked the entries and evidence. Try the proposed steps and tests in your own project. The [evidence guide](../docs/evidence.md) explains which claims the sources support.
+
+Browse by subject, search from the translator folder or call the MCP `vocabulary` tool.
 
 | Table | Topics | Terms | What you can look up |
 | --- | ---: | ---: | --- |
@@ -10,6 +12,7 @@ These tables cover **5,428 terms across 296 topics**. The first five tables reta
 | [Graphics](graphics.md) | 10 | 120 | Fog, light, shadows, reflections, materials, textures, post-processing, artifacts, particles and GPU diagnostics |
 | [Production](production.md) | 8 | 82 | Animation authoring, rigs, sound, music, networking, editor workflows, content builds and runtime debugging |
 | [Arcade](arcade.md) | 1 | 18 | Emulated inputs, display timing, audio and cabinet settings |
+| [Platforms](platforms.md) | 2 | 13 | Co-op formats, control and display options with [store feature evidence](../docs/storefront.md) |
 | [Specialists](specialists.md) | 215 | 4,212 | Rendering, motion, audio, art, AI, interfaces, combat, strategy, programming, multiplayer and narrative |
 
 ```sh

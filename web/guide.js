@@ -5,12 +5,14 @@
   const input = $('input'), list = $('#results'), detail = $('#detail'), dialog = $('dialog');
   const compact = matchMedia('(max-width:800px)');
   const {mechanics, names, games, cases} = guideData;
-  const families = {mechanics, names, games};
+  // Search rows use kind for the tab. Keep the source's evidence kind intact.
+  const gameById = new Map(games.map(g=>[g.id,g]));
+  const families = {mechanics, names, games:games.map(g=>({...g,linked:[]}))};
   const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const norm = s => s.toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replace(/['’]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   // Keep existing bookmarks and saved drafts stable as search normalization evolves.
   const slug = s => s.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replaceAll(' ','-');
-  const byKey = new Map(), linkedGames = new Map();
+  const byKey = new Map(), linkedGames = new Map(families.games.map(g=>[g.id,g]));
   const evidence = $('#evidence'), termsByGame = new Map();
   const gameKey = title => norm(title).replaceAll(' ','');
   const count = n => n.toLocaleString('en-US');
@@ -61,13 +63,9 @@
       row.hint = row.phrases?.[0] || row.request || row.observation;
       row.family = kind === 'mechanics' ? row.topic : kind;
       row.labels = [row.name, row.id || row.name, ...(row.aliases || []), ...(row.note?.aliases || [])].map(norm);
-      if (kind === 'games') {
-        row.linked = mechanics.filter(m => m.examples.includes(row.id));
-        linkedGames.set(row.id,row);
-      }
       const hints = [...(row.phrases || [row.hint]),row.topic || '',row.definition || '',
         ...(row.note?.phrases || []),
-        ...(kind==='mechanics' ? row.examples.flatMap(id=>games.filter(g=>g.id===id).map(g=>g.title)) : row.gameTitles || []),
+        ...(kind==='mechanics' ? row.examples.map(id=>gameById.get(id).title) : row.gameTitles || []),
         ...(row.linked || []).map(t=>t.term)];
       row.terms = new Set(tokens([...row.labels,...hints].join(' ')));
       row.examplesText = hints.map(norm);
@@ -76,11 +74,23 @@
     }
     const priority = r => featured.includes(r.id) ? featured.indexOf(r.id) : 100;
     rows.sort((a,b)=>priority(a)-priority(b) || a.name.localeCompare(b.name));
+    if(kind==='mechanics') {
+      for(const m of rows) for(const id of m.examples) linkedGames.get(id).linked.push(m);
+    }
+  }
+  const incoming = new Map();
+  for(const row of mechanics) for(const {target} of row.links || []) {
+    if(!incoming.has(target)) incoming.set(target,new Set());
+    incoming.get(target).add(row);
   }
   const mechanic = id => byKey.get('mechanics/'+id);
   const byTerm = new Map([...names,...mechanics].map(r=>[r.term,r]));
   function rank(row,q,words,gameTerms) {
     if (!q) return 1;
+    // A sequel can use the original game's name as a shorthand. Prefer the
+    // exact edition's evidence unless a canonical title matches too.
+    if (row.kind==='games' && gameTerms && gameKey(row.title)!==gameKey(q) &&
+        row.labels.some(label=>gameKey(label)===gameKey(q))) return 7500;
     if (row.labels.includes(q)) return 10000;
     if (row.labels.some(label=>label.replaceAll(' ','')===q.replaceAll(' ',''))) return 9000;
     if (gameTerms?.has(row)) return 8000;
@@ -95,7 +105,7 @@
     }
     return score;
   }
-  let tab='mechanics', selected, results, shown, previousScroll=0, selectionGoal='';
+  let tab='mechanics', selected, results, shown, previousScroll=0, selectionGoal='', linkedGame='';
   const sessionKey='gamedev.guide.v1';
   let picks=new Set(), manualMode=false;
   const pickedGames = new Map();
@@ -183,10 +193,14 @@
   const jump = r => '<button class="text" data-key="'+esc(r.key)+'">'+esc(r.name)+'</button>';
   const section = (title,content) => '<section><h3>'+title+'</h3>'+content+'</section>';
   const bullets = rows => '<ul>'+rows.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
-  function observation(game) {
-    return '<p>'+esc(game.observation)+'</p><a href="'+esc(game.url)+'" target="_blank" rel="noreferrer">View source ↗</a> <small> · Checked '+esc(game.reviewed)+'</small>';
+  function mechanicExample(row,id) {
+    return {...gameById.get(id),...row.observations?.[id]};
   }
-  function examplesFor(row,key=gameKey(input.value)) {
+  function observation(game) {
+    const source=[game.kind,game.locator,'Checked '+game.reviewed].filter(Boolean).join(' · ');
+    return '<p>'+esc(game.observation)+'</p><a href="'+esc(game.url)+'" target="_blank" rel="noreferrer">View source ↗</a> <small> · '+esc(source)+'</small>';
+  }
+  function examplesFor(row,key=linkedGame||gameKey(input.value)) {
     const matches=row.examples.filter(e=>gameKey(e.game)===key);
     return matches.length ? matches : row.examples;
   }
@@ -208,7 +222,8 @@
     let html='<button id="back">← Back to results</button><span class="eyebrow '+(isName&&!r.definition?'warning':'')+'">'+esc(label)+'</span>'+
       '<h2 tabindex="-1">'+esc(r.name)+'</h2>';
     if (isGame) {
-      html+=section('Observed behavior',observation(r))+section('Explore mechanics',bullets(r.linked.map(m=>jump(m)+' — '+esc(m.definition))));
+      const game=gameById.get(r.id);
+      html+=section(game.kind?'Game observation':'Observed behavior',observation(game))+section('Explore mechanics',bullets(r.linked.map(m=>jump(m)+' — '+esc(m.definition))));
       const terms=termsByGame.get(gameKey(r.name));
       if(terms) html+=section('Glossary examples',bullets([...terms].map(jump)));
     } else {
@@ -219,6 +234,8 @@
     if(isName && r.examples?.length) html+='<a class="btn" href="references/index.html#'+encodeURIComponent(r.term)+'">Check sources ↗</a>';
     html+='</div>';
     if(isName && r.definition) {
+      const gameplay=mechanic(r.mechanic);
+      if(gameplay) html+=section(gameplay.plan?'Worked plan':'Gameplay details',jump(gameplay));
       const links=(r.connections||[]).filter(l=>l.type!=='compare' && byTerm.has(l.target));
       if(links.length)html+=section('Connections',bullets(links.map(l=>
         '<small>'+esc(l.type.replaceAll('_',' '))+'</small> '+jump(byTerm.get(l.target))+' — '+esc(l.why))));
@@ -252,14 +269,22 @@
       }
       if(r.links?.length) html+=section('How it fits together',bullets(r.links.map(l=>
         '<small>'+({requires:'Requires',exception:'Exception',interacts:'Interacts with',alternative:'Alternative'})[l.type]+'</small> '+jump(mechanic(l.target))+' — '+esc(l.why))));
-      if(r.tests) html+=section('Playtest',bullets(r.tests.map(esc)));
-      html+=section('Game references',r.examples.map(k=>'<h3>'+jump(linkedGames.get(k))+'</h3>'+observation(linkedGames.get(k))).join('') || '<p>No direct example has been verified yet.</p>');
+      const linked = new Set((r.links || []).map(l=>l.target));
+      const peers = (r.related || []).filter(id=>!linked.has(id)).map(mechanic).filter(Boolean);
+      if(peers.length) html+=section('Also related',bullets(peers.map(row=>jump(row))));
+      const back = [...(incoming.get(r.id) || [])].filter(row=>!linked.has(row.id) && !peers.includes(row));
+      if(back.length) html+='<section><details><summary>Referenced by '+count(back.length)+
+        (back.length===1?' mechanic':' mechanics')+'</summary>'+bullets(back.map(row=>jump(row)))+'</details></section>';
+      const tests=[...new Set([...(r.tests||[]),...(r.plan?.tests||[])])];
+      if(tests.length) html+=section('Playtest',bullets(tests.map(esc)));
+      html+=section('Game references',r.examples.map(k=>'<h3>'+jump(linkedGames.get(k))+'</h3>'+observation(mechanicExample(r,k))).join('') || '<p>No direct example has been verified yet.</p>');
     }
     detail.innerHTML=html;
   }
   function openRow(row,followingLink=false) {
     // A comparison can move outside the filtered list. Keep the original request for the brief.
     if(!followingLink) selectionGoal=input.value;
+    linkedGame=followingLink && selected?.kind==='games' && row.kind==='names' ? gameKey(selected.name) : '';
     if(!document.body.classList.contains('reading')) previousScroll=scrollY;
     if(row.kind!==tab || !results[tab].includes(row)) {
       input.value=''; tab=row.kind; render(false,row);
@@ -284,6 +309,7 @@
     list.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
   }
   function search(auto=true) {
+    linkedGame='';
     selectionGoal=input.value;
     document.body.classList.remove('reading');
     if(location.hash) history.replaceState(null,'',location.href.split('#')[0]);
@@ -320,7 +346,7 @@
       if(!picks.size && !$('#goal').value) $('#goal').value=selectionGoal;
       if(selected.id==='landing-recovery') inferLanding();
       picks.add(selected.key);
-      const key=gameKey(input.value);
+      const key=linkedGame||gameKey(input.value);
       if(selected.kind==='names' && selected.examples?.some(e=>gameKey(e.game)===key)) {
         pickedGames.set(selected.key,key);
       }
@@ -364,6 +390,11 @@
     const candidates=rows.filter(r=>r.kind==='names');
     const veto=excluded([...mechanics,...candidates],$('#goal').value+'\n'+$('#limits').value);
     const visited=new Set(), conflicts=new Set();
+    function cite(example) {
+      const label=example.title||example.game;
+      const source=[example.locator,'Checked '+example.reviewed,example.url].filter(Boolean).join(' · ');
+      lines.push('- '+label+(example.kind?' ('+example.kind+')':'')+' — '+example.observation,'  Source — '+source);
+    }
     function add(r) {
       if(visited.has(r)) return;
       if(veto.has(r)) {
@@ -404,7 +435,18 @@
           for(const link of r.links||[]) if(!veto.has(mechanic(link.target)) && (link.type==='exception'||chosen.includes(mechanic(link.target))))
             lines.push('- '+link.target+' — '+link.why);
         }
-        for(const test of r.tests||[]) lines.push('- Check — '+test);
+        if(chosen.includes(r) && r.plan) {
+          const plan=r.plan;
+          lines.push(plan.question, ...plan.options.map(option=>'- '+option), 'Worked example · values to playtest');
+          plan.steps.forEach((step,i)=>lines.push((i+1)+'. '+step));
+          for(const c of plan.cases) lines.push('- '+c.when+' — '+c.then);
+          for(const rule of plan.interrupts) lines.push('- '+rule);
+        }
+        for(const test of new Set([...(r.tests||[]),...(r.plan?.tests||[])])) lines.push('- Check — '+test);
+      }
+      if(chosen.includes(r) && r.observations) {
+        lines.push('','Game examples');
+        for(const id of r.examples) cite(mechanicExample(r,id));
       }
     }
     chosen.forEach(add);
@@ -426,11 +468,14 @@
           lines.push('','Game examples');
           const group=r.examples.length>6?examplesFor(r,pickedGames.get(r.key)||''):r.examples;
           if(group.length>6)lines.push('Showing 6 of '+group.length+' observations. Look up the term in Reference finder for all examples.');
-          for(const e of group.slice(0,6)) lines.push('- '+e.game+' ('+e.kind+') — '+e.observation,
-            '  Source — '+e.locator+' · Checked '+e.reviewed+' · '+e.url);
+          for(const e of group.slice(0,6)) cite(e);
         }
       }
-      if(r.kind==='games') lines.push('','Observed in '+r.name+' — '+r.observation,r.url);
+      if(r.kind==='games') {
+        const game=gameById.get(r.id);
+        if(game.kind || game.locator) cite(game);
+        else lines.push('','Observed in '+r.name+' — '+r.observation,r.url);
+      }
     }
     $('#preview').value=picks.size?lines.join('\n'):'';
     $('#copy').disabled=$('#download').disabled=!picks.size;

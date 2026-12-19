@@ -25,7 +25,7 @@ from datetime import date, timedelta
 from functools import cached_property
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 
@@ -34,6 +34,16 @@ TERM_LISTS = ("aliases", "phrases", "related", "examples")
 PLAN_LISTS = {"options": 2, "steps": 1, "interrupts": 1, "tests": 2}  # Minimum entries.
 PLAN_MIN_CASES = 2
 GAME_TEXT = ("title", "observation", "url", "reviewed")
+OBSERVATION_TEXT = ("observation", "url", "locator", "kind", "reviewed")
+EVIDENCE_KINDS = ("behavior", "implementation", "production")
+DNS_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
+INVISIBLE = re.compile(r"[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u2800\u3164\ufe00-\ufe0f\uffa0\U000e0100-\U000e01ef]")
+SECRET_PARAM = re.compile(
+    r"(?:^|[/?#&;])[^/?#&;=]*(?:token|password|passwd|passphrase|pwd|secret|signature|sig|"
+    r"key(?:[-_]?id)?|credentials?|session(?:[-_]?id)?|auth(?:orization)?|jwt|bearer|code)\s*=", re.I
+)
+# "A*" is a real name, so a single asterisk is allowed.
+MARKUP = re.compile(r"`|\*\*|\]\(|</?[A-Za-z][^>]*>")
 ENGINES = {"unity": "Unity", "unreal": "Unreal", "godot": "Godot"}
 # type: (heading for a term's own links, verb for a single link). Only "requires" is a
 # prerequisite. The order here is the order links are shown and followed.
@@ -171,6 +181,69 @@ def _is_https(url):
         return False
 
 
+def _printable(value):
+    # Some blank glyphs and default-ignorable code points pass str.isprintable().
+    return value.isprintable() and not INVISIBLE.search(value)
+
+
+def _source_url(url):
+    """Accept documentation links, including revision queries and source anchors, offline."""
+    if re.search(r'[\s<>"\\{}|^]|%(?![0-9a-fA-F]{2})', url):
+        return False
+    try:
+        parts = urlsplit(url)
+        decoded = unquote(url, errors="strict")
+    except ValueError:
+        return False
+    host = parts.hostname
+    # Only DNS names. Reject userinfo, ports, numeric IPs and local-only hostnames.
+    if (parts.scheme != "https" or not host or host != parts.netloc.lower()
+            or len(host) > 253 or "." not in host
+            or not re.fullmatch("[a-z]{2,63}", host.rsplit(".", 1)[1])
+            or host.endswith((".localhost", ".local", ".internal", ".lan", ".home", ".arpa"))
+            or not all(DNS_LABEL.fullmatch(label) for label in host.split("."))):
+        return False
+    return (_printable(decoded) and "\\" not in decoded and not SECRET_PARAM.search(decoded)
+            and not re.search(r"://[^/?#]*@", decoded))
+
+
+def _check_evidence(item, where, problems, valid_urls=None):
+    """Validate a scoped observation or glossary example after checking its fields."""
+    before = len(problems)
+    invalid = [k for k, v in item.items()
+               if not _is_text(v) or v != v.strip() or not _printable(v)
+               or (k != "url" and (MARKUP.search(v) or not (re.search(r"[^\W_]", v) or _joined(v))))]
+    if invalid:
+        problems.append(f"{where}: expected plain, non-empty text without control or invisible "
+                        f"characters in {', '.join(invalid)}")
+        return False
+    if item["kind"] not in EVIDENCE_KINDS:
+        problems.append(f"{where}: expected kind {' or '.join(EVIDENCE_KINDS)}")
+    _check_date(item, where, problems)
+    if valid_urls is None or item["url"] not in valid_urls:
+        if not _source_url(item["url"]):
+            problems.append(f"{where}: expected a public HTTPS url without credentials or secrets")
+            return False
+        if valid_urls is not None:
+            valid_urls.add(item["url"])
+    return len(problems) == before
+
+
+def _check_observations(term, where, problems):
+    observations = term["observations"]
+    if not isinstance(observations, dict) or not observations:
+        problems.append(f"{where}: 'observations' must be a non-empty JSON object")
+        return
+    for game_id, note in observations.items():
+        label = f"{where}: observations[{game_id!r}]"
+        if not isinstance(term.get("examples"), list) or game_id not in term["examples"]:
+            problems.append(f"{label}: game must appear in 'examples'")
+        if not isinstance(note, dict) or note.keys() != set(OBSERVATION_TEXT):
+            problems.append(f"{label}: expected an object with exactly {', '.join(OBSERVATION_TEXT)}")
+            continue
+        _check_evidence(note, label, problems)
+
+
 def _check_game(game_id, game, problems):
     """Check one game. Return whether it is valid."""
     where = f"games.json: {game_id}"
@@ -181,6 +254,10 @@ def _check_game(game_id, game, problems):
         problems.append(f"{where}: must be a JSON object")
         return False
     _check_text(game, GAME_TEXT, where, problems)
+    if "locator" in game:
+        _check_text(game, ("locator",), where, problems)
+    if "kind" in game and game["kind"] not in EVIDENCE_KINDS:
+        problems.append(f"{where}: 'kind' must be {' or '.join(EVIDENCE_KINDS)}")
     aliases = game.get("aliases", [])
     if not isinstance(aliases, list) or not all(map(_is_text, aliases)):
         problems.append(f"{where}: 'aliases' must be an array of non-empty strings")
@@ -204,6 +281,8 @@ def _check_term(term, where, problems):
         problems.append(f"{where}: 'id' must be kebab-case")
     for field in TERM_LISTS:
         _check_list(term, field, 1 if field == "phrases" else 0, where, problems)
+    if "observations" in term:
+        _check_observations(term, where, problems)
     if "plan" in term:
         _check_plan(term["plan"], f"{where}: plan", problems)
     return len(problems) == before
@@ -611,7 +690,9 @@ class LookupIndex:
             positions = {
                 pos for _, key, _ in self._titles[whole] for pos in self._linked.get(key, ())
             }
-            matches = sorted((self.terms[pos] for pos in positions), key=lambda t: t["id"])
+            # Keep the game's own featured observations first as scoped examples accumulate.
+            matches = sorted((self.terms[pos] for pos in positions),
+                             key=lambda t: (bool(t.get("observations")), t["id"]))
             return [(100.0, term) for term in matches[:limit]]
 
         runs = _runs(query)
@@ -764,6 +845,14 @@ def find_plan(query, terms, games):
     ranked = search(query, terms, games, len(terms))
     for score, term in ranked:
         if "plan" in term and score >= max(MIN_PLAN_SCORE, ranked[0][0] * PLAN_SHARE_OF_BEST):
+            # A one-word topic can be a perfect name match while missing the
+            # requested behavior. Require more than that topic for a specific plan.
+            content = _stems(query) - WEAK_STEMS
+            if len(content) > 1:
+                fields = [*_names(term), *term["phrases"], term["definition"],
+                          term["implementation"], *term["plan"]["steps"], *term["plan"]["options"]]
+                if not any(len(_stems(field) & content) >= 2 for field in fields):
+                    continue
             return score, term
     return None
 
@@ -879,12 +968,27 @@ def shortest_path(graph, start, goal):
 # --- Commands ---------------------------------------------------------------
 
 
+def _example(term, games, game_id):
+    """Keep the game's identity and apply only this mechanic's evidence."""
+    return {**games[game_id], **term.get("observations", {}).get(game_id, {})}
+
+
 def _examples(term, games):
-    return [{"id": game_id, **games[game_id]} for game_id in term["examples"]]
+    return [{"id": game_id, **_example(term, games, game_id)} for game_id in term["examples"]]
 
 
 def _expand(score, term, games):
-    return {**term, "examples": _examples(term, games), "score": score}
+    result = {**term, "examples": _examples(term, games), "score": score}
+    result.pop("observations", None)
+    return result
+
+
+def _source_note(game):
+    return " · ".join(filter(None, (game.get("kind"), game.get("locator"), f"reviewed {game['reviewed']}")))
+
+
+def _print_source(game):
+    print(f"    Source ({_source_note(game)}): {game['url']}")
 
 
 def _summary(term):
@@ -943,7 +1047,7 @@ def command_search(args, terms, games):
             _print_field("Related", ", ".join(result["related"]))
         for game in result["examples"]:
             _print_field(f"Example, {game['title']}", game["observation"])
-            print(f"    Source (reviewed {game['reviewed']}): {game['url']}")
+            _print_source(game)
         _print_field("Reviewed", result["reviewed"])
         if "plan" in result:
             print(f"  Plan available: python gamedev.py plan {result['id']}")
@@ -1052,7 +1156,7 @@ def _print_choices(query, found, games):
         game = games[found["game"]]
         print(game["title"])
         _print_field("Observed", game["observation"])
-        print(f"    Source (reviewed {game['reviewed']}): {game['url']}")
+        _print_source(game)
         if not found["suggestions"]:
             print("No mechanics are linked to this game yet.")
             return
@@ -1124,13 +1228,13 @@ def _print_neighbour_example(root, by_id, games, graph):
         print("  No directly linked term has one either.")
         return
     link, neighbour = found
-    game = games[neighbour["examples"][0]]
+    game = _example(neighbour, games, neighbour["examples"][0])
     source, target = by_id[link["source"]]["term"], by_id[link["target"]]["term"]
     _print_wrapped(f"Context from a linked term, {_label(neighbour)} "
                    f"({source} {LINK_TYPES[link['type']][1]} {target}):")
     _print_wrapped(f"{game['title']} illustrates {neighbour['term']}. "
                    f"{game['observation']}", "    ")
-    print(f"    Source (reviewed {game['reviewed']}): {game['url']}")
+    _print_source(game)
 
 
 def _print_graph(args, found, root, edges, by_id, games, graph):
@@ -1166,7 +1270,7 @@ def _print_graph(args, found, root, edges, by_id, games, graph):
         _print_list("Test", root["tests"])
     for game in root["examples"]:
         _print_field(f"Seen in {game['title']}", game["observation"])
-        print(f"    Source (reviewed {game['reviewed']}): {game['url']}")
+        _print_source(game)
     if not root["examples"]:
         _print_neighbour_example(root, by_id, games, graph)
 
@@ -1273,6 +1377,8 @@ def command_check(args, terms, games, graph):
 def command_stale(args, terms, games, graph):
     records = [("term", term["id"], term["term"], term["reviewed"]) for term in terms]
     records += [("game", key, game["title"], game["reviewed"]) for key, game in games.items()]
+    records += [("observation", f"{term['id']}/{key}", games[key]["title"], note["reviewed"])
+                for term in terms for key, note in term.get("observations", {}).items()]
     if graph:
         records.append(("graph", "graph.json", "Knowledge graph", graph["reviewed"]))
     today = date.today()

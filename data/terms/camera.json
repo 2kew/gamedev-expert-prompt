@@ -19,8 +19,19 @@
       "camera-lookahead",
       "input-dead-zone"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "sonic-the-hedgehog-genesis"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "sonic-the-hedgehog-genesis": {
+        "url": "https://raw.githubusercontent.com/sonicretro/s1disasm/AS/_inc/ScrollHoriz%20%26%20ScrollVertical.asm",
+        "locator": "Sonic Retro disassembly, MoveScreenHoriz, lines 34–55",
+        "kind": "implementation",
+        "observation": "The horizontal camera holds position while the player is between 144 and 159 pixels from the left of a 320-pixel view.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "camera-damping",
@@ -40,8 +51,19 @@
       "camera-dead-zone",
       "camera-lookahead"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "celeste-64-fragments-of-the-mountain"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "celeste-64-fragments-of-the-mountain": {
+        "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Actors/Player.cs",
+        "locator": "Player.cs lines 474–478",
+        "kind": "implementation",
+        "observation": "The update moves the camera through a fraction of its remaining distance to the target. The fraction depends on elapsed time.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "camera-lookahead",
@@ -62,8 +84,19 @@
       "camera-dead-zone",
       "camera-damping"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "supertux"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "supertux": {
+        "url": "https://raw.githubusercontent.com/SuperTux/supertux/master/src/object/camera.cpp",
+        "locator": "Camera horizontal scrolling, lines 548–565",
+        "kind": "implementation",
+        "observation": "Walking right moves the player's framing toward the left of the screen, opening space ahead. The horizontal framing point stays between 40% and 60% of screen width.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "camera-shake",
@@ -174,8 +207,19 @@
       "hitstop",
       "camera-shake"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "quake"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "quake": {
+        "url": "https://raw.githubusercontent.com/id-Software/Quake/master/WinQuake/view.c",
+        "locator": "WinQuake view.c, V_ParseDamage and CSHIFT_DAMAGE decay at line 557",
+        "kind": "implementation",
+        "observation": "Taking damage increases the player’s screen tint up to a cap of 150. The tint strength then decays with elapsed time.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "audio-ducking",
@@ -193,8 +237,19 @@
     "related": [
       "adaptive-music"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "full-throttle-scummvm"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "full-throttle-scummvm": {
+        "url": "https://raw.githubusercontent.com/scummvm/scummvm/master/engines/scumm/imuse_digi/dimuse_engine.cpp",
+        "locator": "Digital iMUSE, GID_FT on line 62 and speech gain reduction at lines 466–519",
+        "kind": "implementation",
+        "observation": "While speech plays, the ScummVM implementation targets 82/128 of the music group volume for Full Throttle. It restores the normal target when speech ends.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "adaptive-music",
@@ -215,7 +270,9 @@
       "adaptive-pacing",
       "hysteresis"
     ],
-    "examples": [],
+    "examples": [
+      "karmaflow-the-rock-opera-videogame-act-i-act-ii"
+    ],
     "reviewed": "2026-12-16",
     "plan": {
       "question": "Should combat add intensity to the current tune, or should a new piece begin?",
@@ -249,6 +306,15 @@
         "Cross the detection edge repeatedly. Listen for a single musical entrance with no restarting beat.",
         "Finish a conversation after combat ends. Volume should return to exploration level without resurrecting drums."
       ]
+    },
+    "observations": {
+      "karmaflow-the-rock-opera-videogame-act-i-act-ii": {
+        "url": "https://store.steampowered.com/app/317940/",
+        "locator": "Steam About the Game (Fronkon snapshot 6acd6844), Key features, adaptive music system",
+        "kind": "behavior",
+        "observation": "Actions that change the environment also influence the tone of the music in this rock opera.",
+        "reviewed": "2026-12-18"
+      }
     }
   },
   {
@@ -268,7 +334,9 @@
       "target-lock",
       "hysteresis"
     ],
-    "examples": [],
+    "examples": [
+      "celeste-64-fragments-of-the-mountain"
+    ],
     "reviewed": "2026-12-16",
     "plan": {
       "question": "When a wall crowds the camera, should it move closer or slide toward the open shoulder?",
@@ -302,6 +370,15 @@
         "Back through a doorway while orbiting. The lens should stay outside the walls without flipping shoulders repeatedly.",
         "Aim at a fixed mark while the wall clears. Check the reticle and return distance."
       ]
+    },
+    "observations": {
+      "celeste-64-fragments-of-the-mountain": {
+        "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Actors/Player.cs",
+        "locator": "Player.cs lines 563–589, GetCameraTarget",
+        "kind": "implementation",
+        "observation": "A ray tests the path from the look-at point toward the camera. An odd intersection count brings the target position to the hit, and an upward probe adds ceiling clearance.",
+        "reviewed": "2026-12-18"
+      }
     }
   }
 ]

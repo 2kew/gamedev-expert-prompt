@@ -15,8 +15,8 @@ class AnswerTests(unittest.TestCase):
             self.assertEqual(second["game"]["title"], "Portal 2")
             self.assertFalse(second["glossary"])
             first = answer.answer("Portal", folder=folder)
-            self.assertIsNone(first["game"])
-            self.assertFalse(first["choices"])
+            self.assertEqual(first["game"]["title"], "Portal")
+            self.assertTrue(first["choices"])
             self.assertEqual(first["glossary"][0]["examples"][0]["game"], "Portal")
             promoted = answer.answer("Coyote time", folder=folder)
             self.assertEqual(promoted["reviewed"][0]["id"], "coyote-time")
@@ -26,13 +26,8 @@ class AnswerTests(unittest.TestCase):
         for title in ("Portal", "Portal 2", "The Last of Us", "The Last of Us Part II"):
             direct = answer.answer(title)
             self.assertTrue(direct["glossary"])
-            if title in ("Portal", "The Last of Us"):
-                self.assertEqual(direct["status"], "glossary")
-                self.assertIsNone(direct["game"])
-                self.assertFalse(direct["choices"])
-            else:
-                self.assertEqual(direct["status"], "game")
-                self.assertEqual(direct["game"]["title"], title)
+            self.assertEqual(direct["status"], "game")
+            self.assertEqual(direct["game"]["title"], title)
             for prefix in ("like ", "the game ", "in "):
                 with self.subTest(title=title, prefix=prefix):
                     result = answer.answer(prefix + title)
@@ -167,8 +162,11 @@ class AnswerTests(unittest.TestCase):
         self.assertEqual([r["term"] for r in choice["glossary"]], ["Bloom", "Volumetric fog"])
 
     def test_no_unearned_direct_example(self):
-        result = answer.answer("camera damping")
-        if result["reviewed"][0]["examples"]:
-            self.skipTest("Camera damping has gained a direct game example.")
+        terms, games = answer.gamedev.load(answer.gamedev.DATA_DIR)
+        graph = answer.gamedev.load_graph(answer.gamedev.DATA_DIR, terms)
+        camera = next(t for t in terms if t["id"] == "camera-damping")
+        camera["examples"] = []
+        camera.pop("observations", None)
+        result = answer.answer("camera damping", catalog=(terms, games, graph))
         self.assertIn("No direct game example", answer.markdown(result))
         self.assertNotIn("## Observed in games", answer.markdown(result))

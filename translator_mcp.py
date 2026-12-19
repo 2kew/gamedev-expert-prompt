@@ -280,9 +280,9 @@ def build_server(
 
         With to, find a shortest path. A comparison or alternative is not a prerequisite.
         """
-        terms, _, graph_data = catalog(with_graph=True, optional=True)
+        terms, games, graph_data = catalog(with_graph=True, optional=True)
         rows = baseline.load(vocabulary_dir)
-        index = connections.build(rows, terms, graph_data)
+        index = connections.build(rows, terms, graph_data, games=games)
         node = index.describe(query)
         return {"query": query, "node": baseline.example_page(node, query, example_offset) if node else None,
                 "to": to, "path": index.path(query, to) if to else None}

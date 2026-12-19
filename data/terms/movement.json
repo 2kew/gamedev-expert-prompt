@@ -11,7 +11,8 @@
       "my jump is a little late",
       "I already ran off the platform",
       "I pressed jump but fell off the edge",
-      "my jump doesn’t count after leaving a platform"
+      "my jump doesn’t count after leaving a platform",
+      "I press jump and fall off"
     ],
     "definition": "A ground jump still works briefly after you walk off an edge.",
     "implementation": "Start a short grace timer when ground support is lost without jumping. Spend it on the first jump and reset on landing.",
@@ -40,7 +41,8 @@
       "I press jump before my character lands",
       "my jump doesn’t count when I land",
       "I pressed jump a moment before hitting the ground",
-      "my jump input gets lost right before landing"
+      "my jump input gets lost right before landing",
+      "I press jump as I fall right before landing"
     ],
     "definition": "An early jump press waits briefly for the next legal jump.",
     "implementation": "Record the press time. Consume it once on landing if still fresh. Decide whether release cancels it and clear it on respawn.",
@@ -109,8 +111,19 @@
       "jump-buffering",
       "animation-cancel"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "celeste-64-fragments-of-the-mountain"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "celeste-64-fragments-of-the-mountain": {
+        "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Data/Controls.cs",
+        "locator": "Controls constructor, Jump action on line 24 and ConsumePress on line 40",
+        "kind": "implementation",
+        "observation": "The Jump action has a 0.1 second press buffer. The shared input cleanup can consume that pending press.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "variable-jump-height",
@@ -129,8 +142,19 @@
       "apex-gravity",
       "air-control"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "celeste-64-fragments-of-the-mountain"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "celeste-64-fragments-of-the-mountain": {
+        "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Actors/Player.cs",
+        "locator": "Player.cs lines 728–731 and 1163–1180",
+        "kind": "implementation",
+        "observation": "For a manual jump, continuing to hold the button sustains upward velocity for a short window. Early release ends that window and lets gravity take over.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "apex-gravity",
@@ -172,8 +196,19 @@
       "coyote-time",
       "air-control"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "dragon-ball-fighterz"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "dragon-ball-fighterz": {
+        "url": "https://glossary.infil.net/?t=Double%20Jump",
+        "locator": "Infil, Fighting Game Glossary, Double Jump entry",
+        "kind": "behavior",
+        "observation": "An airborne fighter can jump a second time before touching down.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "corner-correction",
@@ -213,8 +248,19 @@
       "acceleration",
       "apex-gravity"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "celeste-64-fragments-of-the-mountain"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "celeste-64-fragments-of-the-mountain": {
+        "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Actors/Player.cs",
+        "locator": "Player.cs lines 597-618, RelativeMoveInput, and 1101-1123, airborne acceleration",
+        "kind": "implementation",
+        "observation": "Airborne steering moves horizontal velocity toward the camera-relative input direction. The adjustment rate depends on movement and facing.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "acceleration",
@@ -231,8 +277,19 @@
       "deceleration",
       "air-control"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "celeste-64-fragments-of-the-mountain"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "celeste-64-fragments-of-the-mountain": {
+        "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Actors/Player.cs",
+        "locator": "Player.cs lines 1061–1098",
+        "kind": "implementation",
+        "observation": "Below the turning threshold, ground movement approaches requested horizontal velocity by an acceleration step scaled by elapsed time.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "deceleration",
@@ -256,8 +313,19 @@
       "acceleration",
       "input-dead-zone"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "celeste-64-fragments-of-the-mountain"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "celeste-64-fragments-of-the-mountain": {
+        "url": "https://raw.githubusercontent.com/EXOK/Celeste64/6edfe1ebd2a21a6134d7675a28e357891025407e/Source/Actors/Player.cs",
+        "locator": "Player.cs line 20, AirFrictionMult, and lines 995-1006, friction without input",
+        "kind": "implementation",
+        "observation": "With no movement input, horizontal velocity approaches zero. The player controller applies a smaller friction rate in the air.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "input-dead-zone",
@@ -277,8 +345,19 @@
       "deceleration",
       "aim-assist"
     ],
-    "examples": [],
-    "reviewed": "2026-12-16"
+    "examples": [
+      "quake-iii-arena"
+    ],
+    "reviewed": "2026-12-16",
+    "observations": {
+      "quake-iii-arena": {
+        "url": "https://raw.githubusercontent.com/id-Software/Quake-III-Arena/master/code/unix/linux_joystick.c",
+        "locator": "Linux joystick axis processing, lines 180–190",
+        "kind": "implementation",
+        "observation": "The Linux joystick handler sets a directional bit only when a normalized axis goes below the negative threshold or above the positive threshold.",
+        "reviewed": "2026-12-18"
+      }
+    }
   },
   {
     "id": "toggle-controls",
