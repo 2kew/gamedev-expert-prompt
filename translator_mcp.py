@@ -48,8 +48,8 @@ INSTRUCTIONS = """\
 Use answer for a complete first pass on a game idea, including evidence and project-independent checks.
 For graphics, animation authoring, audio, networking and production, use vocabulary for more options.
 For gameplay, start with search or semantic_search, then pass the chosen term id to graph
-or plan. If those miss, try vocabulary. Its unreviewed suggestions can include a technical
-note with comparisons, a proposed change, a check and an engine reference. The reference
+or plan. If those miss, try vocabulary. Glossary entries include implementation ideas,
+checks and related terms. Some include an engine reference. The reference
 explains a technique and supplies no game evidence.
 Matches are suggestions: compare the definition with the request. Keep "don't", "unless" and
 "only" as separate constraints. Use compose for multiple mechanics and check its interpretation
@@ -274,8 +274,8 @@ def build_server(
     def vocabulary(query: Query, limit: Limit = 5) -> dict[str, Any]:
         """Find technical game development terms or fill gaps in the reviewed search.
 
-        Try "god rays" or "visible flashlight beam". Some unreviewed rows have a note with
-        definition, try, check, compare and url. Rows have no id for graph or plan.
+        Try "god rays" or "visible flashlight beam". Glossary rows include a definition,
+        implementation, check and related term. Rows have no id for graph or plan.
         """
         terms, _ = catalog()
         try:

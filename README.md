@@ -24,7 +24,7 @@ python answer.py "FTL" --json
 
 The first request finds **Tactical pause**. Look at the linked game observations, then decide how input and time should interact in your game. The flashlight request suggests **Volumetric lighting** and explains how to distinguish the beam from a halo. Replace the example path with a trusted game root. The scanner reads local files without running the game. It may miss settings selected at runtime.
 
-Agents can use the [read-only answer tool](docs/agent-access.md#tools) without access to project files. Check proposed rules against the player's exceptions. Candidate vocabulary, nearby game examples and verified observations about the selected term are labeled separately.
+Agents can use the [read-only answer tool](docs/agent-access.md#tools) without access to project files. Check proposed rules against the player's exceptions. Glossary entries, nearby game examples and verified observations about the selected term are labeled separately.
 
 ## Play with the controls in Motion Lab
 
@@ -72,7 +72,7 @@ See [setup for Codex, Claude Code, Cursor and chat](docs/agent-access.md) for wh
 
 ## Browse the vocabulary
 
-Start with a moment you can picture. The [baseline list](vocabulary/README.md) pairs everyday requests with candidate terms. Use it to find names and compare ideas. The [reviewed catalog](#browse-the-database) adds implementation choices, tradeoffs, connected mechanics, tests and game sources where available.
+Start with a moment you can picture. The [glossary](vocabulary/README.md) covers **1,198 terms across 80 topics**. Each entry includes a request, a definition, one implementation idea, an observable check and a comparison. The [mechanics catalog](#browse-the-database) adds system dependencies, tradeoffs, engine guidance and game observations where available.
 
 | I want to explore… | Start with… |
 | --- | --- |
@@ -235,7 +235,7 @@ The JSON files are the shared vocabulary. A tool can read them directly or call 
 
 ## Keep it current
 
-Run `python pipeline.py status` for published coverage, private review counts and daily research capacity. The [daily queue](docs/research.md) reserves up to 30 game leads and 45 concepts per day. Over seven days that is 105 times the previous two-game, three-concept weekly ceiling. Source availability and independent review determine how many reach publication. A person can approve an [exact batch](docs/batches.md) in one decision. For a local load test in a source checkout, `python benchmark.py` runs 100 synthetic drafts in temporary storage.
+Run `python pipeline.py status` for published coverage, private review counts and daily research capacity. The [daily queue](docs/research.md) reserves up to 30 game leads and 45 concepts per day. Over seven days that is 105 times the previous two-game, three-concept weekly ceiling. Source availability and independent review determine how many reach publication. Maintainers can approve an [exact batch](docs/batches.md) or enable [standing approval](docs/batches.md#standing-approval) for independently verified additions. New installations have automatic publication disabled. For a local load test in a source checkout, `python benchmark.py` runs 100 synthetic drafts in temporary storage.
 
 Run `python research.py brief` to see what needs research, including missing examples, gaps people chose to share and a rotating topic. The [maintenance routine](docs/research.md) explains how a scheduled agent researches sources and gets an independent review. Installing this repository alone does not schedule jobs. Searches do not automatically log misses.
 

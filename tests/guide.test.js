@@ -22,7 +22,16 @@ test('offline field guide, Motion Lab and brief handoff', {
     assert.equal(await page.textContent('article h2'),expected);
   };
   await search('Foot IK','Foot IK');
-  assert.match(await page.textContent('.eyebrow'),/Unreviewed/);
+  assert.match(await page.textContent('.eyebrow'),/Glossary/);
+  assert.match(await page.textContent('article'),/inspect both soles/);
+  await page.click('#pick');
+  await page.click('#brief');
+  assert.match(await page.inputValue('#preview'),/Compare — Foot locking/);
+  await page.click('#items button');
+  await page.fill('#goal','');
+  await page.click('#close');
+  await page.click('article [data-key="names/foot-locking"]');
+  assert.equal(await page.textContent('article h2'),'Foot locking');
   await page.click('#samples button:text("God rays")');
   assert.equal(await page.textContent('article h2'),'Light shafts');
   await page.click('article [data-key="names/volumetric-lighting"]');
@@ -35,7 +44,7 @@ test('offline field guide, Motion Lab and brief handoff', {
   await page.fill('#limits','No bloom. Keep volumetric lighting.');
   assert.doesNotMatch(await page.inputValue('#preview'),/Conflict/);
   await page.fill('#limits','');
-  assert.match(await page.inputValue('#preview'),/Unreviewed lead to verify — Volumetric lighting/);
+  assert.match(await page.inputValue('#preview'),/Glossary — Volumetric lighting/);
   assert.match(await page.inputValue('#preview'),/Check — Look across the beam/);
   assert.match(await page.inputValue('#preview'),/Compare — Volumetric fog, Light shafts, Bloom/);
   await page.click('#items button');

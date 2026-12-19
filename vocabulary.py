@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Look up baseline terms: a wide, unreviewed word list kept apart from the catalog.
+"""Look up editorial glossary entries and any remaining candidate names.
 
     python vocabulary.py check
     python vocabulary.py search "keep both feet on the stairs" --limit 3 --json
@@ -23,6 +23,9 @@ VOCABULARY_DIR = Path(__file__).resolve().parent / "vocabulary"
 HEADER = "| Term | What someone might ask for |"
 WARNING = "Baseline suggestions only. Check the fit before building."
 DIVIDER = "| --- | --- |"
+GLOSSARY = "Reviewed glossary. Implementation ideas and checks are suggestions for your project."
+FULL_HEADER = HEADER + " Meaning | One way to build it | How to check | Compare |"
+FULL_DIVIDER = DIVIDER + " --- | --- | --- | --- |"
 # "A*" is a real name, so a single asterisk is allowed.
 MARKUP = re.compile(r"`|\*\*|\]\(|</?[A-Za-z][^>]*>")
 NOTE_TEXT = ("definition", "try", "check", "url")
@@ -87,19 +90,25 @@ def _attach_notes(folder, rows, problems):
         by_term[term]["note"] = note
 
 
-def _read_row(line, where, problems):
-    """Return (term, request), or None plus a problem."""
+def _read_row(line, where, problems, complete=False):
     cells = [cell.strip() for cell in line.split("|")]
-    if len(cells) != 4 or cells[0] or cells[3]:
-        problems.append(f"{where}: a row must look like '| term | request |'")
-    elif not cells[1] or not cells[2]:
+    if len(cells) != (8 if complete else 4) or cells[0] or cells[-1]:
+        problems.append(f"{where}: " + ("expected six glossary fields" if complete
+                                        else "a row must look like '| term | request |'"))
+    elif any(not value for value in cells[1:-1]):
         problems.append(f"{where}: the term and the request cannot be blank")
     elif not gamedev._joined(cells[1]):
         problems.append(f"{where}: the term must include a letter or digit")
     elif MARKUP.search(line):
         problems.append(f"{where}: use plain text without markup")
     else:
-        return cells[1], cells[2]
+        row = {"term": cells[1], "request": cells[2]}
+        if complete:
+            if (len(set(cells[2:6])) != 4 or any(len(v.split()) < 4 for v in cells[3:6])
+                    or any(not v.isprintable() for v in cells[1:-1])):
+                problems.append(f"{where}: supply distinct, readable meaning, implementation and check")
+            row.update(definition=cells[3], implementation=cells[4], check=cells[5], related=cells[6])
+        return row
     return None
 
 
@@ -127,26 +136,28 @@ def _read_file(path, source, problems):
             topic, table = heading[2], None
             opened = where
             filled[opened] = False
-            if len(filled) == 1 and intro != WARNING:
+            if len(filled) == 1 and intro not in (WARNING, GLOSSARY):
                 problems.append(f"{where}: the baseline warning is missing. Expected: {WARNING}")
         elif topic is None:
             intro = line
             if line.startswith(("|", "#")):
                 problems.append(f"{where}: expected a '## Topic' heading first")
         elif table is None:
-            if line == HEADER:
+            expected = FULL_HEADER if intro == GLOSSARY else HEADER
+            if line == expected:
                 table = "divider"
             else:
-                problems.append(f"{where}: expected the table header '{HEADER}'")
+                problems.append(f"{where}: expected the table header '{expected}'")
                 table = "rows"
         elif table == "divider":
-            if line != DIVIDER:
-                problems.append(f"{where}: expected '{DIVIDER}' below the table header")
+            divider = FULL_DIVIDER if intro == GLOSSARY else DIVIDER
+            if line != divider:
+                problems.append(f"{where}: expected '{divider}' below the table header")
             table = "rows"
         else:
             filled[opened] = True
-            if row := _read_row(line, where, problems):
-                yield where, {"term": row[0], "topic": topic, "request": row[1], "source": source}
+            if row := _read_row(line, where, problems, intro == GLOSSARY):
+                yield where, {**row, "topic": topic, "source": source}
     if topic is None:
         problems.append(f"{source}: no '## Topic' heading found")
     problems += [f"{where}: the topic has no terms" for where, used in filled.items() if not used]
@@ -168,22 +179,30 @@ def load(folder=VOCABULARY_DIR):
                 problems.append(f"{where}: duplicate term {row['term']!r}, also at {owner}")
             rows.append(row)
     _attach_notes(folder, rows, problems)
+    complete = {row["term"] for row in rows if "definition" in row}
+    for row in rows:
+        if "related" in row and (row["related"] == row["term"] or row["related"] not in complete):
+            problems.append(f"{row['source']}: {row['term']}: compare a different glossary entry")
     if problems:
         raise gamedev.DataError(problems)
     return rows
 
 
-def unreviewed(rows, terms):
-    """Drop rows whose name is already a name, id or alias in the reviewed catalog."""
+def visible(rows, terms):
+    """Hide duplicates when a glossary concept graduates to a full mechanic entry."""
     names = {gamedev._joined(name) for term in terms for name in gamedev._names(term)}
     return [row for row in rows if gamedev._joined(row["term"]) not in names]
+
+
+# Kept for clients using the original function to filter duplicate names.
+unreviewed = visible
 
 
 def search_result(query, rows, terms, limit=5):
     """The JSON answer shared by this command and the MCP tool."""
     whole = gamedev._joined(query)
     exact, aliased, qualified, described, others = [], [], [], [], []
-    for row in unreviewed(rows, terms):
+    for row in visible(rows, terms):
         note = row.get("note", {})
         aliases = note.get("aliases", [])
         phrases = [row["request"], *note.get("phrases", [])]
@@ -200,20 +219,27 @@ def search_result(query, rows, terms, limit=5):
             # The shape gamedev.search ranks. These records never join the reviewed ones.
             others.append({
                 "id": row["term"], "term": row["term"], "aliases": aliases,
-                "phrases": phrases, "definition": row["topic"],
-                "implementation": "", "tradeoff": "", "examples": [], "row": row,
+                "phrases": phrases, "definition": row["topic"] + " " + row.get("definition", ""),
+                "implementation": row.get("implementation", ""), "tradeoff": row.get("check", ""),
+                "examples": [], "row": row,
             })
     results = exact + aliased + qualified + described
     if len(results) < limit:
         results.extend(record["row"] for _, record in gamedev.search(query, others, {}, limit)
                        if record["row"] not in described)
-    return {"query": query, "status": "baseline", "results": results[:limit]}
+    hits = results[:limit]
+    types = {"glossary" if "definition" in row else "baseline" for row in (hits or rows)}
+    status = types.pop() if len(types) == 1 else "mixed"
+    return {"query": query, "status": status, "results": hits}
 
 
 def command_check(args, rows, terms):
     files = {row["source"] for row in rows}
     topics = {(row["source"], row["topic"]) for row in rows}
-    print(f"OK: {len(rows)} baseline terms, {len(topics)} topics, {len(files)} file{'s' if len(files) != 1 else ''}.")
+    count = sum("definition" in r for r in rows)
+    label = "vocabulary" if count else "baseline"
+    print(f"OK: {len(rows)} {label} terms, {len(topics)} topics, {len(files)} file{'s' if len(files) != 1 else ''}.")
+    print(f"{count} complete glossary entries, {len(rows) - count} open candidates.")
     visible = {row["term"] for row in unreviewed(rows, terms)}
     print(f"{len(rows) - len(visible)} hidden by a matching reviewed name, ID or alias.")
     for row in rows:
@@ -230,12 +256,19 @@ def command_search(args, rows, terms):
     if reviewed:
         print(f"Reviewed entry available. Try python gamedev.py graph {reviewed['id']}")
     if not result["results"]:
-        print("No baseline terms match. Try fewer or different words.")
+        print("No glossary terms match. Try fewer or different words." if result["status"] == "glossary"
+              else "No baseline terms match. Try fewer or different words.")
         return
-    print("Baseline terms, not reviewed:")
+    print({"glossary": "Reviewed glossary", "baseline": "Baseline terms, not reviewed:",
+           "mixed": "Glossary and open candidates"}[result["status"]])
     for row in result["results"]:
         print(f"\n{row['term']}  ({row['topic']}, {row['source']})")
+        if result["status"] == "mixed":
+            print("Reviewed glossary" if "definition" in row else "Candidate, not reviewed")
         gamedev._print_wrapped(row["request"])
+        if "definition" in row:
+            for field in ("definition", "implementation", "check", "related"):
+                gamedev._print_field(field.title(), row[field])
         if note := row.get("note"):
             gamedev._print_wrapped(note["definition"])
             if note["aliases"]:
@@ -249,7 +282,7 @@ def command_search(args, rows, terms):
 
 def main(argv=None, folder=VOCABULARY_DIR, data_dir=gamedev.DATA_DIR):
     parser = argparse.ArgumentParser(
-        prog="vocabulary.py", description="Look up unreviewed baseline terms, offline."
+        prog="vocabulary.py", description="Look up game development vocabulary offline."
     )
     commands = parser.add_subparsers(dest="command", required=True)
     check = commands.add_parser("check", help="validate and count the baseline terms")

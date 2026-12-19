@@ -1,425 +1,425 @@
 # Action vocabulary
 
-Baseline suggestions only. Check the fit before building.
+Reviewed glossary. Implementation ideas and checks are suggestions for your project.
 
 ## Ground movement
 
-| Term | What someone might ask for |
-| --- | --- |
-| Analog movement | Let me walk slowly when I push the stick gently. |
-| Sprint | Let me hold a button to run much faster. |
-| Crouch | Let me duck down to fit under low pipes. |
-| Prone | Let me lie flat on the ground to stay hidden. |
-| Sneaking | Let me move slowly so my steps stay quiet. |
-| Strafing | Let me step sideways while still facing the enemy. |
-| Camera-relative movement | Pushing up should always move me away from the screen. |
-| Tank controls | Left and right should turn my character instead of moving sideways. |
-| Eight-way movement | Only let me move straight or diagonally, nothing in between. |
-| Grid-based movement | Move my character exactly one square with each press. |
-| Click-to-move | Walk my character to wherever I click on the ground. |
-| Auto-run | Keep me running forward without holding the button down. |
-| Momentum-based movement | Make me build up speed and carry it through turns. |
-| Bunny hopping | Let skilled players keep gaining speed by chaining hops. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Analog movement | Let me walk slowly when I push the stick gently. | Stick direction and displacement control travel direction and speed. | Reserve the inner third of stick travel for careful walking. | Compare full diagonal and forward input for unintended extra speed. | Response curve |
+| Sprint | Let me hold a button to run much faster. | Sprinting raises the character's running speed while active. | Drain stamina only while moving above regular running speed. | Hold sprint against a wall and watch for stamina loss. | Auto-run |
+| Crouch | Let me duck down to fit under low pipes. | Crouching lowers the body to fit under low obstacles. | Test standing clearance before expanding the crouched collision shape. | Release crouch under a pipe and check for head clipping. | Prone |
+| Prone | Let me lie flat on the ground to stay hidden. | A prone character lies flat and can crawl close to cover. | Pivot the crawling body around the hips in narrow spaces. | Turn beside a wall and watch for feet passing through. | Crouch |
+| Sneaking | Let me move slowly so my steps stay quiet. | Sneaking reduces movement cues that nearby enemies can detect. | Shrink the audible footstep radius when crossing carpet slowly. | Compare guard reactions to walking and sneaking over identical tiles. | Crouch |
+| Strafing | Let me step sideways while still facing the enemy. | Strafing moves the character sideways while preserving their facing direction. | Keep the chest aimed at the target during lateral steps. | Circle a stationary opponent and watch for sudden facing reversals. | Twin-stick controls |
+| Camera-relative movement | Pushing up should always move me away from the screen. | The camera's orientation determines which direction movement inputs send the character. | Use the camera's horizontal heading as the forward reference. | Look straight down and verify forward still moves consistently. | Tank controls |
+| Tank controls | Left and right should turn my character instead of moving sideways. | Forward drives along the character's heading while sideways input turns them. | Allow rotation in place before committing to forward travel. | Cross a camera cut while holding forward and check heading. | Camera-relative movement |
+| Eight-way movement | Only let me move straight or diagonally, nothing in between. | Movement snaps to four cardinal directions and four diagonals. | Add a small angular margin before switching direction sectors. | Hold near a sector boundary and watch for direction flicker. | Grid-based movement |
+| Grid-based movement | Move my character exactly one square with each press. | Movement follows discrete cells arranged on a grid. | Reserve destination cells before starting each walking animation. | Send two units toward one empty cell and check overlap. | Eight-way movement |
+| Click-to-move | Walk my character to wherever I click on the ground. | Selecting a destination directs the character to travel there automatically. | Mark the closest reachable spot when players click inaccessible ground. | Close a gate midway and check whether the route updates. | Auto-run |
+| Auto-run | Keep me running forward without holding the button down. | Automatic running maintains forward movement after the player releases the controls. | Let backward input cancel running immediately without starting a reverse step. | Open a conversation while running and check for continued movement. | Sprint |
+| Momentum-based movement | Make me build up speed and carry it through turns. | Velocity carries between inputs and changes gradually under acceleration. | Limit sideways acceleration more sharply during fast downhill turns. | Reverse at full speed and measure the distance before stopping. | Braking distance |
+| Bunny hopping | Let skilled players keep gaining speed by chaining hops. | Repeated jumps timed around landing preserve or build movement speed. | Reward precisely timed takeoffs with a brief reduction in ground friction. | Compare chained hops at different frame rates for unequal speed gains. | Momentum-based movement |
 
 ## Traversal
 
-| Term | What someone might ask for |
-| --- | --- |
-| Vaulting | Let me hop over a low wall without stopping. |
-| Mantling | Let me pull myself up onto a chest-high ledge. |
-| Ledge grab | Catch the edge with my hands when I barely miss. |
-| Ledge shimmy | Let me move sideways while hanging from an edge. |
-| Free climbing | Let me climb almost any cliff I can reach. |
-| Wall run | Let me sprint along a wall for a few steps. |
-| Wall slide | Make me slip down slowly when I press against a wall. |
-| Grappling hook | Let me fire a line and pull myself to a rooftop. |
-| Rope swinging | Let me swing across a gap and let go midair. |
-| Zipline | Let me ride a cable quickly down to the next area. |
-| Gliding | Let me open a cape and float down slowly. |
-| Swimming | Let me paddle on the surface and dive below it. |
-| Jetpack | Let me push myself upward until the fuel runs out. |
-| Rail grinding | Let me slide along metal rails on my shoes. |
-| Air dash | Give me a quick burst sideways while I am off the ground. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Vaulting | Let me hop over a low wall without stopping. | Vaulting carries a moving character over a low obstacle. | Check landing clearance beyond the barrier before starting the vault. | Approach two adjacent fences and watch for landing inside the second. | Mantling |
+| Mantling | Let me pull myself up onto a chest-high ledge. | Mantling pulls a character up onto a reachable raised surface. | Reserve standing room above the lip before starting the climb. | Try climbing beneath a low ceiling and check for head clipping. | Ledge grab |
+| Ledge grab | Catch the edge with my hands when I barely miss. | A ledge grab catches a reachable edge and leaves the character hanging. | Search ahead of descending hands for an exposed horizontal lip. | Jump beside a thin railing and check for grabs through walls. | Ledge shimmy |
+| Ledge shimmy | Let me move sideways while hanging from an edge. | A hanging character shimmies sideways along an accessible edge. | Test the next handhold before shifting weight around a corner. | Shimmy toward a broken section and watch for unsupported hands. | Ledge grab |
+| Free climbing | Let me climb almost any cliff I can reach. | Free climbing allows player-directed routes across eligible climbable surfaces. | Sample nearby wall normals to guide movement across uneven rock. | Cross a seam between rock faces and check for unexpected detachment. | Wall run |
+| Wall run | Let me sprint along a wall for a few steps. | A wall run sustains forward travel along a near-vertical surface. | Require minimum entry speed and limit time on each wall. | Brush a wall from standing and verify no free acceleration. | Wall slide |
+| Wall slide | Make me slip down slowly when I press against a wall. | Wall contact slows descent while the character slides downward. | Cap downward speed while the player presses toward the wall. | Slide past a window opening and verify normal falling resumes. | Wall run |
+| Grappling hook | Let me fire a line and pull myself to a rooftop. | A fired tether attaches to a point and enables traversal. | Reel the character toward the anchor while preserving sideways steering. | Grapple a moving platform and verify the tether follows its attachment. | Rope swinging |
+| Rope swinging | Let me swing across a gap and let go midair. | A taut rope constrains movement to an arc around its anchor. | Remove outward radial speed only when the line becomes taut. | Release at the bottom and verify forward momentum survives. | Grappling hook |
+| Zipline | Let me ride a cable quickly down to the next area. | A zipline carries riders along a cable between fixed endpoints. | Place a safe dismount point just before the terminal post. | Reach the end at maximum speed and check for overshoot. | Rail grinding |
+| Gliding | Let me open a cape and float down slowly. | Gliding trades altitude for sustained forward travel with slower descent. | Increase sinking speed when the player makes a sharp turn. | Circle continuously in still air and check for unintended altitude gain. | Jetpack |
+| Swimming | Let me paddle on the surface and dive below it. | Swimming provides controlled movement at the surface or underwater. | Use separate depth thresholds for entering and leaving surface swimming. | Paddle across small waves and check for rapid state switching. | Gliding |
+| Jetpack | Let me push myself upward until the fuel runs out. | A jetpack supplies controllable thrust during airborne movement. | Spend fuel in proportion to thrust and refill on landing. | Exhaust fuel under a ceiling and verify thrust stops immediately. | Air dash |
+| Rail grinding | Let me slide along metal rails on my shoes. | Grinding constrains a rider's sliding motion along a narrow rail. | Choose entry direction from the rider's approach along the rail. | Join near a rail bend and watch for backward snapping. | Zipline |
+| Air dash | Give me a quick burst sideways while I am off the ground. | An air dash gives a brief directional burst while airborne. | Restore a single dash charge on stable ground contact. | Brush a wall midflight and verify the charge stays spent. | Jetpack |
 
 ## Contact and collision
 
-| Term | What someone might ask for |
-| --- | --- |
-| Depenetration | Push my character out when they get stuck inside a wall. |
-| Continuous collision detection | Stop fast bullets from passing straight through thin walls. |
-| Collide and slide | Let me slide along a wall when I run into it diagonally. |
-| Capsule collider | Use a simple rounded shape so my character stops catching corners. |
-| Collision layers | Let teammates walk through each other but not through walls. |
-| Trigger volume | Open the door when I walk into this area. |
-| Raycast | Check whether a straight line from me reaches the target. |
-| Shape cast | Check whether my whole body fits before I move there. |
-| Ground snapping | Keep me on the floor when I run over small bumps. |
-| Step offset | Let me walk up a curb without needing to jump. |
-| Kinematic character controller | Move my character by exact rules instead of loose physics. |
-| Rigid body | Let this crate fall, tumble and get knocked around. |
-| Velocity inheritance | Carry the train's speed into my jump when I leap off. |
-| One-way platform | Let me jump up through a ledge and land on top. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Depenetration | Push my character out when they get stuck inside a wall. | Depenetration separates collision shapes that already overlap each other. | Resolve the deepest overlap first and recheck neighboring surfaces. | Spawn partly inside a corner and check for persistent vibration. | Collide and slide |
+| Continuous collision detection | Stop fast bullets from passing straight through thin walls. | Continuous detection checks for collisions between successive simulation positions. | Sweep each fast projectile along its full displacement before advancing. | Fire at thin glass during a long frame and verify impact registers. | Shape cast |
+| Collide and slide | Let me slide along a wall when I run into it diagonally. | Sliding preserves movement along obstacles while blocking movement into them. | Project the remaining displacement along the contacted wall after impact. | Run diagonally into an inside corner and check for creeping. | Velocity projection |
+| Capsule collider | Use a simple rounded shape so my character stops catching corners. | A capsule collider combines a cylinder with rounded ends. | Size the radius to clear doorframes during shoulder turns. | Walk beneath an arch and check where the rounded top catches. | Shape cast |
+| Collision layers | Let teammates walk through each other but not through walls. | Collision layers group objects so rules can filter their interactions. | Exclude friendly bodies from movement collisions while retaining terrain collisions. | Walk through an ally beside a wall and verify the wall blocks. | Trigger volume |
+| Trigger volume | Open the door when I walk into this area. | A trigger volume detects overlap to activate behavior within a region. | Count distinct occupants to keep a doorway open until empty. | Exit while another player remains and check whether the door closes. | Collision layers |
+| Raycast | Check whether a straight line from me reaches the target. | A raycast tests a straight path of zero thickness for intersections. | Trace from eye level to a target's chest for visibility. | Place a thin post across the line and verify detection. | Shape cast |
+| Shape cast | Check whether my whole body fits before I move there. | A shape cast sweeps a volume through space to find obstacles. | Sweep a standing capsule through the planned dash path. | Check that shoulder contact with a post stops the dash. | Raycast |
+| Ground snapping | Keep me on the floor when I run over small bumps. | Ground snapping keeps a grounded character attached across small downward gaps. | Probe a short distance below the feet after grounded movement. | Jump from a descending ramp and check for premature reattachment. | Step offset |
+| Step offset | Let me walk up a curb without needing to jump. | Step offset sets the maximum obstacle height characters can automatically climb. | Probe above the step for headroom before raising the body. | Approach two curbs straddling the limit and verify only the lower one clears. | Slope limit |
+| Kinematic character controller | Move my character by exact rules instead of loose physics. | A kinematic controller moves characters directly using explicit collision rules. | Resolve requested displacement against obstacles before updating the character position. | Ride a moving lift and check for sinking or drifting. | Rigid body |
+| Rigid body | Let this crate fall, tumble and get knocked around. | A rigid body moves and rotates without changing its shape. | Give loose crates mass and rotational inertia suited to their dimensions. | Strike a crate off-center and check that it spins. | Kinematic character controller |
+| Velocity inheritance | Carry the train's speed into my jump when I leap off. | Velocity inheritance carries motion from a supporting or launching object. | Add platform velocity at the contact point once during takeoff. | Jump from a rotating platform's rim and check sideways travel. | Relative velocity |
+| One-way platform | Let me jump up through a ledge and land on top. | A one-way platform supports landings while permitting passage from below. | Accept descending contacts when the previous foot position was above the surface. | Jump through slowly and check for snagging near the underside. | Drop-through platform |
 
 ## Slopes and surface physics
 
-| Term | What someone might ask for |
-| --- | --- |
-| Slope limit | Stop me from walking up hills that are too steep. |
-| Slope sliding | Make me slip downhill when the ground is too steep. |
-| Surface alignment | Tilt the creature's body to match the hill beneath it. |
-| Velocity projection | Make my running follow the hill instead of launching me off. |
-| Static friction | Keep a resting crate still until it is pushed hard enough. |
-| Kinetic friction | Make a sliding box gradually slow down and stop. |
-| Restitution | Make the rubber ball bounce higher than the stone. |
-| Physics material | Let me set how slippery and bouncy each surface is. |
-| Terminal velocity | Stop my falling speed from growing forever. |
-| Drag | Make thick water slow everything that moves through it. |
-| Gravity scale | Make this one character fall more lightly than the others. |
-| Impulse | Give the barrel one sudden shove when the bomb goes off. |
-| Center of mass | Put the weight low so the truck does not tip easily. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Slope limit | Stop me from walking up hills that are too steep. | The slope limit defines the steepest surface characters can walk up. | Compare the ground normal with the up direction before accepting footing. | Walk diagonally into a steep hill and check for unintended climbing. | Slope sliding |
+| Slope sliding | Make me slip downhill when the ground is too steep. | Slope sliding moves characters downhill when footing cannot hold. | Apply the component of gravity parallel to the steep surface. | Slide onto level ground and check that downhill acceleration ends. | Slope limit |
+| Surface alignment | Tilt the creature's body to match the hill beneath it. | Surface alignment rotates an object to follow the supporting terrain. | Average ground samples beneath the front and rear feet. | Straddle a sharp ridge and watch for abrupt body flips. | Ground normal |
+| Velocity projection | Make my running follow the hill instead of launching me off. | Velocity projection keeps selected components of motion along a direction or plane. | Remove the ground-normal component of running velocity on slopes. | Cross a convex hilltop and check for unwanted upward launches. | Collide and slide |
+| Static friction | Keep a resting crate still until it is pushed hard enough. | Static friction resists sliding between surfaces at rest relative to each other. | Set a breakaway threshold proportional to the force pressing surfaces together. | Tilt the floor gradually and watch for premature crate sliding. | Kinetic friction |
+| Kinetic friction | Make a sliding box gradually slow down and stop. | Kinetic friction opposes relative sliding between surfaces already in motion. | Reduce sliding speed toward zero without letting friction reverse it. | Push a box gently and check for jitter after stopping. | Static friction |
+| Restitution | Make the rubber ball bounce higher than the stone. | Restitution measures how much normal approach speed returns after impact. | Give rubber balls higher restitution than stone balls on concrete. | Drop both from equal heights and compare their first rebounds. | Physics material |
+| Physics material | Let me set how slippery and bouncy each surface is. | A physics material groups surface properties used during contact resolution. | Assign ice low friction while keeping its bounce close to zero. | Verify the crate slides farther on ice without bouncing higher. | Restitution |
+| Terminal velocity | Stop my falling speed from growing forever. | Terminal velocity is the limiting speed approached during sustained falling. | Cap downward velocity separately from horizontal steering speed. | Fall through a deep shaft and verify sideways movement remains responsive. | Drag |
+| Drag | Make thick water slow everything that moves through it. | Drag opposes motion relative to the surrounding fluid. | Scale underwater resistance with speed relative to the current. | Drift with a uniform current and check for unwanted slowing. | Terminal velocity |
+| Gravity scale | Make this one character fall more lightly than the others. | Gravity scale multiplies the gravitational acceleration applied to an individual object. | Give floating pickups weaker gravity while preserving their initial launch speed. | Launch two objects together and compare initial speeds and peak heights. | Fall gravity multiplier |
+| Impulse | Give the barrel one sudden shove when the bomb goes off. | Impulse measures the change in momentum a force delivers over time. | Apply an outward impulse once to each barrel in the blast. | Compare launch speeds across physics step sizes for duplicate pushes. | Rigid body |
+| Center of mass | Put the weight low so the truck does not tip easily. | The center of mass is the balance point of an object's mass distribution. | Lower a truck's center of mass to improve cornering stability. | Compare body roll on identical turns with high and low cargo. | Weight transfer |
 
 ## Jumps and landings
 
-| Term | What someone might ask for |
-| --- | --- |
-| Jump arc | Adjust the curved path I follow through the air. |
-| Fall gravity multiplier | Make me drop faster than I rise so jumping feels crisp. |
-| Short hop | Give me a tiny jump when I just tap the button. |
-| Long jump | Let me leap much farther after a running start. |
-| Charged jump | Let me hold the button to jump higher. |
-| Committed jump | Lock my direction once I leave the ground. |
-| Jump squat | Show my knees bending briefly before I leave the ground. |
-| Bounce pad | Launch me high when I step on the springy mushroom. |
-| Stomp attack | Let me defeat enemies by landing on their heads. |
-| Ground pound | Let me slam straight down and shake the floor. |
-| Fast fall | Let me press down to drop quicker from a jump. |
-| Rocket jump | Let an explosion at my feet throw me upward. |
-| Drop-through platform | Let me press down to fall through a thin ledge. |
-| Fall damage | Hurt me when I drop from too high up. |
-| Landing roll | Let me tumble forward to soften a big drop. |
-| Hard landing | Make my character stumble heavily after a very long fall. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Jump arc | Adjust the curved path I follow through the air. | A jump arc traces the airborne path between takeoff and landing. | Choose peak height and ascent time before calculating launch speed. | Try the widest required gap at minimum speed and check landing clearance. | Jump apex |
+| Fall gravity multiplier | Make me drop faster than I rise so jumping feels crisp. | A fall gravity multiplier changes gravitational acceleration during descent. | Increase downward acceleration once upward speed crosses through zero. | Hit a low ceiling and verify faster descent starts immediately. | Gravity scale |
+| Short hop | Give me a tiny jump when I just tap the button. | A short hop is a deliberately lower jump for small obstacles. | Reduce upward speed when the jump button is released early. | Compare quick taps at different frame rates for inconsistent height. | Charged jump |
+| Long jump | Let me leap much farther after a running start. | A long jump prioritizes horizontal distance across a gap. | Convert a running start into extra horizontal takeoff speed. | Launch from rest and verify the running bonus stays unavailable. | Takeoff velocity |
+| Charged jump | Let me hold the button to jump higher. | A charged jump stores power during a hold before takeoff. | Cap jump strength when the crouching pose reaches full compression. | Keep holding after full charge and verify jump height stays capped. | Short hop |
+| Committed jump | Lock my direction once I leave the ground. | A committed jump restricts changes to trajectory after takeoff. | Lock horizontal travel direction until landing while allowing camera turns. | Rotate the camera midair and verify the landing point stays fixed. | Jump arc |
+| Jump squat | Show my knees bending briefly before I leave the ground. | Jump squat is the brief preparatory crouch before liftoff. | Start the takeoff impulse as the bent knees begin extending. | Tap jump once during recovery and watch for duplicate takeoffs. | Anticipation |
+| Bounce pad | Launch me high when I step on the springy mushroom. | A bounce pad launches objects or characters upon contact. | Set upward departure speed independently of incoming fall speed. | Land from two heights and compare peaks above the pad. | Impulse |
+| Stomp attack | Let me defeat enemies by landing on their heads. | A stomp attack damages an enemy through descending contact from above. | Require the player's feet to cross the enemy's upper boundary. | Brush an enemy sideways during descent and check for false stomps. | Ground pound |
+| Ground pound | Let me slam straight down and shake the floor. | A ground pound drives the character downward into a damaging landing. | Cancel lateral drift before accelerating toward the ground beneath the player. | Strike a platform edge and check for duplicate impact waves. | Stomp attack |
+| Fast fall | Let me press down to drop quicker from a jump. | Fast fall lets players deliberately accelerate their descent. | Accept a fresh downward input once the jump starts descending. | Hold down before takeoff and check for unintended fast falling. | Fall gravity multiplier |
+| Rocket jump | Let an explosion at my feet throw me upward. | A rocket jump uses an explosion to launch the player. | Direct blast impulse from the impact point toward the character's center. | Detonate beside one foot and check for sideways displacement. | Impulse |
+| Drop-through platform | Let me press down to fall through a thin ledge. | A drop-through platform allows deliberate descent through its supporting surface. | Ignore only the current platform until the character clears it. | Drop between closely stacked ledges and verify the lower one catches. | One-way platform |
+| Fall damage | Hurt me when I drop from too high up. | Fall damage removes health after a sufficiently severe landing. | Scale health loss above a safe threshold of relative impact speed. | Land on a descending lift and compare damage against static ground. | Impact speed |
+| Landing roll | Let me tumble forward to soften a big drop. | A landing roll softens touchdown through a forward tumble. | Allow a timed roll to reduce damage on clear ground. | Land facing a wall and check for rolling through it. | Hard landing |
+| Hard landing | Make my character stumble heavily after a very long fall. | A hard landing forces a recovery after a forceful impact. | Lengthen recovery for impacts above the heavy landing threshold. | Run down stairs and check for repeated heavy recovery poses. | Landing roll |
 
 ## Landing measurements and movement rules
 
-| Term | What someone might ask for |
-| --- | --- |
-| Takeoff velocity | Remember how fast and in which direction I left the floor. |
-| Impact speed | Make the landing heavier the faster I hit the ground. |
-| Jump apex | Mark the highest point of each jump. |
-| Fall distance | Measure the drop from my highest point to the ground. |
-| Airtime | Give me more points the longer my bike stays airborne. |
-| Ground normal | Find which way the floor faces under my feet. |
-| Relative velocity | Measure my landing speed against the moving elevator underneath me. |
-| Braking distance | Let me tune how far I slide before stopping. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Takeoff velocity | Remember how fast and in which direction I left the floor. | Takeoff velocity captures speed and direction as ground contact ends. | Record the final velocity after applying jump and platform motion. | Leap from a conveyor and verify its contribution appears exactly once. | Velocity inheritance |
+| Impact speed | Make the landing heavier the faster I hit the ground. | Impact speed measures how fast bodies approach each other at contact. | Measure relative speed into the surface before collision response changes it. | Skim a slope quickly and check for exaggerated landing effects. | Relative velocity |
+| Jump apex | Mark the highest point of each jump. | The jump apex is the highest point reached during a jump. | Detect when vertical velocity changes from positive to nonpositive. | Cross the peak between frames and verify one apex event. | Jump arc |
+| Fall distance | Measure the drop from my highest point to the ground. | Fall distance measures vertical height lost from the start of descent. | Track the highest airborne position until stable footing returns. | Jump uphill and compare the measured drop with the actual peak. | Fall damage |
+| Airtime | Give me more points the longer my bike stays airborne. | Airtime is the elapsed duration spent without supporting ground contact. | Start timing on liftoff and stop on confirmed touchdown. | Scrape a wall midflight and check that the timer continues. | Fall distance |
+| Ground normal | Find which way the floor faces under my feet. | The ground normal points perpendicular to the supporting surface. | Use the supporting face beneath the feet to evaluate steepness. | Stand against a wall and verify the floor determines the normal. | Surface alignment |
+| Relative velocity | Measure my landing speed against the moving elevator underneath me. | Relative velocity describes one body's motion measured against another's. | Subtract the supporting surface's contact velocity from the rider's velocity. | Ride an elevator without moving and verify near-zero relative speed. | Velocity inheritance |
+| Braking distance | Let me tune how far I slide before stopping. | Braking distance measures travel from brake application to a stop. | Predict stopping distance from current speed and available deceleration. | Brake at identical speeds on ice and pavement and compare distances. | Distance matching |
 
 ## Animation transitions and state changes
 
-| Term | What someone might ask for |
-| --- | --- |
-| Blend duration | Ease into the landing pose more slowly after big drops. |
-| Blend curve | Start changing poses gently, then speed up midway through. |
-| Exit time | Wait until the roll is nearly finished before returning to running. |
-| Normalized time | Trigger a sound halfway through any clip regardless of length. |
-| Transition interruption | Let a new jump cut off the switch into landing. |
-| Transition priority | If landing and taking damage coincide, play the hurt pose first. |
-| State entry action | Start the recovery timer once when I enter the landing state. |
-| State exit action | Clear the braking effect whenever I leave the landing state. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Blend duration | Ease into the landing pose more slowly after big drops. | Blend duration sets how long one animation takes to transition into another. | Give heavy landings a longer blend into the standing pose. | Trigger a short recovery and check whether blending hides it. | Blend curve |
+| Blend curve | Start changing poses gently, then speed up midway through. | A blend curve controls how animation weights change during a transition. | Ease both ends of the blend from idle into walking. | Scrub the transition and watch for sudden shoulder acceleration. | Blend duration |
+| Exit time | Wait until the roll is nearly finished before returning to running. | Exit time marks when a state becomes eligible for a timed transition. | Allow running once the roll reaches its final planted step. | Hold forward throughout a roll and check for premature exits. | Normalized time |
+| Normalized time | Trigger a sound halfway through any clip regardless of length. | Normalized time expresses playback progress as a fraction of clip duration. | Mark the midpoint of each attack at half a cycle. | Change playback speed and verify the marker still lands halfway. | Exit time |
+| Transition interruption | Let a new jump cut off the switch into landing. | Transition interruption replaces an unfinished animation blend with another transition. | Start a jump from the current blended landing pose. | Jump mid-blend and watch for a one-frame return to idle. | Transition priority |
+| Transition priority | If landing and taking damage coincide, play the hurt pose first. | Transition priority ranks eligible state changes when their conditions overlap. | Rank knockdown above ordinary landing when both triggers arrive together. | Take a heavy hit at touchdown and inspect the chosen pose. | Transition interruption |
+| State entry action | Start the recovery timer once when I enter the landing state. | A state entry action runs when a state becomes active. | Initialize the landing recovery timer on entry to the landing state. | Stay grounded for several frames and check for timer restarts. | State exit action |
+| State exit action | Clear the braking effect whenever I leave the landing state. | A state exit action runs when an active state ends. | Clear temporary braking resistance whenever the landing state ends. | Interrupt landing with a stun and verify normal resistance returns. | State entry action |
 
 ## Animation playback and principles
 
-| Term | What someone might ask for |
-| --- | --- |
-| Blend tree | Mix walking and running smoothly as my speed changes. |
-| Blend space | Mix movement poses based on both my speed and direction. |
-| Inertialization | Carry the old motion into the new one without a jolt. |
-| Motion matching | Keep picking the recorded movement that best fits my steering. |
-| Motion warping | Stretch the climbing move so my hands reach the real ledge. |
-| Distance matching | Time the stopping steps to finish exactly where I stop. |
-| Animation layers | Let me wave with my arm while my legs keep running. |
-| Additive animation | Add breathing on top of whatever my character is doing. |
-| Animation events | Throw the rock exactly when the hand opens. |
-| Sync markers | Keep the same foot forward when walking turns into running. |
-| Idle break | Make my character stretch or look around when standing still. |
-| Turn in place | Shuffle my feet when I rotate without walking anywhere. |
-| Aim offset | Bend my upper body to point wherever I am aiming. |
-| Anticipation | Pull the arm back a little before the big throw. |
-| Follow-through | Let the arm keep swinging a little after the throw. |
-| Squash and stretch | Flatten the blob when it lands and lengthen it when it leaps. |
-| Secondary motion | Make the tail and hair move after the body does. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Blend tree | Mix walking and running smoothly as my speed changes. | A blend tree combines animation clips through parameter-controlled branches. | Blend walk and run by speed beneath a directional branch. | Oscillate around jogging speed and check for uneven footfalls. | Blend space |
+| Blend space | Mix movement poses based on both my speed and direction. | A blend space mixes animation samples by position in a parameter space. | Place directional strides along forward and sideways speed axes. | Sweep input diagonally and watch for collapsed or crossing knees. | Blend tree |
+| Inertialization | Carry the old motion into the new one without a jolt. | Inertialization smooths transitions by gradually removing pose and motion differences. | Preserve outgoing wrist velocity briefly when switching to a reaching pose. | Interrupt a rapid arm swing and watch for abrupt reversal. | Blend duration |
+| Motion matching | Keep picking the recorded movement that best fits my steering. | Motion matching searches recorded poses for movement fitting current and intended motion. | Score candidates using planted foot positions and predicted travel direction. | Reverse direction quickly and watch for repeated switching between clips. | Distance matching |
+| Motion warping | Stretch the climbing move so my hands reach the real ledge. | Motion warping adjusts animated movement to reach a chosen spatial target. | Adapt the vault's forward travel to the actual barrier width. | Vault the widest supported obstacle and check hand contact throughout. | Distance matching |
+| Distance matching | Time the stopping steps to finish exactly where I stop. | Distance matching chooses animation progress from measured travel or remaining distance. | Map remaining braking distance to poses along a stopping clip. | Brake on ice and watch whether feet stop before movement ends. | Braking distance |
+| Animation layers | Let me wave with my arm while my legs keep running. | Animation layers combine separate motions within the same character pose. | Restrict a waving layer to the shoulder and arm bones. | Wave during a sprint and check whether the stride changes. | Additive animation |
+| Additive animation | Add breathing on top of whatever my character is doing. | Additive animation applies pose differences relative to a reference pose. | Add a subtle breathing offset over the current aiming pose. | Toggle breathing during a crouch and check for posture drift. | Animation layers |
+| Animation events | Throw the rock exactly when the hand opens. | Animation events trigger gameplay or presentation cues at chosen playback points. | Release the thrown object when the throwing hand opens. | Skip across the release frame and verify exactly one object appears. | Sync markers |
+| Sync markers | Keep the same foot forward when walking turns into running. | Sync markers align corresponding moments across different animation clips. | Mark left and right foot plants in every locomotion loop. | Accelerate mid-stride and watch for consecutive plants of the same foot. | Animation events |
+| Idle break | Make my character stretch or look around when standing still. | An idle break occasionally varies a character's resting animation. | Choose a brief stretch after an uninterrupted period of inactivity. | Start walking during the stretch and check for delayed movement. | Turn in place |
+| Turn in place | Shuffle my feet when I rotate without walking anywhere. | Turning in place changes facing while keeping the character near one spot. | Begin a stepping turn when torso rotation reaches its limit. | Rotate through a full circle and check for accumulated foot drift. | Aim offset |
+| Aim offset | Bend my upper body to point wherever I am aiming. | An aim offset adjusts the base pose toward an aiming direction. | Blend upper-body poses sampled at several pitch and yaw angles. | Aim sharply upward while running and inspect shoulder alignment. | Animation layers |
+| Anticipation | Pull the arm back a little before the big throw. | Anticipation prepares viewers for an action through a preceding movement. | Draw the throwing arm back before accelerating it forward. | Watch the throw silently and check whether release feels predictable. | Follow-through |
+| Follow-through | Let the arm keep swinging a little after the throw. | Follow-through lets motion continue as the primary action finishes. | Carry the wrist past the release point before relaxing the elbow. | Play the throw slowly and check for a frozen release pose. | Anticipation |
+| Squash and stretch | Flatten the blob when it lands and lengthen it when it leaps. | Squash and stretch conveys weight and elasticity through exaggerated changes in shape. | Widen the landing shape as it compresses to preserve apparent volume. | Compare the compressed silhouette with the resting pose for apparent volume loss. | Secondary motion |
+| Secondary motion | Make the tail and hair move after the body does. | Secondary motion adds supporting movement in response to a primary action. | Let the tail lag behind each change in body direction. | Stop suddenly and check that tail oscillations gradually settle. | Follow-through |
 
 ## Rigging and procedural motion
 
-| Term | What someone might ask for |
-| --- | --- |
-| Foot IK | Keep both feet planted on uneven stairs. |
-| Inverse kinematics | Bend the whole arm so the hand reaches the door handle. |
-| Pole vector | Let me choose which way the knee points when it bends. |
-| Foot locking | Stop my feet sliding across the ground during a standing pose. |
-| Look-at constraint | Turn the character's head toward whoever is speaking. |
-| Animation retargeting | Use the same walk on a short dwarf and tall elf. |
-| Skinning | Make the character's surface bend along with its bones. |
-| Skin weights | Fix the shoulder that pinches when the arm goes up. |
-| Control rig | Give animators simple handles for posing the character. |
-| Attachment socket | Keep the sword fixed in the character's hand. |
-| Blend shapes | Change the face smoothly from a frown to a smile. |
-| Ragdoll | Make the body go limp and tumble down the stairs. |
-| Active ragdoll | Make a floppy body keep trying to stand and balance. |
-| Ragdoll recovery | Let a knocked down body blend smoothly into getting up. |
-| Cloth simulation | Make the cape flow and fold as I run. |
-| Motion capture | Record a real actor moving and put it on my character. |
-| Procedural animation | Let the spider place each leg by itself as it walks. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Foot IK | Keep both feet planted on uneven stairs. | Foot IK adjusts leg joints to place feet against terrain. | Lower the pelvis when one foot must reach a lower step. | Stand across uneven stairs and inspect both soles for gaps. | Foot locking |
+| Inverse kinematics | Bend the whole arm so the hand reaches the door handle. | Inverse kinematics calculates joint poses that place an endpoint at a target. | Solve shoulder and elbow rotations from the desired hand position. | Move the handle beyond reach and watch for unnatural arm stretching. | Pole vector |
+| Pole vector | Let me choose which way the knee points when it bends. | A pole vector guides which way a joint chain bends. | Place each knee guide slightly ahead of its corresponding leg. | Straighten and rebend the leg while watching for knee flips. | Inverse kinematics |
+| Foot locking | Stop my feet sliding across the ground during a standing pose. | Foot locking holds a planted foot fixed relative to its support. | Store the ankle position in platform coordinates during stance. | Turn on a moving platform and inspect the planted heel for sliding. | Foot IK |
+| Look-at constraint | Turn the character's head toward whoever is speaking. | A look-at constraint rotates selected joints toward a target. | Share rotation between neck and spine within comfortable angular limits. | Walk behind the speaker and watch for sudden head flips. | Aim offset |
+| Animation retargeting | Use the same walk on a short dwarf and tall elf. | Animation retargeting transfers motion between characters with different skeletons or proportions. | Match reference poses before scaling stride lengths to each character. | Replay the same climb on both rigs and inspect hand placement. | Motion capture |
+| Skinning | Make the character's surface bend along with its bones. | Skinning deforms a character's mesh as its underlying skeleton moves. | Bind limb vertices to nearby bones before refining joint deformation. | Twist the forearm fully and inspect the wrist for collapse. | Skin weights |
+| Skin weights | Fix the shoulder that pinches when the arm goes up. | Skin weights specify how strongly each bone influences each mesh vertex. | Fade shoulder influence gradually across the upper arm's edge loops. | Raise the arm overhead and inspect the armpit for pinching. | Skinning |
+| Control rig | Give animators simple handles for posing the character. | A control rig provides handles and constraints for posing a skeleton. | Give each wrist a handle that can follow a prop. | Switch wrist control spaces and check for unexpected hand jumps. | Inverse kinematics |
+| Attachment socket | Keep the sword fixed in the character's hand. | An attachment socket anchors an object to a defined point on a character. | Align the sword grip with a socket on the palm bone. | Play a wrist twist and check whether the grip slips. | Control rig |
+| Blend shapes | Change the face smoothly from a frown to a smile. | Blend shapes interpolate vertex changes to alter a mesh's expression or form. | Separate left and right smile shapes for asymmetric facial expressions. | Combine a smile and blink and check for eyelid distortion. | Skinning |
+| Ragdoll | Make the body go limp and tumble down the stairs. | A ragdoll uses connected physical bodies to simulate limp character motion. | Limit knee and elbow rotation to plausible ranges during falls. | Tumble down stairs and inspect joints for backward bending. | Active ragdoll |
+| Active ragdoll | Make a floppy body keep trying to stand and balance. | An active ragdoll uses physical forces to pursue animated poses. | Drive hip rotation toward upright while allowing impacts to disturb balance. | Apply a sideways shove and check for uncontrolled oscillation during recovery. | Ragdoll |
+| Ragdoll recovery | Let a knocked down body blend smoothly into getting up. | Ragdoll recovery transitions a physically simulated body into controlled movement. | Choose a face-up or face-down rise from the torso orientation. | Recover beside a wall and check for sliding through it. | Ragdoll |
+| Cloth simulation | Make the cape flow and fold as I run. | Cloth simulation computes fabric motion from forces, constraints and collisions. | Pin the cape neckline and let the lower hem move freely. | Reverse direction abruptly and watch for fabric passing through shoulders. | Secondary motion |
+| Motion capture | Record a real actor moving and put it on my character. | Motion capture records a performer's movement for use in animation. | Record a neutral reference pose before capturing the movement sequence. | Inspect crossed arms for sudden tracking swaps between wrists. | Animation retargeting |
+| Procedural animation | Let the spider place each leg by itself as it walks. | Procedural animation generates poses from rules and live conditions during play. | Schedule spider steps when feet exceed their comfortable reach. | Cross a ridge and check that enough feet remain planted. | Foot IK |
 
 ## Player controls
 
-| Term | What someone might ask for |
-| --- | --- |
-| Input remapping | Let me change which button does what. |
-| Look sensitivity | Let me choose how fast the view turns. |
-| Response curve | Make small stick pushes gentle and big pushes fast. |
-| Radial dead zone | Ignore tiny stick wobble equally in every direction. |
-| Inverted look | Let me push up to look down. |
-| Button chord | Do a special move when I press two buttons together. |
-| Double tap | Make me dart sideways when I press a direction twice. |
-| Button mashing | Let me press rapidly to break out of a grab. |
-| Contextual action | Let one button open doors, climb or talk when nearby. |
-| Input priority | Decide which action wins when I press two at once. |
-| Input latency | Make my character react sooner after I press a button. |
-| Gyro aiming | Let me tilt the controller to make small aim changes. |
-| Virtual joystick | Let me move with my thumb on the phone screen. |
-| Twin-stick controls | Let me move with one stick and shoot with the other. |
-| Haptic feedback | Make the controller vibrate when I shoot or take a hit. |
-| Adaptive triggers | Make the trigger push back as I draw the bow. |
-| Quick time event | Make me press the shown button quickly during the scene. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Input remapping | Let me change which button does what. | Input remapping lets players reassign actions to different physical controls. | Generate tutorial prompts from the player's current action bindings. | Swap jump and dodge and verify both prompts update immediately. | Button chord |
+| Look sensitivity | Let me choose how fast the view turns. | Look sensitivity determines how much view rotation a control input produces. | Offer separate horizontal and vertical sensitivity settings for aiming. | Repeat a measured mouse sweep at different frame rates and compare rotation. | Response curve |
+| Response curve | Make small stick pushes gentle and big pushes fast. | A response curve maps input magnitude to output strength. | Use a shallow initial slope for precise aim near center. | Sweep slowly from center and check for sudden speed jumps. | Radial dead zone |
+| Radial dead zone | Ignore tiny stick wobble equally in every direction. | A radial dead zone ignores stick movement within a central circle. | Rescale the remaining stick travel smoothly from zero to full strength. | Trace a small circle inside the threshold and check for drift. | Response curve |
+| Inverted look | Let me push up to look down. | Inverted look reverses the usual viewing direction on a chosen axis. | Provide a vertical inversion setting independent of horizontal turning. | Toggle vertical inversion and verify left and right remain unchanged. | Look sensitivity |
+| Button chord | Do a special move when I press two buttons together. | A button chord combines multiple simultaneous button presses into one command. | Allow slight timing differences before resolving either button's individual action. | Press both buttons in reverse order and check for stray actions. | Input priority |
+| Double tap | Make me dart sideways when I press a direction twice. | A double tap recognizes two distinct presses within a short interval. | Require a return to neutral between directional taps for dashing. | Hold one direction continuously and verify that no dash triggers. | Button chord |
+| Button mashing | Let me press rapidly to break out of a grab. | Button mashing uses repeated rapid presses to advance an action. | Offer a hold alternative that fills the escape meter steadily. | Compare completion times with rapid taps and the hold alternative. | Quick time event |
+| Contextual action | Let one button open doors, climb or talk when nearby. | A contextual action changes behavior according to nearby objects or circumstances. | Show the chosen target's action beside the interaction prompt. | Stand between a ladder and door and compare prompt with outcome. | Input priority |
+| Input priority | Decide which action wins when I press two at once. | Input priority resolves competing commands that cannot execute together. | Give dodge precedence when attack and dodge arrive together. | Press both during recovery and check for a delayed stray attack. | Contextual action |
+| Input latency | Make my character react sooner after I press a button. | Input latency measures delay between player input and the resulting response. | Sample input close to the simulation update that consumes it. | Film a button press and count frames until visible movement. | Startup frames |
+| Gyro aiming | Let me tilt the controller to make small aim changes. | Gyro aiming translates controller rotation into changes in aim. | Let players temporarily suspend rotation tracking to reposition their hands. | Rest the controller on a table and watch for aim drift. | Look sensitivity |
+| Virtual joystick | Let me move with my thumb on the phone screen. | A virtual joystick converts touch displacement into direction and strength. | Anchor the movement stick where the thumb first touches its region. | Drag beyond the control area and verify release stops movement. | Analog movement |
+| Twin-stick controls | Let me move with one stick and shoot with the other. | Twin-stick controls separate movement direction from aiming direction across two sticks. | Preserve the last aim heading when the aiming stick returns to center. | Run left while aiming right and check for unwanted facing changes. | Strafing |
+| Haptic feedback | Make the controller vibrate when I shoot or take a hit. | Haptic feedback communicates events through physical sensations such as controller vibration. | Use a short pulse for impacts and softer sustained vibration for engines. | Pause during sustained vibration and verify the controller falls silent. | Adaptive triggers |
+| Adaptive triggers | Make the trigger push back as I draw the bow. | Adaptive triggers vary physical resistance as players squeeze a controller trigger. | Increase trigger resistance progressively as a bow reaches full draw. | Switch weapons while drawing and verify bow resistance clears. | Haptic feedback |
+| Quick time event | Make me press the shown button quickly during the scene. | A quick time event requires a prompted input within a deadline. | Start the response timer only once the full prompt appears. | Use remapped controls and verify the displayed button completes the event. | Button mashing |
 
 ## Camera views and framing
 
-| Term | What someone might ask for |
-| --- | --- |
-| First-person camera | Let me see the world through my character's eyes. |
-| Third-person camera | Let me see my character from behind while I play. |
-| Over-the-shoulder camera | Put the view close behind one shoulder when I aim. |
-| Shoulder swap | Let me switch the view to my character's other side. |
-| Top-down camera | Look straight down at the whole room from above. |
-| Isometric camera | Show my city diagonally from above with equal scale along all three axes. |
-| Side-scrolling camera | Follow me from the side as I run right. |
-| Fixed camera | Keep the view still in one corner of the room. |
-| Orbit camera | Let me swing the view all the way around my character. |
-| Chase camera | Keep the view behind my car as it speeds along. |
-| Free camera | Let me fly the view anywhere without moving my character. |
-| Field of view | Let me see more of the world at the edges. |
-| Dynamic field of view | Widen the view a little when I sprint. |
-| Orthographic projection | Draw far objects the same size as near ones. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| First-person camera | Let me see the world through my character's eyes. | A first-person camera shows the world from the character's viewpoint. | Place the viewpoint near eye level and limit inherited head rotation. | Crouch against a wall and check for visibility through solid geometry. | Third-person camera |
+| Third-person camera | Let me see my character from behind while I play. | A third-person camera frames the controlled character from an external viewpoint. | Offset the focus toward the upper torso to keep footing visible. | Back into a corner and check whether the character obscures obstacles. | First-person camera |
+| Over-the-shoulder camera | Put the view close behind one shoulder when I aim. | An over-the-shoulder camera frames the action from close behind one shoulder. | Shift the character sideways in frame to clear the aiming reticle. | Aim steeply downward and check whether the shoulder blocks the target. | Shoulder swap |
+| Shoulder swap | Let me switch the view to my character's other side. | Shoulder swapping moves the camera between opposite sides of the character. | Keep the same world aim point while changing camera sides. | Swap beside a pillar and check for shots through cover. | Over-the-shoulder camera |
+| Top-down camera | Look straight down at the whole room from above. | A top-down camera looks downward onto the play area from above. | Fade rooftops when the player enters the building underneath. | Walk beneath a bridge and check whether the player remains visible. | Isometric camera |
+| Isometric camera | Show my city diagonally from above with equal scale along all three axes. | An isometric camera uses parallel projection with equal foreshortening along all three axes. | Aim an orthographic camera along a cube's body diagonal. | Compare projected lengths of three equal perpendicular grid axes. | Orthographic projection |
+| Side-scrolling camera | Follow me from the side as I run right. | A side-scrolling camera follows movement across the scene from the side. | Reserve extra screen space ahead of the player's running direction. | Reverse near a ledge and watch for sudden framing jumps. | Auto-scrolling |
+| Fixed camera | Keep the view still in one corner of the room. | A fixed camera observes the scene from a stationary viewpoint. | Frame both entrances and the main obstacle from one corner. | Walk behind the tallest prop and check for prolonged concealment. | Room-based camera |
+| Orbit camera | Let me swing the view all the way around my character. | An orbit camera rotates around a chosen point at a controlled distance. | Center the orbit on the character's chest while allowing vertical tilt. | Complete a full turn and check for a jump at angle wraparound. | Pitch clamp |
+| Chase camera | Keep the view behind my car as it speeds along. | A chase camera follows a moving subject from a trailing position. | Ease toward the vehicle's heading more slowly during lateral slides. | Drift through a hairpin and check whether the road remains visible. | Spring arm |
+| Free camera | Let me fly the view anywhere without moving my character. | A free camera moves and rotates independently of the controlled character. | Separate camera flight commands from character movement while exploring. | Return from free view and verify the character stayed in place. | Orbit camera |
+| Field of view | Let me see more of the world at the edges. | Field of view measures the angular extent visible through a camera. | Expose vertical viewing angle while adapting horizontal coverage to screen shape. | Change aspect ratio and compare vertical coverage against fixed landmarks. | Dynamic field of view |
+| Dynamic field of view | Widen the view a little when I sprint. | Dynamic field of view changes viewing angle in response to gameplay. | Widen the angle gradually as running speed approaches maximum. | Tap sprint repeatedly and check for distracting zoom oscillation. | Field of view |
+| Orthographic projection | Draw far objects the same size as near ones. | Orthographic projection preserves projected object size regardless of distance from the camera. | Adjust the visible world height to zoom a tactical map. | Move identical markers to different depths and compare their screen widths. | Isometric camera |
 
 ## Camera behavior
 
-| Term | What someone might ask for |
-| --- | --- |
-| Spring arm | Pull the view closer when there is no room behind me. |
-| Camera bounds | Stop the view from showing past the edge of the level. |
-| Camera rail | Move the view along a set path as I walk. |
-| Camera recentering | Swing the view back behind me when I press a button. |
-| Group framing | Zoom out so every fighter stays visible. |
-| Room-based camera | Slide the view over when I enter the next room. |
-| Auto-scrolling | Keep the screen moving so I have to keep up. |
-| Camera blend | Glide smoothly from one view to the next. |
-| Camera cut | Jump instantly to a different angle. |
-| Camera zone | Change the angle when I walk into the courtyard. |
-| Occlusion fading | Make walls see-through when they hide my character. |
-| Pitch clamp | Stop me from looking so far up that the view flips. |
-| Head bob | Make the view move gently up and down as I walk. |
-| Dolly zoom | Stretch the background while the hero stays the same size. |
-| Kill cam | Replay how I was taken out from the enemy's side. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Spring arm | Pull the view closer when there is no room behind me. | A spring arm maintains a camera offset that can shorten around obstacles. | Sweep a small sphere from the pivot to the desired viewpoint. | Back under a low arch and check for camera clipping. | Orbit camera |
+| Camera bounds | Stop the view from showing past the edge of the level. | Camera bounds restrict which parts of the world can enter view. | Inset camera center limits by half the current viewport dimensions. | Zoom out in a corner and check for exposed empty space. | Room-based camera |
+| Camera rail | Move the view along a set path as I walk. | A camera rail constrains viewpoint movement to a predefined path. | Map corridor progress to distance along a curved camera path. | Backtrack across a sharp bend and watch for jumps between rail segments. | Camera zone |
+| Camera recentering | Swing the view back behind me when I press a button. | Camera recentering returns the view to a preferred orientation around the character. | Rotate along the shortest path toward the character's forward heading. | Recenter across the angle boundary and check for unnecessary full turns. | Orbit camera |
+| Group framing | Zoom out so every fighter stays visible. | Group framing adjusts the camera to keep multiple subjects visible together. | Fit the outermost fighters inside a margin around the screen edges. | Separate fighters diagonally and check that airborne attacks remain visible. | Camera bounds |
+| Room-based camera | Slide the view over when I enter the next room. | A room-based camera frames distinct spaces as the player moves between them. | Switch rooms only after the character passes fully through the doorway. | Pace across the threshold and check for repeated view changes. | Camera zone |
+| Auto-scrolling | Keep the screen moving so I have to keep up. | Auto-scrolling advances the view independently of the player's forward movement. | Match the fastest scrolling section to a sustainable running speed. | Miss a jump and check whether the recovery route remains reachable. | Side-scrolling camera |
+| Camera blend | Glide smoothly from one view to the next. | A camera blend interpolates between viewpoints over a chosen duration. | Ease position and orientation separately when entering an aiming view. | Start a second blend midway and check for a position jump. | Camera cut |
+| Camera cut | Jump instantly to a different angle. | A camera cut replaces one viewpoint with another immediately. | Cut on a door opening while preserving screen direction of travel. | Hold movement through the cut and watch for accidental backtracking. | Camera blend |
+| Camera zone | Change the angle when I walk into the courtyard. | A camera zone applies particular framing rules within a spatial region. | Give narrow passage zones precedence over overlapping courtyard settings. | Leave the passage and check that courtyard framing resumes. | Room-based camera |
+| Occlusion fading | Make walls see-through when they hide my character. | Occlusion fading makes intervening objects transparent when they hide the subject. | Fade walls intersecting lines from the camera to head and torso. | Pass behind two walls and verify both regain opacity afterward. | Spring arm |
+| Pitch clamp | Stop me from looking so far up that the view flips. | A pitch clamp limits how far a camera can tilt vertically. | Stop upward tilt just before the camera reaches vertical. | Hold upward input at the limit and check for sudden inversion. | Orbit camera |
+| Head bob | Make the view move gently up and down as I walk. | Head bob adds rhythmic view motion synchronized with the character's stride. | Scale vertical displacement with walking speed and offer a zero setting. | Stop midway through a step and verify the view settles centrally. | First-person camera |
+| Dolly zoom | Stretch the background while the hero stays the same size. | A dolly zoom changes camera distance and viewing angle together to preserve subject size. | Narrow the viewing angle as the camera retreats from the subject. | Compare subject height across frames while background proportions change. | Dynamic field of view |
+| Kill cam | Replay how I was taken out from the enemy's side. | A kill cam shows the events around a player's defeat. | Record a short rolling history of attacker movement and shot timing. | Replay a moving attack and check that impact matches the original hit. | First-person camera |
 
 ## Fighting game fundamentals
 
-| Term | What someone might ask for |
-| --- | --- |
-| Frame data | List exactly how fast and how safe each move is. |
-| Startup frames | Make this punch take longer before it can hit. |
-| Frame advantage | Let me act first after my attack is blocked. |
-| Blockstun | Keep the defender stuck briefly after blocking a hit. |
-| Neutral game | Make both fighters look for an opening before committing. |
-| Footsies | Let players step in and out to bait mistakes. |
-| Poke | Give me a quick long jab that is low risk. |
-| Whiff punish | Let me hit someone who swings and misses. |
-| Anti-air | Give me a move that knocks jumping attackers down. |
-| Zoning (fighting games) | Let me keep opponents far away with ranged attacks. |
-| Mixup | Make the defender guess between several different attacks. |
-| Overhead attack | Make this hit land on anyone who blocks while crouching. |
-| Cross-up | Let me jump over them so they must block backwards. |
-| Command grab | Give the wrestler a special throw that beats blocking. |
-| Throw tech | Let me escape a grab by reacting quickly. |
-| Frame trap | After they block my punch, catch their counterattack before it connects. |
-| Knockdown | Put the opponent on the floor after a heavy hit. |
-| Okizeme | Let me keep attacking as the opponent gets up. |
-| Reversal | Let me strike back the instant I can move again. |
-| Chip damage | Make blocking special attacks still cost a little health. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Frame data | List exactly how fast and how safe each move is. | Frame data describes move timing and recovery outcomes in simulation frames. | Display startup, active and recovery periods on a training timeline. | Step through a blocked attack and compare recovery with displayed values. | Frame advantage |
+| Startup frames | Make this punch take longer before it can hit. | Startup frames measure the windup until an attack can first connect. | State whether the displayed count includes the first active frame. | Advance a point-blank punch frame by frame and note first contact. | Frame data |
+| Frame advantage | Let me act first after my attack is blocked. | Frame advantage measures how many frames earlier one fighter can act. | Show signed recovery differences separately for hits and blocks. | Block a late active frame and check whether advantage changes accordingly. | Blockstun |
+| Blockstun | Keep the defender stuck briefly after blocking a hit. | Blockstun briefly restricts the defender's actions after guarding an attack. | Keep guard available while delaying movement and normal attacks. | Hold forward through a blocked strike and note the first moving frame. | Frame advantage |
+| Neutral game | Make both fighters look for an opening before committing. | Neutral is the phase when neither fighter has established offensive control. | Give both fighters space to reposition at the opening bell. | Start several rounds and check whether either side forces immediate pressure. | Footsies |
+| Footsies | Let players step in and out to bait mistakes. | Footsies uses precise spacing and grounded attacks to create openings. | Give a long kick enough recovery to reward stepping outside its reach. | Bait the kick with a backstep and try punishing its recovery. | Whiff punish |
+| Poke | Give me a quick long jab that is low risk. | A poke is a relatively low-risk strike used to challenge space. | Give the jab a quick recovery and modest damage. | Use repeated jabs at maximum reach and look for unavoidable pressure. | Footsies |
+| Whiff punish | Let me hit someone who swings and misses. | A whiff punish catches an opponent recovering from a missed attack. | Leave the extended arm vulnerable briefly after a missed punch. | Bait a missed punch and verify retaliation lands before guard returns. | Poke |
+| Anti-air | Give me a move that knocks jumping attackers down. | An anti-air move intercepts opponents approaching from above. | Angle the uppercut's striking region toward descending attackers. | Test approaches from several heights for gaps above the defender. | Launcher |
+| Zoning (fighting games) | Let me keep opponents far away with ranged attacks. | Zoning controls space by threatening opponents at selected distances. | Vary projectile recovery to leave openings for well-timed advances. | Try crossing the arena against repeated projectiles without taking guaranteed damage. | Neutral game |
+| Mixup | Make the defender guess between several different attacks. | A mixup presents threats that call for different defensive responses. | Give low sweeps and overheads similar opening poses but distinct finishes. | Hold one guard direction against both and verify different outcomes. | Overhead attack |
+| Overhead attack | Make this hit land on anyone who blocks while crouching. | An overhead attack defeats low guard and requires standing defense. | Raise the striking arm visibly before the downward blow. | Compare standing and crouching blocks against the same attack timing. | Mixup |
+| Cross-up | Let me jump over them so they must block backwards. | A cross-up attacks from the opposite side and changes the required guard direction. | Determine guard direction from the attacker's side at contact. | Jump across a defender and test blocking on both sides. | Mixup |
+| Command grab | Give the wrestler a special throw that beats blocking. | A command grab is a special throw that bypasses ordinary blocking. | Give the grab short reach and a long recovery on misses. | Attempt the grab against guarding and airborne opponents at identical range. | Throw tech |
+| Throw tech | Let me escape a grab by reacting quickly. | A throw tech escapes an eligible throw with a timed defensive input. | Open a brief escape window when a standard throw connects. | Try escape inputs immediately before and after the closing frame. | Command grab |
+| Frame trap | After they block my punch, catch their counterattack before it connects. | A frame trap leaves a gap that catches attempted retaliation during startup. | Leave a gap shorter than the defender's fastest ordinary strike. | Compare immediate jab retaliation with continued blocking after the first hit. | Counter hit |
+| Knockdown | Put the opponent on the floor after a heavy hit. | Knockdown puts a fighter on the ground until recovery. | Give heavy sweeps a longer grounded period than light trips. | Sweep near a wall and watch for premature standing or clipping. | Okizeme |
+| Okizeme | Let me keep attacking as the opponent gets up. | Okizeme is offensive pressure applied as a grounded opponent gets up. | Time a slow strike to cover the first vulnerable recovery frame. | Try alternate wake-up timings and check which attacks still connect. | Knockdown |
+| Reversal | Let me strike back the instant I can move again. | A reversal executes as soon as a fighter regains control. | Accept a buffered special command near the end of knockdown. | Check whether the buffered move begins on the first actionable frame. | Okizeme |
+| Chip damage | Make blocking special attacks still cost a little health. | Chip damage is health lost despite successfully blocking an attack. | Apply reduced damage to guarded specials with a minimum health floor. | Block at one health and verify the survival rule holds. | Blockstun |
 
 ## Fighting game combos and inputs
 
-| Term | What someone might ask for |
-| --- | --- |
-| Combo | Let several hits connect before the opponent can respond. |
-| Link | Let me time a second hit after the first one ends. |
-| Chain combo | Let light hits flow into heavier ones by pressing buttons. |
-| Special cancel | Let me cut a punch short to throw a fireball. |
-| Jump cancel | Let me leap out of an attack before it finishes. |
-| Juggle | Let me keep hitting someone while they are in the air. |
-| Juggle limit | Stop players from keeping someone in the air forever. |
-| Launcher | Give me an uppercut that sends the enemy skyward. |
-| Wall bounce | Make a heavy hit bounce them off the edge toward me. |
-| Damage scaling | Make each later hit in a long string hurt less. |
-| Motion input | Make me roll the stick and punch to throw a fireball. |
-| Charge input | Make me hold back before pushing forward to attack. |
-| Negative edge | Let releasing a button count as pressing it. |
-| Counter hit | Reward me extra for hitting someone during their own attack. |
-| Super meter | Fill a bar as we fight so I can use a big move. |
-| Stance change | Switch my whole set of moves when I change pose. |
-| Combo breaker | Let me spend something to escape a long beating. |
-| Clash | Make both swords bounce off when swings meet. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Combo | Let several hits connect before the opponent can respond. | A combo connects multiple hits before the opponent can normally respond. | Reset the hit counter when the defender regains control. | Record a defender holding guard and look for gaps between hits. | Chain combo |
+| Link | Let me time a second hit after the first one ends. | A link connects another attack after the previous move fully recovers. | Leave enough hit advantage for a precisely timed light punch. | Delay the punch one frame beyond the window and try blocking. | Chain combo |
+| Chain combo | Let light hits flow into heavier ones by pressing buttons. | A chain combo connects attacks through predefined cancels between moves. | Allow light attacks to flow into medium and then heavy strikes. | Try reversing the sequence and check for unintended cancels. | Link |
+| Special cancel | Let me cut a punch short to throw a fireball. | A special cancel interrupts an ordinary attack with a special move. | Allow a fireball command during a connecting punch's active frames. | Miss the punch and verify the early fireball stays unavailable. | Jump cancel |
+| Jump cancel | Let me leap out of an attack before it finishes. | A jump cancel interrupts a move by starting a jump. | Open a jump opportunity immediately after a launcher connects. | Miss the launcher and check whether jumping skips its recovery. | Launcher |
+| Juggle | Let me keep hitting someone while they are in the air. | A juggle chains hits against an opponent suspended in the air. | Give aerial follow-ups enough lift to connect one more strike. | Repeat the sequence near a wall and watch for infinite loops. | Juggle limit |
+| Juggle limit | Stop players from keeping someone in the air forever. | A juggle limit restricts how long airborne combos can continue. | Spend a shared juggle budget on each airborne relaunch. | Bounce an opponent off a wall and check for unintended budget resets. | Juggle |
+| Launcher | Give me an uppercut that sends the enemy skyward. | A launcher sends an opponent airborne to enable follow-up attacks. | Set launch height to allow one grounded follow-up before descent. | Launch beneath a low ceiling and inspect the opponent's trajectory. | Juggle |
+| Wall bounce | Make a heavy hit bounce them off the edge toward me. | A wall bounce rebounds a struck opponent away from a boundary. | Return the opponent toward the attacker once per combo. | Strike at the corner and check for two overlapping rebounds. | Juggle limit |
+| Damage scaling | Make each later hit in a long string hurt less. | Damage scaling adjusts hit damage according to progress through a combo. | Reduce each successive hit's multiplier down to a fixed floor. | Compare identical finishers after short and long opening sequences. | Combo |
+| Motion input | Make me roll the stick and punch to throw a fireball. | A motion input recognizes an ordered sequence of directional commands. | Accept a quarter-circle followed by an attack within a brief interval. | Switch facing sides and test the mirrored directional sequence. | Charge input |
+| Charge input | Make me hold back before pushing forward to attack. | A charge input requires holding a direction or button before completing a command. | Count backward and down-back toward the same horizontal charge. | Release just before the threshold and verify the special stays unavailable. | Motion input |
+| Negative edge | Let releasing a button count as pressing it. | Negative edge lets a button release register as an attack command. | Accept a release after completing the required directional motion. | Press and release within one command window and check for duplicate attacks. | Motion input |
+| Counter hit | Reward me extra for hitting someone during their own attack. | A counter hit catches an opponent during a vulnerable part of their attack. | Extend hitstun when a strike interrupts an enemy's startup. | Strike during idle and startup and compare the available follow-ups. | Frame trap |
+| Super meter | Fill a bar as we fight so I can use a big move. | A super meter stores combat resources for powerful moves. | Award meter on confirmed hits and reserve one segment per special. | Interrupt activation and verify the meter cost applies only once. | Combo breaker |
+| Stance change | Switch my whole set of moves when I change pose. | A stance change switches the fighter to a different set of moves. | Give the same kick input distinct standing and crouched stance attacks. | Change stance during recovery and check which buffered attack executes. | Mixup |
+| Combo breaker | Let me spend something to escape a long beating. | A combo breaker interrupts an opponent's sequence to restore defensive control. | Spend one meter segment to push both fighters apart. | Attempt a break with insufficient meter and check for free escapes. | Super meter |
+| Clash | Make both swords bounce off when swings meet. | A clash occurs when competing attacks collide and affect each other. | Rebound equal-strength blades when their active regions meet. | Overlap weapons and bodies simultaneously and check for duplicate damage. | Counter hit |
 
 ## Combat timing and hit response
 
-| Term | What someone might ask for |
-| --- | --- |
-| Hit confirm | Let me see my hit land before I commit to more. |
-| Combo window | Give me a short moment to press attack again. |
-| Charged attack | Let me hold the button for a stronger swing. |
-| Attack commitment | Make me finish a heavy swing once I start it. |
-| Attack tracking | Make the swing turn to follow me until it lands. |
-| Soft targeting | Aim my punch at the nearest enemy without locking my view. |
-| Perfect dodge | Reward me for dodging at the very last moment. |
-| Perfect block | Let me take no damage if I guard at the right instant. |
-| Riposte | Let me strike hard right after knocking an attack aside. |
-| Backstab | Make attacks from behind do a lot more damage. |
-| Finisher | Let me end a weakened enemy with a special move. |
-| Poise | Make heavy armor help me shrug off small hits. |
-| Super armor | Let me keep swinging even while I am being hit. |
-| Stagger | Make an enemy stumble after taking enough hits. |
-| Guard break | Let a strong hit knock the shield out of the way. |
-| Unblockable attack | Force me to dodge this move instead of guarding. |
-| Hit reaction | Make enemies flinch in a way that matches the blow. |
-| Lingering hitbox | Let the spinning blade keep hurting things for a while. |
-| Sweet spot | Make the tip of the sword hurt the most. |
-| Interrupt | Let me stop an enemy's big spell by hitting them. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Hit confirm | Let me see my hit land before I commit to more. | A hit confirm uses contact feedback to decide whether to continue attacking. | Distinguish blocked strikes from hits before the special cancel window closes. | Randomize guard behavior and try committing only on successful hits. | Special cancel |
+| Combo window | Give me a short moment to press attack again. | A combo window is the interval for accepting a follow-up command. | Open the next attack window as the blade passes its target. | Tap just outside each boundary and watch for unintended follow-ups. | Combo |
+| Charged attack | Let me hold the button for a stronger swing. | A charged attack gains strength as the player holds an input. | Signal full power with a pose change and distinct sound. | Release after the cue and verify damage matches full charge. | Attack commitment |
+| Attack commitment | Make me finish a heavy swing once I start it. | Attack commitment limits freedom to change actions after starting an attack. | Disable dodge cancellation once the heavy blade starts moving forward. | Attempt dodges on either side of the commitment point. | Special cancel |
+| Attack tracking | Make the swing turn to follow me until it lands. | Attack tracking adjusts a strike's direction as the target moves. | Follow the moving target at a capped turn rate until contact. | Sidestep during the downswing and check that rotation stays within the cap. | Soft targeting |
+| Soft targeting | Aim my punch at the nearest enemy without locking my view. | Soft targeting gently directs attacks toward suitable enemies without a persistent lock. | Choose the closest eligible enemy within the punch's reach. | Swap two enemies' distances and verify the punch follows the nearer one without moving the camera. | Attack tracking |
+| Perfect dodge | Reward me for dodging at the very last moment. | A perfect dodge rewards evasion timed just before an incoming hit. | Grant a brief counterattack opportunity when a strike narrowly misses during dodge. | Dodge far outside attack range and check for undeserved rewards. | Perfect block |
+| Perfect block | Let me take no damage if I guard at the right instant. | A perfect block rewards starting guard immediately before impact. | Cancel chip damage when guard begins within the precision window. | Hold guard well before impact and verify normal chip damage applies. | Chip damage |
+| Riposte | Let me strike hard right after knocking an attack aside. | A riposte is a counterattack following a successful defensive deflection. | Enable a thrust briefly after parrying an incoming melee strike. | Parry one opponent and check the thrust targets the correct attacker. | Perfect block |
+| Backstab | Make attacks from behind do a lot more damage. | A backstab rewards striking an enemy from behind. | Check the attacker's position against a rear cone at contact. | Circle across the cone boundary and compare side and rear damage. | Critical hit |
+| Finisher | Let me end a weakened enemy with a special move. | A finisher is a special move that defeats a vulnerable opponent. | Display the prompt only when a weakened target is within reach. | Have an ally defeat the target during activation and inspect recovery. | Backstab |
+| Poise | Make heavy armor help me shrug off small hits. | Poise measures resistance to being staggered by incoming hits. | Let heavier armor absorb more accumulated stagger force before interruption. | Compare repeated light hits against armored and unarmored targets. | Super armor |
+| Super armor | Let me keep swinging even while I am being hit. | Super armor allows actions to continue through otherwise interrupting hits. | Protect the heavy swing's windup while still applying incoming damage. | Strike before and during protection and compare damage and interruption. | Poise |
+| Stagger | Make an enemy stumble after taking enough hits. | Stagger briefly disrupts a character's actions after a destabilizing hit. | Trigger a stumble when accumulated impact exceeds the target's poise. | Land two threshold-crossing hits together and check for doubled recovery. | Poise |
+| Guard break | Let a strong hit knock the shield out of the way. | A guard break defeats an active defense and creates an opening. | Drain guard strength with blocked strikes until the shield drops. | Block at minimum guard strength and verify immediate reblocking fails. | Unblockable attack |
+| Unblockable attack | Force me to dodge this move instead of guarding. | An unblockable attack bypasses ordinary guard even when correctly timed. | Give the attack a distinctive windup and a clear escape path. | Hold guard throughout and compare the outcome with a timed sidestep. | Guard break |
+| Hit reaction | Make enemies flinch in a way that matches the blow. | A hit reaction shows how a character responds to an impact. | Choose flinch direction from the incoming blow relative to the torso. | Strike from behind while the victim turns and inspect recoil direction. | Stagger |
+| Lingering hitbox | Let the spinning blade keep hurting things for a while. | A lingering hitbox remains capable of hitting after its initial active moment. | Track struck targets throughout one spin to prevent repeated hits. | Enter the spin late and verify exactly one hit registers. | Sweet spot |
+| Sweet spot | Make the tip of the sword hurt the most. | A sweet spot is the most effective contact region of an attack. | Award bonus damage when the blade tip makes first contact. | Overlap tip and shaft simultaneously and check for double damage. | Lingering hitbox |
+| Interrupt | Let me stop an enemy's big spell by hitting them. | An interrupt stops an action before its intended completion. | Cancel pending spell release when a disruptive strike connects during casting. | Interrupt just before release and check for a delayed spell effect. | Cast time |
 
 ## Action RPG combat
 
-| Term | What someone might ask for |
-| --- | --- |
-| Critical hit | Give every swing a small chance to hurt much more. |
-| Damage types | Make fire, ice and blades hurt enemies differently. |
-| Elemental weakness | Make ice monsters take extra damage from fire. |
-| Armor penetration | Let this spear ignore some of the enemy's protection. |
-| Status buildup | Fill a hidden amount with each hit until they freeze. |
-| Damage over time | Keep hurting the enemy a little every second. |
-| Crowd control | Let me briefly stop a whole group from acting. |
-| Stun | Make the enemy unable to do anything for a moment. |
-| Root (crowd control) | Make the enemy unable to move but still able to attack. |
-| Crowd control diminishing returns | Make each repeated freeze last less time than the last. |
-| Area of effect | Make the spell hurt everyone inside a circle. |
-| Chaining attack | Make the lightning jump from one enemy to the next. |
-| Life steal | Heal me a little whenever I hurt something. |
-| Absorb shield | Give me a bubble that soaks damage before my health. |
-| Cast time | Make big spells take a moment to get ready. |
-| Channeled ability | Keep the beam going for as long as I stand still. |
-| Aura | Make allies stronger just by standing near me. |
-| Proc | Give my hits a chance to set off a bonus effect. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Critical hit | Give every swing a small chance to hurt much more. | A critical hit deals bonus damage when a qualifying condition succeeds. | Roll for critical damage once per strike and highlight successful results. | Set chance to zero and maximum and compare identical strikes. | Proc |
+| Damage types | Make fire, ice and blades hurt enemies differently. | Damage types classify harm so defenses can respond differently. | Split a flaming sword strike into physical and fire components. | Apply fire immunity and verify physical damage still reaches health. | Elemental weakness |
+| Elemental weakness | Make ice monsters take extra damage from fire. | An elemental weakness increases damage received from a particular element. | Give frost creatures a higher incoming fire damage multiplier. | Compare equal fire and lightning hits against the same frost creature. | Damage types |
+| Armor penetration | Let this spear ignore some of the enemy's protection. | Armor penetration lets attacks ignore part of a target's armor. | Subtract a fixed armor amount before mitigation and clamp at zero. | Strike an unarmored target and check for unintended bonus damage. | Damage types |
+| Status buildup | Fill a hidden amount with each hit until they freeze. | Status buildup accumulates toward a threshold that triggers a condition. | Let frost buildup decay after a short period without exposure. | Land two hits across the threshold and verify one freeze triggers. | Damage over time |
+| Damage over time | Keep hurting the enemy a little every second. | Damage over time distributes harm across intervals after an effect starts. | Schedule poison ticks from elapsed time and preserve cadence on refresh. | Refresh poison just before a tick and check for lost damage. | Status buildup |
+| Crowd control | Let me briefly stop a whole group from acting. | Crowd control restricts enemies' movement or ability to act. | Use a short knockback to clear space around a surrounded player. | Push several enemies against a wall and check for lasting immobilization. | Stun |
+| Stun | Make the enemy unable to do anything for a moment. | A stun temporarily prevents voluntary movement and other actions. | Suspend movement and reject new attacks until the stun expires. | Apply overlapping stuns and verify control returns after the last expires. | Root (crowd control) |
+| Root (crowd control) | Make the enemy unable to move but still able to attack. | A root prevents repositioning while allowing other actions such as attacking. | Block dash movement while preserving stationary casting and turning. | Use a lunging attack while rooted and check for displacement. | Stun |
+| Crowd control diminishing returns | Make each repeated freeze last less time than the last. | Diminishing returns reduce the effectiveness of repeated control effects. | Halve successive freeze durations within a shared recovery period. | Reapply freeze after the period ends and verify full duration returns. | Crowd control |
+| Area of effect | Make the spell hurt everyone inside a circle. | An area of effect defines the region affected by an ability. | Match the damaging ground radius to the visible warning circle. | Cast across two targets straddling the edge and verify only the inner target takes damage. | Splash damage |
+| Chaining attack | Make the lightning jump from one enemy to the next. | A chaining attack jumps between targets after the initial hit. | Choose the nearest unvisited enemy within range for each jump. | Leave only two targets and check for endless bouncing. | Area of effect |
+| Life steal | Heal me a little whenever I hurt something. | Life steal restores health based on damage dealt to enemies. | Calculate healing from actual health removed after mitigation. | Hit a nearly defeated enemy and check that excess damage grants nothing. | Absorb shield |
+| Absorb shield | Give me a bubble that soaks damage before my health. | An absorb shield takes incoming damage before health is lost. | Subtract shield capacity first and pass remaining damage to health. | Strike through a weak shield and verify only the excess reaches health. | Life steal |
+| Cast time | Make big spells take a moment to get ready. | Cast time is the preparation interval before an ability takes effect. | Show a progress indicator until the spell becomes active. | Cancel midway and check that no projectile appears afterward. | Channeled ability |
+| Channeled ability | Keep the beam going for as long as I stand still. | A channeled ability sustains its effect while activation conditions hold. | Drain energy continuously while the player maintains a healing beam. | Break line of sight and verify healing and energy drain cease together. | Cast time |
+| Aura | Make allies stronger just by standing near me. | An aura continuously affects eligible targets near its source. | Track nearby allies and remove the bonus when its source disappears. | Overlap two aura sources and check bonuses after leaving one. | Area of effect |
+| Proc | Give my hits a chance to set off a bonus effect. | A proc is an additional effect triggered by a qualifying event. | Roll for bonus lightning on direct hits and exclude resulting lightning damage. | Force every eligible hit to trigger and check for recursive strikes. | Critical hit |
 
 ## Shooting and ballistics
 
-| Term | What someone might ask for |
-| --- | --- |
-| Hitscan | Make bullets hit the instant I pull the trigger. |
-| Projectile weapon | Make arrows fly through the air so people can dodge. |
-| Bullet drop | Make me aim higher for very distant targets. |
-| Target leading | Make me aim ahead of someone who is running. |
-| Bullet spread | Make shots land slightly off from where I aim. |
-| Weapon bloom | Make my shots less accurate the longer I keep firing. |
-| Recoil | Make the gun kick upward each time I fire. |
-| Recoil pattern | Make the kick the same every time so I can learn it. |
-| Recoil recovery | Bring my aim back down after I stop shooting. |
-| Damage falloff | Make the shotgun weaker against distant enemies. |
-| Headshot multiplier | Make shots to the head do far more damage. |
-| Bullet penetration | Let strong rounds go through thin wood and hit behind it. |
-| Ricochet | Let shots bounce off metal and hit around corners. |
-| Aim punch | Knock my aim off a little when I get shot. |
-| Suppression | Make heavy fire nearby shake the aim of people hiding. |
-| Time to kill | Make gunfights last a little longer before someone drops. |
-| Rate of fire | Make this gun shoot faster than the others. |
-| Burst fire | Fire three quick shots every time I pull the trigger. |
-| Semi-automatic fire | Fire just one shot for each trigger pull. |
-| Automatic fire | Keep shooting for as long as I hold the trigger. |
-| Homing projectile | Make the missile curve toward its target. |
-| Splash damage | Hurt people standing near where the rocket lands. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Hitscan | Make bullets hit the instant I pull the trigger. | Hitscan resolves what a shot strikes immediately when fired. | Trace from the muzzle toward the selected point at firing time. | Fire beside a wall and check for hits through blocked muzzle space. | Projectile weapon |
+| Projectile weapon | Make arrows fly through the air so people can dodge. | A projectile weapon launches an object that travels over time. | Sweep the projectile's path each update to detect intervening obstacles. | Shoot across a doorway and check whether moving targets can evade. | Hitscan |
+| Bullet drop | Make me aim higher for very distant targets. | Bullet drop is downward deviation from a projectile's initial line of travel. | Apply gravity during flight and align distance marks with simulated trajectories. | Compare impact heights at several ranges using the same launch angle. | Target leading |
+| Target leading | Make me aim ahead of someone who is running. | Target leading aims ahead to account for travel time and target motion. | Place a practice marker at the predicted interception point. | Reverse the target's direction and watch for stale prediction markers. | Bullet drop |
+| Bullet spread | Make shots land slightly off from where I aim. | Bullet spread varies shot direction within a region around the aim point. | Sample shot directions inside a cone centered on current aim. | Fire a large group and inspect the pattern for directional bias. | Weapon bloom |
+| Weapon bloom | Make my shots less accurate the longer I keep firing. | Weapon bloom increases shot spread as firing continues. | Expand the spread cone per shot and shrink it during pauses. | Compare isolated shots with a sustained burst after recoil settles. | Bullet spread |
+| Recoil | Make the gun kick upward each time I fire. | Recoil is the kick that shifts weapon orientation or aim after firing. | Apply a short upward rotation after resolving each shot. | Fire one round and check whether recoil displaces that same shot. | Recoil recovery |
+| Recoil pattern | Make the kick the same every time so I can learn it. | A recoil pattern describes how successive shots shift the point of aim. | Store a sequence of vertical and lateral offsets for sustained fire. | Repeat equal bursts without steering and compare the recoil paths. | Recoil |
+| Recoil recovery | Bring my aim back down after I stop shooting. | Recoil recovery returns accumulated aim displacement toward neutral after firing. | Track recoil separately from deliberate aiming and decay only the recoil. | Pan while recovering and verify the player's adjustment survives. | Recoil |
+| Damage falloff | Make the shotgun weaker against distant enemies. | Damage falloff reduces a hit's damage as travel distance increases. | Interpolate between full damage range and a distant minimum. | Test either side of each range boundary for sudden damage jumps. | Time to kill |
+| Headshot multiplier | Make shots to the head do far more damage. | A headshot multiplier scales damage for hits to the head. | Resolve overlapping head and neck contacts using the first impact point. | Graze the neckline and check that bonus damage applies only once. | Critical hit |
+| Bullet penetration | Let strong rounds go through thin wood and hit behind it. | Bullet penetration allows shots to continue through eligible obstacles. | Reduce remaining shot energy according to material and distance traveled inside. | Stack two thin panels and check that energy loss accumulates. | Ricochet |
+| Ricochet | Let shots bounce off metal and hit around corners. | A ricochet redirects a shot after it strikes a surface. | Reflect shallow impacts from metal and limit the number of rebounds. | Fire into a tight corner and check for repeated stationary impacts. | Bullet penetration |
+| Aim punch | Knock my aim off a little when I get shot. | Aim punch displaces a victim's aim when they take a hit. | Apply a brief directional kick capped across simultaneous impacts. | Take several hits together and verify the view stays controllable. | Suppression |
+| Suppression | Make heavy fire nearby shake the aim of people hiding. | Suppression penalizes exposure to nearby gunfire even without direct hits. | Build temporary aim sway when enemy shots narrowly pass the player. | Compare near misses with distant shots and measure sway recovery. | Aim punch |
+| Time to kill | Make gunfights last a little longer before someone drops. | Time to kill measures elapsed time required to defeat a target. | Measure from first damaging hit to defeat at fixed health and range. | Verify a single lethal hit records zero elapsed time under that convention. | Rate of fire |
+| Rate of fire | Make this gun shoot faster than the others. | Rate of fire describes how frequently a weapon can shoot. | Schedule rounds using elapsed time and preserve fractional timing between shots. | Count rounds over equal intervals at low and high frame rates. | Automatic fire |
+| Burst fire | Fire three quick shots every time I pull the trigger. | Burst fire groups a fixed number of shots under one activation. | Track remaining burst rounds separately from the delay between bursts. | Start a burst with one round left and check ammunition counts. | Automatic fire |
+| Semi-automatic fire | Fire just one shot for each trigger pull. | Semi-automatic fire allows one shot per distinct trigger pull. | Require a trigger release before accepting the next firing command. | Hold the trigger past cooldown and check for additional shots. | Automatic fire |
+| Automatic fire | Keep shooting for as long as I hold the trigger. | Automatic fire repeats shots while the trigger remains held. | Continue shooting at scheduled intervals until release or ammunition depletion. | Release during a long frame and check for shots after release. | Semi-automatic fire |
+| Homing projectile | Make the missile curve toward its target. | A homing projectile steers toward a target during flight. | Limit angular turning speed so sharp evasive maneuvers can succeed. | Remove the target midflight and verify the projectile continues predictably. | Projectile weapon |
+| Splash damage | Hurt people standing near where the rocket lands. | Splash damage harms targets near an impact or explosion. | Measure distance from the blast center and reduce damage toward the edge. | Place a large target across the boundary and check for duplicate hits. | Area of effect |
 
 ## Weapon handling
 
-| Term | What someone might ask for |
-| --- | --- |
-| Aim down sights | Raise the gun to my eye for a steadier shot. |
-| Hip fire | Let me shoot quickly without raising the gun first. |
-| Weapon sway | Make the gun drift slightly while I try to aim. |
-| Hold breath | Let me steady the scope for a few seconds. |
-| Sprint-to-fire time | Make me wait briefly before shooting after I stop running. |
-| Weapon swap speed | Shorten the time it takes to switch to my pistol. |
-| Tactical reload | Let me swap magazines faster while a round is still loaded. |
-| Active reload | Let me press at the right moment to load faster. |
-| Reload canceling | Let me stop loading and run if someone attacks. |
-| Shell-by-shell reload | Load one shotgun round at a time and fire anytime. |
-| Bolt action | Make me work the rifle by hand between shots. |
-| Spin-up time | Make the big gun whirl for a moment before firing. |
-| Weapon overheating | Make the laser need rest if I fire too long. |
-| Weapon jamming | Make a worn gun sometimes get stuck and need clearing. |
-| Snap to cover | Let me press against a wall and shoot from behind it. |
-| Leaning | Let me tilt around a corner without stepping out. |
-| Blind fire | Let me shoot over a wall without showing my head. |
-| Quick melee | Let me punch without putting my gun away. |
-| Dual wielding | Let me hold and fire a pistol in each hand. |
-| Grenade cooking | Let me hold the grenade so it bursts sooner after throwing. |
-| Throw arc | Let me lob a bottle over a wall in a curve. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Aim down sights | Raise the gun to my eye for a steadier shot. | Aiming down sights aligns the view with the weapon's sighting system. | Tighten shot spread gradually as the sights reach eye level. | Fire during the transition and compare accuracy with the visible alignment. | Hip fire |
+| Hip fire | Let me shoot quickly without raising the gun first. | Hip fire lets players shoot without aligning the weapon sights. | Use a wider reticle that expands while the character moves. | Fire while leaving the sighted view and check for lingering precision. | Aim down sights |
+| Weapon sway | Make the gun drift slightly while I try to aim. | Weapon sway is slow, involuntary movement of the weapon's aim. | Blend breathing rhythms into small horizontal and vertical aim offsets. | Hold still through several cycles and check for accumulating aim drift. | Hold breath |
+| Hold breath | Let me steady the scope for a few seconds. | Holding breath temporarily steadies aim by reducing weapon sway. | Spend a limited breath reserve and recover it outside steady aiming. | Tap repeatedly near exhaustion and check for unlimited steady aim. | Weapon sway |
+| Sprint-to-fire time | Make me wait briefly before shooting after I stop running. | Sprint-to-fire time measures the delay between leaving sprint and firing. | Allow an early trigger press to queue one shot during weapon raising. | End sprint by firing and compare shot timing with the ready pose. | Weapon swap speed |
+| Weapon swap speed | Shorten the time it takes to switch to my pistol. | Weapon swap speed determines how quickly a newly selected weapon becomes usable. | Give sidearms a shorter draw phase than heavy weapons. | Switch twice during holstering and check which weapon fires first. | Sprint-to-fire time |
+| Tactical reload | Let me swap magazines faster while a round is still loaded. | A tactical reload replaces a magazine before the weapon runs empty. | Preserve the chambered round and return unused rounds to reserve. | Repeat partial reloads and verify total ammunition remains constant. | Reload canceling |
+| Active reload | Let me press at the right moment to load faster. | An active reload rewards an additional input timed during reloading. | Place a success band on the reload indicator to shorten recovery. | Press immediately outside both ends of the band and compare results. | Tactical reload |
+| Reload canceling | Let me stop loading and run if someone attacks. | Reload canceling interrupts an unfinished reload to perform another action. | Transfer ammunition only when the replacement magazine locks into place. | Cancel either side of insertion and check both ammunition counters. | Shell-by-shell reload |
+| Shell-by-shell reload | Load one shotgun round at a time and fire anytime. | A shell-by-shell reload inserts individual rounds in successive steps. | Commit each round separately and permit firing between insertions. | Interrupt halfway through insertion and verify no partial round appears. | Reload canceling |
+| Bolt action | Make me work the rifle by hand between shots. | Bolt action requires manually cycling the weapon between consecutive shots. | Track whether the chamber is ready separately from remaining ammunition. | Swap weapons before cycling and check that returning still requires cycling. | Semi-automatic fire |
+| Spin-up time | Make the big gun whirl for a moment before firing. | Spin-up time is the delay while a weapon accelerates toward firing readiness. | Retain partial rotation briefly when the trigger is released. | Tap repeatedly and verify shots begin only above the speed threshold. | Weapon overheating |
+| Weapon overheating | Make the laser need rest if I fire too long. | Weapon overheating restricts firing when accumulated heat exceeds a limit. | Require cooling below a second lower threshold before firing resumes. | Hold fire near maximum heat and check for rapid lockout oscillation. | Spin-up time |
+| Weapon jamming | Make a worn gun sometimes get stuck and need clearing. | Weapon jamming temporarily prevents firing until a malfunction is cleared. | Increase jam probability with wear and provide a dedicated clearing action. | Interrupt clearing by switching weapons and verify the jam persists. | Weapon overheating |
+| Snap to cover | Let me press against a wall and shoot from behind it. | Snapping to cover moves the character into alignment with nearby protection. | Select a reachable wall segment in the player's intended direction. | Activate between adjacent corners and check for snapping through walls. | Leaning |
+| Leaning | Let me tilt around a corner without stepping out. | Leaning shifts the upper body around cover without relocating the feet. | Limit sideways head movement by testing available clearance near the wall. | Lean against a solid pillar and check for visibility through it. | Blind fire |
+| Blind fire | Let me shoot over a wall without showing my head. | Blind fire shoots around cover with limited exposure and aiming precision. | Raise the weapon above cover while keeping the head protected. | Try blind firing behind tall cover and check where shots stop. | Snap to cover |
+| Quick melee | Let me punch without putting my gun away. | Quick melee makes a short-range strike available while holding a ranged weapon. | Use a brief weapon-butt strike with a defined return to firing. | Strike during a reload and verify ammunition remains consistent. | Weapon swap speed |
+| Dual wielding | Let me hold and fire a pistol in each hand. | Dual wielding equips a weapon in each hand for combat. | Maintain independent firing timers and ammunition counts for each hand. | Empty one weapon and verify the other can still fire. | Automatic fire |
+| Grenade cooking | Let me hold the grenade so it bursts sooner after throwing. | Grenade cooking starts a timed grenade's fuse before release. | Carry the remaining fuse time from the held state into flight. | Hold until expiry and check that exactly one detonation occurs. | Throw arc |
+| Throw arc | Let me lob a bottle over a wall in a curve. | A throw arc is the curved flight path of a thrown object. | Preview the trajectory using the same launch velocity and gravity as flight. | Throw beneath a low ceiling and compare contact with the preview. | Bullet drop |
 
 ## Vehicle handling
 
-| Term | What someone might ask for |
-| --- | --- |
-| Understeer | Make the car run wide when I turn too fast. |
-| Oversteer | Make the back of the car slide out in corners. |
-| Countersteering | Let me turn into a slide to catch the car. |
-| Handbrake turn | Let me pull a lever to whip the car around. |
-| Tire grip | Make the car hold the road better on dry pavement. |
-| Slip angle | Let tires slide slightly from where they point in turns. |
-| Weight transfer | Make the nose dip forward when I hit the brakes. |
-| Downforce | Press the car harder onto the road as it speeds up. |
-| Vehicle suspension | Make the wheels soak up bumps instead of shaking the car. |
-| Speed-sensitive steering | Make steering gentler when I am driving very fast. |
-| Steering assist | Nudge new drivers back toward the middle of the road. |
-| Traction control | Stop my wheels from spinning when I speed away. |
-| Anti-lock brakes | Let me still steer while braking as hard as I can. |
-| Torque curve | Make the engine pull hardest at medium speed. |
-| Gear ratio | Trade top speed for a quicker getaway. |
-| Manual transmission | Let me shift gears myself while driving. |
-| Differential | Let the left and right wheels turn at different speeds. |
-| Engine braking | Slow the car gradually when I let off the gas. |
-| Hydroplaning | Make cars lose their hold when they cross deep puddles. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Understeer | Make the car run wide when I turn too fast. | Understeer makes a vehicle turn less sharply than the steering input suggests. | Let front tires reach their lateral grip limit before rear tires. | Increase speed through a constant steering angle and watch for widening turns. | Oversteer |
+| Oversteer | Make the back of the car slide out in corners. | Oversteer makes the vehicle rotate more than intended as the rear slides outward. | Reduce rear lateral grip progressively under heavy throttle in corners. | Accelerate through a bend and check whether the rear steps outward. | Understeer |
+| Countersteering | Let me turn into a slide to catch the car. | Countersteering turns the front wheels against unwanted rotation to correct a slide. | Allow rapid steering reversal when rear grip breaks away. | Induce a rear slide and compare rotation with and without correction. | Oversteer |
+| Handbrake turn | Let me pull a lever to whip the car around. | A handbrake turn uses rear braking to swing the vehicle around. | Reduce rear lateral grip while the handbrake locks the rear wheels. | Release the handbrake mid-turn and check that rear grip recovers. | Countersteering |
+| Tire grip | Make the car hold the road better on dry pavement. | Tire grip limits the forces a wheel can transmit through road contact. | Share each tire's available grip between braking and cornering. | Brake hard while turning and compare cornering force with steady cruising. | Slip angle |
+| Slip angle | Let tires slide slightly from where they point in turns. | Slip angle measures the difference between wheel heading and actual travel direction. | Measure sideways and forward wheel-center velocity relative to the road. | Creep toward a stop and check for unstable angle readings. | Tire grip |
+| Weight transfer | Make the nose dip forward when I hit the brakes. | Weight transfer shifts wheel loads during acceleration, braking or cornering. | Increase front axle load under braking and reduce rear load accordingly. | Brake on level ground and check that total vertical load stays consistent. | Vehicle suspension |
+| Downforce | Press the car harder onto the road as it speeds up. | Downforce is aerodynamic force pressing a moving vehicle toward the road. | Scale aerodynamic loading with squared airspeed and distribute it across axles. | Double steady airspeed and verify the added load approximately quadruples. | Tire grip |
+| Vehicle suspension | Make the wheels soak up bumps instead of shaking the car. | Suspension allows wheels to move relative to the vehicle body over bumps. | Pair each wheel's spring with damping to settle repeated oscillations. | Cross a single bump and count body oscillations before settling. | Weight transfer |
+| Speed-sensitive steering | Make steering gentler when I am driving very fast. | Speed-sensitive steering changes steering response according to vehicle speed. | Reduce maximum steering angle progressively as forward speed rises. | Hold steady steering while accelerating and watch for abrupt changes. | Steering assist |
+| Steering assist | Nudge new drivers back toward the middle of the road. | Steering assist adds corrective steering to help maintain a desired path. | Fade lane-centering corrections when the player deliberately steers away. | Change lanes under assistance and check for resistance to deliberate input. | Speed-sensitive steering |
+| Traction control | Stop my wheels from spinning when I speed away. | Traction control limits excessive driven-wheel spin during acceleration. | Reduce drive torque when wheel speed exceeds road speed beyond tolerance. | Launch on a slippery patch and compare wheelspin with assistance disabled. | Anti-lock brakes |
+| Anti-lock brakes | Let me still steer while braking as hard as I can. | Anti-lock brakes modulate braking force to prevent wheel lock during braking. | Ease brake pressure independently at wheels approaching excessive braking slip. | Brake across mixed surfaces and check whether steering remains responsive. | Traction control |
+| Torque curve | Make the engine pull hardest at medium speed. | A torque curve maps engine speed to available turning force. | Place peak torque in the middle of the engine speed range. | Measure acceleration within one gear at low, middle and high revs. | Gear ratio |
+| Gear ratio | Trade top speed for a quicker getaway. | Gear ratio relates input and output rotation speeds in a drivetrain. | Use greater reduction in first gear to increase wheel torque. | Compare road speeds at identical engine revolutions in adjacent gears. | Torque curve |
+| Manual transmission | Let me shift gears myself while driving. | A manual transmission lets the player choose when to change gears. | Reject downshifts that would exceed the engine's permitted rotation speed. | Attempt a high-speed downshift and verify the current gear remains engaged. | Gear ratio |
+| Differential | Let the left and right wheels turn at different speeds. | A differential lets driven wheels rotate at different speeds while transmitting torque. | Allow the outside wheel to travel farther during a tight turn. | Drive a slow circle and compare inner and outer wheel speeds. | Tire grip |
+| Engine braking | Slow the car gradually when I let off the gas. | Engine braking slows a connected drivetrain when the throttle closes. | Apply gear-dependent resisting torque while the clutch remains engaged. | Coast downhill in neutral and low gear and compare acceleration. | Manual transmission |
+| Hydroplaning | Make cars lose their hold when they cross deep puddles. | Hydroplaning occurs when water separates tires from the road and reduces grip. | Scale grip loss with puddle depth and vehicle speed. | Cross the same puddle at two speeds and compare steering response. | Tire grip |
 
 ## Racing and other vehicles
 
-| Term | What someone might ask for |
-| --- | --- |
-| Racing line | Show me the fastest path around each bend. |
-| Slipstreaming | Let me go faster by driving close behind another car. |
-| Nitrous boost | Give me a short burst of speed from a limited tank. |
-| Boost start | Reward me for hitting the gas just as the race begins. |
-| Rubber-banding (racing) | Help drivers who fall behind catch up to the pack. |
-| Ghost car | Let me race a see-through copy of my best lap. |
-| Track limits | Punish drivers who cut across the grass to save time. |
-| Vehicle reset | Put my car back on the road when it flips over. |
-| Vehicle damage model | Make crashes dent the car and hurt how it drives. |
-| Tire wear | Make the car slide more as the tires get old. |
-| Pit stop | Let me pull in for fresh tires and fuel. |
-| Banked turn (flight) | Make the plane tilt to one side as it turns. |
-| Aerodynamic stall | Make the plane drop if it flies too slowly. |
-| Flight assist | Keep the ship level when I let go of the controls. |
-| Six degrees of freedom | Let my spaceship move and spin in every direction. |
-| Hover physics | Make the bike float just above the ground and bob slightly. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Racing line | Show me the fastest path around each bend. | A racing line is a chosen path through corners to minimize lap time. | Mark braking points and apexes along a timed reference lap. | Follow the suggested line through linked turns and check exit clearance. | Track limits |
+| Slipstreaming | Let me go faster by driving close behind another car. | Slipstreaming reduces aerodynamic resistance when following another vehicle in its wake. | Fade drag reduction with lateral separation and distance behind the leader. | Pull alongside the lead car and check that the benefit disappears. | Downforce |
+| Nitrous boost | Give me a short burst of speed from a limited tank. | Nitrous boost spends a limited supply to temporarily increase engine output. | Drain the tank by active boost duration and cap added torque. | Empty the tank mid-acceleration and verify normal engine output returns. | Boost start |
+| Boost start | Reward me for hitting the gas just as the race begins. | A boost start rewards correctly timed input with extra initial acceleration. | Grant a brief torque bonus for throttle engagement near the starting signal. | Hold throttle throughout the countdown and check for an unearned bonus. | Nitrous boost |
+| Rubber-banding (racing) | Help drivers who fall behind catch up to the pack. | Rubber-banding adjusts racing performance to keep competitors closer together. | Apply a capped catch-up bonus based on time behind the leader. | Compare identical laps near the lead and far behind the pack. | Slipstreaming |
+| Ghost car | Let me race a see-through copy of my best lap. | A ghost car replays a recorded drive as a nonblocking competitor. | Store timestamped vehicle poses and interpolate them during replay. | Change playback frame rate and compare finish time with the recorded lap. | Racing line |
+| Track limits | Punish drivers who cut across the grass to save time. | Track limits define where vehicles may legally travel during competition. | Invalidate a timed lap when all wheels leave the permitted surface. | Straddle a curb with one wheel inside and check lap validity. | Racing line |
+| Vehicle reset | Put my car back on the road when it flips over. | A vehicle reset returns a stranded vehicle to a usable position. | Choose the latest safe checkpoint behind the player's current progress. | Reset near a shortcut and verify no checkpoints are skipped. | Track limits |
+| Vehicle damage model | Make crashes dent the car and hurt how it drives. | A vehicle damage model translates impacts into visible or mechanical consequences. | Associate wheel impacts with localized steering damage and matching visual dents. | Brush a barrier slowly and compare steering with a heavy side impact. | Vehicle suspension |
+| Tire wear | Make the car slide more as the tires get old. | Tire wear gradually changes tire performance through accumulated use. | Increase wear during sustained sliding and reduce grip as tread degrades. | Compare cornering on fresh tires and worn tires under identical conditions. | Tire grip |
+| Pit stop | Let me pull in for fresh tires and fuel. | A pit stop takes a vehicle off the racing line for service. | Track tire replacement and refueling progress separately during service. | Leave before work finishes and verify only completed service applies. | Tire wear |
+| Banked turn (flight) | Make the plane tilt to one side as it turns. | A banked turn tilts the aircraft so lift contributes to turning. | Resolve lift along the tilted wing's upward axis during flight. | Bank without increasing lift and check whether altitude starts decreasing. | Aerodynamic stall |
+| Aerodynamic stall | Make the plane drop if it flies too slowly. | An aerodynamic stall reduces lift when a wing exceeds its critical angle of attack. | Reduce lift beyond the critical angle and introduce a warning buffet beforehand. | Pull sharply at high speed and verify excessive angle can still trigger stall. | Banked turn (flight) |
+| Flight assist | Keep the ship level when I let go of the controls. | Flight assist automatically corrects motion or orientation to reduce pilot workload. | Dampen roll and ease toward level flight when controls return to neutral. | Release controls during a bank and watch for repeated overcorrection. | Six degrees of freedom |
+| Six degrees of freedom | Let my spaceship move and spin in every direction. | Six degrees of freedom allow three independent translations and three independent rotations. | Provide separate controls for lateral thrust, vertical thrust and roll. | Roll ninety degrees and test each local movement axis independently. | Flight assist |
+| Hover physics | Make the bike float just above the ground and bob slightly. | Hover physics balances lift and gravity to maintain clearance above surfaces. | Use downward distance probes with damped lift at several support points. | Cross a sudden drop and check for runaway lift or oscillation. | Vehicle suspension |

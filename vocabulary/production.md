@@ -1,125 +1,125 @@
 # Animation, audio, networking and production tools vocabulary
 
-Baseline suggestions only. Check the fit before building.
+Reviewed glossary. Implementation ideas and checks are suggestions for your project.
 
 ## Animation timing and keyframes
 
-| Term | What someone might ask for |
-| --- | --- |
-| Dope sheet | Show all the pose timings together so I can move the blink earlier. |
-| Graph editor | Let me edit the curve of the wrist rotation over time. |
-| Stepped interpolation | Hold each pose until the next key while I block out the punch. |
-| Broken tangents | Let me adjust the curve after the bounce without changing the incoming slope. |
-| Auto keying | Add a key at the current frame whenever I move the wrist. |
-| Onion skinning | Show faint copies of the previous and next drawings around this one. |
-| Motion path | Trace the arc of the sword tip through the swing. |
-| Time remapping | Stretch the pause at the top of the swing without changing the poses. |
-| Animation baking | Save the motion on every frame so it survives export without the rig controls. |
-| Keyframe reduction | Remove redundant keys from the recording while preserving the hand motion. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Dope sheet | Show all the pose timings together so I can move the blink earlier. | A timeline grid shows keyframe timing across objects and channels. | Group channels by character and slide selected keys together. | Retime a pose and check fingers stay synchronized with wrists. | Graph editor |
+| Graph editor | Let me edit the curve of the wrist rotation over time. | Animation curves show how channel values change over time. | Edit key values and tangent handles to shape acceleration. | Scrub between matching poses and inspect unwanted overshoot. | Dope sheet |
+| Stepped interpolation | Hold each pose until the next key while I block out the punch. | A keyed value holds until it jumps to the next value. | Set blocking keys to constant interpolation while staging poses. | Inspect the frame before a cut for unintended blending. | Graph editor |
+| Broken tangents | Let me adjust the curve after the bounce without changing the incoming slope. | Incoming and outgoing curve handles can be adjusted independently. | Separate the handles at impact to shape the rebound differently. | Change the outgoing slope and confirm the approach stays fixed. | Graph editor |
+| Auto keying | Add a key at the current frame whenever I move the wrist. | Editing an animated property can record a key automatically. | Restrict recording to the intended controls and active channels. | Move a prop on another frame and check for stray keys. | Dope sheet |
+| Onion skinning | Show faint copies of the previous and next drawings around this one. | Adjacent poses appear as translucent overlays around the current pose. | Tint preceding and following frames differently with fading opacity. | Inspect fast motion for irregular spacing between silhouettes. | Motion path |
+| Motion path | Trace the arc of the sword tip through the swing. | A path visualizes where an animated point travels over time. | Sample a wrist's world position across the shot and draw frame markers. | Check the hand arc for sudden reversals near contact. | Onion skinning |
+| Time remapping | Stretch the pause at the top of the swing without changing the poses. | Playback time follows a mapping from output frames to source time. | Key the mapping to slow an impact while preserving its lead-in. | Compare sound cues and event timing after the speed change. | Dope sheet |
+| Animation baking | Save the motion on every frame so it survives export without the rig controls. | Baking records evaluated animation as ordinary keyframes or samples. | Sample constrained poses into local joint transforms before export. | Disable source constraints and compare the resulting motion frame by frame. | Keyframe reduction |
+| Keyframe reduction | Remove redundant keys from the recording while preserving the hand motion. | Redundant animation keys are removed within a chosen error tolerance. | Simplify curves while preserving contacts and sharp changes in direction. | Compare planted feet and fingertip positions against the original animation. | Animation baking |
 
 ## Character rigs and posing
 
-| Term | What someone might ask for |
-| --- | --- |
-| Bind pose | Show the original pose used when the model was attached to its skeleton. |
-| Forward kinematics | Let me pose the arm by rotating the shoulder, elbow and wrist in order. |
-| IK/FK matching | Stop the arm popping when I switch from hand placement to joint rotations. |
-| Space switching | Let the hand follow the steering wheel, then move independently when released. |
-| Twist bone | Spread the wrist rotation along the forearm so the sleeve stops pinching. |
-| Joint limits | Stop the elbow bending backwards when I drag the hand too far. |
-| Driven keys | Let one slider curl all the fingers through poses I define. |
-| Pose library | Save these hand grips so I can reuse them across shots. |
-| Pose mirroring | Copy the left arm pose onto the right arm with the angles flipped. |
-| Viseme | Use the same closed mouth shape for the sounds M, B and P. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Bind pose | Show the original pose used when the model was attached to its skeleton. | The bind pose relates the undeformed mesh to its skeleton. | Store inverse joint transforms when attaching the mesh to the rig. | Restore binding transforms and check the mesh returns without offsets. | Forward kinematics |
+| Forward kinematics | Let me pose the arm by rotating the shoulder, elbow and wrist in order. | Parent joint rotations determine the positions of downstream joints. | Animate shoulder, elbow and wrist rotations down the arm hierarchy. | Rotate the shoulder and check the hand follows its arc. | IK/FK matching |
+| IK/FK matching | Stop the arm popping when I switch from hand placement to joint rotations. | Switching rig control modes should preserve the current limb pose. | Align controls to evaluated joint transforms before switching modes. | Toggle mid-stride and inspect hand position and elbow orientation. | Space switching |
+| Space switching | Let the hand follow the steering wheel, then move independently when released. | A control can change which coordinate system it follows. | Preserve the world pose by recomputing offsets against the new parent. | Pass a prop between hands and watch for a one-frame jump. | IK/FK matching |
+| Twist bone | Spread the wrist rotation along the forearm so the sleeve stops pinching. | An extra joint distributes rotation along a limb. | Spread forearm roll across intermediate joints using graduated skin weights. | Rotate the wrist fully and inspect the sleeve for pinching. | Joint limits |
+| Joint limits | Stop the elbow bending backwards when I drag the hand too far. | Joint limits constrain rotations to a chosen range. | Clamp local joint angles during pose solving using anatomical axes. | Reach past the target range and check elbows avoid flipping. | Twist bone |
+| Driven keys | Let one slider curl all the fingers through poses I define. | One property drives another through a keyed relationship. | Map finger curl to several joint angles using separate curves. | Scrub the driver backward and check every joint returns to rest. | Pose library |
+| Pose library | Save these hand grips so I can reuse them across shots. | A pose library stores reusable configurations of animation controls. | Save named poses with explicit channel masks and blend weights. | Apply a hand pose and verify unrelated body controls remain unchanged. | Pose mirroring |
+| Pose mirroring | Copy the left arm pose onto the right arm with the angles flipped. | Mirroring transfers a pose across a rig's symmetry plane. | Pair opposite controls and reflect transforms in the rig's reference space. | Mirror twice and compare the resulting pose with the original. | Pose library |
+| Viseme | Use the same closed mouth shape for the sounds M, B and P. | A viseme represents a visible mouth shape shared by speech sounds. | Map timed phonemes to blended facial poses with overlapping transitions. | Watch lip closure on spoken consonants at reduced playback speed. | Driven keys |
 
 ## Audio mixing and playback
 
-| Term | What someone might ask for |
-| --- | --- |
-| Noise gate | Silence the microphone hiss in the gaps between spoken lines. |
-| High-pass filter | Cut the low rumble from the dialogue without losing the consonants. |
-| Parametric equalizer | Let me narrow the band of frequencies I cut around that whistle. |
-| Peak limiter | Set a ceiling on sudden loud peaks when several explosions overlap. |
-| Audio clipping | Loud hits sound distorted and the waveform has flat tops. |
-| Phase cancellation | The bass nearly disappears when I combine the left and right channels. |
-| Reverb send | Let each instrument feed a different amount into the same room effect. |
-| Wet/dry mix | Let me balance the original voice against the processed version. |
-| Mix snapshot | Recall the pause menu volume and filter settings together. |
-| Voice virtualization | Keep inaudible engines advancing silently so they resume at the right point. |
-| Audio buffer underrun | I hear clicks whenever the game runs out of sound samples to play. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Noise gate | Silence the microphone hiss in the gaps between spoken lines. | A noise gate attenuates a signal below a threshold. | Set opening and closing thresholds around the recording's noise floor. | Listen for clipped syllables and rapid toggling during quiet phrases. | Peak limiter |
+| High-pass filter | Cut the low rumble from the dialogue without losing the consonants. | A high-pass filter attenuates frequencies below its cutoff. | Raise the cutoff gradually on a dialogue channel with unwanted rumble. | Compare bypassed speech for lost vocal weight and remaining vibration. | Parametric equalizer |
+| Parametric equalizer | Let me narrow the band of frequencies I cut around that whistle. | A parametric equalizer adjusts gain around selectable frequencies and bandwidths. | Sweep a narrow band to locate resonance, then reduce its gain. | Match loudness and compare speech clarity across several voices. | High-pass filter |
+| Peak limiter | Set a ceiling on sudden loud peaks when several explosions overlap. | A limiter restrains peaks by quickly reducing signal gain. | Set a ceiling and tune release around the loudest overlapping effects. | Stack explosions and listen for pumping in quieter background sounds. | Audio clipping |
+| Audio clipping | Loud hits sound distorted and the waveform has flat tops. | Clipping occurs when signal peaks exceed the available amplitude range. | Lower gain before the overloaded stage and monitor peak levels. | Replay the loudest combination and check for flattened waveform peaks. | Peak limiter |
+| Phase cancellation | The bass nearly disappears when I combine the left and right channels. | Misaligned or inverted overlapping signals can weaken shared frequencies. | Compare correlated microphone tracks and correct unintended timing or polarity differences. | Sum to mono and check whether centered sounds lose bass. | Wet/dry mix |
+| Reverb send | Let each instrument feed a different amount into the same room effect. | A send routes a portion of audio to a shared reverb processor. | Increase the send level inside reflective spaces while retaining direct sound. | Cross a doorway and listen for abrupt changes in room reflections. | Wet/dry mix |
+| Wet/dry mix | Let me balance the original voice against the processed version. | The mix balances processed sound against the original signal. | Blend a processed return with the dry track at matched gain. | Check both extremes for unwanted doubled dry audio. | Reverb send |
+| Mix snapshot | Recall the pause menu volume and filter settings together. | A snapshot stores multiple mixer settings for a particular state. | Fade bus gains and filter settings toward a paused-game snapshot. | Resume during the transition and confirm the original mix returns. | Reverb send |
+| Voice virtualization | Keep inaudible engines advancing silently so they resume at the right point. | Inaudible voices can retain playback state without full mixing cost. | Track elapsed playback for quiet loops and resume at the current offset. | Return to a distant machine and listen for an unexpected restart. | Audio buffer underrun |
+| Audio buffer underrun | I hear clicks whenever the game runs out of sound samples to play. | Playback starves when audio samples arrive after their deadline. | Profile the audio callback and move blocking work off its thread. | Stress the busiest scene and count missed buffers and audible gaps. | Voice virtualization |
 
 ## Music editing and scheduling
 
-| Term | What someone might ask for |
-| --- | --- |
-| Loop points | Play the intro once and repeat only the section between these two markers. |
-| Pre-roll | Start playback two bars before the edit so I can hear the lead-in. |
-| Pickup notes | Let the melody start just before the first downbeat of the new section. |
-| Exit cue | Mark where the next section should take over while the last chord rings out. |
-| Reverb tail | Let the echo of the final bell decay after the track stops. |
-| Sample-accurate scheduling | Start both drum tracks on the same audio sample even if a frame runs late. |
-| Time stretching | Speed up the song without making the singer sound higher. |
-| Pitch shifting | Raise the melody an octave without changing how long it lasts. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Loop points | Play the intro once and repeat only the section between these two markers. | Loop points bound the region of a sound that repeats. | Align the end and start waveforms or crossfade across the seam. | Listen through many repetitions for clicks and gradual timing drift. | Sample-accurate scheduling |
+| Pre-roll | Start playback two bars before the edit so I can hear the lead-in. | Playback or preparation begins before the intended entry point. | Begin audible playback two bars before the selected edit point. | Count both complete bars and check that playback continues smoothly across the edit. | Pickup notes |
+| Pickup notes | Let the melody start just before the first downbeat of the new section. | Pickup notes lead into the first strong beat of a phrase. | Schedule the musical phrase early by its pickup duration. | Check the downbeat aligns even when the pickup crosses a bar. | Pre-roll |
+| Exit cue | Mark where the next section should take over while the last chord rings out. | An exit cue marks an intended point for leaving a music segment. | Choose the next valid exit and queue the destination segment there. | Request a change just after a cue and inspect the wait. | Pickup notes |
+| Reverb tail | Let the echo of the final bell decay after the track stops. | Reflections can continue decaying after the sound source stops. | Keep the effects return active until the remaining energy fades. | Stop a bell abruptly and check its room decay remains smooth. | Reverb send |
+| Sample-accurate scheduling | Start both drum tracks on the same audio sample even if a frame runs late. | An audio event can start at a specified sample position. | Queue playback ahead against the audio clock using exact sample offsets. | Record synchronized clicks during frame hitches and measure their spacing. | Loop points |
+| Time stretching | Speed up the song without making the singer sound higher. | Time stretching changes playback duration while trying to preserve pitch. | Stretch musical stems together to fit a new tempo. | Compare sustained notes and drum attacks for warbling or smearing. | Pitch shifting |
+| Pitch shifting | Raise the melody an octave without changing how long it lasts. | Pitch shifting changes perceived pitch, optionally preserving sound duration. | Transpose a voice clip while compensating for changes in playback length. | Check the resulting note and verify the intended end time. | Time stretching |
 
 ## Network updates and message delivery
 
-| Term | What someone might ask for |
-| --- | --- |
-| Server tick rate | How many times a second does the server advance the simulation? |
-| Snapshot rate | Send world updates less often while keeping the server simulation at full speed. |
-| Round-trip time | Measure how long a message takes to reach the server and come back. |
-| Packet loss | How many of the thousand updates the server sent went missing? |
-| Packet reordering | An older position update arrived after a newer one. |
-| Sequence number | Number each update so we can tell which arrived out of order. |
-| Acknowledgment | Have the receiver confirm which messages made it through. |
-| Reliable ordered delivery | Make sure every lobby change arrives in the order it was sent. |
-| Head-of-line blocking | One missing message is holding up later messages that already arrived. |
-| Network dormancy | Stop checking idle doors for changes until something wakes them up. |
-| Position quantization | Send coordinates rounded to centimeters to fit them into fewer bits. |
-| Clock synchronization | Keep the client's clock from drifting away from the server's time. |
-| Relay server | Route messages through an intermediary when the two players cannot connect directly. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Server tick rate | How many times a second does the server advance the simulation? | Server tick rate counts simulation steps performed per second. | Advance authoritative state in fixed steps independently of packet sends. | Change snapshot frequency and verify simulation speed remains constant. | Snapshot rate |
+| Snapshot rate | Send world updates less often while keeping the server simulation at full speed. | Snapshot rate counts state updates sent to clients per second. | Transmit a state sample every few simulation ticks. | Lower update frequency and measure visible interpolation delay. | Server tick rate |
+| Round-trip time | Measure how long a message takes to reach the server and come back. | Round-trip time measures elapsed time for a message and its reply. | Timestamp an echo request locally and match its returned identifier. | Inject delay in both directions and compare measured totals. | Clock synchronization |
+| Packet loss | How many of the thousand updates the server sent went missing? | Some transmitted packets never arrive at their destination. | Track sequence gaps after allowing time for delayed arrivals. | Simulate known losses and ensure late packets are counted separately. | Packet reordering |
+| Packet reordering | An older position update arrived after a newer one. | Packets may arrive in a different order than they were sent. | Compare sequence numbers before applying time-sensitive state updates. | Deliver an older snapshot last and verify position stays current. | Sequence number |
+| Sequence number | Number each update so we can tell which arrived out of order. | A sequence number labels a message's position in a stream. | Increment a bounded counter and compare numbers with rollover in mind. | Deliver packets across the counter wrap and check their order. | Packet reordering |
+| Acknowledgment | Have the receiver confirm which messages made it through. | A receiver signals successful receipt of specified data. | Return received sequence identifiers and retire matching pending messages. | Drop a confirmation and check retransmission avoids duplicate actions. | Reliable ordered delivery |
+| Reliable ordered delivery | Make sure every lobby change arrives in the order it was sent. | Messages reach the application in sequence with missing data retransmitted while connected. | Buffer later messages until the missing sequence arrives or the connection fails. | Drop the first update and verify later actions wait and execute once. | Head-of-line blocking |
+| Head-of-line blocking | One missing message is holding up later messages that already arrived. | A missing earlier item can delay later data already received. | Separate independent traffic into streams with their own ordering requirements. | Delay a large transfer and measure latency on the control stream. | Reliable ordered delivery |
+| Network dormancy | Stop checking idle doors for changes until something wakes them up. | Inactive objects can suspend routine replication until a meaningful change. | Wake an idle object before sending its updated state. | Change a dormant door and check both existing and joining clients. | Snapshot rate |
+| Position quantization | Send coordinates rounded to centimeters to fit them into fewer bits. | Positions are rounded to discrete values for more compact transmission. | Encode coordinates as scaled integers relative to a shared origin. | Test negative positions and boundary values for excessive rounding error. | Delta compression |
+| Clock synchronization | Keep the client's clock from drifting away from the server's time. | Participants estimate how their local clocks relate to a shared timeline. | Sample timestamp exchanges and gradually correct estimated offset and drift. | Introduce asymmetric delay and compare event alignment across machines. | Round-trip time |
+| Relay server | Route messages through an intermediary when the two players cannot connect directly. | A relay forwards traffic between participants unable to communicate directly. | Route session packets through an intermediary when direct setup fails. | Disable direct connectivity and verify both peers can exchange updates. | NAT traversal |
 
 ## Level editor tools
 
-| Term | What someone might ask for |
-| --- | --- |
-| Transform gizmo | Give me arrows and rings to move and rotate the selected prop. |
-| Vertex snapping | Drag this roof corner exactly onto the matching corner of the wall. |
-| Surface snapping | Make props stick to the hillside as I drag them around the editor. |
-| Pivot editing | Move the door's rotation point from its center to the hinge. |
-| Selection lock | Keep this chair selected even when I accidentally click the floor. |
-| Multi-object editing | Change the volume on all selected speakers at once. |
-| Prefab override | Make only this lamp taller while keeping other changes linked to the original. |
-| Spline editor | Let me bend the road by dragging a few handles along its length. |
-| Play in editor | Start testing from this room without launching a separate build. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Transform gizmo | Give me arrows and rings to move and rotate the selected prop. | Viewport handles manipulate translation, rotation and scale interactively. | Constrain dragging to the selected axis or plane in the chosen space. | Rotate a prop and compare local and global axis movement. | Pivot editing |
+| Vertex snapping | Drag this roof corner exactly onto the matching corner of the wall. | Snapping can align a selected mesh vertex with another vertex. | Translate the object by the difference between two world-space vertex positions. | Align rotated roof pieces and check corners coincide from multiple views. | Surface snapping |
+| Surface snapping | Make props stick to the hillside as I drag them around the editor. | Surface snapping places objects against geometry under the pointer. | Cast from the viewport and offset the pivot by the contact distance. | Drag a crate over slopes and inspect gaps or penetration. | Vertex snapping |
+| Pivot editing | Move the door's rotation point from its center to the hinge. | Changing a pivot moves the reference for rotation or scaling. | Place the pivot on the hinge while compensating local mesh offsets. | Rotate the door and confirm the hinge edge remains stationary. | Transform gizmo |
+| Selection lock | Keep this chair selected even when I accidentally click the floor. | A selection lock preserves the current editing target during interaction. | Ignore replacement selections until the user explicitly releases the lock. | Click empty space while locked and verify the target persists. | Multi-object editing |
+| Multi-object editing | Change the volume on all selected speakers at once. | Shared properties can be edited across several selected objects together. | Show mixed values and apply only the changed property to every target. | Undo one group edit and verify each original value returns. | Selection lock |
+| Prefab override | Make only this lamp taller while keeping other changes linked to the original. | An instance stores local differences from its reusable template. | Record changed properties separately and inherit all remaining template values. | Edit the parent and verify only overridden values stay local. | Prefab |
+| Spline editor | Let me bend the road by dragging a few handles along its length. | A spline editor shapes curves using control points and handles. | Rebuild road segments near edited handles and preserve tangent continuity. | Move a junction and inspect the join for kinks or gaps. | Vertex snapping |
+| Play in editor | Start testing from this room without launching a separate build. | The editor runs a playable session directly from an authoring context. | Clone scene state for testing and isolate runtime changes from edits. | Stop play and confirm temporary actors and changes disappear. | Level editor |
 
 ## Asset imports and content builds
 
-| Term | What someone might ask for |
-| --- | --- |
-| Import preset | Apply the same scale and axis settings to every incoming model. |
-| Asset reimport | Refresh this model from its source file without breaking existing placements. |
-| Reference viewer | Show me which maps use this door before I delete it. |
-| Circular dependency | These two packages each need the other one to load first. |
-| Asset cooking | Convert the source assets into formats the target console can load. |
-| Incremental build | Rebuild just the changed files and everything that depends on them. |
-| Derived data cache | Let artists reuse processed assets so each workstation skips the same conversion. |
-| Asset bundle | Package the winter costumes together so players can download them separately. |
-| Build manifest | List the files and versions that went into this release. |
-| Delta patch | Download only the parts of this large file that changed since yesterday. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Import preset | Apply the same scale and axis settings to every incoming model. | A preset groups reusable conversion settings for incoming assets. | Associate a named import profile with a source asset category. | Import two models and compare orientation, scale and material settings. | Asset reimport |
+| Asset reimport | Refresh this model from its source file without breaking existing placements. | Reimporting refreshes an existing asset from changed source content. | Rebuild derived content while preserving the asset's stable identity. | Change a source mesh and verify all placed references update. | Import preset |
+| Reference viewer | Show me which maps use this door before I delete it. | A reference viewer exposes dependencies between assets and their consumers. | Index incoming and outgoing asset links and display their direction. | Inspect a shared texture and verify both consuming materials appear. | Circular dependency |
+| Circular dependency | These two packages each need the other one to load first. | A chain of dependencies eventually points back to its starting asset. | Detect cycles when traversing dependencies and split out shared data. | Load each package first in turn and check initialization succeeds. | Reference viewer |
+| Asset cooking | Convert the source assets into formats the target console can load. | Cooking prepares source assets for a particular runtime platform. | Convert textures and geometry to supported target formats during packaging. | Load the cooked build without access to source files. | Derived data cache |
+| Incremental build | Rebuild just the changed files and everything that depends on them. | An incremental build reprocesses only changed inputs and affected dependents. | Track dependency fingerprints and invalidate outputs when build options change. | Compare a small edit's rebuilt outputs against a clean build. | Derived data cache |
+| Derived data cache | Let artists reuse processed assets so each workstation skips the same conversion. | A cache stores reusable products generated from source assets. | Key cached conversions by source content, settings, tool version and target. | Change one import setting and verify the old result is bypassed. | Incremental build |
+| Asset bundle | Package the winter costumes together so players can download them separately. | A bundle groups related assets for loading or distribution together. | Separate optional costumes from required shared resources and track dependencies. | Remove the optional pack and confirm the base game still loads. | Build manifest |
+| Build manifest | List the files and versions that went into this release. | A manifest identifies the files and versions belonging to a build. | Record each packaged path, size and content identifier during export. | Compare installed files against the manifest to detect missing assets. | Delta patch |
+| Delta patch | Download only the parts of this large file that changed since yesterday. | A delta patch transfers differences from a known earlier version. | Generate changed blocks against a specific base and verify the reconstructed output. | Try a different base version and ensure patching stops safely. | Build manifest |
 
 ## Runtime debugging and crash analysis
 
-| Term | What someone might ask for |
-| --- | --- |
-| Conditional breakpoint | Pause inside the update loop only when this enemy's health goes negative. |
-| Watchpoint | Stop on the exact instruction that overwrites my score. |
-| Call stack | Show me which functions called each other to reach this crash. |
-| Symbolication | Turn the addresses in this crash report into function names and line numbers. |
-| Crash dump | Save the program's memory and thread state when it crashes for later inspection. |
-| Assertion | Check that every item has an owner and fail loudly if that rule breaks. |
-| Memory snapshot | Capture which objects are still in memory after I leave the level. |
-| Race condition | The final score changes depending on which thread finishes first. |
-| Deadlock | The game freezes because two threads are each waiting for the other. |
-| Off-by-one error | My loop always skips the very last item in the list. |
-| Frame advance | Let me step through the paused simulation one frame at a time. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Conditional breakpoint | Pause inside the update loop only when this enemy's health goes negative. | Execution pauses at a location only when a condition holds. | Filter the breakpoint by actor identity and an invalid health value. | Damage another actor and confirm execution continues until the intended case. | Watchpoint |
+| Watchpoint | Stop on the exact instruction that overwrites my score. | A watchpoint interrupts execution on a specified memory access or change. | Monitor writes to the live score variable during reproduction. | Trigger the bug and inspect the instruction responsible for the write. | Call stack |
+| Call stack | Show me which functions called each other to reach this crash. | The call stack records active nested function calls on a thread. | Capture the failing thread's frames when an unexpected state occurs. | Trace callers back to the event that initiated the failing action. | Symbolication |
+| Symbolication | Turn the addresses in this crash report into function names and line numbers. | Symbolication maps recorded addresses to readable function names and source locations. | Match the crash report to symbols from the exact executable build. | Verify a known test crash maps to the correct source line. | Crash dump |
+| Crash dump | Save the program's memory and thread state when it crashes for later inspection. | A crash dump captures selected process state for later diagnosis. | Capture the minimum necessary thread and memory data with user consent. | Reproduce a controlled failure and check sensitive data is excluded. | Symbolication |
+| Assertion | Check that every item has an owner and fail loudly if that rule breaks. | An assertion checks a condition expected to hold during execution. | Check ownership immediately after transferring an item in development builds. | Force an invalid transfer and confirm the failure identifies the item. | Conditional breakpoint |
+| Memory snapshot | Capture which objects are still in memory after I leave the level. | A snapshot records memory allocations or objects at a particular moment. | Capture comparable snapshots before entering and after unloading a level. | Repeat the transition and inspect retained objects for growth. | Crash dump |
+| Race condition | The final score changes depending on which thread finishes first. | An outcome depends on the relative timing of competing operations. | Serialize updates to shared state or assign a single writer. | Vary thread scheduling and verify the final score remains consistent. | Deadlock |
+| Deadlock | The game freezes because two threads are each waiting for the other. | Tasks cannot progress because each waits for resources held by others. | Acquire multiple locks in a consistent order across all code paths. | Stress simultaneous saves and inspect blocked threads for circular waits. | Race condition |
+| Off-by-one error | My loop always skips the very last item in the list. | A boundary mistake processes one too many or too few elements. | Use a consistent half-open range for indexing collections. | Test empty, single-item and full collections including their last element. | Assertion |
+| Frame advance | Let me step through the paused simulation one frame at a time. | Frame advance moves a paused session forward one discrete step. | Consume one step request and pause again before the next update. | Press once and compare simulation counters before and after. | Conditional breakpoint |

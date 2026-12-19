@@ -46,7 +46,8 @@ def pool(root, today):
     graph = gamedev.load_graph(root / "data", terms)
     if graph is None:
         raise ValueError("Missing data/graph.json. Restore the complete catalog before research.")
-    rows = vocabulary.unreviewed(vocabulary.load(root / "vocabulary"), terms)
+    rows = vocabulary.visible(vocabulary.load(root / "vocabulary"), terms)
+    complete = sum("definition" in r for r in rows)
     warnings = []
     known = {gamedev._joined(name) for key, game in games.items()
              for name in gamedev._game_names(key, game)}
@@ -86,13 +87,15 @@ def pool(root, today):
     report = {
         "date": today.isoformat(), "daily_capacity": DAILY,
         "published": {"games": len(games), "reviewed": len(terms),
+                      "glossary": complete, "total_terms": len(terms) + complete,
                       "with_game_evidence": len(terms) - len(missing), "plans": len(terms) - len(no_plan),
                       "graph_links": sum(len(n["links"]) for n in graph["nodes"].values())},
         "gaps": {"without_game_evidence": missing, "without_plan": no_plan,
                  "due": research._overdue(terms, games, graph, today)},
-        "candidates": {"game_leads": len(leads), "concepts": len(rows),
-                       "technical_notes": sum("note" in r for r in rows),
-                       "by_topic": dict(Counter(r["topic"] for r in rows))},
+        "glossary": {"by_topic": dict(Counter(r["topic"] for r in rows if "definition" in r)),
+                     "technical_notes": sum("note" in r and "definition" in r for r in rows)},
+        "candidates": {"game_leads": len(leads), "concepts": len(rows) - complete,
+                       "by_topic": dict(Counter(r["topic"] for r in rows if "definition" not in r))},
         "proposals": {key: {"files": [d["id"] for d in group],
                             "games": sum(len(d["games"]) for d in group),
                             "terms": sum(len(d["terms"]) for d in group),
@@ -196,12 +199,13 @@ def dashboard(report):
     output = ["Game Dev Translator | " + report["date"],
               "{games} published games | {reviewed} reviewed terms | {with_game_evidence} linked to games | "
               "{plans} worked plans | {graph_links} graph links".format(**published),
-              "{game_leads} game leads | {concepts} candidate concepts | {technical_notes} technical notes"
+              "{glossary} glossary entries | {total_terms} total terms".format(**published),
+              "{game_leads} game leads | {concepts} candidate concepts"
               .format(**report["candidates"]), "", "Today's research (leads only)"]
     for k, stats in report["today"].items():
         output.append(f"{k}: {stats['active']} active, {stats['checked']} checked, "
                       f"{stats['no-evidence']} without evidence, {DAILY[k]} daily slots, "
-                      f"{report['available'][k]} available")
+                      f"{report['available'][k]} available for source research")
     output += ["", "Independent review"]
     for state, group in report["proposals"].items():
         output.append(f"{state}: {len(group['files'])} files, {group['games']} games, "

@@ -98,7 +98,7 @@
       b.dataset.key=r.key;
       b.setAttribute('aria-current',r===selected);
       b.innerHTML='<i data-family="'+esc(family)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(glyphs[family]||glyphs.other)+'"/></svg></i>'+
-        '<span><strong>'+esc(r.name)+'</strong><small>'+ (r.kind==='names'?'Unreviewed · ':'')+esc(r.hint)+'</small></span>';
+        '<span><strong>'+esc(r.name)+'</strong><small>'+esc(r.hint)+'</small></span>';
       list.append(b);
     }
     shown+=40;
@@ -149,8 +149,8 @@
     if(!r) return;
     const isName=r.kind==='names', isGame=r.kind==='games';
     const area=Object.keys(lab).find(k=>lab[k].split(' ').includes(r.id));
-    const label=isName?'Unreviewed name · '+r.topic:isGame?'Game source':'Reviewed mechanic · '+r.topic;
-    let html='<button id="back">← Back to results</button><span class="eyebrow '+(isName?'warning':'')+'">'+esc(label)+'</span>'+
+    const label=isName?(r.definition?'Glossary · ':'Candidate · ')+r.topic:isGame?'Game source':'Reviewed mechanic · '+r.topic;
+    let html='<button id="back">← Back to results</button><span class="eyebrow '+(isName&&!r.definition?'warning':'')+'">'+esc(label)+'</span>'+
       '<h2 tabindex="-1">'+esc(r.name)+'</h2>';
     if (isGame) {
       html+=section('Observed behavior',observation(r))+section('Explore mechanics',bullets(r.linked.map(m=>jump(m)+' — '+esc(m.definition))));
@@ -160,15 +160,21 @@
     html+='<div class="actions"><button id="pick" class="primary">'+(picks.has(r.key)?'✓ In brief':'＋ Add to brief')+'</button>';
     if(area) html+='<a class="btn" href="playground/index.html#'+area+'" title="Opens the tuning tab without changing either profile">Open '+area+' in Motion Lab ↗</a>';
     html+='</div>';
+    if(isName && r.definition) {
+      html+=section('Example request','<p>'+esc(r.request)+'</p>');
+      const other=byTerm.get(r.related);
+      html+=section('Try this','<p>'+esc(r.implementation)+'</p>')+
+        section('How to check','<p>'+esc(r.check)+'</p>');
+      if(!r.note) html+=section('Compare','<p>'+(other?jump(other)+' — '+esc(other.definition):esc(r.related))+'</p>');
+    }
     if(isName && r.note) {
-      const note=r.note, compare=note.compare.map(name=>byTerm.get(name)).filter(Boolean);
-      html+=section('What it means','<p>'+esc(note.definition)+'</p>'+
+      const note=r.note, compare=[...new Set([...note.compare,r.related])].map(name=>byTerm.get(name)).filter(Boolean);
+      html+=section('Technical note','<p>'+esc(note.definition)+'</p>'+
         (note.aliases.length?'<small>Also called '+esc(note.aliases.join(', '))+'</small>':''));
       if(compare.length) html+=section('Compare',bullets(compare.map(other=>
         jump(other)+' — '+esc(other.note?.definition || other.definition || other.request))));
-      html+=section('Try this','<p>'+esc(note.try)+'</p>')+
-        section('How to check','<p>'+esc(note.check)+'</p><a href="'+esc(note.url)+'" target="_blank" rel="noreferrer">Engine reference ↗</a>');
-    } else if(isName) html+=section('Research lead','<p>Check this name against the game before using it. This suggestion has no reviewed definition or game source.</p>');
+      html+=section('Further checks','<p>'+esc(note.try)+'</p><p>'+esc(note.check)+'</p><a href="'+esc(note.url)+'" target="_blank" rel="noreferrer">Engine reference ↗</a>');
+    } else if(isName && !r.definition) html+=section('Research lead','<p>Check this name against the game before using it. This suggestion has no reviewed definition or game source.</p>');
     if(r.kind==='mechanics') {
       const rule=r.id==='landing-recovery'?'To keep speed, blend into a knee bend and leave horizontal movement alone. For a real slowdown, brake once on touchdown. Choose the rate from takeoff speed and duration from jump height.':r.implementation;
       html+=section('One way to build it','<p>'+esc(rule)+'</p><h3>Watch for</h3><p>'+esc(r.tradeoff)+'</p>');
@@ -337,7 +343,8 @@
     }
     for(const r of rows) {
       if(r.kind==='names' && !veto.has(r)) {
-        lines.push('','Unreviewed lead to verify — '+r.name+' · '+r.request);
+        lines.push('',(r.definition?'Glossary — ':'Candidate — ')+r.name+' · '+r.request);
+        if(r.definition) lines.push(r.definition,'- Try — '+r.implementation,'- Check — '+r.check,'- Compare — '+r.related);
         if(r.note) {
           lines.push(r.note.definition,'- Try — '+r.note.try,'- Check — '+r.note.check);
           if(r.note.compare.length) lines.push('- Compare — '+r.note.compare.join(', '));
@@ -352,8 +359,8 @@
     save();
   }
   function openBrief() {
-    $('#items').innerHTML=[...picks].map(k=>'<p>'+ (byKey.get(k).kind==='names'?'Unreviewed · ':'')+esc(byKey.get(k).name)+
-      '<button data-remove="'+esc(k)+'">Remove</button></p>').join('')||'<p>Add mechanics, sources or unreviewed leads from the field guide.</p>';
+    $('#items').innerHTML=[...picks].map(k=>'<p>'+esc(byKey.get(k).name)+
+      '<button data-remove="'+esc(k)+'">Remove</button></p>').join('')||'<p>Add mechanics, sources or glossary entries from the field guide.</p>';
     preview();
     if(!dialog.open) dialog.showModal();
   }

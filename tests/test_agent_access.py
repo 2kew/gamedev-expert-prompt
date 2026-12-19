@@ -439,7 +439,7 @@ class TransportTests(unittest.TestCase):
         self.assertTrue((await client.call_tool("search", {"query": "jump", "limit": 99})).isError)
         result = await client.call_tool("vocabulary", {"query": "visible flashlight beam", "limit": 1})
         self.assertFalse(result.isError, result.content)
-        self.assertEqual(result.structuredContent["status"], "baseline")
+        self.assertEqual(result.structuredContent["status"], "glossary")
         beam = result.structuredContent["results"][0]
         self.assertEqual(beam["term"], "Volumetric lighting")
         self.assertIn("Bloom", beam["note"]["compare"])

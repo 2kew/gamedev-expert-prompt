@@ -265,6 +265,30 @@ class VocabularyTests(DataCase):
         for row in vocabulary.unreviewed(rows, terms)[:1]:
             self.assertEqual(vocabulary.search_result(row["term"], rows, terms)["results"][0], row)
 
+    def test_glossary_coverage_and_comparisons(self):
+        rows = vocabulary.load()
+        complete = [r for r in rows if "definition" in r]
+        self.assertGreaterEqual(len(complete), 1198)
+        names = {r["term"] for r in complete}
+        for r in complete:
+            self.assertIn(r["related"], names)
+            self.assertNotEqual(r["term"], r["related"])
+            self.assertEqual(len({r[k] for k in ("request", "definition", "implementation", "check")}), 4)
+        for field in ("definition", "implementation", "check"):
+            self.assertEqual(len({r[field] for r in complete}), len(complete))
+
+    def test_incomplete_glossary_cannot_claim_review(self):
+        f = self.folder / "animation.md"
+        original = ANIMATION.replace(vocabulary.WARNING, vocabulary.GLOSSARY)
+        f.write_text(original, encoding="utf8")
+        self.assertIn("six glossary fields", self.run_vocabulary("check")[2])
+        header = "\n".join(("# Motion", vocabulary.GLOSSARY, "## Terrain",
+                           vocabulary.FULL_HEADER, vocabulary.FULL_DIVIDER))
+        for other in ("Foot IK", "Absent"):
+            f.write_text(header + "\n| Foot IK | Plant feet | Adjust feet on steps. | "
+                         "Trace below each foot. | Check for sole gaps. | " + other + " |", encoding="utf8")
+            self.assertIn("compare a different", self.run_vocabulary("check")[2])
+
     def test_technical_requests_find_distinct_suggestions(self):
         terms, _ = gamedev.load(gamedev.DATA_DIR)
         rows = vocabulary.load()
@@ -284,7 +308,7 @@ class VocabularyTests(DataCase):
         ):
             with self.subTest(query):
                 response = vocabulary.search_result(query, rows, terms, limit=1)
-                self.assertEqual(response["status"], "baseline")
+                self.assertEqual(response["status"], "glossary")
                 row = response["results"][0]
                 self.assertEqual(row["term"], expected)
                 self.assertTrue(row["note"]["compare"])

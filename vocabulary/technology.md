@@ -1,428 +1,428 @@
 # Technology, presentation and multiplayer vocabulary
 
-Baseline suggestions only. Check the fit before building.
+Reviewed glossary. Implementation ideas and checks are suggestions for your project.
 
 ## HUD and on-screen information
 
-| Term | What someone might ask for |
-| --- | --- |
-| Heads-up display | Keep health and ammo visible while I play. |
-| Diegetic interface | Show my oxygen on the suit itself instead of the screen edge. |
-| Minimap | Put a small map in the corner showing what is nearby. |
-| Compass bar | Show which direction I am facing along the top of the screen. |
-| Waypoint marker | Put a marker in the world where I need to go. |
-| Off-screen indicator | Show an arrow when my teammate is outside my view. |
-| Damage direction indicator | Show me which side I am being hit from. |
-| Floating damage numbers | Pop up how much damage each hit did above the enemy. |
-| Health bar | Show how much life each enemy has left. |
-| Boss health bar | Show a big named life bar during major fights. |
-| Buff icons | Show small pictures of the effects currently active on me. |
-| Objective tracker | Keep my current goals listed at the side of the screen. |
-| Kill feed | List who just defeated whom in the corner. |
-| Contextual HUD | Hide the health display until I get hurt. |
-| HUD customization | Let me move and resize the things on my screen. |
-| Safe area | Keep text away from screen edges that some televisions cut off. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Heads-up display | Keep health and ammo visible while I play. | A gameplay overlay keeps essential status information in sight during play. | Place the remaining ammunition count beside the reticle while aiming. | Switch weapons mid-reload and watch for a stale round count. | Contextual HUD |
+| Diegetic interface | Show my oxygen on the suit itself instead of the screen edge. | Players read or operate an interface inside the fictional world. | Mount an oxygen gauge on the diver's raised wrist. | Try reading the dial while carrying a bulky salvage crate. | Heads-up display |
+| Minimap | Put a small map in the corner showing what is nearby. | A compact map shows the player's immediate surroundings and position. | Mark entrances above or below the player with small chevrons. | Climb a staircase and confirm the floor markers change sides. | Compass bar |
+| Compass bar | Show which direction I am facing along the top of the screen. | A horizontal heading scale shows bearings relative to the current view. | Center the camera heading and scroll landmark symbols beneath fixed ticks. | Turn through north slowly and watch for jumping landmark symbols. | Minimap |
+| Waypoint marker | Put a marker in the world where I need to go. | A visible symbol locates a destination in the game world. | Guide players to the stairwell before marking the upstairs destination. | Approach from beneath the goal and check for premature arrival. | Off-screen indicator |
+| Off-screen indicator | Show an arrow when my teammate is outside my view. | A screen-edge cue points toward a target outside the visible area. | Clamp teammate arrows to an inset rectangle around the view. | Turn past a teammate directly behind you and check arrow stability. | Waypoint marker |
+| Damage direction indicator | Show me which side I am being hit from. | A directional cue shows where an incoming hit originated. | Place a brief arc toward the attacker relative to camera heading. | Take simultaneous hits from opposite sides and look for both arcs. | Off-screen indicator |
+| Floating damage numbers | Pop up how much damage each hit did above the enemy. | Temporary numeric labels show how much damage individual attacks dealt. | Combine simultaneous pellet hits into one total per target. | Shoot two adjacent targets and compare each total against health lost. | Health bar |
+| Health bar | Show how much life each enemy has left. | A filled gauge represents remaining health relative to maximum health. | Keep a thin outline visible when health approaches zero. | Compare one remaining hit point with an empty bar at distance. | Boss health bar |
+| Boss health bar | Show a big named life bar during major fights. | A prominent gauge tracks a major opponent throughout an encounter. | Label each phase boundary with a distinct notch on the gauge. | Skip a phase with heavy damage and check the remaining markers. | Health bar |
+| Buff icons | Show small pictures of the effects currently active on me. | Small symbols identify temporary benefits currently affecting a character. | Overlay a stack count and sweeping duration ring on each symbol. | Refresh a benefit just before expiry and watch the timer reset. | Tooltip |
+| Objective tracker | Keep my current goals listed at the side of the screen. | A persistent list summarizes active goals and progress toward completion. | Pin the selected quest above optional objectives with live counters. | Collect the final item offscreen and check the pinned count. | Waypoint marker |
+| Kill feed | List who just defeated whom in the corner. | A rolling event list identifies recent eliminations and their participants. | Show attacker and victim names separated by a weapon silhouette. | Trigger mutual eliminations and confirm both entries survive the update. | Toast notification |
+| Contextual HUD | Hide the health display until I get hurt. | Interface elements appear or recede according to the current gameplay situation. | Reveal health on damage and keep it visible below a threshold. | Leave combat critically wounded and check that health stays visible. | Heads-up display |
+| HUD customization | Let me move and resize the things on my screen. | Players can adjust the position, scale or visibility of gameplay displays. | Offer separate move and resize handles with a layout reset. | Resize the minimap near a corner and check for clipped markers. | Safe area |
+| Safe area | Keep text away from screen edges that some televisions cut off. | The safe area bounds essential content within the reliably visible screen. | Anchor subtitles and status meters inside adjustable screen margins. | Simulate cropped screen edges and verify every subtitle remains readable. | Responsive layout |
 
 ## Menus and interaction
 
-| Term | What someone might ask for |
-| --- | --- |
-| Radial menu | Let me hold a button and pick an item from a circle. |
-| Pause menu | Let me stop the game and change settings or quit. |
-| Tooltip | Explain an item when I hover over it. |
-| Modal dialog | Make me answer this question before I can do anything else. |
-| Confirmation prompt | Ask me before I sell something rare. |
-| Hold to confirm | Make me hold the button so I do not delete things accidentally. |
-| Breadcrumb navigation | Show the path of menus I took to get here. |
-| Tabbed navigation | Let me flip between inventory, map and quests with shoulder buttons. |
-| Item comparison | Show how this helmet differs from the one I am wearing. |
-| Inventory sorting | Let me arrange my items by type, value or newest. |
-| Search filter | Let me type a name to find an item quickly. |
-| Drag and drop | Let me pull items into slots with the mouse. |
-| Notification badge | Put a dot on menus that have something new. |
-| Toast notification | Show a brief message that disappears by itself. |
-| Button prompt | Show which button opens the door when I stand near it. |
-| Focus state | Make it obvious which menu option I have selected. |
-| Progressive disclosure | Show the basic options first and keep advanced ones tucked away. |
-| Responsive layout | Make the menus fit phones, monitors and televisions. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Radial menu | Let me hold a button and pick an item from a circle. | Choices occupy wedges around a central point for directional selection. | Reserve the center for cancellation when the stick returns to neutral. | Release near a wedge boundary and compare selection with the highlight. | Tabbed navigation |
+| Pause menu | Let me stop the game and change settings or quit. | An in-session menu offers settings, exit controls and available pause options. | State whether the world keeps moving during an online session. | Open settings during a timed match and verify the countdown behavior. | Modal dialog |
+| Tooltip | Explain an item when I hover over it. | A short explanation appears beside a hovered or focused element. | Open item details on keyboard focus as well as pointer hover. | Focus the bottom item and check that its explanation fits onscreen. | Item comparison |
+| Modal dialog | Make me answer this question before I can do anything else. | A dialog captures interaction until the player dismisses or resolves it. | Move focus inside the dialog and restore it on close. | Cycle through every control and check that background buttons stay unreachable. | Confirmation prompt |
+| Confirmation prompt | Ask me before I sell something rare. | A second decision gives players a chance to cancel a pending action. | Name the rare item and default to keeping it. | Double-tap sell and confirm the second tap cannot approve the sale. | Hold to confirm |
+| Hold to confirm | Make me hold the button so I do not delete things accidentally. | An action requires uninterrupted input for a specified duration. | Fill a ring while held and clear it immediately on release. | Release just before completion and verify the item remains intact. | Confirmation prompt |
+| Breadcrumb navigation | Show the path of menus I took to get here. | A visible trail shows the current location within a menu hierarchy. | Make each parent label a shortcut back to that menu. | Return two levels and look for obsolete entries in the trail. | Tabbed navigation |
+| Tabbed navigation | Let me flip between inventory, map and quests with shoulder buttons. | Tabs switch between neighboring views within the same interface. | Remember a separate scroll position for each inventory category. | Change tabs twice and verify the original item stays selected. | Breadcrumb navigation |
+| Item comparison | Show how this helmet differs from the one I am wearing. | A comparison shows differences between candidate gear and a reference item. | Calculate armor changes after accounting for displaced set bonuses. | Break an equipment set and compare predicted armor with actual armor. | Tooltip |
+| Inventory sorting | Let me arrange my items by type, value or newest. | Sorting rearranges inventory entries according to a chosen property. | Use acquisition order to break ties between equally valuable items. | Sort twice and check that identical prices retain their order. | Search filter |
+| Search filter | Let me type a name to find an item quickly. | A typed query narrows a collection to matching entries. | Search localized item names and offer a visible clear button. | Enter an unmatched name and verify clearing restores the full list. | Inventory sorting |
+| Drag and drop | Let me pull items into slots with the mouse. | Players move an object by grabbing, carrying and releasing it over a destination. | Highlight compatible equipment slots while an item is being dragged. | Drop outside the panel and verify the original stack remains whole. | Focus state |
+| Notification badge | Put a dot on menus that have something new. | A small marker flags new or unresolved activity on an interface element. | Clear a category badge once all new entries have been viewed. | Inspect one of two unread items and check the badge remains. | Toast notification |
+| Toast notification | Show a brief message that disappears by itself. | A brief nonblocking message reports an event and disappears automatically. | Merge repeated currency pickups into one running total before fading. | Collect ten coins rapidly and check the displayed sum before dismissal. | Notification badge |
+| Button prompt | Show which button opens the door when I stand near it. | An onscreen label identifies the input for an available action. | Resolve the displayed button from the player's current control bindings. | Rebind interact near a door and confirm its prompt changes immediately. | Focus state |
+| Focus state | Make it obvious which menu option I have selected. | A visible treatment identifies which control will receive navigation input. | Draw a contrasting border around the active control throughout menu transitions. | Remove the focused item and check that focus moves somewhere visible. | Button prompt |
+| Progressive disclosure | Show the basic options first and keep advanced ones tucked away. | Advanced choices appear as needed to simplify the initial view. | Group individual shadow settings beneath an expandable quality option. | Collapse custom settings and verify their values survive reopening. | Cognitive load |
+| Responsive layout | Make the menus fit phones, monitors and televisions. | Interface elements resize or rearrange to suit available display space. | Stack equipment panels vertically when parallel columns become too narrow. | Rotate the display with an item selected and check button visibility. | Safe area |
 
 ## Onboarding and guidance
 
-| Term | What someone might ask for |
-| --- | --- |
-| Interactive tutorial | Teach me by letting me try each action myself. |
-| Contextual tutorial | Explain swimming the first time I reach deep water. |
-| First-time user experience | Make the first few minutes welcoming and clear for newcomers. |
-| Skippable tutorial | Let returning players jump past the lessons. |
-| Tutorial replay | Let me go back through the lessons whenever I want. |
-| Practice mode | Give me a safe place to try moves without losing. |
-| Graduated hints | Start with a vague clue and get more specific if needed. |
-| Loading screen tips | Show useful advice while I wait for the next area. |
-| In-game encyclopedia | Let me look up creatures and rules I have already seen. |
-| Move list | Show all my attacks and their buttons in one place. |
-| Affordance | Make things I can use look like I can use them. |
-| Signifier | Add a clear visual clue that this ledge can be climbed. |
-| Cognitive load | Stop asking players to remember so many things at once. |
-| Empty state | Tell me what to do when my quest list has nothing. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Interactive tutorial | Teach me by letting me try each action myself. | A lesson teaches a mechanic through actions the player performs. | Advance the blocking lesson only after the shield absorbs a strike. | Raise the shield too early and verify another strike follows. | Contextual tutorial |
+| Contextual tutorial | Explain swimming the first time I reach deep water. | An instruction appears when the player encounters its relevant situation. | Teach diving beside the first pool deep enough to submerge. | Approach from a side path and check the lesson still appears. | Interactive tutorial |
+| First-time user experience | Make the first few minutes welcoming and clear for newcomers. | The opening experience introduces controls, goals and expectations to newcomers. | Let newcomers adjust controls before attempting the first timed jump. | Watch first-time players start unaided and note missed setup choices. | Usability testing |
+| Skippable tutorial | Let returning players jump past the lessons. | Players can bypass instruction and proceed directly to regular play. | Grant the same starting tools whether players skip or finish training. | Skip halfway through and count duplicate or missing starting items. | Tutorial replay |
+| Tutorial replay | Let me go back through the lessons whenever I want. | A completed lesson remains available for another guided attempt. | Launch lessons from a separate practice copy of the world. | Exit a repeated lesson and compare campaign inventory and progress. | Practice mode |
+| Practice mode | Give me a safe place to try moves without losing. | A dedicated space lets players rehearse mechanics under controlled conditions. | Offer a reset that restores enemy position and ability charges. | Reset during a projectile attack and check for lingering damage. | Tutorial replay |
+| Graduated hints | Start with a vague clue and get more specific if needed. | Successive clues reveal increasingly specific help for the same challenge. | First identify the puzzle room, then highlight the relevant lever. | Pull the lever early and check that obsolete clues stop. | Contextual tutorial |
+| Loading screen tips | Show useful advice while I wait for the next area. | Short suggestions appear while players wait for content to load. | Select advice about mechanics players have unlocked in the destination. | Load an early area and look for spoilers about later abilities. | In-game encyclopedia |
+| In-game encyclopedia | Let me look up creatures and rules I have already seen. | A searchable reference collects discoveries and explanations within the game. | Unlock creature entries on first sight and append observed weaknesses later. | Inspect a newly encountered creature and check for unrevealed weaknesses. | Move list |
+| Move list | Show all my attacks and their buttons in one place. | A reference lists available techniques and the inputs they require. | Group attacks by stance and show the currently assigned buttons. | Switch stances and verify unavailable combinations are clearly marked. | In-game encyclopedia |
+| Affordance | Make things I can use look like I can use them. | An affordance is an action available to a particular player in context. | Size climbable ledges to match the character's actual reach. | Approach from both sides and check which edges support climbing. | Signifier |
+| Signifier | Add a clear visual clue that this ledge can be climbed. | A perceivable cue communicates where or how to perform an action. | Use worn handprints to mark surfaces that support climbing. | Look for matching handprints on walls the player cannot climb. | Affordance |
+| Cognitive load | Stop asking players to remember so many things at once. | Cognitive load is the mental effort a task demands. | Keep recipe ingredients visible while players browse the storage chest. | Watch for repeated trips between screens to recall ingredient counts. | Progressive disclosure |
+| Empty state | Tell me what to do when my quest list has nothing. | An empty view explains why content is absent and offers next steps. | Distinguish an empty quest log from a filtered list with no matches. | Hide every quest and verify the clear-filter action restores them. | Search filter |
 
 ## Accessibility
 
-| Term | What someone might ask for |
-| --- | --- |
-| Colorblind mode | Help me tell teams apart when I cannot distinguish red and green. |
-| Redundant coding | Use shapes as well as colors to show item rarity. |
-| High contrast mode | Make characters stand out strongly from the background. |
-| Text scaling | Let me make all the words bigger. |
-| Dyslexia-friendly font | Offer lettering that is easier for me to read. |
-| Subtitles | Show the words characters say at the bottom of the screen. |
-| Closed captions | Write out important sounds as well as speech. |
-| Speaker labels | Show who is talking next to each line of text. |
-| Visual sound cues | Show sounds like footsteps as arrows pointing toward their source. |
-| Screen reader support | Have the device read the buttons and menus aloud. |
-| Audio description | Describe what is happening in story scenes for blind players. |
-| One-handed mode | Let me play everything using only one hand. |
-| Switch access | Let me play using one or two large buttons. |
-| Sticky keys | Let me press button combinations one at a time. |
-| Reduced motion | Let me turn off swaying, zooming and sliding effects. |
-| Photosensitivity safeguards | Avoid rapid flashing that could trigger a seizure. |
-| Mono audio | Play every sound in both ears for my single working ear. |
-| Assist mode | Let me slow things down or take less damage if needed. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Colorblind mode | Help me tell teams apart when I cannot distinguish red and green. | A display option adapts visual distinctions for different forms of color vision. | Let players preview team colors beside each other on sample uniforms. | Compare both uniforms in shadow with each palette selected. | Redundant coding |
+| Redundant coding | Use shapes as well as colors to show item rarity. | Multiple cues communicate the same information through different perceptible features. | Pair each rarity color with a distinct border pattern. | Remove color and check whether players can still identify every rarity. | Colorblind mode |
+| High contrast mode | Make characters stand out strongly from the background. | A display setting increases contrast between important elements and their surroundings. | Add adjustable outlines to interactive objects and mute background detail. | Track a highlighted enemy across snow and shadow for lost edges. | Outline shader |
+| Text scaling | Let me make all the words bigger. | Players can change the displayed size of written content. | Reflow dialogue into additional lines as the selected size increases. | Use the largest setting and check that dialogue choices remain reachable. | Responsive layout |
+| Dyslexia-friendly font | Offer lettering that is easier for me to read. | A selectable typeface aims to accommodate reading preferences among dyslexic players. | Offer distinct letter shapes alongside adjustable word and line spacing. | Compare similar characters in item codes with the alternative font enabled. | Text scaling |
+| Subtitles | Show the words characters say at the bottom of the screen. | Timed text displays spoken dialogue in the selected reading language. | Break long lines at natural pauses in the spoken sentence. | Skip a scene mid-sentence and look for lingering dialogue text. | Closed captions |
+| Closed captions | Write out important sounds as well as speech. | Optional text conveys dialogue and meaningful sounds beyond speech. | Caption the alarm with its source and direction during escapes. | Mute the game and check whether the alarm still signals danger. | Subtitles |
+| Speaker labels | Show who is talking next to each line of text. | Names or descriptions identify who delivers each line of dialogue. | Label an unseen caller by role until their identity is revealed. | Replay the opening call and look for premature name reveals. | Subtitles |
+| Visual sound cues | Show sounds like footsteps as arrows pointing toward their source. | Visual markers communicate information normally conveyed by nearby sounds. | Point footstep icons toward audible movement relative to the camera. | Rotate while a guard walks past and compare icon direction with position. | Closed captions |
+| Screen reader support | Have the device read the buttons and menus aloud. | Accessible interface data lets assistive software announce controls and their states. | Expose each slider's name, current value and available actions. | Adjust volume without looking and listen for the updated value. | Audio description |
+| Audio description | Describe what is happening in story scenes for blind players. | Spoken narration conveys important visual events, gestures and scene changes. | Describe a silent key exchange during a pause in dialogue. | Play the scene without visuals and identify who received the key. | Screen reader support |
+| One-handed mode | Let me play everything using only one hand. | A control scheme places essential actions within reach of one hand. | Combine movement and automatic camera alignment on a single stick. | Navigate a tight turn while interacting using only the chosen hand. | Sticky keys |
+| Switch access | Let me play using one or two large buttons. | Players operate controls through one or more discrete input switches. | Cycle focus automatically and let a single switch activate the highlight. | Complete a confirmation dialog with only one switch connected. | One-handed mode |
+| Sticky keys | Let me press button combinations one at a time. | Modifier inputs stay active so combinations can be entered sequentially. | Latch a modifier until the next action or explicit cancellation. | Cancel a latched modifier and verify the next action stays unmodified. | One-handed mode |
+| Reduced motion | Let me turn off swaying, zooming and sliding effects. | A setting limits camera and interface motion unrelated to player control. | Replace menu slides with immediate cuts and disable idle camera sway. | Open successive menus while stationary and watch for residual movement. | Photosensitivity safeguards |
+| Photosensitivity safeguards | Avoid rapid flashing that could trigger a seizure. | Design and testing measures reduce exposure to potentially hazardous visual patterns. | Replace repeated full-screen damage flashes with a steady edge indicator. | Analyze captured overlapping attacks for flash patterns missed in isolated effects. | Reduced motion |
+| Mono audio | Play every sound in both ears for my single working ear. | A single combined audio channel carries content from across the mix. | Route a combined left and right mix to both headphone channels. | Play a hard-panned warning and verify it reaches either ear. | Binaural audio |
+| Assist mode | Let me slow things down or take less damage if needed. | Optional adjustments help players manage particular challenges during play. | Allow independent changes to puzzle timers and incoming damage. | Extend a puzzle timer and verify combat damage remains unchanged. | Practice mode |
 
 ## Rendering
 
-| Term | What someone might ask for |
-| --- | --- |
-| Forward rendering | Draw each object with its lights in one go. |
-| Deferred rendering | Handle many lights by storing surface details before lighting them. |
-| Ray tracing | Follow light paths so reflections and shadows look realistic. |
-| Path tracing | Simulate light bouncing naturally around the whole scene. |
-| Screen space reflections | Reflect what is already visible on screen in wet floors. |
-| Planar reflection | Make the bathroom mirror show an accurate reflection. |
-| Reflection probe | Capture the room so shiny objects reflect their surroundings. |
-| Anti-aliasing | Smooth out the jagged edges on objects. |
-| Temporal anti-aliasing | Use earlier frames to stop thin edges from shimmering. |
-| Temporal upscaling | Draw fewer pixels but keep the picture looking sharp. |
-| Frame generation | Create extra in-between images so motion looks smoother. |
-| Tone mapping | Keep very bright and dark areas looking good on normal screens. |
-| High dynamic range | Show brighter highlights and deeper darks on screens that support it. |
-| Depth prepass | Work out what is in front before doing expensive drawing. |
-| Transparency sorting | Stop glass and smoke from appearing in the wrong order. |
-| Z-fighting | Stop two overlapping surfaces from flickering through each other. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Forward rendering | Draw each object with its lights in one go. | Forward rendering computes surface lighting as it draws each object. | Limit each lantern's influence to the rooms its light reaches. | Measure drawing time where several lanterns illuminate the same floor. | Deferred rendering |
+| Deferred rendering | Handle many lights by storing surface details before lighting them. | Deferred rendering stores visible surface properties before calculating lighting separately. | Use a later forward pass for translucent window glass. | Move a light behind glass and inspect the pane for missing highlights. | Forward rendering |
+| Ray tracing | Follow light paths so reflections and shadows look realistic. | Ray tracing follows rays through geometry to find surface intersections. | Trace reflection rays only for the polished portions of a floor. | Move a reflected object outside the camera view and inspect its reflection. | Path tracing |
+| Path tracing | Simulate light bouncing naturally around the whole scene. | Path tracing samples many possible light paths to estimate illumination. | Accumulate additional samples for an interior lit through a small window. | Compare successive renders for persistent bright speckles in dark corners. | Ray tracing |
+| Screen space reflections | Reflect what is already visible on screen in wet floors. | Visible scene color and depth supply reflection samples for shiny surfaces. | Blend toward a room capture where reflected rays leave the screen. | Tilt toward a wet road and watch for reflections vanishing abruptly. | Reflection probe |
+| Planar reflection | Make the bathroom mirror show an accurate reflection. | A mirrored camera renders the scene reflected across a flat surface. | Align the reflected camera's clipping plane with the mirror surface. | Place a bright prop behind the mirror and check for leakage. | Screen space reflections |
+| Reflection probe | Capture the room so shiny objects reflect their surroundings. | A local environment capture provides approximate reflections for nearby surfaces. | Place separate captures inside adjoining rooms and blend at the doorway. | Carry a chrome object between rooms and watch for sudden color jumps. | Planar reflection |
+| Anti-aliasing | Smooth out the jagged edges on objects. | Anti-aliasing reduces jagged edges and flicker caused by limited image sampling. | Compare edge smoothing options on narrow diagonal staircase railings. | Pan slowly and look for crawling edges or blurred rail details. | Temporal anti-aliasing |
+| Temporal anti-aliasing | Use earlier frames to stop thin edges from shimmering. | Temporal smoothing combines current samples with aligned information from earlier frames. | Reject old samples where newly visible surfaces disagree in depth. | Move a dark character across snow and inspect for trailing silhouettes. | Temporal upscaling |
+| Temporal upscaling | Draw fewer pixels but keep the picture looking sharp. | Earlier frames help reconstruct a larger image from lower-resolution renders. | Supply accurate motion vectors for moving cloth and foliage. | Walk past a fence and inspect newly exposed fine details for smearing. | Temporal anti-aliasing |
+| Frame generation | Create extra in-between images so motion looks smoother. | Frame generation synthesizes extra displayed images between conventionally rendered frames. | Composite interface text separately from generated scene motion where possible. | Spin the camera and inspect small labels for doubled characters. | Temporal upscaling |
+| Tone mapping | Keep very bright and dark areas looking good on normal screens. | Tone mapping fits scene brightness into a display's available range. | Use a gradual highlight rolloff to preserve detail in bright clouds. | Frame a cave entrance and check cloud texture and interior shadow detail. | High dynamic range |
+| High dynamic range | Show brighter highlights and deeper darks on screens that support it. | A wider brightness range preserves detail across dark and luminous regions. | Provide separate adjustments for ordinary white surfaces and peak highlights. | Inspect bright signs for clipped lettering on a calibrated compatible display. | Tone mapping |
+| Depth prepass | Work out what is in front before doing expensive drawing. | An initial depth pass identifies visible surfaces before expensive shading. | Include large opaque walls that conceal densely decorated interiors. | Compare total frame time with the pass enabled in open terrain. | Occlusion culling |
+| Transparency sorting | Stop glass and smoke from appearing in the wrong order. | Drawing order determines how overlapping translucent surfaces blend together. | Draw ordinary alpha-blended panes from farthest to nearest after opaque geometry. | Orbit two intersecting panes and look for abrupt changes in layering. | Z-fighting |
+| Z-fighting | Stop two overlapping surfaces from flickering through each other. | Nearly coincident surfaces flicker as depth testing alternates between them. | Remove duplicate faces beneath overlapping modular floor sections. | Back away from the repaired seam and watch for alternating surface colors. | Depth prepass |
 
 ## Art direction and materials
 
-| Term | What someone might ask for |
-| --- | --- |
-| Physically based rendering | Make metal, wood and cloth react to light believably. |
-| Cel shading | Make the game look like a hand-drawn cartoon. |
-| Outline shader | Draw dark lines around the characters like a comic. |
-| Pixel art | Make everything from small visible squares like old games. |
-| Low-poly style | Use simple faceted shapes as a deliberate look. |
-| Style guide | Write down the visual rules so every artist matches. |
-| Color palette | Pick a small set of colors for each area. |
-| Silhouette readability | Make each enemy recognizable from its outline alone. |
-| Visual hierarchy | Make the most important thing catch the eye first. |
-| Texture atlas | Pack many small pictures into one large image. |
-| Trim sheet | Reuse one strip of edges and details across many buildings. |
-| Tileable texture | Repeat this brick picture without visible seams. |
-| Triplanar mapping | Wrap rock texture over cliffs without stretching it. |
-| Normal map | Fake small bumps and dents without adding more geometry. |
-| Parallax occlusion mapping | Make flat cobblestones look like they have real depth. |
-| Texel density | Keep surface detail equally sharp across all objects. |
-| Vertex painting | Brush moss and dirt directly onto parts of a wall. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Physically based rendering | Make metal, wood and cloth react to light believably. | Material models approximate how real surfaces reflect and scatter light. | Distinguish bare metal from painted patches using a metallic mask. | Inspect the same chipped prop under direct sun and diffuse skylight. | Normal map |
+| Cel shading | Make the game look like a hand-drawn cartoon. | Discrete shading bands give surfaces a stylized illustrated appearance. | Map diffuse lighting into three tones with adjustable transition thresholds. | Rotate a character slowly and inspect shadow boundaries for distracting flicker. | Outline shader |
+| Outline shader | Draw dark lines around the characters like a comic. | A rendering effect draws visible contours around shapes or surface boundaries. | Detect depth discontinuities and vary stroke width with viewing distance. | Overlap two characters and inspect whether their contours merge unexpectedly. | Cel shading |
+| Pixel art | Make everything from small visible squares like old games. | Artists place visible pixel clusters deliberately to define shapes and detail. | Scale sprites by whole multiples using nearest-neighbor sampling. | Scroll diagonally and look for uneven pixel widths or disappearing details. | Low-poly style |
+| Low-poly style | Use simple faceted shapes as a deliberate look. | Simple geometry and conspicuous facets define a deliberate visual style. | Reserve most vertices for distinctive contours and simplify broad flat areas. | View each prop in silhouette and check for lost identifying features. | Silhouette readability |
+| Style guide | Write down the visual rules so every artist matches. | A shared reference describes visual conventions for consistent art production. | Include approved and rejected examples of edge wear at gameplay scale. | Have two artists texture matching props and compare the resulting wear. | Color palette |
+| Color palette | Pick a small set of colors for each area. | A selected set of colors gives artwork a coherent visual identity. | Reserve a distinctive accent for interactive objects across multiple environments. | Move that accent into sunset lighting and check visibility against the sky. | Visual hierarchy |
+| Silhouette readability | Make each enemy recognizable from its outline alone. | Recognizable outer contours let players distinguish shapes without interior detail. | Give heavy enemies broad shoulders and scouts a distinctive hood. | Show solid black figures at combat distance and record misidentifications. | Visual hierarchy |
+| Visual hierarchy | Make the most important thing catch the eye first. | Relative emphasis guides attention toward important information before secondary detail. | Give the active objective stronger contrast than surrounding decorative elements. | Briefly show a crowded scene and ask what players noticed first. | Silhouette readability |
+| Texture atlas | Pack many small pictures into one large image. | Several images share one texture and occupy separate coordinate regions. | Extend edge colors into padding around each packed sprite. | Inspect reduced texture levels for color leaking between neighboring regions. | Mipmapping |
+| Trim sheet | Reuse one strip of edges and details across many buildings. | A reusable texture provides bands of surface detail for different meshes. | Map doorway borders and window frames onto shared carved bands. | Inspect corners for stretched ornaments where frame directions change. | Texture atlas |
+| Tileable texture | Repeat this brick picture without visible seams. | Repeating copies of a texture meet continuously along opposite edges. | Match color and surface relief across both pairs of boundaries. | Cover a large wall and look for seams or obvious repeated stains. | Trim sheet |
+| Triplanar mapping | Wrap rock texture over cliffs without stretching it. | Three axis-aligned texture projections blend according to surface orientation. | Use world coordinates to align rock patterns across adjoining static cliffs. | Inspect diagonal faces for blurry regions where all three projections overlap. | Tileable texture |
+| Normal map | Fake small bumps and dents without adding more geometry. | A texture alters shading directions to suggest fine surface relief. | Bake engraved details from a dense model onto a simpler mesh. | Rotate a side light and check whether grooves appear raised. | Parallax occlusion mapping |
+| Parallax occlusion mapping | Make flat cobblestones look like they have real depth. | A shader searches a height texture to simulate depth and self-occlusion. | Fade the effect at distance on deeply grooved cobblestones. | Look along the road at grazing angles for gaps or stepping. | Normal map |
+| Texel density | Keep surface detail equally sharp across all objects. | Texel density measures texture resolution per unit of surface length. | Match neighboring wall panels with a shared checkerboard calibration texture. | Compare checker sizes across the seam after scaling one panel. | Texture atlas |
+| Vertex painting | Brush moss and dirt directly onto parts of a wall. | Artists store painted values on mesh vertices to control surface appearance. | Use one vertex color channel to blend moss into stone. | Paint a narrow stripe and inspect coarse triangles for unintended spreading. | Triplanar mapping |
 
 ## Lighting and atmosphere
 
-| Term | What someone might ask for |
-| --- | --- |
-| Three-point lighting | Light the character with a main, fill and back light. |
-| Rim lighting | Add a bright edge so characters stand out from the background. |
-| Key light | Choose one main light that shapes the scene. |
-| Baked lighting | Calculate the light in advance because this room never changes. |
-| Dynamic lighting | Let moving torches light up the walls in real time. |
-| Global illumination | Let sunlight bounce off the floor and brighten the ceiling. |
-| Ambient occlusion | Darken corners and creases where less light reaches. |
-| Light probe | Make moving characters pick up the light around them. |
-| Shadow mapping | Make objects cast shadows from the sun onto the ground. |
-| Cascaded shadow maps | Keep nearby shadows sharp while still covering distant areas. |
-| Contact shadows | Add tiny shadows where small objects touch the ground. |
-| Volumetric lighting | Show beams of light coming through dusty windows. |
-| Volumetric fog | Make mist drift through the valley and catch the light. |
-| Subsurface scattering | Let light glow softly through skin, wax and leaves. |
-| Emissive material | Make the neon sign look like it glows. |
-| Light cookie | Shape the lamp light like shadows from window blinds. |
-| Image-based lighting | Use a photo of the sky to light the whole scene. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Three-point lighting | Light the character with a main, fill and back light. | Key, fill and back lights shape a subject and separate its outline. | Angle the key across the face and soften shadows with weaker fill. | Turn the subject in profile and check whether facial contours remain clear. | Key light |
+| Rim lighting | Add a bright edge so characters stand out from the background. | Light along a subject's edge separates it from the background. | Place a narrow source behind the character opposite the main light. | Move past a bright window and check whether the outline disappears. | Three-point lighting |
+| Key light | Choose one main light that shapes the scene. | The dominant light establishes the main direction of shading and shadows. | Use the workshop window as the strongest source illuminating the bench. | Enable secondary lamps and check whether tools still cast coherent shadows. | Rim lighting |
+| Baked lighting | Calculate the light in advance because this room never changes. | Precomputed lighting stores illumination for reuse when the scene runs. | Give static walls unique texture space for their baked shadows. | Inspect wall corners for light bleeding through adjoining texture regions. | Dynamic lighting |
+| Dynamic lighting | Let moving torches light up the walls in real time. | Lighting updates during play as sources, surfaces or obstructions change. | Attach a shadow-casting light to the moving lantern. | Swing the lantern behind a pillar and inspect the resulting shadow. | Baked lighting |
+| Global illumination | Let sunlight bounce off the floor and brighten the ceiling. | Indirect lighting accounts for light bouncing between surfaces in a scene. | Allow sunlit courtyard tiles to contribute reflected light beneath nearby arches. | Change the tile color and compare indirect illumination under the arches. | Ambient occlusion |
+| Ambient occlusion | Darken corners and creases where less light reaches. | Nearby geometry reduces ambient light reaching creases and sheltered surfaces. | Limit darkening to a small radius around joints and corners. | Move a crate away from a wall and check for lingering darkening. | Contact shadows |
+| Light probe | Make moving characters pick up the light around them. | A spatial sample records surrounding illumination for shading objects nearby. | Place additional samples at entrances between bright streets and dim rooms. | Walk slowly through a doorway and inspect sudden changes in character brightness. | Reflection probe |
+| Shadow mapping | Make objects cast shadows from the sun onto the ground. | A light's depth image identifies surfaces hidden from that light. | Adjust depth bias against a sloped receiver beneath a standing character. | Inspect the slope for speckles and gaps beneath the character's feet. | Cascaded shadow maps |
+| Cascaded shadow maps | Keep nearby shadows sharp while still covering distant areas. | Several shadow maps cover successive camera ranges at different detail levels. | Allocate finer coverage near the camera and blend across split boundaries. | Move forward steadily and watch distant shadows cross each resolution boundary. | Shadow mapping |
+| Contact shadows | Add tiny shadows where small objects touch the ground. | Short-range shadows emphasize where nearby surfaces touch or nearly meet. | Add fine shadows under small props missed by coarse shadow maps. | Raise a coin above the table and check its shadow separates. | Ambient occlusion |
+| Volumetric lighting | Show beams of light coming through dusty windows. | Light scattering through dust or mist reveals beams in open space. | Cast a shadowed spotlight through a rotating fan in dusty air. | View the beam sideways and check that blades interrupt the light. | Volumetric fog |
+| Volumetric fog | Make mist drift through the valley and catch the light. | A three-dimensional medium absorbs and scatters light throughout a region. | Concentrate mist along the river and taper density near the banks. | Descend through the mist and look for visible layers or hard boundaries. | Volumetric lighting |
+| Subsurface scattering | Let light glow softly through skin, wax and leaves. | Light enters a material and emerges elsewhere after scattering inside. | Use a thickness mask to vary backlighting across thin wax carvings. | Backlight a thick base and check for excessive light transmission. | Physically based rendering |
+| Emissive material | Make the neon sign look like it glows. | A surface contributes its own visible light independently of external illumination. | Drive neon lettering brightness with a mask separate from the sign backing. | Disable surrounding lights and verify only the lettering remains luminous. | Bloom |
+| Light cookie | Shape the lamp light like shadows from window blinds. | A projected mask shapes the distribution of light from a source. | Apply a striped mask to a spotlight to suggest window blinds. | Rotate the lamp and check that the projected pattern follows its aim. | Shadow mapping |
+| Image-based lighting | Use a photo of the sky to light the whole scene. | An environment image supplies incoming light from different directions around a scene. | Align the brightest sky region with the scene's sun direction. | Rotate the environment and compare highlights on matte and reflective spheres. | Reflection probe |
 
 ## Visual effects
 
-| Term | What someone might ask for |
-| --- | --- |
-| Particle system | Create sparks and smoke from many small moving pieces. |
-| Flipbook animation | Play a series of explosion pictures on a flat surface. |
-| Trail effect | Leave a glowing streak behind the moving sword. |
-| Decal projection | Leave scorch marks and muddy footprints on walls. |
-| Heat haze | Make the air ripple above the hot road. |
-| Dissolve effect | Make defeated enemies burn away from the edges. |
-| Vertex displacement | Make the flag and grass sway in the wind. |
-| Soft particles | Stop smoke from showing hard lines where it meets walls. |
-| Fluid simulation | Make water swirl and splash like the real thing. |
-| Bloom | Make bright lights glow softly around their edges. |
-| Color grading | Give the desert a warm look and the cave a cold one. |
-| Vignette | Darken the screen edges when I am nearly dead. |
-| Film grain | Add a subtle speckled look like old movies. |
-| Chromatic aberration | Split the colors slightly at the edges when reality breaks. |
-| Muzzle flash | Show a quick burst of light when the cannon fires. |
-| Impact effect | Throw up wood chips or sparks depending on what was hit. |
-| Weather effects | Add rain, snow and lightning to the outdoor areas. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Particle system | Create sparks and smoke from many small moving pieces. | An emitter creates and controls many small visual elements over time. | Spawn short-lived sparks with outward velocity and downward acceleration. | Stop the emitter and verify existing sparks finish without an abrupt cutoff. | Flipbook animation |
+| Flipbook animation | Play a series of explosion pictures on a flat surface. | Sequential image frames animate a surface by changing its displayed texture region. | Store explosion stages in a grid and advance by elapsed time. | Play slowly and inspect frame boundaries for neighboring image fragments. | Particle system |
+| Trail effect | Leave a glowing streak behind the moving sword. | A fading strip traces the recent path of a moving object. | Sample sword tip and hilt positions throughout the active swing. | Teleport during a swing and check for a streak across the map. | Vertex displacement |
+| Decal projection | Leave scorch marks and muddy footprints on walls. | A virtual projector places a marking across surfaces inside its bounds. | Limit footprint projection depth to the ground immediately below each foot. | Step beside a wall and check for a vertical footprint fragment. | Impact effect |
+| Heat haze | Make the air ripple above the hot road. | Localized image distortion suggests light bending through unevenly heated air. | Offset background samples above a vent using slowly drifting noise. | Pass a foreground character across the vent and inspect distorted edges. | Chromatic aberration |
+| Dissolve effect | Make defeated enemies burn away from the edges. | A changing mask progressively hides or reveals a surface. | Raise a noise threshold and tint only the narrow disappearing edge. | Finish the transition and check that detached shadow fragments also vanish. | Emissive material |
+| Vertex displacement | Make the flag and grass sway in the wind. | Moving mesh vertices changes surface shape during rendering. | Scale wind displacement by vertex height to anchor grass roots. | Watch strong gusts near ground level for floating grass bases. | Vertex painting |
+| Soft particles | Stop smoke from showing hard lines where it meets walls. | Particle edges fade near intersecting geometry to soften visible cutoffs. | Use the difference between scene and particle depth to fade smoke. | Move a smoke plume through stairs and inspect each contact edge. | Particle system |
+| Fluid simulation | Make water swirl and splash like the real thing. | A simulation models how liquids or gases move and interact. | Inject velocity into a shallow pool along a moving paddle. | Sweep the paddle beside a barrier and watch for water leaking through. | Particle system |
+| Bloom | Make bright lights glow softly around their edges. | Bloom spreads brightness around luminous image regions into a soft glow. | Tune glow intensity against a small illuminated sign viewed at night. | Read adjacent bright letters and check that their halos stay separate. | Emissive material |
+| Color grading | Give the desert a warm look and the cave a cold one. | Color grading adjusts image tones and colors to establish a particular look. | Gradually shift the scene toward cooler colors below the waterline. | Cross the surface repeatedly and watch for sudden skin tone shifts. | Tone mapping |
+| Vignette | Darken the screen edges when I am nearly dead. | A vignette changes brightness toward the edges of the image. | Tie corner darkening to low health while keeping interface elements unaffected. | Take heavy damage and check whether peripheral hazards remain visible. | Damage direction indicator |
+| Film grain | Add a subtle speckled look like old movies. | Fine fluctuating noise imitates the texture of photographic film. | Apply subtle grain to the scene before drawing interface text. | Inspect a dark stationary view for distracting bursts of moving noise. | Color grading |
+| Chromatic aberration | Split the colors slightly at the edges when reality breaks. | Different color channels shift apart to imitate lens color fringing. | Increase channel separation gradually toward the edges during a portal transition. | Inspect center aiming marks and screen-edge text for color separation. | Heat haze |
+| Muzzle flash | Show a quick burst of light when the cannon fires. | A brief burst of light marks the weapon barrel during firing. | Attach a short directional sprite to the animated muzzle socket. | Fire while turning rapidly and check for flashes behind the barrel. | Impact effect |
+| Impact effect | Throw up wood chips or sparks depending on what was hit. | A localized response shows where a collision or strike occurred. | Select sparks or splinters from the struck surface's material. | Strike a metal bracket on wood and verify the correct debris appears. | Decal projection |
+| Weather effects | Add rain, snow and lightning to the outdoor areas. | Environmental effects represent atmospheric conditions such as rain, snow or wind. | Use overhead cover data to suppress rain inside sheltered spaces. | Run under a narrow awning and watch for drops crossing the roof. | Volumetric fog |
 
 ## Sound design
 
-| Term | What someone might ask for |
-| --- | --- |
-| Spatial audio | Let me hear exactly where the monster is. |
-| Distance attenuation | Make sounds get quieter as I walk away. |
-| Audio occlusion | Muffle voices when there is a wall between us. |
-| Reverb zone | Make footsteps echo in the cathedral but not outside. |
-| Foley | Record everyday sounds like cloth, footsteps and doors. |
-| Ambient soundscape | Fill the forest with birds, wind and distant water. |
-| Sound variation | Stop the same footstep from sounding identical every time. |
-| Round-robin playback | Rotate through several recordings so shots never repeat immediately. |
-| Sound layering | Combine a thump, crack and rumble into one big explosion. |
-| Low-pass filter | Make everything sound muffled when I go underwater. |
-| Doppler effect | Change the engine pitch as the car races past me. |
-| Voice limiting | Stop hundreds of overlapping sounds from turning into noise. |
-| Audio bus | Give music, speech and effects separate volume controls. |
-| Loudness normalization | Keep every part of the game at a similar volume. |
-| Dynamic range compression | Make quiet sounds audible without loud ones blasting me at night. |
-| Earcon | Use a short distinct sound for each type of alert. |
-| Binaural audio | Make the two ears hear different cues for direction through headphones. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Spatial audio | Let me hear exactly where the monster is. | Directional and distance cues place sounds around a virtual listener. | Anchor a creature's calls to its head as it moves. | Turn away from a stationary creature and compare the perceived direction. | Binaural audio |
+| Distance attenuation | Make sounds get quieter as I walk away. | A distance curve controls how sound level decreases as separation grows. | Give whispers a shorter audible range than shouted warnings. | Walk backward from the speaker and listen for abrupt cutoffs. | Audio occlusion |
+| Audio occlusion | Muffle voices when there is a wall between us. | Intervening obstacles reduce or filter sound traveling toward the listener. | Reduce high frequencies when a solid door blocks the direct path. | Open the door halfway and listen for repeated muffling changes. | Low-pass filter |
+| Reverb zone | Make footsteps echo in the cathedral but not outside. | A region applies reflections and decay characteristic of a particular space. | Blend between short outdoor reflections and a long cathedral tail. | Cross the threshold mid-clap and listen for a truncated echo. | Audio occlusion |
+| Foley | Record everyday sounds like cloth, footsteps and doors. | Performed sound effects recreate physical actions such as footsteps and cloth movement. | Record boot scuffs on gravel and align them with sliding steps. | Watch a slow pivot and listen for scuffs during stationary foot contact. | Sound variation |
+| Ambient soundscape | Fill the forest with birds, wind and distant water. | Layered background sounds establish the ongoing character of a place. | Combine steady canopy rustle with scattered calls from individual trees. | Linger near a forest boundary and listen for obvious repeating calls. | Sound layering |
+| Sound variation | Stop the same footstep from sounding identical every time. | Playback changes between repeated events to reduce audible repetition. | Choose among several footfalls and vary pitch within a narrow range. | Sprint on one surface and listen for distracting pitch outliers. | Round-robin playback |
+| Round-robin playback | Rotate through several recordings so shots never repeat immediately. | Successive triggers cycle through a set of recordings in order. | Keep a separate playback index for each weapon's firing sounds. | Alternate two weapons and verify each advances through its own recordings. | Sound variation |
+| Sound layering | Combine a thump, crack and rumble into one big explosion. | Multiple sound elements combine to convey different aspects of one event. | Layer a sharp crack over a short thump and a fading low rumble. | Trigger one blast and check that the initial transients align without clipping. | Ambient soundscape |
+| Low-pass filter | Make everything sound muffled when I go underwater. | A low-pass filter attenuates frequencies above a chosen cutoff. | Sweep the cutoff downward as the listener moves underwater. | Surface during dialogue and check whether consonants regain their clarity. | Audio occlusion |
+| Doppler effect | Change the engine pitch as the car races past me. | Relative motion along the sound path changes the pitch listeners hear. | Drive engine pitch shift from approach speed relative to the listener. | Match the vehicle's speed alongside it and listen for unintended pitch shifts. | Distance attenuation |
+| Voice limiting | Stop hundreds of overlapping sounds from turning into noise. | A playback limit caps how many sounds can play simultaneously. | Prioritize incoming attack cues over distant debris when channels fill. | Trigger multiple explosions and check that the warning tone survives. | Audio bus |
+| Audio bus | Give music, speech and effects separate volume controls. | An audio bus groups signals for shared processing or volume control. | Route spoken lines through a separate dialogue volume control. | Mute music and verify dialogue remains audible during scripted scenes. | Voice limiting |
+| Loudness normalization | Keep every part of the game at a similar volume. | Gain adjustments bring recordings toward a common perceived loudness target. | Match spoken takes by measured loudness while leaving room for peaks. | Alternate speakers and check for sudden level jumps or clipped peaks. | Dynamic range compression |
+| Dynamic range compression | Make quiet sounds audible without loud ones blasting me at night. | A compressor reduces level differences by adjusting gain as sounds change. | Choose a gentle ratio for loud effects in a nighttime mix. | Alternate footsteps and explosions and listen for unnatural volume pumping. | Loudness normalization |
+| Earcon | Use a short distinct sound for each type of alert. | A short learned sound represents a specific event or interface state. | Use contrasting rising and falling tones for acceptance and rejection. | Hide confirmation text and ask listeners which action succeeded. | Music stinger |
+| Binaural audio | Make the two ears hear different cues for direction through headphones. | Two ear-specific signals reproduce spatial cues for listening through headphones. | Apply directional ear filters to a moving source around the listener. | Compare front and rear sounds at equal distance for directional confusion. | Spatial audio |
 
 ## Adaptive music
 
-| Term | What someone might ask for |
-| --- | --- |
-| Vertical layering | Add drums and strings as the danger grows. |
-| Horizontal resequencing | Rearrange sections of the song to match what is happening. |
-| Music stinger | Play a short musical hit when a secret is found. |
-| Beat synchronization | Wait for the next beat before changing the music. |
-| Transition segment | Play a short bridge between the calm and battle songs. |
-| Crossfade | Fade one song out while the next fades in. |
-| Seamless loop | Repeat the background song without an obvious gap. |
-| Leitmotif | Give the villain a melody that returns through the story. |
-| Diegetic music | Have the song come from a radio inside the world. |
-| Music stems | Keep drums, bass and melody as separate tracks. |
-| Generative music | Let the game compose new background music as I play. |
-| Tempo map | Mark where beats land so events can match the song. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Vertical layering | Add drums and strings as the danger grows. | Parallel musical parts enter or leave as game conditions change. | Bring in synchronized percussion when enemies begin pursuing the player. | Lose and regain pursuit quickly and listen for drifting drum beats. | Horizontal resequencing |
+| Horizontal resequencing | Rearrange sections of the song to match what is happening. | Gameplay determines which musical section follows the current one. | Choose a calm or urgent ending at the next phrase boundary. | Change danger levels near the boundary and listen for repeated endings. | Vertical layering |
+| Music stinger | Play a short musical hit when a secret is found. | A short musical accent marks a specific gameplay event. | Play a brief brass flourish on the first secret discovery. | Collect adjacent secrets rapidly and listen for overlapping flourishes. | Earcon |
+| Beat synchronization | Wait for the next beat before changing the music. | Events align with a musical pulse using timing information. | Schedule the next instrument entrance on the following downbeat. | Trigger just before a beat and measure whether the entrance slips. | Tempo map |
+| Transition segment | Play a short bridge between the calm and battle songs. | A composed bridge connects musical sections that need an intermediate passage. | Write a drum pickup linking the exploration theme to combat. | End combat during the pickup and check which section follows. | Crossfade |
+| Crossfade | Fade one song out while the next fades in. | One audio source fades out while another fades in. | Overlap two ambient tracks during the walk through a connecting tunnel. | Pause halfway through the blend and listen for a volume dip. | Transition segment |
+| Seamless loop | Repeat the background song without an obvious gap. | A recording repeats without an audible break at the join. | Blend the ending ambience into the loop opening before export. | Listen through several repetitions for clicks or gaps at the seam. | Crossfade |
+| Leitmotif | Give the villain a melody that returns through the story. | A recurring musical idea represents a character, place or concept. | Reintroduce the antagonist's melody on a quieter instrument before their arrival. | Ask listeners to recognize the theme after the instrumentation changes. | Music stinger |
+| Diegetic music | Have the song come from a radio inside the world. | Music originates within the fictional world and can be heard by characters. | Attach the song to a radio with distance-based volume falloff. | Carry the radio outdoors and verify the music follows its position. | Distance attenuation |
+| Music stems | Keep drums, bass and melody as separate tracks. | Separate synchronized recordings contain individual musical parts or instrument groups. | Export drums, bass and melody with identical start and end points. | Combine every track and compare rhythmic alignment against the original mix. | Vertical layering |
+| Generative music | Let the game compose new background music as I play. | Musical rules create or assemble new material during play. | Choose melody notes from the current chord at each phrase opening. | Run through many chord changes and listen for unresolved sustained notes. | Horizontal resequencing |
+| Tempo map | Mark where beats land so events can match the song. | A tempo map relates musical beats to elapsed time across tempo changes. | Store each tempo change with its corresponding beat and playback time. | Seek past a tempo change and compare beat markers against drum hits. | Beat synchronization |
 
 ## Multiplayer modes
 
-| Term | What someone might ask for |
-| --- | --- |
-| Player versus player | Let players fight each other. |
-| Player versus environment | Let players team up against computer-controlled enemies. |
-| Asymmetric multiplayer | Let one powerful player hunt four weaker ones. |
-| Free-for-all | Put everyone against everyone with no teams. |
-| Team deathmatch | Let the team that defeats the most opponents win. |
-| Friendly fire | Let stray shots hurt my teammates too. |
-| Capture the flag | Make teams steal an item and carry it home. |
-| King of the hill | Score points by holding one spot longer than others. |
-| Domination | Make teams fight over several locations to earn points. |
-| Payload escort | Have one team push a cart while the other stops it. |
-| Battle royale | Drop many players in a shrinking area until one remains. |
-| Extraction mode | Let me keep the loot only if I escape alive. |
-| Social deduction | Have players work out who is secretly the traitor. |
-| Asynchronous multiplayer | Let friends take turns without being online together. |
-| Hotseat multiplayer | Let us pass one computer around and take turns. |
-| Shared world | Let strangers wander through the same town as me. |
-| Drop-in drop-out | Let friends join or leave without restarting the game. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Player versus player | Let players fight each other. | Human players compete directly against each other under shared victory rules. | Give duelists a brief preparation phase before enabling attacks. | Try striking before the countdown ends and verify neither player takes damage. | Player versus environment |
+| Player versus environment | Let players team up against computer-controlled enemies. | Players face challenges controlled by the game, alone or together. | Scale incoming enemy waves to the number of active defenders. | Lose a defender between waves and check the next wave size. | Player versus player |
+| Asymmetric multiplayer | Let one powerful player hunt four weaker ones. | Participants play substantially different roles with distinct capabilities or objectives. | Give one hunter tracking tools while runners cooperate to open exits. | Swap experienced players between roles and compare wins across repeated rounds. | Role queue |
+| Free-for-all | Put everyone against everyone with no teams. | Every participant competes individually against all other players in the match. | Choose respawn points outside the nearest opponent's line of sight. | Fill the smallest arena and count immediate deaths after respawning. | Team deathmatch |
+| Team deathmatch | Let the team that defeats the most opponents win. | Teams compete to earn eliminations before a score or time limit. | Award a point to the team that earned each enemy elimination. | Eliminate one opponent and verify only the scoring team's total increases. | Free-for-all |
+| Friendly fire | Let stray shots hurt my teammates too. | A player's attacks can damage members of their own team. | Apply reduced damage to allies caught in splash attacks. | Place an ally and opponent equally near a blast and compare damage. | Team deathmatch |
+| Capture the flag | Make teams steal an item and carry it home. | Teams steal opposing flags and return them to a scoring location. | Require the team's own flag to be home before scoring. | Reach base with both flags stolen and verify scoring remains pending. | Payload escort |
+| King of the hill | Score points by holding one spot longer than others. | Players earn points by maintaining control of one designated area. | Pause scoring while opponents simultaneously occupy the active zone. | Enter just before a scoring tick and verify contested time earns nothing. | Domination |
+| Domination | Make teams fight over several locations to earn points. | Teams earn points by controlling multiple objectives across a map. | Award a fixed amount per controlled point at regular intervals. | Capture two points simultaneously and check the next score increment. | King of the hill |
+| Payload escort | Have one team push a cart while the other stops it. | Attackers advance a moving objective while defenders try to stop it. | Move the cart only when escorts are present and defenders absent. | Have the last escort leave mid-slope and check cart movement stops. | Capture the flag |
+| Battle royale | Drop many players in a shrinking area until one remains. | Competitors fight for survival until one player or team remains. | Preview the next safe region before the playable area shrinks. | Generate final circles near cliffs and check for reachable safe ground. | Extraction mode |
+| Extraction mode | Let me keep the loot only if I escape alive. | Players secure collected rewards by escaping through designated exits. | Transfer carried loot to storage only when extraction completes. | Disconnect during the exit countdown and check for duplicated rewards. | Battle royale |
+| Social deduction | Have players work out who is secretly the traitor. | Players infer hidden roles from behavior, evidence and discussion. | Show vote totals while keeping remaining players' roles private. | Check the voting screen after elimination for unintended role reveals. | Asymmetric multiplayer |
+| Asynchronous multiplayer | Let friends take turns without being online together. | Participants contribute at different times without needing simultaneous connections. | Store completed turns and notify the next participant when ready. | Submit the same turn twice and verify it advances play once. | Hotseat multiplayer |
+| Hotseat multiplayer | Let us pass one computer around and take turns. | Players take turns sharing controls and a display on one device. | Cover private information with a handoff screen between turns. | Pass control after drawing cards and look for exposed hand details. | Asynchronous multiplayer |
+| Shared world | Let strangers wander through the same town as me. | Multiple players inhabit a common environment and encounter each other's actions. | Show nearby travelers in town while keeping personal quest choices separate. | Complete a quest beside a newcomer and inspect their available dialogue. | Drop-in drop-out |
+| Drop-in drop-out | Let friends join or leave without restarting the game. | Players can enter or leave an ongoing session without restarting it. | Transfer abandoned quest items to the group's shared supplies. | Leave while carrying the only key and verify the door remains accessible. | Backfill |
 
 ## Matchmaking and fair play
 
-| Term | What someone might ask for |
-| --- | --- |
-| Skill-based matchmaking | Put me against people about as good as I am. |
-| Elo rating | Raise or lower my score depending on who I beat. |
-| Matchmaking rating | Track my skill privately so matches stay even. |
-| Placement matches | Use my first few games to work out my level. |
-| Ranked mode | Give competitive players a ladder to climb. |
-| Casual queue | Let me play without risking my competitive standing. |
-| Role queue | Let me choose healer or tank before finding a match. |
-| Map voting | Let players pick the next arena together. |
-| Connection-based matchmaking | Match nearby players so online play feels responsive even in busy fights. |
-| Backfill | Find a replacement when someone leaves in the middle. |
-| Reconnection window | Let me return to the same match after my internet drops. |
-| Leaver penalty | Discourage people from quitting matches early. |
-| Smurfing | Stop experts from using new accounts to beat beginners. |
-| Anti-cheat | Catch people who use hacks to see through walls. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Skill-based matchmaking | Put me against people about as good as I am. | A matching system groups participants using estimates of playing ability. | Expand acceptable skill differences gradually as waiting time increases. | Compare skill gaps for immediate matches and long waits during quiet hours. | Matchmaking rating |
+| Elo rating | Raise or lower my score depending on who I beat. | Elo adjusts ratings according to results relative to expected outcomes. | Use the opponents' rating difference to estimate the expected duel result. | Compare rating gains after beating a favorite and an underdog. | Matchmaking rating |
+| Matchmaking rating | Track my skill privately so matches stay even. | A numerical skill estimate helps the matchmaker select suitable opponents. | Track separate estimates for solo duels and team matches. | Win several duels and verify the team estimate remains unchanged. | Elo rating |
+| Placement matches | Use my first few games to work out my level. | Initial competitive games establish a player's starting rank or skill estimate. | Show provisional progress and count only matches with valid outcomes. | Cancel a placement match and check the completed count stays unchanged. | Ranked mode |
+| Ranked mode | Give competitive players a ladder to climb. | Competitive results affect a player's visible standing on a ladder. | Display promotion requirements and the progress earned after each match. | Win at the promotion threshold and verify the displayed division updates. | Casual queue |
+| Casual queue | Let me play without risking my competitive standing. | A matchmaking queue offers games outside the competitive ladder. | Keep casual match outcomes separate from ranked promotion progress. | Lose a casual match near demotion and verify ranked standing holds. | Ranked mode |
+| Role queue | Let me choose healer or tank before finding a match. | Players declare preferred positions before the matchmaker assembles teams. | Reserve designated team slots for support and defensive positions. | Cancel a support selection during assembly and inspect the final roster. | Asymmetric multiplayer |
+| Map voting | Let players pick the next arena together. | Players influence the next arena by voting among available maps. | Publish the tiebreak procedure alongside the candidate maps. | Force an even split and verify every client loads the same winner. | Lobby |
+| Connection-based matchmaking | Match nearby players so online play feels responsive even in busy fights. | Matchmaking favors players or servers with suitable network conditions. | Measure each party member's latency to candidate match locations. | Group distant friends and compare the slowest connection across proposed locations. | Skill-based matchmaking |
+| Backfill | Find a replacement when someone leaves in the middle. | A replacement player joins an active match to fill a vacancy. | Offer open positions only after the original player's return period expires. | Reconnect near expiry and check for two players occupying one slot. | Reconnection window |
+| Reconnection window | Let me return to the same match after my internet drops. | A temporary reservation lets disconnected players return to an active match. | Retain the player's seat and score until a deadline. | Reconnect just before expiry and verify the original score returns once. | Backfill |
+| Leaver penalty | Discourage people from quitting matches early. | Leaving a match early can trigger consequences intended to discourage abandonment. | Delay queue restrictions until the allowed reconnection period ends. | Return within the grace period and check for an incorrect restriction. | Reconnection window |
+| Smurfing | Stop experts from using new accounts to beat beginners. | Experienced players use lower-rated accounts to face less skilled opponents. | Review sustained mismatches across several games before adjusting provisional ratings. | Check whether one exceptional match incorrectly flags an otherwise typical newcomer. | Placement matches |
+| Anti-cheat | Catch people who use hacks to see through walls. | Fair-play measures detect or prevent unauthorized advantages during competition. | Have the server withhold concealed opponents' positions until legitimate visibility requires them. | Check that hidden positions stay private and opponents appear promptly at doorways. | Server authority |
 
 ## Social and community
 
-| Term | What someone might ask for |
-| --- | --- |
-| Friends list | Show me which friends are online right now. |
-| Party system | Let me group up with friends before starting a match. |
-| Invite link | Let me send friends something they can click to join. |
-| Lobby | Give players a place to gather before the match starts. |
-| Guild | Let players form lasting groups with a shared name. |
-| Voice chat | Let me talk to teammates with my microphone. |
-| Proximity chat | Let me only hear players who are standing near me. |
-| Text chat | Let players type messages to each other. |
-| Profanity filter | Hide offensive words in messages and names. |
-| Player reporting | Let me flag someone who is being abusive. |
-| Block list | Make sure I never see messages from this person again. |
-| Emote | Let my character wave, dance or bow to others. |
-| Spectator mode | Let me watch my friends play after I am out. |
-| Player profile | Show my favorite characters and achievements to others. |
-| Leaderboard | Show how my score compares with everyone else. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Friends list | Show me which friends are online right now. | A roster of accepted contacts supports finding and joining familiar players. | Display availability only to contacts allowed by each player's visibility settings. | Switch to hidden status and inspect the roster from another account. | Player profile |
+| Party system | Let me group up with friends before starting a match. | Players form a temporary group that can enter activities together. | Carry the group roster across matches until members leave explicitly. | Have the leader disconnect and verify remaining members stay grouped. | Lobby |
+| Invite link | Let me send friends something they can click to join. | A shareable address lets recipients request entry to a specific group. | Give the host a control to expire outstanding invitation links. | Open a revoked invitation and verify the group roster stays unchanged. | Party system |
+| Lobby | Give players a place to gather before the match starts. | A shared staging area lets participants prepare before play begins. | Reset readiness when the host changes a major match rule. | Change the map during countdown and check that everyone can reconsider. | Party system |
+| Guild | Let players form lasting groups with a shared name. | A persistent player organization shares membership, identity and group activities. | Separate recruiting permissions from control over shared storage. | Promote a recruiter and verify withdrawal permissions remain unchanged. | Party system |
+| Voice chat | Let me talk to teammates with my microphone. | Live speech connects players through designated communication channels. | Show the active channel and a visible microphone transmission indicator. | Switch teams while speaking and check who receives further audio. | Proximity chat |
+| Proximity chat | Let me only hear players who are standing near me. | Nearby players hear one another according to their positions in the world. | Fade speech near the edge of the conversation radius. | Walk repeatedly across the boundary and listen for clipped syllables. | Voice chat |
+| Text chat | Let players type messages to each other. | Players exchange written messages in public or restricted conversations. | Label the intended audience beside the message entry field. | Switch from team to party chat and verify actual recipients. | Voice chat |
+| Profanity filter | Hide offensive words in messages and names. | A filter hides selected offensive language in player-submitted text. | Use language-specific word boundaries when masking terms in public messages. | Try ordinary names containing partial matches and count incorrect replacements. | Player reporting |
+| Player reporting | Let me flag someone who is being abusive. | Players submit suspected misconduct for review by a moderation team. | Attach the relevant match identifier and selected incident category separately. | Report someone after they leave and confirm the correct participant remains identified. | Block list |
+| Block list | Make sure I never see messages from this person again. | A personal restriction list limits interactions from selected accounts. | Apply blocks to direct messages, invitations and voice channels together. | Change the blocked player's display name and retry an invitation. | Player reporting |
+| Emote | Let my character wave, dance or bow to others. | An expressive character action communicates a gesture or mood to others. | Let movement interrupt a greeting and return immediately to locomotion. | Start walking mid-wave and inspect the pose on a remote client. | Voice chat |
+| Spectator mode | Let me watch my friends play after I am out. | Observers watch ongoing play without controlling an active participant. | Restrict eliminated teammates to allied viewpoints during competitive matches. | Cycle cameras after the last ally falls and check for forbidden views. | Replay system |
+| Player profile | Show my favorite characters and achievements to others. | A player page presents chosen identity details, achievements and activity. | Offer independent visibility settings for trophies and recent matches. | View a restricted profile from an unfamiliar account and inspect hidden sections. | Friends list |
+| Leaderboard | Show how my score compares with everyone else. | An ordered scoreboard compares participants using a defined performance measure. | Use completion time to order runs and display ties consistently. | Submit identical times across a page boundary and compare displayed ranks. | Ranked mode |
 
 ## Networking and netcode
 
-| Term | What someone might ask for |
-| --- | --- |
-| Dedicated server | Run matches on our own machines instead of a player's computer. |
-| Listen server | Let one player host the match from their own computer. |
-| Peer-to-peer networking | Connect players directly without a machine in the middle. |
-| Server authority | Let our machine decide what really happened, not the player's. |
-| Client-side prediction | Make my actions respond instantly despite a slow connection. |
-| Server reconciliation | Correct my position smoothly when the host disagrees. |
-| Entity interpolation | Make other players move smoothly between updates. |
-| Extrapolation | Guess where a player is heading until news arrives. |
-| Lag compensation | Count my shot if the target was there on my screen. |
-| Rollback netcode | Guess the opponent's input, then fix it if wrong. |
-| Delay-based netcode | Wait briefly so both players see the same thing together. |
-| Deterministic lockstep | Send only commands and have every computer calculate identical results. |
-| Delta compression | Send only what changed since the last update. |
-| Interest management | Only send players information about things near them. |
-| Jitter buffer | Smooth out updates that arrive at uneven times. |
-| Rubber-banding (networking) | Stop players from snapping back to where they were. |
-| Host migration | Keep the match going when the host leaves. |
-| NAT traversal | Help players connect even when their home router blocks it. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Dedicated server | Run matches on our own machines instead of a player's computer. | A separate server process hosts gameplay without a local player. | Keep match simulation running independently of the first connected client. | Disconnect the first arrival and verify the remaining match continues. | Listen server |
+| Listen server | Let one player host the match from their own computer. | One participant runs the match server alongside their own game client. | Choose a host with stable connectivity to other party members. | Stress the host's rendering workload and measure simulation delays for guests. | Dedicated server |
+| Peer-to-peer networking | Connect players directly without a machine in the middle. | Participants exchange game data directly with one another over network connections. | Use direct connections between partners for a two-player cooperative session. | Disconnect one partner and confirm the other receives a session-ended notice. | NAT traversal |
+| Server authority | Let our machine decide what really happened, not the player's. | The server makes final decisions about shared gameplay state and outcomes. | Resolve simultaneous pickup requests against one server-owned item record. | Grab the same item from two clients and count awarded copies. | Client-side prediction |
+| Client-side prediction | Make my actions respond instantly despite a slow connection. | A client simulates local actions immediately while awaiting server confirmation. | Apply local movement on input and record each pending command. | Add network delay and measure how soon local movement begins. | Server reconciliation |
+| Server reconciliation | Correct my position smoothly when the host disagrees. | The client corrects predicted state using confirmed server updates. | Restore the acknowledged position and replay only later unconfirmed movement inputs. | Force a blocked step and check that subsequent movement applies once. | Client-side prediction |
+| Entity interpolation | Make other players move smoothly between updates. | Remote objects appear between known states using slightly delayed playback. | Blend timestamped position samples around a buffered display time. | Send a teleport update and watch for unintended travel through walls. | Extrapolation |
+| Extrapolation | Guess where a player is heading until news arrives. | Recent motion predicts where a remote object moves beyond its latest update. | Limit prediction duration when fresh vehicle positions stop arriving. | Drop updates during braking and measure how far the vehicle overshoots. | Entity interpolation |
+| Lag compensation | Count my shot if the target was there on my screen. | Networked interactions account for differences between observed and current game states. | Evaluate delayed shots against a bounded history of target positions. | Compare identical shots at several delays around the history limit. | Rollback netcode |
+| Rollback netcode | Guess the opponent's input, then fix it if wrong. | Late inputs correct past predictions by restoring and resimulating earlier game states. | Keep recent snapshots and resimulate from the first incorrect prediction. | Deliver a late block and check for duplicate damage or impact sounds. | Delay-based netcode |
+| Delay-based netcode | Wait briefly so both players see the same thing together. | A game postpones input application to allow remote commands to arrive. | Introduce a small shared input delay before starting each round. | Raise latency past the delay and record visible stalls during exchanges. | Rollback netcode |
+| Deterministic lockstep | Send only commands and have every computer calculate identical results. | Participants advance identical simulations using the same ordered commands each step. | Agree on initial state and process unit commands in stable order. | Replay simultaneous orders on different devices and compare state after each turn. | Seeded randomness |
+| Delta compression | Send only what changed since the last update. | Updates encode differences from a previous state known to the receiver. | Use an acknowledged snapshot as the baseline for changed fields. | Drop an intermediate update and compare reconstructed positions with server state. | Interest management |
+| Interest management | Only send players information about things near them. | A relevance system selects which world updates each participant receives. | Subscribe nearby players to neighboring regions before they cross boundaries. | Sprint between regions and check for missing or duplicated nearby characters. | Delta compression |
+| Jitter buffer | Smooth out updates that arrive at uneven times. | A short queue absorbs variations in the arrival time of network data. | Delay playback slightly and order incoming movement samples by timestamp. | Deliver updates in bursts and count playback gaps versus added delay. | Entity interpolation |
+| Rubber-banding (networking) | Stop players from snapping back to where they were. | Network corrections visibly pull a moving character toward an earlier or corrected position. | Smooth small visual corrections while applying confirmed collision state immediately. | Run against a moving obstacle under delay and count backward jumps. | Server reconciliation |
+| Host migration | Keep the match going when the host leaves. | Hosting responsibility transfers to another participant during an active session. | Transfer the latest agreed match snapshot to a replacement host. | Disconnect the host during scoring and verify the point counts exactly once. | Listen server |
+| NAT traversal | Help players connect even when their home router blocks it. | Connection techniques help peers communicate across routers that translate network addresses. | Try direct connectivity checks and offer a relay when necessary. | Join from two restrictive test networks and verify relay fallback succeeds. | Peer-to-peer networking |
 
 ## Performance
 
-| Term | What someone might ask for |
-| --- | --- |
-| Frame budget | Set how much time each part of the game may take. |
-| Frame pacing | Make motion feel even, not just fast on average. |
-| Level of detail | Use simpler versions of objects when they are far away. |
-| Frustum culling | Skip drawing things outside the player's view. |
-| Occlusion culling | Skip drawing things hidden behind walls. |
-| Draw call batching | Combine similar objects so they draw faster. |
-| GPU instancing | Draw thousands of identical trees cheaply. |
-| Object pooling | Reuse old bullets instead of creating new ones each shot. |
-| Billboard impostor | Replace distant trees with flat pictures facing the player. |
-| Dynamic resolution scaling | Lower the sharpness briefly when the action gets heavy. |
-| Asset streaming | Load nearby parts of the world while I travel. |
-| Mipmapping | Use smaller versions of pictures for distant surfaces. |
-| Texture compression | Make the pictures take up less graphics memory. |
-| Shader precompilation | Prepare effects up front so they do not cause stutters. |
-| Garbage collection spike | Fix the little freezes when the game cleans up memory. |
-| Memory leak | Stop the game from using more and more memory over time. |
-| Fill rate | Find out if too many overlapping smoke layers slow things down. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Frame budget | Set how much time each part of the game may take. | A target frame rate sets the time available for each frame. | Assign explicit time allowances to simulation, rendering and other major tasks. | Capture a busy encounter and identify frames exceeding the target interval. | Frame pacing |
+| Frame pacing | Make motion feel even, not just fast on average. | Frame pacing describes the consistency of time between displayed frames. | Schedule presentation against a regular cadence supported by the display. | Inspect frame intervals during a steady pan for alternating short and long gaps. | Frame budget |
+| Level of detail | Use simpler versions of objects when they are far away. | Representations of different complexity preserve performance as visible object size changes. | Select simpler meshes by projected size with separate thresholds for switching back. | Move slowly around a threshold and watch for repeated mesh swaps. | Billboard impostor |
+| Frustum culling | Skip drawing things outside the player's view. | The renderer skips objects lying entirely outside the camera's viewing volume. | Expand animated bounds to include fully extended limbs and accessories. | Sweep a character past the screen edge and watch for early disappearance. | Occlusion culling |
+| Occlusion culling | Skip drawing things hidden behind walls. | The renderer skips objects hidden behind nearer opaque geometry. | Use large solid walls as occluders for furnished rooms behind them. | Open a door quickly and check whether furniture appears a frame late. | Frustum culling |
+| Draw call batching | Combine similar objects so they draw faster. | Grouping compatible geometry reduces the number of drawing commands. | Combine stationary props sharing one material within each room. | Compare command counts and hidden geometry drawn with a single doorway visible. | GPU instancing |
+| GPU instancing | Draw thousands of identical trees cheaply. | One drawing command renders many copies of geometry with per-instance data. | Store tree transforms and tint variations alongside a shared tree mesh. | Vary tree colors and verify drawing commands stay grouped in a capture. | Draw call batching |
+| Object pooling | Reuse old bullets instead of creating new ones each shot. | A pool lends reusable objects to gameplay systems between periods of inactivity. | Clear projectile ownership, velocity and timers before returning each projectile. | Reuse a projectile immediately and check for damage credited to its previous owner. | Garbage collection spike |
+| Billboard impostor | Replace distant trees with flat pictures facing the player. | A camera-facing image stands in for a more complex distant object. | Switch distant trees to images selected by viewing angle. | Orbit a distant grove and look for abrupt silhouette changes. | Level of detail |
+| Dynamic resolution scaling | Lower the sharpness briefly when the action gets heavy. | Internal rendering resolution changes with workload to maintain performance. | Adjust scene resolution gradually while drawing menus at display resolution. | Trigger heavy smoke and check for oscillating sharpness or blurred menus. | Temporal upscaling |
+| Asset streaming | Load nearby parts of the world while I travel. | Resources load and unload incrementally as the player needs them. | Prioritize terrain ahead of fast travel along a predicted route. | Reverse direction at speed and check for missing terrain or textures. | Background loading |
+| Mipmapping | Use smaller versions of pictures for distant surfaces. | A texture includes filtered smaller versions for sampling at reduced screen sizes. | Generate filtered levels with padding around individual atlas regions. | Look down a long patterned road and watch for distant shimmering. | Texture atlas |
+| Texture compression | Make the pictures take up less graphics memory. | Encoded texture formats reduce storage or memory requirements for surface images. | Compare block compression options separately for color and normal textures. | Inspect subtle gradients and moving highlights for visible block boundaries. | Mipmapping |
+| Shader precompilation | Prepare effects up front so they do not cause stutters. | Shaders compile before first use to reduce interruptions during play. | Prepare common combat material variants while the mission loads. | Launch with an empty cache and time the first explosion. | Garbage collection spike |
+| Garbage collection spike | Fix the little freezes when the game cleans up memory. | Automatic reclamation of unused memory causes a brief processing delay. | Reuse temporary result lists in frequently repeated targeting queries. | Compare long frames against memory cleanup events during sustained targeting. | Memory leak |
+| Memory leak | Stop the game from using more and more memory over time. | Unneeded memory stays allocated and accumulates across repeated operations. | Release scene references from persistent event listeners when unloading a level. | Repeat level transitions and compare retained allocations after each cleanup. | Garbage collection spike |
+| Fill rate | Find out if too many overlapping smoke layers slow things down. | Fill rate measures how many pixels a graphics processor can write per second. | Reduce overlapping translucent layers where smoke already covers the screen. | Halve smoke coverage and compare graphics time with particle count unchanged. | Dynamic resolution scaling |
 
 ## Game architecture
 
-| Term | What someone might ask for |
-| --- | --- |
-| Game loop | Keep reading input, updating the world and drawing it. |
-| Fixed timestep | Run physics at a steady pace whatever the frame rate. |
-| Delta time | Keep movement speed the same on fast and slow computers. |
-| Entity component system | Build objects from small pieces of data and shared behavior. |
-| Composition over inheritance | Let me mix abilities freely instead of nesting object types. |
-| Data-driven design | Let designers change enemy stats without touching code. |
-| Event bus | Let the door, sound and quest react without knowing each other. |
-| Observer pattern | Update the score display whenever the score changes. |
-| Command pattern | Store each action so we can undo or replay it. |
-| Service locator | Give every system one known place to find shared tools. |
-| Dependency injection | Hand each system what it needs so parts are easily swapped. |
-| Prefab | Make one reusable lamp and place copies everywhere. |
-| Scene management | Control which areas load, unload and stay active. |
-| Plugin architecture | Let us add features without changing the main game. |
-| Mod support | Let players add their own items and maps. |
-| Scripting language | Let designers write game behavior without rebuilding everything. |
-| Seeded randomness | Give everyone the same random results from the same starting number. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Game loop | Keep reading input, updating the world and drawing it. | A repeating cycle handles input, advances game state and presents results. | Read queued controls before simulation and render the updated state afterward. | Pause during held movement and check that menu controls remain responsive. | Fixed timestep |
+| Fixed timestep | Run physics at a steady pace whatever the frame rate. | Simulation advances in equal time increments independently of rendering speed. | Accumulate elapsed time and consume it in fixed physics steps. | Replay a jump at several display rates and compare landing positions. | Delta time |
+| Delta time | Keep movement speed the same on fast and slow computers. | Delta time measures elapsed time between successive updates or simulation steps. | Multiply movement speed per second by elapsed seconds each update. | Travel for ten seconds at different frame rates and compare distances. | Fixed timestep |
+| Entity component system | Build objects from small pieces of data and shared behavior. | Entities identify objects, components hold data and systems process matching components. | Run movement over entities containing both position and velocity data. | Remove velocity during play and verify the entity stops moving. | Composition over inheritance |
+| Composition over inheritance | Let me mix abilities freely instead of nesting object types. | Objects gain behavior by combining parts instead of extending deep class hierarchies. | Give doors and treasure chests the same reusable locking component. | Unlock a chest and verify nearby doors retain independent state. | Entity component system |
+| Data-driven design | Let designers change enemy stats without touching code. | Editable data defines behavior or tuning interpreted by shared game logic. | Store enemy health and attack timing in validated archetype records. | Change one archetype and check unaffected enemies retain their original values. | Scripting language |
+| Event bus | Let the door, sound and quest react without knowing each other. | A shared dispatcher routes published events to interested subscribers. | Publish a door-opened event carrying the specific door identifier. | Reload the room and count quest updates from opening one door. | Observer pattern |
+| Observer pattern | Update the score display whenever the score changes. | Observers subscribe to a subject and receive notifications when it changes. | Subscribe the score display when visible and unsubscribe when removed. | Reopen the scoreboard repeatedly and count callbacks per score change. | Event bus |
+| Command pattern | Store each action so we can undo or replay it. | An action becomes an object that can be stored and executed later. | Capture tile coordinates and previous contents in an undoable placement command. | Place two objects on one tile and undo each change in reverse. | Replay system |
+| Service locator | Give every system one known place to find shared tools. | A central registry lets callers look up services when needed. | Register a silent audio service during headless simulation tests. | Start without audio hardware and verify playback requests reach the substitute. | Dependency injection |
+| Dependency injection | Hand each system what it needs so parts are easily swapped. | A component receives its collaborators from the code that assembles it. | Pass a controllable clock into the cooldown system during construction. | Advance the test clock alone and verify cooldowns expire exactly once. | Service locator |
+| Prefab | Make one reusable lamp and place copies everywhere. | A reusable object template stores configured parts and default values. | Create a lamp template with shared wiring and adjustable brightness. | Change the template mesh and verify local brightness overrides survive. | Composition over inheritance |
+| Scene management | Control which areas load, unload and stay active. | A scene manager controls which world sections load, run and unload. | Keep the player in a persistent scene while swapping adjacent rooms. | Cross the same doorway repeatedly and count active player objects. | Background loading |
+| Plugin architecture | Let us add features without changing the main game. | Defined extension points let separate modules add capabilities to a host application. | Give optional importers a shared registration interface for supported file types. | Disable an importer and verify unrelated file types still load. | Mod support |
+| Mod support | Let players add their own items and maps. | Players can extend or alter game content through supported mechanisms. | Define named content packages with declared dependencies and visible load order. | Remove a required package and check for a useful dependency message. | Plugin architecture |
+| Scripting language | Let designers write game behavior without rebuilding everything. | A language embedded in the game lets authors define executable behavior. | Expose a small set of quest commands for writing dialogue consequences. | Trigger an unknown quest command and inspect the reported script location. | Visual scripting |
+| Seeded randomness | Give everyone the same random results from the same starting number. | A starting value initializes a repeatable sequence of pseudorandom choices. | Use independent random streams for map generation and cosmetic effects. | Add an extra cosmetic draw and compare maps generated from identical seeds. | Deterministic lockstep |
 
 ## Saving and loading
 
-| Term | What someone might ask for |
-| --- | --- |
-| Autosave | Save my progress without me having to remember. |
-| Manual save | Let me save whenever I choose. |
-| Quicksave | Let me save instantly with one button. |
-| Save slot | Let me keep several separate playthroughs. |
-| Suspend save | Let me quit mid-run and continue once later. |
-| Rolling backup | Keep a few older saves in case one goes bad. |
-| Cloud save | Let me continue on another device where I left off. |
-| Cross-progression | Keep my unlocks when I switch from console to computer. |
-| Save migration | Make old saves still work after an update. |
-| Corruption detection | Notice a damaged save before trying to load it. |
-| Atomic write | Never leave half a save if the power goes out. |
-| Save conflict resolution | Ask me which progress to keep when two devices disagree. |
-| Serialization | Turn the world into data that can be stored on disk. |
-| World persistence | Remember which chests I opened and which trees I cut down. |
-| Save indicator | Show a small symbol so I know not to switch off. |
-| Background loading | Bring in the next area while I keep playing. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Autosave | Save my progress without me having to remember. | The game records progress automatically at selected times or events. | Trigger a checkpoint after reward delivery and before the next encounter. | Reload immediately after receiving a reward and count copies in inventory. | Manual save |
+| Manual save | Let me save whenever I choose. | The player explicitly chooses when to record a restorable game state. | Show the destination slot and playtime before accepting an overwrite. | Cancel an overwrite and verify the previous save still loads. | Quicksave |
+| Quicksave | Let me save instantly with one button. | A shortcut records progress without opening the full save interface. | Reserve a dedicated quicksave slot separate from named campaign saves. | Press the shortcut repeatedly during writing and load the resulting checkpoint. | Manual save |
+| Save slot | Let me keep several separate playthroughs. | A named or numbered location holds a distinct saved game. | Display character name, location and playtime for each occupied slot. | Switch characters before saving and inspect which slot receives the update. | Rolling backup |
+| Suspend save | Let me quit mid-run and continue once later. | A temporary checkpoint supports resuming a session interrupted before normal saving. | Consume the temporary record only after a successful restoration. | Interrupt loading and verify the suspended run remains available to resume. | Autosave |
+| Rolling backup | Keep a few older saves in case one goes bad. | A rotating set of older saves provides recovery after a bad update. | Keep three verified generations and retire the oldest after successful replacement. | Simulate a failed fourth save and verify all three earlier generations load. | Corruption detection |
+| Cloud save | Let me continue on another device where I left off. | A remote storage service synchronizes saved progress across devices. | Show upload completion separately from successful local storage. | Save offline and reconnect before checking the latest checkpoint elsewhere. | Save conflict resolution |
+| Cross-progression | Keep my unlocks when I switch from console to computer. | Linked accounts share supported progress and unlocks across platforms. | Record earned abilities against the shared account with stable identifiers. | Unlock an ability on one platform and inspect another after synchronization. | Cloud save |
+| Save migration | Make old saves still work after an update. | Migration converts older saved data into the current game's format. | Convert a working copy through each version before replacing the original. | Load a save predating equipment slots and inspect assigned defaults. | Serialization |
+| Corruption detection | Notice a damaged save before trying to load it. | Integrity checks identify damaged or incomplete save data before restoration. | Validate record lengths and stored checksums before modifying live state. | Truncate a test save and verify loading offers a recovery option. | Rolling backup |
+| Atomic write | Never leave half a save if the power goes out. | An atomic write exposes either the previous data or the complete replacement. | Flush the temporary save, replace atomically and persist the replacement according to platform guarantees. | Simulate power loss at each stage. After recovery, verify a complete old or new save. | Corruption detection |
+| Save conflict resolution | Ask me which progress to keep when two devices disagree. | A conflict policy reconciles divergent progress recorded on separate devices. | Show both checkpoints with location and playtime before choosing a version. | Advance both devices offline and verify neither version disappears without a choice. | Cloud save |
+| Serialization | Turn the world into data that can be stored on disk. | Serialization converts runtime state into a representation suitable for storage or transfer. | Store item identifiers and quantities separately from runtime object references. | Restore an inventory containing duplicate items and compare individual stack counts. | Save migration |
+| World persistence | Remember which chests I opened and which trees I cut down. | Changes to the game world survive departures or later sessions. | Store opened chest identifiers per region alongside the current campaign. | Leave a looted region and verify its chests remain empty after reloading. | Serialization |
+| Save indicator | Show a small symbol so I know not to switch off. | A visible status cue tells players when progress is being recorded. | Keep the icon visible until storage confirms completion or reports failure. | Simulate full storage and check that failure replaces the active icon. | Autosave |
+| Background loading | Bring in the next area while I keep playing. | Upcoming content loads while the current scene continues to respond. | Prepare the next room asynchronously and activate it when dependencies finish. | Enter early on slow storage and check for missing floor collision. | Asset streaming |
 
 ## Testing and quality
 
-| Term | What someone might ask for |
-| --- | --- |
-| Playtesting | Watch real people play and see where they struggle. |
-| Usability testing | Check whether newcomers can find and use the menus. |
-| Smoke test | Quickly check that the game starts and basic things work. |
-| Regression testing | Make sure the update did not break things that worked. |
-| Unit test | Check that the damage calculation gives the right number. |
-| Integration test | Check that the shop, inventory and save work together. |
-| Soak test | Leave the game running overnight and see if it breaks. |
-| Load testing | See what happens when thousands of players join at once. |
-| Compatibility testing | Try the game on many phones, computers and controllers. |
-| Certification testing | Check that we meet the console maker's release rules. |
-| Balance testing | Find out whether one character wins far too often. |
-| A/B testing | Show two versions to different players and compare the results. |
-| Bug triage | Decide which problems to fix first before release. |
-| Reproduction steps | Write down exactly how to make the problem happen again. |
-| Crash reporting | Send us details automatically when the game closes unexpectedly. |
-| Telemetry | Record where players quit so we can improve those parts. |
-| Network condition simulation | Pretend the connection is bad so we can test it. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Playtesting | Watch real people play and see where they struggle. | Watching people play reveals how they understand and experience the game. | Observe first attempts at a puzzle before offering any hints. | Compare intended clues with the ones players actually describe afterward. | Usability testing |
+| Usability testing | Check whether newcomers can find and use the menus. | A usability study checks how easily people complete specific tasks. | Ask newcomers to change subtitles without telling them which menu contains settings. | Record wrong turns and abandoned attempts before explaining the navigation. | Playtesting |
+| Smoke test | Quickly check that the game starts and basic things work. | A brief set of checks confirms a build supports basic use. | Launch a fresh profile and complete the first playable interaction. | Try starting without existing settings and inspect any startup failures. | Regression testing |
+| Regression testing | Make sure the update did not break things that worked. | Repeated checks detect when changes break behavior that previously worked. | Add a replay of each fixed inventory duplication bug to the suite. | Run the check against the faulty revision and confirm it fails. | Smoke test |
+| Unit test | Check that the damage calculation gives the right number. | A focused test checks one small behavior under controlled conditions. | Test armor calculations with fixed damage values and no random rolls. | Set armor above incoming damage and check for unintended healing. | Integration test |
+| Integration test | Check that the shop, inventory and save work together. | A test exercises multiple cooperating parts and verifies their combined behavior. | Buy an item, save progress and reload through the inventory screen. | Check that one purchase persists with exactly one currency deduction. | Unit test |
+| Soak test | Leave the game running overnight and see if it breaks. | An extended run exposes problems that accumulate over long periods. | Cycle through consecutive matches overnight while recording memory and frame times. | Compare successive match startup times for progressively longer delays. | Load testing |
+| Load testing | See what happens when thousands of players join at once. | A workload test measures system behavior under specified levels of demand. | Ramp simulated arrivals from normal traffic to a match-start surge. | Track queue times and failed joins as concurrent requests rise. | Soak test |
+| Compatibility testing | Try the game on many phones, computers and controllers. | Compatibility checks exercise supported combinations of hardware, software and input devices. | Pair representative display sizes with different controllers and operating systems. | Reconnect a second controller and check which player receives its input. | Certification testing |
+| Certification testing | Check that we meet the console maker's release rules. | Release checks evaluate a build against a platform's submission requirements. | Map each applicable requirement to a recorded test on the target device. | Suspend during sign-in and compare resumed behavior with the applicable requirement. | Compatibility testing |
+| Balance testing | Find out whether one character wins far too often. | Measured play outcomes help identify disproportionately strong choices or strategies. | Compare character matchups separately by skill band and starting side. | Swap starting sides and check whether the apparent character advantage persists. | A/B testing |
+| A/B testing | Show two versions to different players and compare the results. | A randomized comparison estimates how two variants affect a chosen outcome. | Assign each new player one tutorial version and measure unaided completion. | Revisit on another device and verify assignment stays consistent. | Telemetry |
+| Bug triage | Decide which problems to fix first before release. | A team assesses reported problems and decides priorities and ownership. | Rank save failures by impact, affected versions and available recovery options. | Check whether a rare save loss gets buried beneath cosmetic complaints. | Issue tracker |
+| Reproduction steps | Write down exactly how to make the problem happen again. | Ordered instructions describe how to recreate an observed defect. | Specify the starting save, build, input sequence and expected outcome. | Have another tester repeat the sequence from a clean installation. | Bug triage |
+| Crash reporting | Send us details automatically when the game closes unexpectedly. | A reporting system collects diagnostic information when a game terminates unexpectedly. | Attach build identifiers and a sanitized call stack to each report. | Trigger a controlled test crash and inspect the report for missing symbols. | Telemetry |
+| Telemetry | Record where players quit so we can improve those parts. | Recorded gameplay events provide measurements of behavior and system performance. | Track mission starts and completions with a shared attempt identifier. | Retry an interrupted mission and check that attempts stay distinct. | A/B testing |
+| Network condition simulation | Pretend the connection is bad so we can test it. | Artificial delays, packet loss and timing variation reproduce challenging network conditions. | Apply different delays in each direction during a cooperative encounter. | Introduce burst loss and measure how long shared positions take to converge. | Jitter buffer |
 
 ## Development tools
 
-| Term | What someone might ask for |
-| --- | --- |
-| Debug console | Let me type commands to spawn items while testing. |
-| Debug overlay | Show speed and hidden values on screen during testing. |
-| Cheat menu | Let testers skip ahead or become unbeatable. |
-| Debug drawing | Draw lines and shapes so I can see invisible areas. |
-| Profiler | Show me which part of the game takes the most time. |
-| Frame debugger | Step through how one picture was drawn. |
-| Hot reload | Let me change values and see results without restarting. |
-| Version control | Keep a history of changes so we can go back. |
-| Continuous integration | Build and check the game automatically after every change. |
-| Build pipeline | Turn the project into finished versions for each platform. |
-| Feature flag | Let us switch new content off without another update. |
-| Asset validation | Warn us when a picture is too large or badly named. |
-| Replay system | Record a match so we can watch it again later. |
-| Visual scripting | Let me connect boxes to build behavior without typing code. |
-| Level editor | Give me a tool for building and editing maps. |
-| Issue tracker | Keep every known problem and its status in one place. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Debug console | Let me type commands to spawn items while testing. | A developer command interface lets testers inspect or change runtime state. | Provide an item-spawn command restricted to development builds. | Enter an invalid item ID and verify an error appears without changing inventory. | Cheat menu |
+| Debug overlay | Show speed and hidden values on screen during testing. | A diagnostic layer displays live internal values over the running game. | Show movement speed and grounded state beside the controlled character. | Step off a ledge and compare the displayed state with the simulation. | Debug drawing |
+| Cheat menu | Let testers skip ahead or become unbeatable. | A testing menu offers shortcuts that bypass ordinary gameplay restrictions. | Group mission jumps and temporary invulnerability in development builds. | Restart a mission after disabling invulnerability and verify damage applies again. | Debug console |
+| Debug drawing | Draw lines and shapes so I can see invisible areas. | Temporary visual guides reveal invisible simulation data in the game view. | Draw enemy sight cones with lines ending at actual obstructions. | Move a wall and verify sight lines stop at its new position. | Debug overlay |
+| Profiler | Show me which part of the game takes the most time. | A profiler measures where a running program spends resources such as time. | Mark separate timing regions for navigation, physics and animation updates. | Compare a slow frame against neighboring frames to isolate unusually expensive work. | Frame debugger |
+| Frame debugger | Step through how one picture was drawn. | A frame debugger exposes individual rendering operations behind a captured image. | Step through drawing commands until the missing surface should appear. | Inspect the depth buffer immediately before an unexpected surface rejection. | Profiler |
+| Hot reload | Let me change values and see results without restarting. | Hot reload applies edited assets or code while a session runs. | Refresh a weapon's tuning record when its edited data passes validation. | Load an invalid edit and verify the previous weapon settings remain usable. | Data-driven design |
+| Version control | Keep a history of changes so we can go back. | Version control records project changes so contributors can compare or restore revisions. | Keep each level edit together with its newly referenced assets. | Open the revision in a clean checkout and look for missing dependencies. | Continuous integration |
+| Continuous integration | Build and check the game automatically after every change. | Contributors frequently combine changes and run automated builds and tests. | Build incoming revisions and run a small gameplay test suite automatically. | Submit a deliberately failing test on a disposable branch and inspect status. | Build pipeline |
+| Build pipeline | Turn the project into finished versions for each platform. | An automated sequence converts project sources and assets into distributable packages. | Separate asset conversion, compilation and packaging into observable stages. | Remove a required asset from a test copy and verify packaging fails. | Continuous integration |
+| Feature flag | Let us switch new content off without another update. | A switch enables or disables a behavior without replacing its implementation. | Read the event flag before offering a limited-time mission. | Disable the event mid-session and check that accepted missions remain completable. | A/B testing |
+| Asset validation | Warn us when a picture is too large or badly named. | Automated checks identify content that violates project rules before use. | Reject character textures exceeding the project's size limit during import. | Import a texture one pixel over the limit and inspect the diagnostic. | Build pipeline |
+| Replay system | Record a match so we can watch it again later. | Recorded inputs or state changes reconstruct an earlier gameplay session. | Store periodic snapshots alongside commands to support seeking through long matches. | Seek directly to the finish and compare scores with uninterrupted playback. | Command pattern |
+| Visual scripting | Let me connect boxes to build behavior without typing code. | Connected graphical nodes express executable logic and data flow. | Connect a pressure plate event to a door's timed opening sequence. | Activate the plate twice and inspect the graph for competing timers. | Scripting language |
+| Level editor | Give me a tool for building and editing maps. | A creation tool lets authors arrange and configure playable environments. | Provide snapping for wall joints and markers for player spawns. | Reload a rotated room and inspect seams and spawn orientation. | Asset validation |
+| Issue tracker | Keep every known problem and its status in one place. | A shared record organizes defects, tasks, responsibility and progress. | Link each resolved defect to its fix revision and verification build. | Reopen a failed fix and confirm the original reproduction details remain available. | Bug triage |
 
 ## Localization
 
-| Term | What someone might ask for |
-| --- | --- |
-| Internationalization | Prepare the game now so other languages are easy later. |
-| String table | Keep all the game text in one place for translators. |
-| Text expansion | Leave room because German words may be much longer. |
-| Pseudolocalization | Fill menus with fake long text to find layout problems. |
-| Right-to-left layout | Flip the menus so they feel natural in Arabic. |
-| Font fallback | Use another font when a letter is missing. |
-| Plural rules | Say one coin but two coins correctly in every language. |
-| Grammatical gender | Change the wording to match the character in each language. |
-| String interpolation | Put the player's name into a sentence wherever each language needs it. |
-| Locale formatting | Show dates, numbers and prices the way my country does. |
-| Translation context | Tell translators where each line appears and who says it. |
-| Localization glossary | Keep item names translated the same way everywhere. |
-| Dubbing | Record the characters' voices in other languages. |
-| Culturalization | Check that symbols and jokes suit players in other countries. |
-| Language selector | Let me choose the language before the game begins. |
-| Linguistic testing | Have native speakers check the text while playing. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Internationalization | Prepare the game now so other languages are easy later. | Software is structured to support different languages and regional conventions. | Separate translatable messages from gameplay logic using stable message identifiers. | Switch languages mid-quest and inspect generated objectives for hardcoded words. | String table |
+| String table | Keep all the game text in one place for translators. | A string table maps stable text identifiers to translated messages. | Give identical words separate keys when their meanings differ by context. | Translate the noun and verb forms of charge and compare their menus. | Translation context |
+| Text expansion | Leave room because German words may be much longer. | Translated text may occupy more space than the original wording. | Allow buttons to grow vertically when longer labels wrap. | Try the longest translated action on the narrowest supported screen. | Pseudolocalization |
+| Pseudolocalization | Fill menus with fake long text to find layout problems. | Artificially transformed text exposes localization problems before translations are available. | Expand labels and surround each translated message with visible brackets. | Scan menus for missing brackets, clipped endings and unchanged source strings. | Text expansion |
+| Right-to-left layout | Flip the menus so they feel natural in Arabic. | Interface flow follows reading conventions for languages written from the right. | Mirror navigation order while preserving the meaning of directional gameplay symbols. | Inspect mixed names and numbers for reordered punctuation in mirrored menus. | Internationalization |
+| Font fallback | Use another font when a letter is missing. | An alternate typeface supplies glyphs absent from the selected primary font. | Choose fallback fonts covering supported scripts at similar visual sizes. | Display a multilingual player name and inspect missing glyphs and baseline jumps. | Dyslexia-friendly font |
+| Plural rules | Say one coin but two coins correctly in every language. | Language-specific rules select the appropriate word forms for numeric quantities. | Supply complete translated messages for each plural category the locale uses. | Exercise zero, one and larger counts with a native speaker. | Grammatical gender |
+| Grammatical gender | Change the wording to match the character in each language. | Some languages require related words to agree with a noun's grammatical class. | Store localized noun gender where equipment descriptions require matching adjectives. | Swap two differently gendered items and have translators verify adjective agreement. | Plural rules |
+| String interpolation | Put the player's name into a sentence wherever each language needs it. | Named values fill designated positions within a formatted text message. | Let translators reorder player and item placeholders within complete sentences. | Reverse placeholder order and check each name appears in its intended role. | String table |
+| Locale formatting | Show dates, numbers and prices the way my country does. | Regional conventions determine how dates, numbers and currency values appear. | Format tournament dates using the player's selected regional preferences. | Compare an ambiguous date across regions with different month and day order. | Internationalization |
+| Translation context | Tell translators where each line appears and who says it. | Background information explains a message's purpose, speaker and circumstances to translators. | Attach screenshots and speaker notes to ambiguous dialogue lines. | Ask translators which character speaks a disputed line using only supplied notes. | Localization glossary |
+| Localization glossary | Keep item names translated the same way everywhere. | A shared reference records preferred translations and meanings for recurring terms. | Record approved item names alongside descriptions and prohibited ambiguous alternatives. | Compare a rare item across inventory, quest dialogue and crafting recipes. | Translation context |
+| Dubbing | Record the characters' voices in other languages. | Recorded performances replace spoken dialogue with voices in another language. | Give actors timing references for scenes with fixed character gestures. | Play the longest recorded line and check whether the next scene interrupts it. | Subtitles |
+| Culturalization | Check that symbols and jokes suit players in other countries. | Content adapts to the cultural expectations and context of its audience. | Invite local reviewers to assess symbols and jokes before final recording. | Ask reviewers to interpret a revised gesture without explaining its intended meaning. | Linguistic testing |
+| Language selector | Let me choose the language before the game begins. | A control lets players choose the language used for game content. | List languages by their native names before the opening cinematic. | Choose an unfamiliar language and try restoring the original without reading menus. | Internationalization |
+| Linguistic testing | Have native speakers check the text while playing. | Fluent reviewers evaluate translated content in its actual gameplay context. | Walk through branching dialogue with reviewers who speak the target language. | Choose alternate dialogue branches and check for inconsistent tone or references. | Culturalization |

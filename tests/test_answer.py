@@ -6,6 +6,13 @@ import answer
 
 
 class AnswerTests(unittest.TestCase):
+    def test_glossary_needs_no_fabricated_game(self):
+        result = answer.answer("My feet float on uneven stairs")
+        self.assertEqual(result["glossary"][0]["term"], "Foot IK")
+        self.assertEqual(result["candidates"], [])
+        self.assertIn("Foot locking", answer.markdown(result))
+        self.assertFalse(result["reviewed"])
+
     def test_source_and_prerequisites(self):
         result = answer.answer("jump just after leaving a ledge", "godot")
         self.assertEqual(result["status"], "proposal")
@@ -34,11 +41,13 @@ class AnswerTests(unittest.TestCase):
             (root / "project.godot").write_text('config/features=PackedStringArray("4.3")')
             (root / "Scene.tscn").write_text('volumetric_fog_enabled = true')
             result = answer.answer("visible flashlight beam", path=root)
-            self.assertEqual(result["status"], "candidate")
+            self.assertEqual(result["status"], "glossary")
             self.assertIsNone(result["brief"])
             self.assertEqual(result["engine"], "godot")
             self.assertIn("Scene.tscn:1", answer.markdown(result))
-            self.assertIn("Bloom", result["candidates"][0]["note"]["compare"])
+            self.assertIn("Bloom", result["glossary"][0]["note"]["compare"])
+            self.assertIn(result["glossary"][0]["note"]["definition"], answer.markdown(result))
+            self.assertIn("Light shafts, Bloom, Emissive material", answer.markdown(result))
             self.assertRaises(ValueError, answer.answer, "god rays", "unity", root)
             self.assertRaises(ValueError, answer.answer, "FTL", "unity", root)
             self.assertIn("Unreal documentation", answer.markdown(result))
@@ -50,28 +59,28 @@ class AnswerTests(unittest.TestCase):
             result = answer.answer(query)
             self.assertEqual(result["status"], "clarify")
             self.assertTrue(result["brief"]["questions"])
-            self.assertEqual(result["candidates"], [])
+            self.assertEqual(result["glossary"], [])
         mixed = answer.answer("coyote time and Foot IK")
         self.assertEqual(mixed["brief"]["selected"], ["coyote-time"])
-        self.assertEqual([r["term"] for r in mixed["candidates"]], ["Foot IK"])
-        self.assertEqual(answer.answer("coyote time with Foot IK")["candidates"], mixed["candidates"])
+        self.assertEqual([r["term"] for r in mixed["glossary"]], ["Foot IK"])
+        self.assertEqual(answer.answer("coyote time with Foot IK")["glossary"], mixed["glossary"])
         choice = answer.answer("coyote time or Foot IK")
         self.assertEqual(choice["status"], "clarify")
         self.assertEqual(choice["choices"][0]["id"], "coyote-time")
-        self.assertEqual(choice["candidates"], mixed["candidates"])
+        self.assertEqual(choice["glossary"], mixed["glossary"])
         negative = answer.answer("coyote time, remove camera shake")
         self.assertEqual(negative["brief"]["excluded"], ["camera-shake"])
         self.assertEqual(negative["brief"]["selected"], ["coyote-time"])
         for query, expected in (("god rays without bloom", "Light shafts"),
                                 ("visible flashlight beam and no bloom", "Volumetric lighting"),
                                 ("how do I make a visible flashlight beam?", "Volumetric lighting")):
-            self.assertEqual([r["term"] for r in answer.answer(query)["candidates"]], [expected])
+            self.assertEqual([r["term"] for r in answer.answer(query)["glossary"]], [expected])
         mixed = answer.answer("coyote time and Foot IK without camera shake")
         self.assertEqual(mixed["brief"]["excluded"], ["camera-shake"])
-        self.assertEqual(mixed["candidates"][0]["term"], "Foot IK")
+        self.assertEqual(mixed["glossary"][0]["term"], "Foot IK")
         choice = answer.answer("should I use bloom or volumetric fog?")
         self.assertEqual(choice["status"], "clarify")
-        self.assertEqual([r["term"] for r in choice["candidates"]], ["Bloom", "Volumetric fog"])
+        self.assertEqual([r["term"] for r in choice["glossary"]], ["Bloom", "Volumetric fog"])
 
     def test_no_unearned_direct_example(self):
         result = answer.answer("camera damping")

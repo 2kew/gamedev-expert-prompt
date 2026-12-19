@@ -1,173 +1,173 @@
 # Graphics and technical art vocabulary
 
-Baseline suggestions only. Check the fit before building.
+Reviewed glossary. Implementation ideas and checks are suggestions for your project.
 
 ## Fog, clouds and participating media
 
-| Term | What someone might ask for |
-| --- | --- |
-| Height fog | Keep the fog thick near the ground and clear above the treetops. |
-| Distance fog | Hide the far end of the road in mist as it recedes. |
-| Local fog volume | Fill just the freezer aisle with cold mist. |
-| Light shafts | Show rays of sunlight fanning out through gaps in the clouds. |
-| Volumetric clouds | Let me fly through towering clouds and come out above them. |
-| Cloud shadows | Let patches of shade drift across the fields with the clouds. |
-| Aerial perspective | Make each mountain range look bluer and fainter than the one before it. |
-| Rayleigh scattering | Make the blue sky turn red near the setting sun. |
-| Forward scattering | Make the haze glow brightest when I look toward the headlights. |
-| Multiple scattering | Let light scatter repeatedly inside a cloud to brighten its shaded side. |
-| Light absorption | Make deep water swallow red light faster than blue light. |
-| Volume ray marching | Sample the smoke at shorter intervals to hide the visible slices. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Height fog | Keep the fog thick near the ground and clear above the treetops. | Fog density varies with elevation, often collecting near the ground. | Decrease density exponentially above a specified world height. | Climb a tower and check the ground stays misty. | Distance fog |
+| Distance fog | Hide the far end of the road in mist as it recedes. | Haze obscures surfaces as their distance from the eye increases. | Blend towards the fog color according to camera range. | Rotate in place and watch for unwanted corner darkening. | Height fog |
+| Local fog volume | Fill just the freezer aisle with cold mist. | A bounded patch changes the density or color of participating media. | Feather density along the inside of a box around the freezer. | Cross the boundary slowly and check for visible seams. | Height fog |
+| Light shafts | Show rays of sunlight fanning out through gaps in the clouds. | Bright streaks appear where light scatters through gaps in occluders. | Accumulate light along view rays, testing shadow visibility at each step. | Cover the gap and confirm the corresponding streak disappears. | Volume ray marching |
+| Volumetric clouds | Let me fly through towering clouds and come out above them. | Clouds occupy three-dimensional regions with varying density and illumination. | Sample layered noise inside an altitude band along view rays. | Fly through the underside and inspect silhouettes from above. | Cloud shadows |
+| Cloud shadows | Let patches of shade drift across the fields with the clouds. | Clouds block some sunlight reaching the terrain beneath them. | Project moving cloud opacity along the sun direction onto receivers. | Lower the sun and check the shade shifts sideways. | Volumetric clouds |
+| Aerial perspective | Make each mountain range look bluer and fainter than the one before it. | Air between the camera and distant objects reduces contrast and alters hue. | Attenuate terrain colors and add scattered skylight along the sightline. | Compare identical ridges at increasing distances against the horizon. | Rayleigh scattering |
+| Rayleigh scattering | Make the blue sky turn red near the setting sun. | Small molecules scatter short visible wavelengths more strongly than long ones. | Approximate wavelength-dependent air scattering along the sun and viewing paths. | Check the sky changes hue as the sun approaches sunset. | Aerial perspective |
+| Forward scattering | Make the haze glow brightest when I look toward the headlights. | Particles preferentially scatter incoming light along its original direction. | Increase the forward lobe of the fog scattering function. | Circle a lamp and compare looking toward and away from it. | Multiple scattering |
+| Multiple scattering | Let light scatter repeatedly inside a cloud to brighten its shaded side. | Light can scatter several times before reaching the viewer. | Approximate higher scattering orders with a diffuse fill inside clouds. | Compare shadowed cloud interiors without flattening their sunlit edges. | Forward scattering |
+| Light absorption | Make deep water swallow red light faster than blue light. | A medium removes light energy as it travels through it. | Attenuate each color channel exponentially with distance through water. | Submerge a white tile and inspect its color at several depths. | Volume ray marching |
+| Volume ray marching | Sample the smoke at shorter intervals to hide the visible slices. | A renderer samples points along rays to integrate a volume's contribution. | Accumulate light and transmittance front to back with step-length weighting. | Halve the step size and check density stays consistent. | Light absorption |
 
 ## Light sources and indirect lighting
 
-| Term | What someone might ask for |
-| --- | --- |
-| Directional light | Give every tree the same sunlight angle across the island. |
-| Point light | Let the bare bulb shine in every direction. |
-| Spotlight | Give the guard a narrow cone of light to sweep across the yard. |
-| Area light | Make the whole ceiling panel give off light across its surface. |
-| Color temperature | Let me switch the lamp from warm amber to cool daylight. |
-| Inverse square falloff | Give a wall twice as far away a quarter as much light. |
-| IES profile | Match the real wall lamp's measured pattern of light. |
-| Light linking | Let the portrait light affect the actor and leave the backdrop alone. |
-| Color bleeding | Let the red carpet cast a pink tint on nearby white walls. |
-| Caustics | Show moving patterns of concentrated sunlight on the swimming pool floor. |
-| Lightmap resolution | Give the baked window shadows more pixels so the bars stay distinct. |
-| Light leaking | Stop sunlight coming through the solid ceiling of a closed room. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Directional light | Give every tree the same sunlight angle across the island. | Parallel light rays simulate a source extremely far from the scene. | Drive sunlight from a single rotating direction across the level. | Move the light without rotating it and compare shadow angles. | Point light |
+| Point light | Let the bare bulb shine in every direction. | Light radiates outward from a single position in all directions. | Use distance attenuation around the bulb and shadow nearby blockers. | Verify equally distant, unobstructed cards facing the bulb receive equal illumination. | Spotlight |
+| Spotlight | Give the guard a narrow cone of light to sweep across the yard. | A light source concentrates illumination inside a cone. | Fade intensity between an inner angle and an outer cutoff. | Sweep across a wall and verify the cone edge softens. | IES profile |
+| Area light | Make the whole ceiling panel give off light across its surface. | A luminous surface emits light across its width and height. | Sample positions across a rectangular panel when computing visibility. | Widen the panel and check that shadow transitions spread. | Penumbra |
+| Color temperature | Let me switch the lamp from warm amber to cool daylight. | A Kelvin value describes the warm or cool appearance of light. | Convert lamp temperature to a tint while controlling brightness separately. | Lock white balance and compare warm and cool settings. | White balance |
+| Inverse square falloff | Give a wall twice as far away a quarter as much light. | Illumination from an ideal point source falls with squared distance. | Divide intensity by squared range, clamping very near the source. | Double distance and check linear illumination falls to one quarter. | Point light |
+| IES profile | Match the real wall lamp's measured pattern of light. | An IES file describes a luminaire's measured directional intensity distribution. | Sample the lamp profile using directions in its local coordinates. | Rotate an asymmetric fixture and watch its pattern follow. | Spotlight |
+| Light linking | Let the portrait light affect the actor and leave the backdrop alone. | Light linking restricts which objects receive a particular light's contribution. | Match each light's receiver mask against object lighting groups. | Move an excluded prop through the beam and check direct lighting. | Area light |
+| Color bleeding | Let the red carpet cast a pink tint on nearby white walls. | Reflected light carries surface color onto nearby objects. | Include diffuse bounces when baking light near the colored carpet. | Replace red carpet with gray and compare adjacent walls. | Lightmap resolution |
+| Caustics | Show moving patterns of concentrated sunlight on the swimming pool floor. | Reflection or refraction concentrates light into bright patterns on nearby surfaces. | Project animated focusing patterns onto surfaces below rippling water. | Raise a prop above water and check the pattern stops. | Refraction |
+| Lightmap resolution | Give the baked window shadows more pixels so the bars stay distinct. | The number of stored lighting samples controls baked shadow detail. | Allocate more lightmap texels to surfaces with narrow shadow features. | Rebake and compare window bars at the same viewing distance. | Lightmap density view |
+| Light leaking | Stop sunlight coming through the solid ceiling of a closed room. | Stray illumination appears across a boundary that should block light. | Seal geometry gaps and adjust probe placement on opposite wall sides. | Inspect a closed room with only exterior lights enabled. | Lightmap resolution |
 
 ## Shadows and reflections
 
-| Term | What someone might ask for |
-| --- | --- |
-| Penumbra | Widen the soft transition between the shadow and the sunlit pavement. |
-| Contact hardening shadows | Keep shadows sharp at the feet and softer farther away. |
-| Shadow acne | Remove the dark speckles where the wall casts shadows on itself. |
-| Peter panning | Stop crates looking like they float above the ground with detached shadows. |
-| Shadow bias | Adjust how far we offset the surface when checking for shadows. |
-| Shadow distance | Keep trees casting shadows farther down the road. |
-| Shadow caching | Reuse shadows while the lamp and the objects casting them stay still. |
-| Shadow atlas | Fit many lamps' shadow pictures into one shared image. |
-| Reflection probe blending | Smooth the sudden change in car reflections between tunnels. |
-| Box projection | Make reflected walls line up as the chrome ball moves around the room. |
-| Glossy reflection | Blur the reflected skyline across the brushed metal roof. |
-| Fresnel effect | Make water more reflective when I look across it at a shallow angle. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Penumbra | Widen the soft transition between the shadow and the sunlit pavement. | A partially shaded region separates full shadow from direct light. | Estimate how much of the light remains visible at each receiver. | Compare the transition width under small and large emitters. | Contact hardening shadows |
+| Contact hardening shadows | Keep shadows sharp at the feet and softer farther away. | Shadows sharpen near contact and soften as blocker separation increases. | Estimate blocker depth and expand the shadow filter with separation. | Lift a cube and compare the edge against its grounded shadow. | Penumbra |
+| Shadow acne | Remove the dark speckles where the wall casts shadows on itself. | Depth precision errors make a surface cast speckled shadows on itself. | Tighten the shadow depth range and adjust slope-dependent bias. | Check grazing angles for stripes as the sun moves. | Shadow bias |
+| Peter panning | Stop crates looking like they float above the ground with detached shadows. | A shadow appears detached from the object casting it. | Reduce excessive depth or normal bias while checking for self-shadowing. | Inspect feet at ground level for a bright gap. | Shadow bias |
+| Shadow bias | Adjust how far we offset the surface when checking for shadows. | A small comparison offset helps avoid false self-shadowing in shadow maps. | Tune constant and slope-dependent offsets using a sloped test surface. | Look for both speckling and detached shadows on stairs. | Shadow acne |
+| Shadow distance | Keep trees casting shadows farther down the road. | Real-time shadow coverage ends beyond a configured camera range. | Fade distant shadows out before reaching the coverage boundary. | Walk backward from a tree and check for abrupt disappearance. | Shadow atlas |
+| Shadow caching | Reuse shadows while the lamp and the objects casting them stay still. | Unchanged shadow data can be reused across frames. | Invalidate cached regions when their light or shadow casters move. | Open a stationary door and check its old shadow clears. | Shadow atlas |
+| Shadow atlas | Fit many lamps' shadow pictures into one shared image. | Several lights share regions of a larger shadow texture. | Reserve tiles by priority and pad edges for shadow filtering. | Add another light and check adjacent tiles for contamination. | Shadow caching |
+| Reflection probe blending | Smooth the sudden change in car reflections between tunnels. | Overlapping environment captures contribute gradually to a surface's reflections. | Normalize probe weights using distance to each influence boundary. | Move a glossy sphere between rooms and look for sudden swaps. | Box projection |
+| Box projection | Make reflected walls line up as the chrome ball moves around the room. | A box approximates room boundaries to correct local reflection parallax. | Intersect the reflection ray with the box before sampling the cubemap. | Slide along a wall and check reflected windows stay aligned. | Reflection probe blending |
+| Glossy reflection | Blur the reflected skyline across the brushed metal roof. | A slightly rough surface spreads reflections across a range of directions. | Sample a prefiltered environment using surface roughness to select blur. | Raise roughness and check reflected details soften progressively. | Roughness map |
+| Fresnel effect | Make water more reflective when I look across it at a shallow angle. | The fraction of reflected light changes with the viewing angle. | Approximate angular reflectance using the view direction and surface normal. | Compare glass head-on and at a grazing angle. | Glossy reflection |
 
 ## Surface materials and shading
 
-| Term | What someone might ask for |
-| --- | --- |
-| Base color map | Paint the fabric pattern without baking shadows into the colors. |
-| Metallic map | Mark the exposed steel as metal and leave the chipped paint nonmetallic. |
-| Roughness map | Give the worn handle shiny patches where hands rub it smooth. |
-| Anisotropic shading | Give brushed aluminum stretched highlights that turn with the grain. |
-| Clear coat | Put a second glossy layer over the colored car paint. |
-| Sheen | Give the velvet a soft fuzzy highlight around the folds. |
-| Thin-film interference | Make soap bubbles shift through rainbow colors as I turn them. |
-| Refraction | Make the submerged straw look bent at the waterline. |
-| Alpha clipping | Cut leaf shapes out of flat cards with crisp edges. |
-| Two-sided material | Keep the underside of a single sheet of cloth visible. |
-| Unlit material | Keep the map symbols the same color in every lighting condition. |
-| Material instance | Change one chair's upholstery color without copying the whole material. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Base color map | Paint the fabric pattern without baking shadows into the colors. | A texture supplies intrinsic surface color before scene lighting is applied. | Paint material colors without directional shadows and decode color space correctly. | Rotate the lighting and check for shadows stuck to the texture. | Metallic map |
+| Metallic map | Mark the exposed steel as metal and leave the chipped paint nonmetallic. | A mask identifies regions that should shade as metal or dielectric. | Store metal coverage as linear data and distinguish exposed metal from paint. | Check a chipped painted panel under a moving light. | Roughness map |
+| Roughness map | Give the worn handle shiny patches where hands rub it smooth. | A texture controls how broadly a surface spreads reflected highlights. | Read roughness as linear data and distinguish rough from polished patches. | Compare dry and polished areas under the same moving lamp. | Glossy reflection |
+| Anisotropic shading | Give brushed aluminum stretched highlights that turn with the grain. | Directional surface structure stretches highlights differently along different axes. | Orient the specular response using a brushed material's tangent direction. | Rotate the object and check highlights follow the grain. | Roughness map |
+| Clear coat | Put a second glossy layer over the colored car paint. | A transparent outer layer adds a separate reflective response. | Layer a smooth coat above the base material with energy conservation. | Vary coat roughness while preserving the underlying paint texture. | Fresnel effect |
+| Sheen | Give the velvet a soft fuzzy highlight around the folds. | Fine fibers create a soft grazing highlight on fabrics. | Add a cloth reflection lobe weighted toward grazing angles. | Inspect a rotating fabric swatch for soft edge brightness. | Fresnel effect |
+| Thin-film interference | Make soap bubbles shift through rainbow colors as I turn them. | Reflections from thin layers interfere, producing angle-dependent colors. | Index a precomputed interference table by film thickness and incident angle. | Tilt a soap film and verify colors shift continuously. | Clear coat |
+| Refraction | Make the submerged straw look bent at the waterline. | Light bends when crossing boundaries between materials of different refractive indices. | Refract view rays using interface normals and relative refractive indices. | Compare a submerged stripe from above and at an angle. | Caustics |
+| Alpha clipping | Cut leaf shapes out of flat cards with crisp edges. | Pixels below an opacity threshold are discarded entirely. | Test a foliage mask against a cutoff before writing depth. | Check leaf silhouettes and shadow holes at distant mip levels. | Two-sided material |
+| Two-sided material | Keep the underside of a single sheet of cloth visible. | Both sides of a surface can contribute visible fragments. | Disable backface culling and orient shading normals for the visible side. | Inspect both sides of a thin banner under directional lighting. | Backface culling |
+| Unlit material | Keep the map symbols the same color in every lighting condition. | A surface displays its assigned color independently of scene lighting. | Output the texture color directly without evaluating scene lights. | Switch off every lamp at fixed exposure and verify symbol colors stay unchanged. | Base color map |
+| Material instance | Change one chair's upholstery color without copying the whole material. | A material instance varies shared shader parameters for a particular use. | Expose tint and roughness on a shared parent material. | Change one prop's tint and confirm siblings retain theirs. | Base color map |
 
 ## Texture coordinates and filtering
 
-| Term | What someone might ask for |
-| --- | --- |
-| UV unwrapping | Flatten the helmet into pieces I can paint on a single image. |
-| UV seam | Move the join in the painted pattern behind the character's ear. |
-| UV distortion | Stop the round badge stretching into an oval on the sleeve. |
-| Texture padding | Extend the colors past each cutout so neighboring colors cannot bleed in. |
-| Channel packing | Store three grayscale masks in the red, green and blue channels. |
-| Detail map | Add fine leather grain that shows up when I zoom in. |
-| World space mapping | Keep the snow pattern lined up across separate pieces of terrain. |
-| Point filtering | Keep each pixel square and crisp when I enlarge the sprite. |
-| Bilinear filtering | Blend the four nearest texture pixels to soften blocky edges. |
-| Trilinear filtering | Hide visible bands where the floor texture switches between detail levels. |
-| Anisotropic filtering | Keep distant road markings sharp when viewed at a shallow angle. |
-| Mip bias | Switch to a sharper version of the texture a little sooner. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| UV unwrapping | Flatten the helmet into pieces I can paint on a single image. | Unwrapping flattens mesh regions into coordinates on a texture. | Cut seams in less visible places and pack islands without unintended overlap. | Inspect a checker pattern for uneven scale or stretching. | UV distortion |
+| UV seam | Move the join in the painted pattern behind the character's ear. | A continuous mesh edge can split into separate texture boundaries. | Match paint across paired borders and extend colors beyond each island. | Rotate the model under light and inspect the join. | Texture padding |
+| UV distortion | Stop the round badge stretching into an oval on the sleeve. | Uneven mapping stretches or compresses a texture across geometry. | Relax tightly compressed UVs while pinning important landmarks. | Check painted circles remain round on the intended surface. | UV unwrapping |
+| Texture padding | Extend the colors past each cutout so neighboring colors cannot bleed in. | Extra texels around texture islands keep filtering from sampling unrelated colors. | Dilate each island's edge colors before generating smaller mip levels. | Inspect distant seams where neighboring islands have contrasting colors. | UV seam |
+| Channel packing | Store three grayscale masks in the red, green and blue channels. | Several grayscale material masks share different channels of one texture. | Store independent masks in RGB and sample them as linear data. | Preview channels separately after compression to catch cross-channel artifacts. | Metallic map |
+| Detail map | Add fine leather grain that shows up when I zoom in. | A second texture supplies small features missing from a broad surface map. | Tile a fine normal pattern over the base material at close range. | Approach a wall and check distant views remain stable. | World space mapping |
+| World space mapping | Keep the snow pattern lined up across separate pieces of terrain. | Texture coordinates derive from positions in the world rather than mesh UVs. | Project the terrain texture along world axes and blend by normal. | Move a prop and check whether texture sliding is acceptable. | UV unwrapping |
+| Point filtering | Keep each pixel square and crisp when I enlarge the sprite. | Each texture sample uses the nearest texel without blending neighbors. | Select nearest sampling when displaying pixel art at integer scales. | Pan slowly and check whether individual pixels shimmer. | Bilinear filtering |
+| Bilinear filtering | Blend the four nearest texture pixels to soften blocky edges. | A texture sample blends four neighboring texels within one mip level. | Interpolate adjacent samples according to fractional texture coordinates. | Magnify a checkerboard and inspect softness across texel boundaries. | Trilinear filtering |
+| Trilinear filtering | Hide visible bands where the floor texture switches between detail levels. | Filtering blends bilinear samples from two adjacent mip levels. | Interpolate mip samples using the fractional level of detail. | Move down a textured corridor and inspect mip transitions. | Bilinear filtering |
+| Anisotropic filtering | Keep distant road markings sharp when viewed at a shallow angle. | An elongated sampling footprint preserves texture detail at oblique viewing angles. | Increase the anisotropy limit for roads and floors. | Compare distant lane markings at low and overhead camera angles. | Trilinear filtering |
+| Mip bias | Switch to a sharper version of the texture a little sooner. | An offset shifts which mip levels the sampler prefers. | Apply a small negative mip bias to favor finer texture detail. | Repeat a camera move and compare sharpness and shimmer against the default. | Specular aliasing |
 
 ## Camera effects and post-processing
 
-| Term | What someone might ask for |
-| --- | --- |
-| Depth of field | Keep the face sharp while the background falls out of focus. |
-| Bokeh | Turn distant out-of-focus streetlights into soft glowing disks. |
-| Motion blur | Smear the spinning wheels to give a sense of speed. |
-| Lens flare | Show a string of faint colored circles when the sun enters view. |
-| Lens distortion | Make straight walls bow outward near the edges like a wide camera lens. |
-| Auto exposure | Gradually brighten the picture as my eyes adjust inside the cave. |
-| Exposure compensation | Make the picture a little darker while keeping automatic brightness adjustments. |
-| White balance | Make a white shirt look white under yellow room lights. |
-| Color lookup table | Save this film look in a color chart other scenes can reuse. |
-| Highlight clipping | Bring back the cloud details lost in pure white patches of sky. |
-| Color banding | Get rid of the visible stripes across the smooth sunset gradient. |
-| Dithering | Hide steps between shades by mixing tiny dots of neighboring colors. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Depth of field | Keep the face sharp while the background falls out of focus. | Objects away from the focus distance appear increasingly blurred. | Estimate blur radius from depth, aperture and focus distance. | Rack focus between two objects and inspect foreground halos. | Bokeh |
+| Bokeh | Turn distant out-of-focus streetlights into soft glowing disks. | Bokeh describes the appearance of out-of-focus highlights. | Shape bright blur kernels to approximate the lens aperture. | Defocus small lights and inspect their shape near silhouettes. | Depth of field |
+| Motion blur | Smear the spinning wheels to give a sense of speed. | Movement during simulated exposure streaks the image along motion paths. | Sample along motion vectors with depth checks near object edges. | Pan past a stationary HUD and check text remains sharp. | Motion vectors |
+| Lens flare | Show a string of faint colored circles when the sun enters view. | Bright sources produce optical streaks or ghost images inside a lens. | Place attenuated ghosts along the source-to-screen-center axis and test visibility. | Block the source and verify the flare fades away. | Highlight clipping |
+| Lens distortion | Make straight walls bow outward near the edges like a wide camera lens. | Lens projection can curve straight lines near the image boundary. | Warp screen coordinates radially around the optical center. | Inspect a calibration grid for edge cropping and unwanted curvature. | Depth of field |
+| Auto exposure | Gradually brighten the picture as my eyes adjust inside the cave. | Exposure adapts to the measured brightness of the scene. | Meter a luminance range and smooth adaptation over time. | Exit a tunnel and check the image settles without flickering. | Exposure histogram |
+| Exposure compensation | Make the picture a little darker while keeping automatic brightness adjustments. | An exposure offset brightens or darkens the metered result. | Apply a small negative compensation to the metered exposure. | Check midtones darken and exposure still adapts when leaving a tunnel. | Auto exposure |
+| White balance | Make a white shirt look white under yellow room lights. | White balance compensates for the color of the illuminant. | Adjust temperature and tint against a neutral reference patch. | Check a gray card under warm and cool lights. | Color temperature |
+| Color lookup table | Save this film look in a color chart other scenes can reuse. | A table maps input colors to graded output colors. | Sample a three-dimensional color table in its intended color space. | Use an identity table and verify colors remain unchanged. | White balance |
+| Highlight clipping | Bring back the cloud details lost in pure white patches of sky. | Bright values saturate at the output limit and lose detail. | Compress highlights gradually before converting to display range. | Inspect a bright cloud for flat patches without texture. | Exposure compensation |
+| Color banding | Get rid of the visible stripes across the smooth sunset gradient. | Quantized values produce visible steps in otherwise smooth gradients. | Keep intermediate passes at higher precision until final display conversion. | Inspect a dark sky gradient after the final output pass. | Dithering |
+| Dithering | Hide steps between shades by mixing tiny dots of neighboring colors. | Small controlled variations disguise quantization steps or approximate intermediate values. | Add low-amplitude noise before reducing color precision. | Check gradients for both visible bands and distracting noise. | Color banding |
 
 ## Image reconstruction and artifacts
 
-| Term | What someone might ask for |
-| --- | --- |
-| Temporal ghosting | Stop moving characters from leaving a trail of faint copies behind them. |
-| Motion vectors | Track how far each visible point moved across the screen since last frame. |
-| Temporal reprojection | Line up the previous image with the new camera view. |
-| Disocclusion | Identify newly visible background pixels when an enemy steps aside. |
-| History rejection | Discard old pixel colors when the scene changes abruptly. |
-| Subpixel jitter | Shift the camera a fraction of a pixel each frame to capture fine detail. |
-| Spatial upscaling | Enlarge the picture using only the current frame. |
-| Checkerboard rendering | Draw alternating squares of pixels and reconstruct the missing ones. |
-| Specular aliasing | Stop tiny bright highlights sparkling on distant metal as I move. |
-| Moiré pattern | Remove the wavy stripes that appear on distant wire fences. |
-| Ringing artifact | Get rid of the bright outlines around dark edges after sharpening. |
-| Denoising | Smooth grainy reflections while keeping the reflected lettering readable. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Temporal ghosting | Stop moving characters from leaving a trail of faint copies behind them. | Previous frames leave unwanted trails behind moving features. | Reduce history weight when motion or depth disagrees across frames. | Move a bright prop across darkness and inspect trailing silhouettes. | History rejection |
+| Motion vectors | Track how far each visible point moved across the screen since last frame. | Screen-space displacement describes where a surface moved between frames. | Project current and previous vertex positions using their respective camera transforms. | Animate a character with a stationary camera and inspect limb vectors. | Temporal reprojection |
+| Temporal reprojection | Line up the previous image with the new camera view. | Earlier frame samples are mapped into the current view for reuse. | Trace current pixels back to history using motion and depth. | Pan across a static wall and check texture details stay registered. | Motion vectors |
+| Disocclusion | Identify newly visible background pixels when an enemy steps aside. | Movement exposes surfaces that were hidden in the previous frame. | Detect newly exposed regions by comparing reprojected and stored depths. | Slide a pillar aside and inspect the revealed background. | History rejection |
+| History rejection | Discard old pixel colors when the scene changes abruptly. | Invalid previous-frame samples are discarded before temporal blending. | Reject history when depth or surface identity changes beyond tolerance. | Cut cameras and confirm no previous view remains visible. | Temporal ghosting |
+| Subpixel jitter | Shift the camera a fraction of a pixel each frame to capture fine detail. | Tiny sampling offsets gather different subpixel information over successive frames. | Cycle projection offsets and compensate for them during history lookup. | Check stationary edges converge without making the interface wobble. | Temporal reprojection |
+| Spatial upscaling | Enlarge the picture using only the current frame. | A higher-resolution image is reconstructed using the current frame alone. | Adapt the reconstruction filter to nearby edge directions. | Inspect diagonal edges and fine text for ringing or blur. | Ringing artifact |
+| Checkerboard rendering | Draw alternating squares of pixels and reconstruct the missing ones. | Alternating pixel positions are shaded while missing samples are reconstructed. | Alternate checkerboard parity each frame and reject unusable history. | Move fine diagonal lines and check for alternating gaps. | Temporal reprojection |
+| Specular aliasing | Stop tiny bright highlights sparkling on distant metal as I move. | Narrow highlights flicker as small reflective features cross pixel boundaries. | Increase effective roughness where normal variation exceeds sampling resolution. | Pan across glossy distant details and compare highlight stability. | Roughness map |
+| Moiré pattern | Remove the wavy stripes that appear on distant wire fences. | Interacting fine patterns create larger false ripples or stripes. | Prefilter repeated detail according to its projected pixel footprint. | Move away from a fence and inspect drifting bands. | Anisotropic filtering |
+| Ringing artifact | Get rid of the bright outlines around dark edges after sharpening. | Sharpening or reconstruction creates unwanted ripples beside high-contrast edges. | Limit overshoot by bounding filtered colors against neighboring samples. | Inspect dark lettering on white for repeated outlines. | Spatial upscaling |
+| Denoising | Smooth grainy reflections while keeping the reflected lettering readable. | Filtering estimates a cleaner image from noisy sampled signals. | Weight neighboring samples by their depth and normal similarity. | Check that noise decreases without smearing fine contact shadows. | Temporal reprojection |
 
 ## Particle behavior and compositing
 
-| Term | What someone might ask for |
-| --- | --- |
-| Emission rate | Double how many sparks come out every second. |
-| Particle burst | Release a hundred pieces of confetti all at once. |
-| Particle lifetime | Let each ember linger for three seconds before disappearing. |
-| Color over lifetime | Turn sparks from white to orange to gray as they age. |
-| Size over lifetime | Make each smoke puff grow wider as it rises. |
-| Particle collision | Make sparks bounce off the floor instead of falling through it. |
-| Sub-emitter | Spawn a tiny splash wherever a raindrop hits the ground. |
-| Vector field | Paint paths through the air for swirling leaves to follow. |
-| Local space simulation | Keep the orbiting sparks attached to the moving crystal. |
-| World space simulation | Leave exhaust smoke hanging in the air as the truck drives away. |
-| Additive blending | Make overlapping magic sparks brighter wherever their colors add together. |
-| Premultiplied alpha | Multiply colors by opacity before blending to avoid dark sprite fringes. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Emission rate | Double how many sparks come out every second. | Emission rate controls how many particles spawn per unit of time. | Accumulate fractional births between updates to preserve low rates. | Count births over equal intervals at two frame rates. | Particle burst |
+| Particle burst | Release a hundred pieces of confetti all at once. | A burst emits a group of particles at one instant. | Spawn a fixed group once on the impact event. | Hold contact for several frames and check for repeated bursts. | Emission rate |
+| Particle lifetime | Let each ember linger for three seconds before disappearing. | Lifetime specifies how long a particle survives after spawning. | Expire particles by elapsed simulation time and recycle their storage. | Stop emission and check the last particles eventually disappear. | Color over lifetime |
+| Color over lifetime | Turn sparks from white to orange to gray as they age. | Particle tint or opacity changes as a particle ages. | Sample a gradient using elapsed lifetime divided by total lifetime. | Compare short and long sparks at equal fractions of life. | Particle lifetime |
+| Size over lifetime | Make each smoke puff grow wider as it rises. | A particle's dimensions vary along its lifetime. | Scale a smoke sprite using a curve sampled by normalized age. | Check new puffs expand without popping at expiry. | Color over lifetime |
+| Particle collision | Make sparks bounce off the floor instead of falling through it. | Particles react when their trajectories intersect scene surfaces. | Sweep from the last position and reflect velocity with damping. | Fire fast sparks at thin walls and inspect missed impacts. | Sub-emitter |
+| Sub-emitter | Spawn a tiny splash wherever a raindrop hits the ground. | A secondary particle source responds to events from parent particles. | Emit splash droplets at each parent raindrop's first collision. | Verify each impact spawns one splash without recursive bursts. | Particle collision |
+| Vector field | Paint paths through the air for swirling leaves to follow. | A spatial field stores directions and magnitudes that influence particle motion. | Sample a three-dimensional velocity field and steer smoke toward local flow. | Rotate the field and confirm the plume bends with it. | World space simulation |
+| Local space simulation | Keep the orbiting sparks attached to the moving crystal. | Particle coordinates remain relative to the moving emitter. | Integrate positions in emitter space before transforming them for rendering. | Rotate a torch and check its attached aura follows. | World space simulation |
+| World space simulation | Leave exhaust smoke hanging in the air as the truck drives away. | Emitted particles move independently of later emitter transformations. | Transform spawn positions into world coordinates once at birth. | Move a vehicle and verify its exhaust trail stays behind. | Local space simulation |
+| Additive blending | Make overlapping magic sparks brighter wherever their colors add together. | Source color adds light to the existing destination color. | Accumulate spark contributions in a high-range buffer before tone mapping. | Overlap two sparks and inspect bright areas for clipping. | Premultiplied alpha |
+| Premultiplied alpha | Multiply colors by opacity before blending to avoid dark sprite fringes. | Stored color channels already include the pixel's opacity factor. | Use source color plus destination scaled by one minus source alpha. | Filter translucent sprite edges over black and white backgrounds. | Additive blending |
 
 ## Rendering performance and memory
 
-| Term | What someone might ask for |
-| --- | --- |
-| Overdraw | Reduce how often we paint the same pixel behind overlapping grass cards. |
-| Backface culling | Skip drawing triangle faces that point away from the camera. |
-| Early depth testing | Skip expensive shading when a closer surface already covers that pixel. |
-| Hierarchical level of detail | Replace an entire distant city block with one simplified model. |
-| Variable rate shading | Shade pixels in larger groups where there is little visible detail. |
-| Foveated rendering | Render the sharpest detail wherever the headset tracks my gaze. |
-| Virtual texturing | Keep only the visible tiles of a huge terrain texture in memory. |
-| Texture streaming budget | Cap the memory used by textures that load as I explore. |
-| Shader variant stripping | Remove unused combinations of material settings from the shipped shaders. |
-| Asynchronous compute | Run particle calculations while the graphics card draws other parts of the scene. |
-| Render target pooling | Reuse temporary images across effects instead of allocating new ones every frame. |
-| Mesh merging | Combine the fixed pieces of this building into a single mesh. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Overdraw | Reduce how often we paint the same pixel behind overlapping grass cards. | Multiple overlapping fragments can shade the same screen pixel repeatedly. | Reduce empty transparent sprite area and draw opaque occluders early. | Compare fragment cost before and after stacking smoke layers. | Overdraw visualization |
+| Backface culling | Skip drawing triangle faces that point away from the camera. | Faces oriented away from the viewer are excluded from rasterization. | Choose a consistent triangle winding and cull the opposite side. | Mirror a mesh and check its exterior remains visible. | Two-sided material |
+| Early depth testing | Skip expensive shading when a closer surface already covers that pixel. | Depth rejection can skip fragment shading for hidden samples. | Draw large opaque blockers before expensive depth-compatible shaders. | Measure hidden fragment work before and after reordering draws. | Depth buffer |
+| Hierarchical level of detail | Replace an entire distant city block with one simplified model. | Distant groups of objects can be replaced by simplified proxies. | Build a proxy for each distant cluster and switch by projected size. | Cross the threshold slowly and check silhouettes and shadow changes. | Mesh merging |
+| Variable rate shading | Shade pixels in larger groups where there is little visible detail. | Shading frequency can vary across regions independently of pixel coverage. | Shade low-detail regions more coarsely while preserving high-contrast edges. | Inspect small text and foliage while measuring shading cost. | Foveated rendering |
+| Foveated rendering | Render the sharpest detail wherever the headset tracks my gaze. | Rendering concentrates detail near the viewer's focus and reduces peripheral work. | Use a high-resolution region around gaze or a fixed center. | Shift gaze rapidly and inspect lag or visible transition rings. | Variable rate shading |
+| Virtual texturing | Keep only the visible tiles of a huge terrain texture in memory. | A large virtual texture is divided into independently resident tiles. | Map visible pages into a physical cache and retain coarser fallbacks. | Teleport and inspect unloaded regions for holes and seams. | Texture residency |
+| Texture streaming budget | Cap the memory used by textures that load as I explore. | A memory limit governs which texture levels can stay loaded. | Prioritize visible high-detail surfaces and evict less useful mip levels. | Traverse a dense scene twice and check for repeated texture churn. | Texture residency |
+| Shader variant stripping | Remove unused combinations of material settings from the shipped shaders. | Unused shader feature combinations are excluded from a build. | Collect required combinations including toggles activated only at runtime. | Exercise every quality preset in a packaged build for missing shaders. | Pipeline statistics |
+| Asynchronous compute | Run particle calculations while the graphics card draws other parts of the scene. | Independent compute tasks may overlap graphics operations on the GPU. | Schedule compatible work separately and synchronize before consuming its output. | Inspect a timeline for real overlap and compare total frame time. | GPU timing |
+| Render target pooling | Reuse temporary images across effects instead of allocating new ones every frame. | Compatible temporary render surfaces can share allocations across separate lifetimes. | Reuse a matching texture only after its final consumer finishes. | Toggle passes and inspect unexpected contents from an earlier use. | GPU timing |
+| Mesh merging | Combine the fixed pieces of this building into a single mesh. | Multiple meshes are combined to reduce separate rendering submissions. | Group nearby static meshes sharing material and visibility patterns. | Compare draw counts and hidden geometry rendered around corners. | Hierarchical level of detail |
 
 ## Graphics diagnostics
 
-| Term | What someone might ask for |
-| --- | --- |
-| GPU timing | Measure how many milliseconds the graphics card spends drawing shadows. |
-| Pixel history | Show every drawing operation that changed this one incorrect pixel. |
-| Wireframe view | Show the triangle edges so I can inspect the model's geometry. |
-| Shader complexity view | Color the scene by how much work each material does per pixel. |
-| Overdraw visualization | Highlight the parts of the screen drawn over and over. |
-| Depth buffer | Show the stored distance values for the closest surfaces on screen. |
-| Stencil buffer | Check which pixels the portal marked for drawing the other room. |
-| G-buffer | Inspect the stored surface colors and directions before lighting is applied. |
-| Exposure histogram | Show how many pixels fall into each brightness range. |
-| Lightmap density view | Highlight surfaces that get too few pixels for baked shadows. |
-| Texture residency | Check which texture detail levels are actually in graphics memory right now. |
-| Pipeline statistics | Count the triangles processed and how often the pixel shader ran. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| GPU timing | Measure how many milliseconds the graphics card spends drawing shadows. | GPU timings measure how long rendering work takes on the device. | Bracket a render pass with GPU timestamp queries and read results later. | Compare repeated frames after warmup and check for CPU stalls. | Pipeline statistics |
+| Pixel history | Show every drawing operation that changed this one incorrect pixel. | Pixel history traces operations that affected or tested a selected pixel. | Capture a frame and inspect successive writes at the faulty coordinate. | Identify which draw replaced the expected color or failed depth. | Depth buffer |
+| Wireframe view | Show the triangle edges so I can inspect the model's geometry. | A wireframe display exposes the edges of rendered geometry. | Overlay triangle edges on shaded surfaces for inspection. | Compare mesh density on distant objects and nearby silhouettes. | Pipeline statistics |
+| Shader complexity view | Color the scene by how much work each material does per pixel. | A diagnostic view estimates relative shader work using false colors. | Color surfaces by estimated shader cost and profile expensive regions separately. | Check whether highlighted regions actually dominate measured GPU time. | Overdraw visualization |
+| Overdraw visualization | Highlight the parts of the screen drawn over and over. | A heatmap reveals areas covered by repeated fragment draws. | Accumulate a coverage count for each rasterized layer in a diagnostic pass. | Hide transparent effects and compare the same screen region. | Overdraw |
+| Depth buffer | Show the stored distance values for the closest surfaces on screen. | A per-sample depth value helps determine surface visibility. | Clear depth each view and compare incoming fragments against stored depth. | Reverse opaque draw order and check the nearer surface still wins. | Early depth testing |
+| Stencil buffer | Check which pixels the portal marked for drawing the other room. | Integer masks restrict which samples subsequent rendering passes may update. | Write a portal mask and require matching stencil values in the next pass. | Move the portal and check the previous mask clears. | Depth buffer |
+| G-buffer | Inspect the stored surface colors and directions before lighting is applied. | Deferred shading stores visible surface attributes in intermediate render targets. | Write normals and material parameters for a later lighting pass. | Visualize each channel and inspect material boundaries for unexpected values. | Deferred rendering |
+| Exposure histogram | Show how many pixels fall into each brightness range. | A histogram groups image samples by brightness to guide exposure. | Bin logarithmic luminance values and meter a chosen percentile range. | Introduce a bright speck and inspect changes to the chosen range. | Auto exposure |
+| Lightmap density view | Highlight surfaces that get too few pixels for baked shadows. | A diagnostic overlay shows baked lighting texel density across surfaces. | Color meshes by allocated lightmap texels per world-space area. | Compare neighboring walls for inconsistent baked shadow detail. | Lightmap resolution |
+| Texture residency | Check which texture detail levels are actually in graphics memory right now. | Residency indicates which texture data is currently available in memory. | Display requested and resident mip levels side by side. | Approach a sign and check when its sharpest level arrives. | Texture streaming budget |
+| Pipeline statistics | Count the triangles processed and how often the pixel shader ran. | Pipeline counters report work processed by different rendering stages. | Collect draw, primitive and shader invocation counts around a pass. | Compare a crowded scene before and after disabling distant objects. | GPU timing |

@@ -1,462 +1,462 @@
 # Game systems vocabulary
 
-Baseline suggestions only. Check the fit before building.
+Reviewed glossary. Implementation ideas and checks are suggestions for your project.
 
 ## Enemy and companion AI
 
-| Term | What someone might ask for |
-| --- | --- |
-| Patrol route | Have guards walk the same circuit between alarms. |
-| Behavior tree | Let enemies check a list of priorities and do the first that fits. |
-| Utility AI | Have each character score its options and pick the most useful one. |
-| Goal-oriented action planning | Give enemies a goal and let them work out the steps. |
-| Pathfinding | Make characters find their way around walls to reach me. |
-| Steering behaviors | Make creatures smoothly chase, avoid and follow things. |
-| Flocking | Make the birds move together like a real flock. |
-| Blackboard | Let one enemy's systems share notes about what it knows. |
-| Squad tactics | Have some soldiers pin me down while others move up. |
-| Threat table | Make the monster attack whoever has bothered it most. |
-| Aggro radius | Enemies should only attack when I get this close. |
-| Leashing | Make monsters give up and go home if I run far enough. |
-| Kiting | Let archers back away while they keep shooting at me. |
-| Attack token | Only let two enemies attack me at once while others wait. |
-| Morale system | Make enemies panic and run when their leader dies. |
-| Companion AI | Give me a partner who helps without getting in the way. |
-| Influence map | Let the computer see which areas each side controls. |
-| Barks | Have enemies shout short lines about what they are doing. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Patrol route | Have guards walk the same circuit between alarms. | A guard follows a repeating path between assigned watch points. | Pause at each balcony to scan the courtyard below. | Interrupt a patrol and watch where the guard rejoins it. | Search pattern |
+| Behavior tree | Let enemies check a list of priorities and do the first that fits. | A hierarchy of decisions and actions directs a character's behavior. | Try taking cover before reloading in the open. | Block every shelter and verify the reload still starts. | Utility AI |
+| Utility AI | Have each character score its options and pick the most useful one. | Characters score available actions against their needs and circumstances. | Give retreat a higher score as nearby allies fall. | Watch for constant switching when two scores nearly match. | Behavior tree |
+| Goal-oriented action planning | Give enemies a goal and let them work out the steps. | A planner assembles actions whose effects satisfy a desired outcome. | Let a stranded scout choose between repairing and borrowing boats. | Remove the last plank and watch the scout reconsider repairs. | Behavior tree |
+| Pathfinding | Make characters find their way around walls to reach me. | A character finds a traversable route between two locations. | Charge extra travel cost for crossing exposed courtyards. | Seal the only bridge and check for endless walking. | Steering behaviors |
+| Steering behaviors | Make creatures smoothly chase, avoid and follow things. | Local movement rules adjust direction and speed around nearby objects. | Ease pursuit speed down as the target draws near. | Turn sharply beside a wall and watch for repeated collisions. | Pathfinding |
+| Flocking | Make the birds move together like a real flock. | Individuals stay together by matching neighbors and maintaining personal space. | Prioritize separation over group alignment in narrow passes. | Split the flock around a pillar and watch it reunite. | Steering behaviors |
+| Blackboard | Let one enemy's systems share notes about what it knows. | Several decision routines share facts through a common data store. | Record the last sighting with its location and time. | Lose sight and confirm the stored position stops updating. | Behavior tree |
+| Squad tactics | Have some soldiers pin me down while others move up. | Group members coordinate distinct actions toward a shared objective. | Assign one pair to suppress while another crosses the street. | Disable the covering pair and watch for an unsupported advance. | Influence map |
+| Threat table | Make the monster attack whoever has bothered it most. | An enemy tracks how strongly each opponent attracts its attention. | Add threat for healing allies within the monster's hearing. | Remove the leading target and verify the next one takes priority. | Aggro radius |
+| Aggro radius | Enemies should only attack when I get this close. | Crossing a distance threshold can provoke a hostile response. | Draw the trigger boundary around each resting sentry. | Approach diagonally and compare the trigger distance with a straight approach. | Leashing |
+| Leashing | Make monsters give up and go home if I run far enough. | Pursuers abandon a chase beyond a limit and return home. | Measure pursuit range from the camp's central fire. | Block the return path and verify the guard stops chasing and seeks another route. | Aggro radius |
+| Kiting | Let archers back away while they keep shooting at me. | An attacker deals damage while staying beyond the opponent's reach. | Have archers retreat toward open ground between shots. | Corner an archer and check whether it keeps backing into walls. | Steering behaviors |
+| Attack token | Only let two enemies attack me at once while others wait. | Limited permissions control how many enemies can attack simultaneously. | Reserve two attack slots and rotate waiting enemies through them. | Stun both attackers and confirm other enemies inherit their slots. | Squad tactics |
+| Morale system | Make enemies panic and run when their leader dies. | Confidence changes how willing characters are to keep fighting. | Let isolated troops surrender when their captain falls. | Defeat the captain twice through revival and check for duplicate penalties. | Alert states |
+| Companion AI | Give me a partner who helps without getting in the way. | An automated ally follows the player and supports their actions. | Give the companion a waiting position beside each doorway. | Reverse through a narrow entrance and check for obstruction. | Squad tactics |
+| Influence map | Let the computer see which areas each side controls. | A spatial grid represents the strength of nearby forces or hazards. | Spread danger outward from each occupied enemy watchtower. | Capture a tower and verify its old danger fades. | Faction territory |
+| Barks | Have enemies shout short lines about what they are doing. | Short spoken reactions communicate events or intentions during play. | Reserve a clear voice cue for incoming reinforcements. | Trigger several alerts together and listen for overlapping warnings. | Alert states |
 
 ## Stealth and detection
 
-| Term | What someone might ask for |
-| --- | --- |
-| Vision cone | Guards should only see what is in front of them. |
-| Line of sight | Guards should never see me through walls. |
-| Detection meter | Fill a warning bar before a guard fully spots me. |
-| Alert states | Guards should go from calm to suspicious to hunting me. |
-| Noise propagation | Loud footsteps should reach guards in the next room. |
-| Distraction item | Let me throw a bottle to pull a guard away. |
-| Disguise system | Let me wear a uniform so most staff ignore me. |
-| Social stealth | Let me hide by blending into a crowd. |
-| Body discovery | Guards should react when they find someone I knocked out. |
-| Search pattern | After losing me, guards should check nearby hiding places. |
-| Hiding spot | Let me climb into lockers when someone is coming. |
-| Takedown | Let me quietly knock out a guard from behind. |
-| Restricted area | Some rooms should get me in trouble just for being there. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Vision cone | Guards should only see what is in front of them. | A directional field limits which targets an observer can see. | Widen the field while a guard examines a noise. | Circle a stationary guard and compare both edges of detection. | Line of sight |
+| Line of sight | Guards should never see me through walls. | An unobstructed path allows an observer to see a target. | Check visibility from eye height to several exposed body points. | Crouch behind solid cover and look for rising suspicion. | Vision cone |
+| Detection meter | Fill a warning bar before a guard fully spots me. | A gauge shows how close observers are to identifying someone. | Fill it faster under direct light than in shadow. | Leave the light midway and verify the fill rate changes. | Alert states |
+| Alert states | Guards should go from calm to suspicious to hunting me. | Distinct awareness stages determine how guards respond to suspicious events. | Give curious guards a brief inspection before raising alarms. | Break contact during inspection and watch for premature pursuit. | Detection meter |
+| Noise propagation | Loud footsteps should reach guards in the next room. | Sound travels through spaces and weakens with distance and obstacles. | Reduce audible range when a sound crosses closed doors. | Compare reactions across an open doorway and a sealed wall. | Distraction item |
+| Distraction item | Let me throw a bottle to pull a guard away. | A usable object diverts attention from the player's intended route. | Make thrown pebbles attract the nearest idle guard on impact. | Bounce a pebble off glass and check which location gets inspected. | Noise propagation |
+| Disguise system | Let me wear a uniform so most staff ignore me. | An assumed identity changes how observers judge access and behavior. | Allow delivery uniforms past reception during scheduled drop hours. | Wear the uniform after closing and verify reception challenges entry. | Restricted area |
+| Social stealth | Let me hide by blending into a crowd. | Players escape notice by adopting behaviors expected in a public setting. | Let players join a procession by matching its pace. | Sprint ahead of the group and verify suspicion returns. | Disguise system |
+| Body discovery | Guards should react when they find someone I knocked out. | Finding an incapacitated character prompts witnesses to investigate or raise alarms. | Mark discovered bodies so responding guards coordinate a single alarm. | Send three witnesses past one body and count alarm calls. | Alert states |
+| Search pattern | After losing me, guards should check nearby hiding places. | Investigators check likely locations after losing track of a target. | Divide nearby hiding places among guards around the last sighting. | Move unseen and verify investigators avoid tracking the new position directly. | Patrol route |
+| Hiding spot | Let me climb into lockers when someone is coming. | A designated refuge conceals occupants from ordinary observation. | Let suspicious guards open lockers they saw someone enter. | Enter unseen and check whether every guard immediately selects that locker. | Search pattern |
+| Takedown | Let me quietly knock out a guard from behind. | A close attack incapacitates a vulnerable target under specific conditions. | Offer a quiet grab behind an unsuspecting guard. | Turn the guard during approach and verify the prompt disappears. | Body discovery |
+| Restricted area | Some rooms should get me in trouble just for being there. | A bounded space imposes access rules on characters entering it. | Post a warning at each staff entrance before guards intervene. | Approach from the service stairs and check for missing warnings. | Disguise system |
 
 ## Encounter design
 
-| Term | What someone might ask for |
-| --- | --- |
-| Enemy archetype | Give each enemy one clear job, like rushing or blocking. |
-| Enemy composition | Mix enemy types so each fight asks something different. |
-| Wave spawning | Send enemies in groups with a short break between them. |
-| Spawn point | Pick where enemies appear so they never pop up beside me. |
-| Spawn trigger | Start the ambush when I step into the room. |
-| Boss phase | Change how the boss fights when its health gets low. |
-| Enrage timer | Make the boss get brutal if the fight drags on. |
-| Miniboss | Put a tougher enemy halfway through the dungeon. |
-| Elite enemy | Sometimes give a normal enemy extra powers and better rewards. |
-| Adds | Have smaller enemies join in during the boss fight. |
-| Arena lock | Shut the doors until everything in the room is beaten. |
-| Encounter table | Roll from a list to decide which monsters I meet. |
-| Random encounter | Surprise me with fights while I cross the map. |
-| Choke point | Give me a narrow doorway where I can hold them off. |
-| Environmental hazard | Put fire and spikes in the room for everyone to avoid. |
-| Monster closet | Hide enemies behind a wall that opens after I pass. |
-| Optional encounter | Let me skip the hard fight if I am not ready. |
-| Horde mode | Let me survive endless enemies that keep getting harder. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Enemy archetype | Give each enemy one clear job, like rushing or blocking. | A recognizable enemy type serves a particular combat role. | Give shield carriers a wide stance and slow turns. | Show a distant silhouette and ask players to predict its role. | Enemy composition |
+| Enemy composition | Mix enemy types so each fight asks something different. | The mix of enemy roles shapes the challenge of a fight. | Pair fragile archers with a defender guarding their staircase. | Remove the defender and compare how quickly players reach the archers. | Enemy archetype |
+| Wave spawning | Send enemies in groups with a short break between them. | Enemies enter combat in successive groups separated by defined conditions. | Sound a horn between clearing one group and admitting another. | Defeat the last pair simultaneously and count incoming groups. | Spawn trigger |
+| Spawn point | Pick where enemies appear so they never pop up beside me. | A designated location determines where a new character appears. | Choose an unoccupied entrance outside the player's immediate view. | Watch every entrance and check whether arrivals appear without warning. | Spawn trigger |
+| Spawn trigger | Start the ambush when I step into the room. | An event or condition causes new enemies to enter play. | Start one ambush on the first crossing of the vault threshold. | Cross repeatedly and confirm the ambush happens only once. | Spawn point |
+| Boss phase | Change how the boss fights when its health gets low. | A distinct stage changes the boss's tactics during battle. | Replace shield bashes with sweeping attacks when the shield breaks. | Deal heavy damage during the transition and check for skipped cues. | Enrage timer |
+| Enrage timer | Make the boss get brutal if the fight drags on. | An elapsed combat limit triggers a sharp increase in danger. | Speed up boss strikes after the final bell rings. | Restart after defeat and confirm the bell countdown resets. | Boss phase |
+| Miniboss | Put a tougher enemy halfway through the dungeon. | A smaller boss encounter tests skills between major confrontations. | Teach the final guardian's parry timing through its apprentice. | Observe whether players recognize the shared cue in the finale. | Elite enemy |
+| Elite enemy | Sometimes give a normal enemy extra powers and better rewards. | A stronger enemy variant adds special abilities to a familiar opponent. | Mark lightning archers with crackling bows before their first volley. | Mix regular archers into the group and check target recognition. | Miniboss |
+| Adds | Have smaller enemies join in during the boss fight. | Secondary enemies support a major opponent during a fight. | Send fragile healers through side doors during the boss's recovery. | Defeat the boss during recovery and check for lingering reinforcements. | Wave spawning |
+| Arena lock | Shut the doors until everything in the room is beaten. | Barriers confine players until an encounter meets its release condition. | Raise the exit gate when all marked captains fall. | Knock the last surviving captain into a lethal pit and verify the gate opens. | Soft lock |
+| Encounter table | Roll from a list to decide which monsters I meet. | A list specifies possible encounters and their selection rules. | Give river crossings separate daytime and nighttime enemy lists. | Cross at dusk and check for entries from both lists. | Random encounter |
+| Random encounter | Surprise me with fights while I cross the map. | Chance determines whether or what opposition appears during exploration. | Guarantee several quiet steps after resolving a road ambush. | Reverse direction immediately after battle and watch for consecutive fights. | Encounter table |
+| Choke point | Give me a narrow doorway where I can hold them off. | Narrow terrain funnels movement through a small defensible space. | Place a single bridge between two broad staging areas. | Order a large squad across and check for permanent jams. | Sightline |
+| Environmental hazard | Put fire and spikes in the room for everyone to avoid. | Part of the environment can injure or hinder nearby characters. | Vent steam after the floor grates begin to whistle. | Stand just outside the marked grate and check damage boundaries. | Terrain modifier |
+| Monster closet | Hide enemies behind a wall that opens after I pass. | A hidden compartment releases enemies when a nearby event occurs. | Slide a false bookshelf aside after players collect the ledger. | Stand against the shelf and check whether enemies emerge trapped. | Spawn trigger |
+| Optional encounter | Let me skip the hard fight if I am not ready. | Players can bypass a fight without losing required progress. | Offer a guarded treasure room beside the main corridor. | Pass the room and verify the final exit still unlocks. | Critical path |
+| Horde mode | Let me survive endless enemies that keep getting harder. | Players survive repeated enemy assaults under escalating pressure. | Alternate dense swarms with armored groups between resupply breaks. | Reach late waves and compare incoming numbers with available spawn spaces. | Wave spawning |
 
 ## Game loops and pacing
 
-| Term | What someone might ask for |
-| --- | --- |
-| Core loop | Work out the few actions players repeat the whole game. |
-| Compulsion loop | Make each reward lead straight into wanting the next one. |
-| Positive feedback loop | Let a small lead grow so matches end quickly. |
-| Negative feedback loop | Help whoever is behind so matches stay close. |
-| Session length | Make one round fit into a ten minute break. |
-| Difficulty curve | Make the game get harder steadily without sudden jumps. |
-| Difficulty spike | Find the level where everyone suddenly gets stuck. |
-| Flow state | Keep it hard enough to absorb me but not frustrate me. |
-| Intensity curve | Follow big exciting moments with quiet ones. |
-| Onboarding | Teach new players the basics in the first few minutes. |
-| Risk and reward | Offer better prizes for taking the dangerous way. |
-| Meaningful choice | Make every option worth picking for a real reason. |
-| Dominant strategy | One tactic beats everything, so please fix that. |
-| Press your luck | Let me keep going for more or stop and keep it. |
-| Fail state | Decide exactly what makes the player lose. |
-| Win condition | Tell me clearly what I need to do to win. |
-| New game plus | Let me start over with my gear against tougher enemies. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Core loop | Work out the few actions players repeat the whole game. | The central cycle of actions drives most of the play experience. | Connect scouting, gathering and camp upgrades through newly reachable terrain. | Build the first upgrade and check whether scouting opportunities actually change. | Compulsion loop |
+| Compulsion loop | Make each reward lead straight into wanting the next one. | Anticipation of another reward encourages players to repeat an activity. | Show which new garden a completed harvest can fund. | Finish a harvest and check that stopping preserves earned rewards. | Core loop |
+| Positive feedback loop | Let a small lead grow so matches end quickly. | An initial change reinforces itself through the system's response. | Let captured mines fund troops for the next conquest. | Grant one extra mine and measure how quickly the lead grows. | Negative feedback loop |
+| Negative feedback loop | Help whoever is behind so matches stay close. | A system counteracts a change and reduces growing imbalances. | Raise supply costs for armies far beyond their home borders. | Expand quickly and check whether maintaining the lead becomes harder. | Positive feedback loop |
+| Session length | Make one round fit into a ten minute break. | The time spent playing in one sitting includes breaks between rounds. | Budget eight minutes for play and two for setup. | Time a first session including tutorials, results and saving. | Intensity curve |
+| Difficulty curve | Make the game get harder steadily without sudden jumps. | Challenge changes as players gain experience and advance through content. | Introduce faster enemies only after players practice dodging slower ones. | Compare completion rates immediately before and after the speed increase. | Difficulty spike |
+| Difficulty spike | Find the level where everyone suddenly gets stuck. | One encounter demands substantially more skill than surrounding challenges. | Move the first double ambush beyond a practice encounter. | Compare retries there with retries in both neighboring rooms. | Difficulty curve |
+| Flow state | Keep it hard enough to absorb me but not frustrate me. | Deep concentration can emerge when challenges match a player's developing skills. | Offer harder routes once players master the basic rhythm. | Ask skilled players where repetition or interruptions broke their concentration. | Intensity curve |
+| Intensity curve | Follow big exciting moments with quiet ones. | The pattern of excitement and relief shapes pacing over time. | Follow a noisy chase with a quiet navigation stretch. | Track whether pursuing enemies spill into the planned recovery stretch. | Difficulty curve |
+| Onboarding | Teach new players the basics in the first few minutes. | Early experiences teach players how to interact and make progress. | Let players practice climbing a low wall before crossing a gorge. | Hide prompts at the gorge and watch for stalled attempts. | Kishotenketsu structure |
+| Risk and reward | Offer better prizes for taking the dangerous way. | Potential gains influence whether players accept exposure to danger or loss. | Put extra fuel beyond a stretch of collapsing ice. | Compare detour choices with full tanks and nearly empty tanks. | Press your luck |
+| Meaningful choice | Make every option worth picking for a real reason. | Options have distinct consequences that matter to the player's goals. | Offer a rescue boat or enough lumber to rebuild the dock. | Choose each option and compare the villagers' later travel routes. | Opportunity cost |
+| Dominant strategy | One tactic beats everything, so please fix that. | One strategy performs at least as well against every opposing choice. | Make heavy shields vulnerable to attacks from several directions. | Try shield use against flanking squads and compare alternative tactics. | Min-maxing |
+| Press your luck | Let me keep going for more or stop and keep it. | Players weigh securing existing gains against risking them for more. | Allow climbers to bank crystals before each unstable ledge. | Fall after banking and verify only unbanked crystals disappear. | Risk and reward |
+| Fail state | Decide exactly what makes the player lose. | A defined game condition ends an attempt in defeat. | End the crossing when the last ferry sinks. | Sink the final ferry during docking and check the outcome. | Win condition |
+| Win condition | Tell me clearly what I need to do to win. | A specific requirement determines when players achieve victory. | Award victory after holding both towers for one uninterrupted minute. | Lose a tower just before completion and verify the timer resets. | Fail state |
+| New game plus | Let me start over with my gear against tougher enemies. | A fresh campaign carries forward selected progress from a completed one. | Keep mastered spells while resetting story keys and door states. | Cast a late spell early and check for skipped story triggers. | Prestige system |
 
 ## Level design
 
-| Term | What someone might ask for |
-| --- | --- |
-| Greybox | Build the level from plain blocks so we can test it. |
-| Critical path | Mark the main way through without any side trips. |
-| Breadcrumbing | Lead me forward with a trail of coins or lights. |
-| Leading lines | Use pipes and roads to point my eyes at the exit. |
-| Landmark | Put a tall tower somewhere so I always know where I am. |
-| Lock and key | Make me find the right item to open each door. |
-| Shortcut | Open a door back to the start once I get through. |
-| Soft lock | Make sure I can never get trapped with no way out. |
-| Point of no return | Warn me before I enter somewhere I cannot leave. |
-| Safe room | Give me a quiet place to rest where nothing attacks. |
-| Vista | Show me the castle from a cliff before I travel there. |
-| Verticality | Let me use rooftops and basements as well as the street. |
-| Sightline | Control how far players can see down each hallway. |
-| Set piece | Build one huge memorable scene like a collapsing bridge. |
-| Hub and spoke | Use one central area that leads out to each level. |
-| Kishotenketsu structure | Introduce a platform, complicate the jumps, twist the rule, then combine everything. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Greybox | Build the level from plain blocks so we can test it. | Simple temporary geometry lets designers test space and movement early. | Block out stairs and doorways using the intended character dimensions. | Carry the widest prop through every doorway and record collisions. | Critical path |
+| Critical path | Mark the main way through without any side trips. | The required route connects milestones needed to complete a level. | Mark mandatory switches before adding optional loops around them. | Ignore all side passages and verify the exit remains reachable. | Optional encounter |
+| Breadcrumbing | Lead me forward with a trail of coins or lights. | A trail of small cues guides players toward a destination. | Space lanterns so each reveals the next bend. | Approach from a side trail and watch for reversed navigation. | Leading lines |
+| Leading lines | Use pipes and roads to point my eyes at the exit. | Visible edges or patterns direct attention toward a focal point. | Align ceiling beams with the distant station entrance. | Enter from both platforms and note where players look first. | Breadcrumbing |
+| Landmark | Put a tall tower somewhere so I always know where I am. | A distinctive feature helps players recognize places and orient themselves. | Give the northern water tower an unmistakable forked roof. | View it from distant valleys and check for similar silhouettes. | Vista |
+| Lock and key | Make me find the right item to open each door. | A barrier requires a particular item or ability to pass. | Match the gate's carved emblem to its missing seal. | Spend optional keys first and verify the main gate remains accessible. | Boss key |
+| Shortcut | Open a door back to the start once I get through. | A shorter connection reduces travel through previously explored space. | Lower a ladder from the summit back to base camp. | Attempt the climb from below before releasing the ladder. | Backtracking |
+| Soft lock | Make sure I can never get trapped with no way out. | Play continues but progress becomes impossible without restarting or reloading. | Return essential dropped tools to a reachable recovery chest. | Drop the only lever into water and attempt the exit puzzle. | Point of no return |
+| Point of no return | Warn me before I enter somewhere I cannot leave. | Crossing a threshold permanently closes access to earlier opportunities. | List unfinished island quests before the last boat departs. | Cancel boarding and confirm every listed quest remains available. | Soft lock |
+| Safe room | Give me a quiet place to rest where nothing attacks. | An enclosed refuge allows recovery without immediate threats. | Keep pursuing enemies outside the infirmary's reinforced door. | Enter while chased and check whether attacks penetrate the walls. | Safe zone |
+| Vista | Show me the castle from a cliff before I travel there. | A broad view reveals distant scenery and spatial relationships. | Frame the harbor and its approach road between mountain peaks. | Use the narrowest camera view and check that both remain visible. | Landmark |
+| Verticality | Let me use rooftops and basements as well as the street. | Playable differences in elevation create routes and tactical possibilities. | Connect balconies to ground lanes with climbable drainpipes. | Check whether opponents below can spot and contest rooftop positions. | High ground advantage |
+| Sightline | Control how far players can see down each hallway. | A clear view between positions shapes awareness and exposure. | Stagger freight containers to interrupt long views across the yard. | Crouch beside each gap and check for unintended firing lanes. | Line of sight |
+| Set piece | Build one huge memorable scene like a collapsing bridge. | A deliberately staged sequence creates a distinctive moment of spectacle. | Collapse successive bridge spans behind an escaping convoy. | Stop midway and check whether falling debris blocks every escape. | Intensity curve |
+| Hub and spoke | Use one central area that leads out to each level. | A shared central area connects otherwise separate destinations. | Return each completed expedition to a market with new departures. | Finish expeditions out of order and inspect available routes. | Overworld |
+| Kishotenketsu structure | Introduce a platform, complicate the jumps, twist the rule, then combine everything. | Four stages introduce an idea, develop it, add a twist and conclude. | Teach rising lifts, chain them, reverse one, then mix directions. | Watch whether players recognize the reversal before the combined ascent. | Onboarding |
 
 ## World design and exploration
 
-| Term | What someone might ask for |
-| --- | --- |
-| Open world | Let me go anywhere from the start in any order. |
-| Biome | Split the world into deserts, forests and snowy areas. |
-| Points of interest | Scatter interesting places so there is always something nearby. |
-| Fast travel | Let me jump back to places I already visited. |
-| Day and night cycle | Make the sun set and change what happens after dark. |
-| Dynamic weather | Let storms roll in and affect how I play. |
-| Level scaling | Make enemies everywhere match how strong I am. |
-| Backtracking | Give me good reasons to return to older areas. |
-| Sequence breaking | Let clever players reach places earlier than planned. |
-| Secret area | Hide rooms behind walls for curious players to find. |
-| Collectible | Hide little trinkets around the map for me to gather. |
-| Environmental storytelling | Show what happened here through objects instead of words. |
-| World event | Make something big happen in the world now and then. |
-| Safe zone | Keep the town free from any fighting. |
-| Faction territory | Let different groups own parts of the map. |
-| Map reveal | Let me climb a tower to fill in the local map. |
-| Overworld | Give me a big map that connects towns and dungeons. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Open world | Let me go anywhere from the start in any order. | A connected world lets players choose their own routes and destinations. | Offer three visible destinations just beyond the starting village. | Visit the farthest first and check for missing introductions. | Overworld |
+| Biome | Split the world into deserts, forests and snowy areas. | A region shares environmental conditions, vegetation and characteristic wildlife. | Use salt flats and hardy shrubs to mark dry coastal ground. | Follow the coast inland and check for abrupt species changes. | Ecosystem simulation |
+| Points of interest | Scatter interesting places so there is always something nearby. | Distinct destinations invite exploration through recognizable features or potential rewards. | Place a ruined observatory where two distant trails converge. | Approach by both trails and record when the dome becomes visible. | Landmark |
+| Fast travel | Let me jump back to places I already visited. | Players skip ordinary travel between eligible locations on the map. | Activate ferry stops after players reach their docks on foot. | Travel during a storm and check that arrivals land safely. | Backtracking |
+| Day and night cycle | Make the sun set and change what happens after dark. | A recurring time cycle changes lighting and activity across the world. | Move merchants indoors as street lamps ignite at dusk. | Advance past sunset quickly and check for duplicate merchants. | Seasons |
+| Dynamic weather | Let storms roll in and affect how I play. | Weather changes during play and may alter environmental conditions. | Let heavy rain gradually fill otherwise passable stream beds. | Wait through a dry spell and confirm crossings reopen. | Exposure |
+| Level scaling | Make enemies everywhere match how strong I am. | Content adjusts its strength according to the player's level. | Limit early woodland enemies to a narrow range of levels. | Revisit at maximum level and compare woodland and mountain enemies. | Difficulty curve |
+| Backtracking | Give me good reasons to return to older areas. | Players revisit earlier locations to pursue new objectives or opportunities. | Reveal a flooded cellar that becomes accessible after finding diving gear. | Return without map markers and watch whether players recognize the cellar. | Shortcut |
+| Sequence breaking | Let clever players reach places earlier than planned. | Players reach content earlier than its expected place in progression. | Allow skilled climbers to bypass the canyon's required ferry ride. | Arrive before meeting the ferryman and inspect subsequent quest dialogue. | Soft lock |
+| Secret area | Hide rooms behind walls for curious players to find. | A concealed location rewards players who discover an unusual entrance. | Hide a garden behind a waterfall with visible stepping stones. | Approach in low light and check whether the stones remain discernible. | Collectible |
+| Collectible | Hide little trinkets around the map for me to gather. | An object contributes to a collection when found or earned. | Display recovered fossils in matching gaps along a museum wall. | Reload after pickup and verify the fossil appears only once. | Secret area |
+| Environmental storytelling | Show what happened here through objects instead of words. | Objects and spaces suggest past events through their arrangement. | Arrange overturned chairs facing a single shattered window. | Ask explorers which direction the occupants fled and what suggested it. | Foreshadowing |
+| World event | Make something big happen in the world now and then. | A shared occurrence changes conditions or activities across part of the world. | Divert nearby caravans when a landslide closes the pass. | Arrive halfway through the event and inspect caravan destinations. | Dynamic weather |
+| Safe zone | Keep the town free from any fighting. | Area rules protect occupants from specified threats or hostile actions. | Disable hostile abilities within the town's marked boundary. | Launch a projectile from outside and check damage inside. | Safe room |
+| Faction territory | Let different groups own parts of the map. | A group controls a region and influences local rules or activity. | Replace border patrols when a rival captures the local fort. | Cross the border after capture and verify patrol allegiance. | Territory control |
+| Map reveal | Let me climb a tower to fill in the local map. | Exploration or another action exposes previously hidden map information. | Reveal roads within view of each surveyed watchtower. | Survey overlapping towers and check for gaps along shared roads. | Points of interest |
+| Overworld | Give me a big map that connects towns and dungeons. | A higher level map connects individual towns, dungeons and encounters. | Represent mountain passes as routes between playable valley locations. | Leave a dungeon by its rear exit and inspect map placement. | Hub and spoke |
 
 ## Procedural generation
 
-| Term | What someone might ask for |
-| --- | --- |
-| World seed | Let friends type a code to get the same world. |
-| Noise function | Make hills look natural instead of randomly bumpy. |
-| Heightmap | Use a picture where brighter spots become taller ground. |
-| Cellular automata | Grow caves that look rough and natural from random dots. |
-| Binary space partitioning | Keep splitting the map into smaller boxes to place rooms. |
-| Wave function collapse | Fill the map with tiles that always match their neighbors. |
-| Random walk | Carve a cave by wandering around and digging as it goes. |
-| Voronoi diagram | Divide the land into uneven regions around scattered points. |
-| Poisson disk sampling | Scatter trees randomly but never too close together. |
-| Prefab room | Shuffle rooms we built by hand into a new layout. |
-| Generation constraint | Make sure every random level has a way to the exit. |
-| Shape grammar | Use simple rules that keep adding parts to make buildings. |
-| Graph grammar | Grow dungeons by repeatedly replacing simple room connections with more complex patterns. |
-| Shuffle bag | Deal out random results without long unlucky streaks. |
-| Weighted random | Make some results come up more often than others. |
-| Chunk-based world | Create the world piece by piece as I explore. |
-| Daily seed | Give everyone the same random challenge each day. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| World seed | Let friends type a code to get the same world. | An initial value drives repeatable world generation under matching settings. | Give terrain and treasure separate random sequences derived from one seed. | Explore regions in opposite orders and compare terrain landmarks. | Daily seed |
+| Noise function | Make hills look natural instead of randomly bumpy. | A function assigns varying values to coordinates, often with smooth local changes. | Combine broad rolling hills with weaker variations for surface detail. | Sample both sides of a map boundary and inspect height jumps. | Heightmap |
+| Heightmap | Use a picture where brighter spots become taller ground. | A grid stores surface elevation at each horizontal position. | Reserve a middle elevation for the shoreline across adjacent islands. | Inspect low resolution slopes for steps that block walking. | Noise function |
+| Cellular automata | Grow caves that look rough and natural from random dots. | Cells update their states according to rules involving neighboring cells. | Fill cave cells surrounded by at least five solid neighbors. | Repeat a generation step in reverse scan order and compare maps. | Random walk |
+| Binary space partitioning | Keep splitting the map into smaller boxes to place rooms. | Repeated cuts divide space into a hierarchy of paired regions. | Place rooms inside final regions and connect sibling branches with corridors. | Use a very narrow map and inspect the smallest room sizes. | Voronoi diagram |
+| Wave function collapse | Fill the map with tiles that always match their neighbors. | A generator narrows neighboring tile options as it commits local choices. | Allow river bends only beside tiles with matching water edges. | Force incompatible endpoints and verify the generator retries or reports failure. | Generation constraint |
+| Random walk | Carve a cave by wandering around and digging as it goes. | Successive random steps trace a path through a space. | Start a tunnel digger at the entrance and favor unexplored directions. | Count reachable floor cells when the digger starts near a corner. | Cellular automata |
+| Voronoi diagram | Divide the land into uneven regions around scattered points. | Each region contains locations closest to its associated reference point. | Assign farmland to the nearest village using village centers as sites. | Inspect an equidistant plot and verify consistent ownership across reloads. | Binary space partitioning |
+| Poisson disk sampling | Scatter trees randomly but never too close together. | Randomly distributed sample points maintain a specified minimum separation. | Reserve a canopy width between potential tree centers. | Measure nearest neighbors across the borders of independently populated regions. | Noise function |
+| Prefab room | Shuffle rooms we built by hand into a new layout. | A prepared room layout can appear in different generated arrangements. | Label door sockets by width and permitted approach direction. | Rotate each room and verify doorways still connect without gaps. | Generation constraint |
+| Generation constraint | Make sure every random level has a way to the exit. | A required condition limits which generated results are acceptable. | Reject layouts with a mandatory key beyond its own gate. | Generate a single corridor and verify the key precedes its lock. | Wave function collapse |
+| Shape grammar | Use simple rules that keep adding parts to make buildings. | Rules transform geometric shapes into more elaborate forms. | Split wide building faces into repeating window and column sections. | Apply the rules to narrow walls and inspect overlapping windows. | Graph grammar |
+| Graph grammar | Grow dungeons by repeatedly replacing simple room connections with more complex patterns. | Replacement rules expand patterns of nodes and connections into larger structures. | Replace a corridor link with two paths sharing an exit. | Traverse both branches and confirm each reaches the original destination. | Shape grammar |
+| Shuffle bag | Deal out random results without long unlucky streaks. | Random draws consume a fixed collection before it refills. | Put one copy of each weather pattern into every bag. | Check each complete bag contains every pattern once. Repeats across refills are allowed. | Weighted random |
+| Weighted random | Make some results come up more often than others. | Relative weights determine how likely each available outcome is. | Give common herbs three times the weight of rare herbs. | Set one weight to zero and check that outcome never appears. | Shuffle bag |
+| Chunk-based world | Create the world piece by piece as I explore. | The world divides into sections that can load or generate independently. | Load neighboring sections before travelers reach the current boundary. | Race across several boundaries and watch for missing ground. | World seed |
+| Daily seed | Give everyone the same random challenge each day. | A date determines the starting value for a shared generated challenge. | Publish a universal reset time and preserve active attempts through rollover. | Start across time zones and compare layouts before the shared reset. | World seed |
 
 ## Narrative structure
 
-| Term | What someone might ask for |
-| --- | --- |
-| Three-act structure | Give the story a setup, a struggle and an ending. |
-| Inciting incident | Start with an event that forces the hero to act. |
-| Character arc | Make the hero change because of what happens to them. |
-| Foreshadowing | Drop small hints about the betrayal before it happens. |
-| Plot twist | Surprise players with a reveal that changes everything. |
-| Multiple endings | Finish the story differently depending on what I did. |
-| Narrative foldback | Let choices split the story, then bring it back together. |
-| Illusion of choice | Make choices feel big even if the plot stays the same. |
-| Player agency | Make me feel my decisions really steer the story. |
-| Ludonarrative dissonance | The hero acts kind in scenes but hurts everyone in play. |
-| Silent protagonist | Keep the hero quiet so players can imagine themselves. |
-| Unreliable narrator | Have the storyteller lie so players start to doubt them. |
-| Frame story | Tell the adventure as someone remembering it years later. |
-| Codex | Keep a book of background facts I unlock by exploring. |
-| Audio log | Leave recordings around that tell me what happened. |
-| Cold open | Start in the middle of the action before explaining anything. |
-| Epilogue | Show what happened to everyone after the final battle. |
-| Story beat | List the key moments each chapter has to hit. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Three-act structure | Give the story a setup, a struggle and an ending. | A story moves through setup, growing confrontation and resolution. | Build chapters around losing a home, seeking allies and reclaiming it. | Skip optional missions and verify each turning point still makes sense. | Story beat |
+| Inciting incident | Start with an event that forces the hero to act. | A disruptive event sets the main conflict in motion. | Have the town clock stop on the morning of the coronation. | Ask players what changed and why they must act now. | Cold open |
+| Character arc | Make the hero change because of what happens to them. | Experiences reshape a character's beliefs or behavior over time. | Let a distrustful captain gradually delegate increasingly important decisions. | Compare early and late orders for evidence of growing trust. | Story beat |
+| Foreshadowing | Drop small hints about the betrayal before it happens. | Earlier details prepare audiences for a development that comes later. | Show a sealed escape hatch before the ship starts flooding. | After evacuation, ask players which earlier detail hinted at survival. | Plot twist |
+| Plot twist | Surprise players with a reveal that changes everything. | A surprise changes how players understand earlier events or present stakes. | Reveal that the supposed invader sent the distress signal. | Replay the opening transmission and check for impossible contradictions. | Foreshadowing |
+| Multiple endings | Finish the story differently depending on what I did. | Different player actions or outcomes lead to distinct story conclusions. | Base the city's fate on which bridges players preserved. | Destroy every bridge and check whether the evacuation ending still plays. | Epilogue |
+| Narrative foldback | Let choices split the story, then bring it back together. | Separate story branches converge at a shared later event. | Bring rival rescue routes together at the same dockside hearing. | Take each route and verify witnesses remember the correct rescue. | Illusion of choice |
+| Illusion of choice | Make choices feel big even if the plot stays the same. | Choices suggest different consequences while their underlying outcomes remain fixed. | Let several farewell tones lead to the same scheduled departure. | Select every farewell and check for promises of unavailable routes. | Player agency |
+| Player agency | Make me feel my decisions really steer the story. | Players can intentionally influence events through decisions and actions. | Let players redirect relief supplies toward either of two settlements. | Compare both settlements after delivery for visible consequences. | Meaningful choice |
+| Ludonarrative dissonance | The hero acts kind in scenes but hurts everyone in play. | What gameplay encourages conflicts with what the story asserts. | Offer peaceful rewards when the protagonist vows to avoid violence. | Complete a chapter peacefully and check whether dialogue assumes casualties. | Player agency |
+| Silent protagonist | Keep the hero quiet so players can imagine themselves. | The central playable character communicates little or no spoken dialogue. | Use gestures to let the protagonist accept or decline help. | Mute supporting voices and check whether each response remains distinguishable. | Dialogue tree |
+| Unreliable narrator | Have the storyteller lie so players start to doubt them. | A storyteller's account may mislead through bias, error or deliberate deception. | Place a dated portrait that contradicts the witness's claimed absence. | Ask players which independent clue caused them to question the account. | Plot twist |
+| Frame story | Tell the adventure as someone remembering it years later. | An outer narrative supplies context for another story told within it. | Return to a courtroom between playable sections of witness testimony. | Resume midchapter and check whether players recognize the current time period. | Unreliable narrator |
+| Codex | Keep a book of background facts I unlock by exploring. | An accessible reference collects information about the world and its inhabitants. | Unlock illustrated entries after examining unfamiliar ruins or creatures. | Read entries early and check for revelations from later chapters. | Audio log |
+| Audio log | Leave recordings around that tell me what happened. | A recorded message conveys story details through a character's voice. | Save interrupted recordings with a replay option and transcript. | Trigger combat halfway through and verify the ending remains accessible. | Codex |
+| Cold open | Start in the middle of the action before explaining anything. | A story opens directly on events before providing full context. | Begin aboard a runaway train before introducing its passengers. | Watch whether newcomers can identify the immediate goal before introductions. | Inciting incident |
+| Epilogue | Show what happened to everyone after the final battle. | A closing section explores consequences after the main conflict ends. | Show how each rescued artisan rebuilt part of town. | Leave an artisan behind and check for impossible appearances. | Multiple endings |
+| Story beat | List the key moments each chapter has to hit. | A meaningful moment changes the direction or understanding of a scene. | Make a broken promise turn a negotiation into an escape. | Skip the negotiation options and confirm the betrayal still registers. | Three-act structure |
 
 ## Quests and dialogue
 
-| Term | What someone might ask for |
-| --- | --- |
-| Main quest | Give me one big story goal to follow throughout. |
-| Side quest | Add smaller optional jobs for people I meet. |
-| Fetch quest | Have someone ask me to bring back an item. |
-| Escort quest | Make me protect a traveler until they arrive safely. |
-| Quest chain | Link several jobs so each one leads to the next. |
-| Quest giver | Let villagers offer me jobs when I talk to them. |
-| Bounty board | Put up a board with small paid jobs to choose from. |
-| Timed quest | Make me finish this job before sunset or it fails. |
-| Quest prerequisite | Only offer this job after I finish an earlier one. |
-| Dialogue tree | Let me pick replies that lead to different answers. |
-| Hub dialogue | Let me ask questions in any order and come back for more. |
-| Skill check | Roll against my charm to see if my lie works. |
-| Karma system | Track whether I act good or evil. |
-| Reputation system | Make towns treat me better after I help them. |
-| Interrogation | Let me question a suspect and catch them lying. |
-| Evidence board | Let me connect clues to work out who did it. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Main quest | Give me one big story goal to follow throughout. | A central assignment advances the primary storyline toward its resolution. | Keep the missing expedition's latest lead visible in the journal. | Return after several side jobs and check the displayed destination. | Side quest |
+| Side quest | Add smaller optional jobs for people I meet. | An optional assignment offers additional stories, challenges or rewards. | Let players repair a village kiln for access to decorative tiles. | Decline repairs and verify the central campaign remains completable. | Main quest |
+| Fetch quest | Have someone ask me to bring back an item. | The objective requires obtaining and delivering a specified object. | Accept rare flowers gathered before speaking to the herbalist. | Start with enough flowers and confirm immediate delivery is possible. | Side quest |
+| Escort quest | Make me protect a traveler until they arrive safely. | A companion must reach a destination under the player's protection. | Have the traveler wait at safe corners during nearby combat. | Rush through several turns and check whether the traveler becomes stranded. | Companion AI |
+| Quest chain | Link several jobs so each one leads to the next. | Linked assignments unlock successive objectives through earlier completions. | Use a repaired beacon to attract the next mission's ship. | Reload after repairs and confirm the ship arrives only once. | Quest prerequisite |
+| Quest giver | Let villagers offer me jobs when I talk to them. | A character offers an assignment and explains its objectives. | Give the ferryman a distinct request before the usual travel menu. | Decline once and verify the ferryman still offers normal passage. | Bounty board |
+| Bounty board | Put up a board with small paid jobs to choose from. | A shared noticeboard lists available contracts and their rewards. | Pin region names and payment amounts beside each target. | Accept the same posting from two towns and check for duplicate payouts. | Quest giver |
+| Timed quest | Make me finish this job before sunset or it fails. | An objective must be completed within a specified time limit. | Display remaining daylight beside the delivery objective until sunset. | Hand over the package exactly at sunset and verify one outcome. | Quest prerequisite |
+| Quest prerequisite | Only offer this job after I finish an earlier one. | A condition must be satisfied before an assignment becomes available. | Require proof of guild membership before offering private contracts. | Lose membership before acceptance and check whether private contracts disappear. | Quest chain |
+| Dialogue tree | Let me pick replies that lead to different answers. | Branching reply options determine which conversational exchanges become available next. | Give each accusation a distinct response and an exit option. | Follow the most hostile branch and check for trapped conversations. | Hub dialogue |
+| Hub dialogue | Let me ask questions in any order and come back for more. | A central conversation menu lets players revisit independent topics. | Mark answered questions and return to the topic list after replies. | Ask questions in reverse order and listen for assumed prior knowledge. | Dialogue tree |
+| Skill check | Roll against my charm to see if my lie works. | An ability score helps determine whether a challenging action succeeds. | Compare a persuasion roll plus charm against the guard's resolve. | Match the target exactly and verify the displayed tie rule. | Saving throw |
+| Karma system | Track whether I act good or evil. | A moral evaluation of player actions affects later outcomes. | Let acts of mercy gradually change a spirit's judgment. | Repeat one pardon through dialogue and check for duplicate credit. | Reputation system |
+| Reputation system | Make towns treat me better after I help them. | Groups track standing with players based on their past behavior. | Give harbor workers separate opinions from inland merchants. | Help one guild and inspect prices at an unrelated guild. | Karma system |
+| Interrogation | Let me question a suspect and catch them lying. | Targeted questioning seeks information or exposes inconsistencies in a person's account. | Unlock a follow-up question when testimony conflicts with a receipt. | Find the receipt first and verify the contradiction remains available. | Evidence board |
+| Evidence board | Let me connect clues to work out who did it. | A visual workspace helps players organize clues and connect deductions. | Let players pin testimony beside dated records and label connections. | Remove a key link and check whether dependent conclusions remain marked. | Interrogation |
 
 ## Progression and unlocks
 
-| Term | What someone might ask for |
-| --- | --- |
-| Experience points | Give me points for winning that help me grow stronger. |
-| Level cap | Set a highest level that nobody can go past. |
-| Skill tree | Let me choose new abilities along branching paths. |
-| Tech tree | Make me research basic tools before advanced ones. |
-| Milestone leveling | Level me up at story moments instead of for kills. |
-| Unlockable | Give me new characters as I keep playing. |
-| Achievement | Give me a badge for doing something special. |
-| Prestige system | Let me reset my progress for a permanent bonus. |
-| Catch-up mechanic | Help people who started late reach the others faster. |
-| Diminishing returns | Make each extra point help a little less than before. |
-| Power creep | Newer items keep making the old ones useless. |
-| Respec | Let me undo my skill choices and pick again. |
-| Soft cap | Slow my gains a lot after a certain point. |
-| Grind | Players have to repeat the same fight too many times. |
-| Star rating | Give me up to three stars for how well I did. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Experience points | Give me points for winning that help me grow stronger. | Earned points accumulate toward character advancement or new abilities. | Grant exploration experience on the first visit to each shrine. | Enter one shrine repeatedly and check for extra experience. | Milestone leveling |
+| Level cap | Set a highest level that nobody can go past. | A fixed maximum prevents advancement beyond a particular level. | Show the final level reward before retiring the progress bar. | Earn several levels at once just below the limit and inspect overflow. | Soft cap |
+| Skill tree | Let me choose new abilities along branching paths. | Connected ability choices open new branches as players invest points. | Split defensive training into shield mastery and evasive footwork. | Refund a shared prerequisite and inspect dependent abilities on both branches. | Tech tree |
+| Tech tree | Make me research basic tools before advanced ones. | Research dependencies determine which technologies a civilization can develop next. | Require both metallurgy and wheelmaking before unlocking armored wagons. | Research only wheelmaking and confirm the wagon project stays locked. | Skill tree |
+| Milestone leveling | Level me up at story moments instead of for kills. | Specific accomplishments trigger advancement directly at designated milestones. | Advance the party whenever it restores a regional beacon. | Restore beacons in reverse order and count party level gains. | Experience points |
+| Unlockable | Give me new characters as I keep playing. | Previously inaccessible content becomes available after meeting a condition. | Open the cartographer character after mapping every coastal island. | Complete the last survey offline and inspect the character roster. | Achievement |
+| Achievement | Give me a badge for doing something special. | A recorded distinction recognizes a specific feat or milestone. | Award a badge for crossing the desert without using water. | Drink on the final step and check whether the badge appears. | Unlockable |
+| Prestige system | Let me reset my progress for a permanent bonus. | Players exchange accumulated progress for lasting benefits through a reset. | Preview retained relics and lost upgrades before confirming rebirth. | Reset twice and compare actual relic counts with both previews. | New game plus |
+| Catch-up mechanic | Help people who started late reach the others faster. | Players who fall behind receive help closing the progress gap. | Increase training rewards below the group's median level. | Cross the median during training and verify the bonus ends. | Negative feedback loop |
+| Diminishing returns | Make each extra point help a little less than before. | Each additional investment yields a smaller improvement than the previous one. | Reduce the speed gained from each successive engine upgrade. | Under identical conditions, verify the fifth upgrade adds less speed than the first. | Soft cap |
+| Power creep | Newer items keep making the old ones useless. | New additions gradually outclass older options and raise overall power. | Give new blades situational reach advantages with slower recovery. | Compare old and new blades against identical groups and lone targets. | Dominant strategy |
+| Respec | Let me undo my skill choices and pick again. | Players can reallocate points previously committed to character choices. | Preview refunded points and lost abilities before rebuilding a character. | Cancel a reset and verify the original ability bar survives. | Skill tree |
+| Soft cap | Slow my gains a lot after a certain point. | Gains slow substantially beyond a threshold while further growth remains possible. | Halve health gains from endurance points beyond thirty. | Compare health changes from points thirty and thirty-one. | Level cap |
+| Grind | Players have to repeat the same fight too many times. | Advancement requires repeating familiar activities many times for incremental rewards. | Offer several mission types that contribute to the same upgrade. | Count repeated encounters required when players skip optional bonus objectives. | Experience points |
+| Star rating | Give me up to three stars for how well I did. | A small number of stars summarizes performance against defined goals. | Assign separate stars for completion, speed and collecting every relic. | Earn different stars on separate runs and check retained progress. | Achievement |
 
 ## RPG stats and builds
 
-| Term | What someone might ask for |
-| --- | --- |
-| Attribute | Give characters strength, speed and wisdom numbers. |
-| Derived stat | Work out my health from my toughness automatically. |
-| Character class | Let me pick between a knight, a thief and a wizard. |
-| Multiclassing | Let me mix two jobs on the same character. |
-| Perk | Let me pick a small permanent bonus when I level up. |
-| Trait | Give each character a quirk that helps and hurts them. |
-| Passive ability | Give me a bonus that always works without pressing anything. |
-| Status effect | Let attacks leave enemies poisoned, asleep or frozen. |
-| Buff | Let me drink something that makes me stronger for a while. |
-| Debuff | Let me curse an enemy so it gets weaker. |
-| Elemental affinity | Give my fire mage a bonus when casting fire spells. |
-| Damage resistance | Make some armor better against heat or poison. |
-| Saving throw | Give me a lucky roll to avoid the worst of a spell. |
-| Dice pool | Roll more dice the better I am at something. |
-| Point buy | Give me points to spend on my starting abilities. |
-| Min-maxing | Players dump everything into one strength and ignore the rest. |
-| Glass cannon | Let me play someone who hits hard but breaks easily. |
-| Party composition | Make me build a team that covers each other's weak spots. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Attribute | Give characters strength, speed and wisdom numbers. | A basic character score represents a quality such as strength. | Use agility to govern balance on narrow walkways. | Compare crossings with identical gear and different agility values. | Derived stat |
+| Derived stat | Work out my health from my toughness automatically. | A calculated character value depends on other scores or modifiers. | Compute carrying capacity from strength and equipped pack size. | Remove the pack while loaded and check the displayed limit. | Attribute |
+| Character class | Let me pick between a knight, a thief and a wizard. | A character category defines characteristic abilities, strengths and play styles. | Give wardens protective barriers and scouts tools for reconnaissance. | Play the opening encounter with each class and compare available actions. | Multiclassing |
+| Multiclassing | Let me mix two jobs on the same character. | A single character combines abilities or advancement from multiple classes. | Allow a secondary discipline after mastering one primary skill. | Learn the same passive through both classes and check for double benefits. | Character class |
+| Perk | Let me pick a small permanent bonus when I level up. | A chosen benefit modifies a specific aspect of character performance. | Offer faster reloading after a successful dodge as a reward. | Dodge during an ongoing reload and check when the bonus applies. | Passive ability |
+| Trait | Give each character a quirk that helps and hurts them. | A distinguishing character quality shapes behavior, strengths or weaknesses. | Give nocturnal scouts sharper night vision and slower daytime recovery. | Rest across sunrise and inspect the recovery rate change. | Perk |
+| Passive ability | Give me a bonus that always works without pressing anything. | A learned effect operates without a dedicated activation command. | Restore a little stamina whenever the character lands a parry. | Block without parrying and verify stamina stays unchanged. | Perk |
+| Status effect | Let attacks leave enemies poisoned, asleep or frozen. | An applied condition changes a character's capabilities or behavior. | Give freezing a visible timer and suspend movement during its duration. | Apply a second freeze and check for lingering movement restrictions. | Debuff |
+| Buff | Let me drink something that makes me stronger for a while. | A beneficial effect improves a character's performance while active. | Increase movement speed briefly after drinking a wind potion. | Drink twice and compare final speed after both effects expire. | Debuff |
+| Debuff | Let me curse an enemy so it gets weaker. | A harmful effect reduces capabilities or imposes a disadvantage. | Have sticky webs shorten jumps until players leave the patch. | Cross overlapping webs and check that jumping recovers upon leaving. | Buff |
+| Elemental affinity | Give my fire mage a bonus when casting fire spells. | A character has a special relationship with a particular element. | Give storm specialists reduced costs for casting lightning spells. | Equip a mixed element spell and inspect the applied discount. | Damage resistance |
+| Damage resistance | Make some armor better against heat or poison. | Protection reduces incoming harm from specific sources or damage types. | Apply heat resistance only to the burning portion of a strike. | Compare physical damage before and after equipping a fireproof cloak. | Elemental affinity |
+| Saving throw | Give me a lucky roll to avoid the worst of a spell. | A defensive roll determines whether a character avoids or reduces an effect. | Let a successful reflex roll halve falling debris damage. | Force a successful roll and inspect rounding on odd damage values. | Skill check |
+| Dice pool | Roll more dice the better I am at something. | Several dice rolled together determine the result of an action. | Add one die per training rank and count high results. | Attempt the action without training and verify the minimum roll rule. | Saving throw |
+| Point buy | Give me points to spend on my starting abilities. | Players distribute a fixed budget among starting character options. | Charge extra points for exceptionally high starting scores. | Undo an expensive increase and compare the refund with its cost. | Min-maxing |
+| Min-maxing | Players dump everything into one strength and ignore the rest. | Players maximize chosen strengths while minimizing investment in other capabilities. | Give neglected endurance a visible effect on sustained attacks. | Compare sustained damage across consecutive fights for balanced and attack-only builds. | Glass cannon |
+| Glass cannon | Let me play someone who hits hard but breaks easily. | A build trades resilience for exceptionally strong offensive capabilities. | Pair powerful charged blasts with a long vulnerable recovery. | Miss a blast at close range and measure time available to escape. | Min-maxing |
+| Party composition | Make me build a team that covers each other's weak spots. | The selected combination of characters determines a group's collective capabilities. | Preview missing healing and disruption abilities before departure. | Deploy without a healer and verify alternative recovery options remain usable. | Enemy composition |
 
 ## Game economies
 
-| Term | What someone might ask for |
-| --- | --- |
-| Resource faucet | List every way new money comes into the game. |
-| Soft currency | Give me common coins I earn just by playing. |
-| Hard currency | Let me buy premium gems with real money. |
-| Inflation | Everyone is rich now and prices mean nothing. |
-| Supply and demand | Make prices rise when lots of people want something. |
-| Vendor | Let me sell junk to a shopkeeper for a fair price. |
-| Buyback | Let me get back something I sold by mistake. |
-| Bartering | Let me trade goods directly without using money. |
-| Upkeep cost | Make me pay a little every day to keep my army. |
-| Opportunity cost | Make buying one thing mean giving up another. |
-| Price scaling | Make each extra copy cost more than the last. |
-| Interest | Pay me a bonus for saving my money each round. |
-| Debt | Let me borrow money now and pay back more later. |
-| Wallet cap | Limit how much money I can carry at once. |
-| Trade route | Let me earn money by carrying goods between towns. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Resource faucet | List every way new money comes into the game. | A source introduces newly created resources into the game economy. | Record coins created by quest rewards separately from player trades. | Trade the same coins repeatedly and check total issuance stays unchanged. | Inflation |
+| Soft currency | Give me common coins I earn just by playing. | A common currency circulates through ordinary gameplay and routine purchases. | Pay race prizes in coins accepted at repair shops. | Finish last with a damaged vehicle and compare winnings against repair costs. | Hard currency |
+| Hard currency | Let me buy premium gems with real money. | A premium currency often available for purchase funds selected transactions. | Display the gem balance remaining after a cosmetic purchase. | Cancel a purchase and verify both balance and ownership remain unchanged. | Soft currency |
+| Inflation | Everyone is rich now and prices mean nothing. | Rising prices across goods reduce the purchasing power of currency. | Track the weekly cost of a consistent basket of staples. | Double coin rewards and compare staple prices over several market cycles. | Resource faucet |
+| Supply and demand | Make prices rise when lots of people want something. | Prices respond to available stock and buyers' willingness to purchase. | Raise local grain prices as orders outpace warehouse deliveries. | Deliver a large surplus and check whether prices settle back down. | Inflation |
+| Vendor | Let me sell junk to a shopkeeper for a fair price. | A merchant exchanges inventory or currency with players. | Show each item's sell value beside the merchant's available funds. | Offer an unaffordable stack and verify the merchant cannot overspend or take unpaid items. | Buyback |
+| Buyback | Let me get back something I sold by mistake. | Players can recover recently sold items through a reversal purchase. | Keep the last ten sales with their original item properties. | Repurchase an enchanted blade and compare its exact bonuses. | Vendor |
+| Bartering | Let me trade goods directly without using money. | Participants exchange goods or services directly without requiring common currency. | Let fishers offer fresh catches in exchange for rope. | Swap equal stacks between full inventories and verify no items vanish or duplicate. | Vendor |
+| Upkeep cost | Make me pay a little every day to keep my army. | A recurring expense maintains an existing asset, service or force. | Deduct daily rations for each soldier at dawn. | Dismiss half the army before dawn and inspect the next deduction. | Attrition |
+| Opportunity cost | Make buying one thing mean giving up another. | Choosing one option sacrifices the benefits of the best available alternative. | Let one spring harvest fund either irrigation or additional workers. | Compare both purchases and check whether either immediately funds the other. | Meaningful choice |
+| Price scaling | Make each extra copy cost more than the last. | An item's cost changes according to a defined progression or quantity. | Increase each additional warehouse permit by a fixed number of coins. | Compare buying three permits together with three individual purchases. | Supply and demand |
+| Interest | Pay me a bonus for saving my money each round. | A balance earns or incurs an additional amount over time. | Award one coin per complete ten saved at round end. | End rounds with nine and ten coins and compare payouts. | Debt |
+| Debt | Let me borrow money now and pay back more later. | Borrowed resources create an obligation to repay them later. | Deduct a stated portion of future quest rewards until repayment. | Earn more than the final installment and check the remaining reward. | Interest |
+| Wallet cap | Limit how much money I can carry at once. | A fixed limit bounds how much currency a player can hold. | Display excess quest payment before allowing players to claim it. | Claim a reward one coin below capacity and inspect the remainder. | Storage capacity |
+| Trade route | Let me earn money by carrying goods between towns. | A repeatable connection moves goods between markets for exchange. | Send coastal salt inland and return with mountain wool. | Compare round trip profits after including transport fees and losses. | Supply and demand |
 
 ## Loot and items
 
-| Term | What someone might ask for |
-| --- | --- |
-| Loot table | Decide what each monster can drop and how often. |
-| Drop rate | Make the rare sword show up less often. |
-| Rarity tier | Color items so I can tell common from legendary. |
-| Pity timer | Promise me a good drop after enough bad luck. |
-| Random affix | Give found weapons random bonuses so each is different. |
-| Item set bonus | Reward me for wearing matching pieces together. |
-| Unique item | Make one special ring with a power nothing else has. |
-| Item level | Give gear a number that shows how strong it is. |
-| Smart loot | Mostly drop things my character can actually use. |
-| Treasure chest | Put a box of goodies at the end of the cave. |
-| Boss key | Make me find a special key before the last room. |
-| Consumable | Give me potions that are used up when I drink them. |
-| Socketing | Let me put gems into my sword for extra powers. |
-| Item identification | Keep found items a mystery until I check them. |
-| Cursed item | Give me a strong item that comes with a nasty catch. |
-| Salvage | Let me break old gear into useful parts. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Loot table | Decide what each monster can drop and how often. | A reward list defines possible drops and how selections occur. | Roll crafting materials separately from a single equipment choice. | Defeat a foe with no eligible equipment and inspect material drops. | Drop rate |
+| Drop rate | Make the rare sword show up less often. | The probability of receiving an item applies to a defined reward opportunity. | List the chance per defeated captain beside each rare reward. | Count eligible captain defeats separately from ordinary kills when measuring drops. | Loot table |
+| Rarity tier | Color items so I can tell common from legendary. | A category groups items by how uncommon or exceptional they are. | Give each tier a named label and a matching inventory color. | Upgrade a common item and verify its level and rarity stay independent. | Item level |
+| Pity timer | Promise me a good drop after enough bad luck. | Repeated unsuccessful attempts increase or guarantee a future qualifying reward. | Guarantee a rare relic on the tenth eligible empty attempt. | Earn a relic on attempt nine and check that the counter resets. | Drop rate |
+| Random affix | Give found weapons random bonuses so each is different. | A randomly selected modifier changes the properties of an item. | Limit speed modifiers to boots, gloves and lightweight weapons. | Generate heavy axes and look for forbidden speed modifiers. | Enchanting |
+| Item set bonus | Reward me for wearing matching pieces together. | Equipping several matching items unlocks an additional benefit. | Activate frost protection when three distinct winter pieces are worn. | Equip two identical rings and a winter coat. Verify protection starts only after replacing one ring with winter boots. | Socketing |
+| Unique item | Make one special ring with a power nothing else has. | A specially designed item carries a distinctive identity or effect. | Give a named compass the ability to locate buried gates. | Equip an ordinary compass and check whether hidden markers persist. | Random affix |
+| Item level | Give gear a number that shows how strong it is. | A numeric equipment rating indicates a place in gear progression. | Use equipment level to bound the range of armor values. | Compare same-level helmets for values outside the stated range. | Rarity tier |
+| Smart loot | Mostly drop things my character can actually use. | Reward selection favors items suited to the recipient's current character. | Increase the weight of weapons usable by the active class. | Switch classes before opening a cache and inspect eligible rewards. | Loot table |
+| Treasure chest | Put a box of goodies at the end of the cave. | An openable container holds rewards for whoever discovers or reaches it. | Store the rolled contents until the player collects every item. | Leave one item inside and reopen after saving to check for duplicates. | Loot table |
+| Boss key | Make me find a special key before the last room. | A special key grants access to a major opponent's chamber. | Place the guardian seal beyond the dungeon's final traversal challenge. | Spend every ordinary key and verify the seal still opens the chamber. | Lock and key |
+| Consumable | Give me potions that are used up when I drink them. | Using an item spends the item or one of its charges. | Consume a healing flask only when its effect takes hold. | Interrupt drinking midway and compare remaining charges against restored health. | Item durability |
+| Socketing | Let me put gems into my sword for extra powers. | Equipment accepts inserted components that modify its properties. | Let round gems add elemental effects to matching weapon slots. | Remove a gem and check whether its effect survives weapon swaps. | Enchanting |
+| Item identification | Keep found items a mystery until I check them. | An inspection reveals previously hidden properties of a discovered object. | Let scholars reveal a relic's effects for a stated fee. | Identify one of two identical looking rings and inspect the other. | Cursed item |
+| Cursed item | Give me a strong item that comes with a nasty catch. | An item imposes a harmful consequence on its owner or wearer. | Bind a powerful sword to its wielder until a ritual ends. | Switch equipment sets and check whether the bound sword can disappear. | Item identification |
+| Salvage | Let me break old gear into useful parts. | Dismantling unwanted items returns materials for other uses. | Show recovered metals and any lost enchantments before dismantling. | Salvage stacked tools and compare received materials against the preview. | Refining |
 
 ## Crafting and gathering
 
-| Term | What someone might ask for |
-| --- | --- |
-| Crafting recipe | Tell me which ingredients make a healing potion. |
-| Crafting station | Make me use a forge to build metal tools. |
-| Crafting queue | Let me line up several items to be made in order. |
-| Resource node | Put rocks around the map that I can mine. |
-| Node respawn | Make chopped trees grow back after a few days. |
-| Tool tier | Make me need a better pickaxe for harder rock. |
-| Refining | Turn raw ore into bars before I can use it. |
-| Blueprint | Let me find plans that teach me new things to build. |
-| Enchanting | Let me add magic powers to gear I already own. |
-| Item upgrade | Let me spend materials to make my favorite sword stronger. |
-| Alchemy | Let me brew herbs together to get strange effects. |
-| Cooking system | Let me combine ingredients into meals that help me. |
-| Fishing minigame | Make catching a fish a small test of skill. |
-| Foraging | Let me pick berries and mushrooms as I walk around. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Crafting recipe | Tell me which ingredients make a healing potion. | A formula specifies the inputs and output of a crafting action. | List interchangeable fibers together beside the required length of cord. | Supply mixed fiber types and check whether the recipe counts both. | Blueprint |
+| Crafting station | Make me use a forge to build metal tools. | A dedicated work area enables particular production tasks. | Offer metal casting only near a lit furnace. | Extinguish the furnace during casting and inspect unfinished materials. | Crafting queue |
+| Crafting queue | Let me line up several items to be made in order. | An ordered list holds production jobs awaiting their turn. | Reserve ingredients when each job enters the workbench queue. | Cancel a middle job and verify only its ingredients return. | Research queue |
+| Resource node | Put rocks around the map that I can mine. | A particular world object yields materials when harvested. | Show exposed copper veins on rocks that still contain ore. | Have two miners strike the last deposit and count awarded ore. | Node respawn |
+| Node respawn | Make chopped trees grow back after a few days. | A depleted gathering source becomes available again after some interval. | Regrow tree stumps after three completed dawns in the world. | Leave the forest for four days and check for mature trees. | Resource node |
+| Tool tier | Make me need a better pickaxe for harder rock. | A tool's grade determines which materials it can harvest effectively. | Mark dense stone with the minimum required pick grade. | Try the grade directly below the requirement and inspect tool wear. | Item upgrade |
+| Refining | Turn raw ore into bars before I can use it. | Processing converts raw resources into more usable materials. | Smelt three chunks of ore into one metal bar. | Smelt eight chunks and verify two remain after two bars. | Crafting recipe |
+| Blueprint | Let me find plans that teach me new things to build. | A discovered plan unlocks instructions for producing a specific object. | Unlock bridge construction when players study the engineer's drawings. | Find a duplicate plan and check for repeated unlock rewards. | Crafting recipe |
+| Enchanting | Let me add magic powers to gear I already own. | Magical treatment grants equipment new effects or improved properties. | Let smiths replace a blade's existing elemental enchantment for dust. | Replace fire with frost and inspect attacks for residual burning. | Socketing |
+| Item upgrade | Let me spend materials to make my favorite sword stronger. | An improvement raises the capabilities of an existing piece of equipment. | Increase a bow's draw speed while preserving its fitted gems. | Upgrade a socketed bow and compare gem count and firing interval. | Enchanting |
+| Alchemy | Let me brew herbs together to get strange effects. | Ingredient combinations create potions or substances with special effects. | Combine herbs sharing a property to reveal that effect. | Reverse ingredient order and compare the resulting potion properties. | Cooking system |
+| Cooking system | Let me combine ingredients into meals that help me. | Players prepare food from ingredients using rules that determine meal benefits. | Make hearty stews restore more stamina when served warm. | Compare fresh and cooled portions cooked from the same batch. | Alchemy |
+| Fishing minigame | Make catching a fish a small test of skill. | A short interactive challenge determines whether players land a catch. | Let players ease line tension when a hooked fish dives. | Hold maximum tension through a dive and watch for line breakage. | Foraging |
+| Foraging | Let me pick berries and mushrooms as I walk around. | Players gather naturally occurring resources while exploring the environment. | Cluster edible mushrooms near damp logs on shaded trails. | Revisit recently picked logs and check for immediate duplicate harvests. | Resource node |
 
 ## Survival
 
-| Term | What someone might ask for |
-| --- | --- |
-| Hunger meter | Make me eat regularly or start getting weak. |
-| Fatigue | Make me slower and clumsier if I never sleep. |
-| Exposure | Make me freeze in the snow without warm clothes. |
-| Sanity meter | Make my character see strange things when scared too long. |
-| Item durability | Make tools wear out and break after lots of use. |
-| Food spoilage | Make meat go bad if I leave it too long. |
-| Encumbrance | Slow me down when I carry too much. |
-| Inventory management | Make me choose what to keep in a small bag. |
-| Resource scarcity | Keep supplies low so every bullet matters. |
-| Base building | Let me build a shelter piece by piece. |
-| Structural integrity | Make buildings collapse if nothing holds them up. |
-| Infection | Make an untreated bite slowly make me sicker. |
-| Injury system | Make a broken leg need a splint, not just food. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Hunger meter | Make me eat regularly or start getting weak. | A gauge tracks the character's need for food over time. | Slow stamina recovery when the food reserve falls below one quarter. | Eat across the threshold and compare recovery before and afterward. | Fatigue |
+| Fatigue | Make me slower and clumsier if I never sleep. | Accumulated exertion or missed rest gradually reduces a character's effectiveness. | Increase climbing costs after a long day without sleep. | Sleep briefly and compare climbing costs with a full night's rest. | Hunger meter |
+| Exposure | Make me freeze in the snow without warm clothes. | Environmental conditions gradually threaten a character without adequate protection. | Let wind accelerate cooling outside sheltered locations during snowstorms. | Move behind a windbreak and compare the rate of cooling. | Dynamic weather |
+| Sanity meter | Make my character see strange things when scared too long. | A fictional stress gauge tracks changes in the character's perception or composure. | Add phantom footsteps after prolonged exposure to haunted rooms. | Return to safety and check that phantom sounds fade with recovery. | Mood system |
+| Item durability | Make tools wear out and break after lots of use. | Equipment has a remaining service life that decreases through use. | Wear down axes only when a swing strikes wood. | Swing at empty air and verify the durability reading stays fixed. | Maintenance |
+| Food spoilage | Make meat go bad if I leave it too long. | Stored food deteriorates with time and may become unusable. | Slow the aging of perishable goods in chilled storage. | Merge fresh and aging stacks and inspect their remaining shelf lives. | Hunger meter |
+| Encumbrance | Slow me down when I carry too much. | Carried weight affects mobility or other character capabilities. | Disable sprinting when cargo exceeds the listed pack limit. | Drop one unit at the threshold and verify sprint availability. | Inventory management |
+| Inventory management | Make me choose what to keep in a small bag. | Players organize, retain and discard possessions within carrying constraints. | Let players reserve a pouch for essential travel documents. | Fill ordinary slots and verify a newly acquired passport fits. | Encumbrance |
+| Resource scarcity | Keep supplies low so every bullet matters. | Limited supplies force choices about spending, saving and finding alternatives. | Place a single ammunition cache between two difficult ambushes. | Exhaust ammunition early and look for a viable alternate route. | Opportunity cost |
+| Base building | Let me build a shelter piece by piece. | Players construct and expand a persistent shelter or operational center. | Snap walls to a foundation while reserving room for entrances. | Build on uneven ground and check whether every doorway remains passable. | Structural integrity |
+| Structural integrity | Make buildings collapse if nothing holds them up. | Connected supports determine whether a constructed structure can remain standing. | Transfer roof loads through connected beams to grounded pillars. | Remove the central pillar and inspect which roof sections still have support. | Base building |
+| Infection | Make an untreated bite slowly make me sicker. | An in-game condition worsens over time after a qualifying exposure. | Let a fictional spore curse progress through three visible stages. | Clear the condition midway and check for delayed penalties. | Injury system |
+| Injury system | Make a broken leg need a splint, not just food. | Specific wounds impose localized impairments that persist until addressed. | Make an injured arm slow bow drawing until treated. | Restore general health and check whether the arm penalty remains. | Status effect |
 
 ## Management and automation
 
-| Term | What someone might ask for |
-| --- | --- |
-| Bottleneck | Show me which machine is holding everything up. |
-| Logistics network | Let robots carry supplies wherever they are needed. |
-| Power grid | Make machines need electricity from connected generators. |
-| Worker assignment | Let me choose who farms and who builds. |
-| Job priority | Have my people put out fires before they clean. |
-| Storage capacity | Make me build more warehouses when stock fills up. |
-| Stockpile | Let me mark an area where workers drop materials. |
-| Maintenance | Make old machines break unless someone looks after them. |
-| Research queue | Let me line up the next few things to study. |
-| Zoning (city building) | Let me mark land for homes, shops or factories. |
-| Adjacency bonus | Make a bakery do better next to a mill. |
-| Idle progression | Keep producing resources while the game runs without my input. |
-| Offline earnings | Show what I made since I last played. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Bottleneck | Show me which machine is holding everything up. | A limiting step constrains the output of an entire process. | Display waiting inputs and completed units per minute at each machine. | Double upstream production and check whether finished goods increase. | Logistics network |
+| Logistics network | Let robots carry supplies wherever they are needed. | Connected suppliers, carriers and destinations coordinate the movement of resources. | Reserve each requested shipment before dispatching a delivery robot. | Request one crate with several idle carriers and count dispatched robots. | Bottleneck |
+| Power grid | Make machines need electricity from connected generators. | Connected generators supply electricity to machines across a distribution network. | Give essential pumps priority when combined demand exceeds generation. | Sever a transmission line and inspect power on both isolated sections. | Logistics network |
+| Worker assignment | Let me choose who farms and who builds. | Workers receive responsibility for specific tasks or workplaces. | Allow a trained carpenter to take over an unfinished bridge. | Reassign the original builder and check that construction progress survives. | Job priority |
+| Job priority | Have my people put out fires before they clean. | Ranked tasks influence which available work gets done first. | Let emergency repairs interrupt low priority hauling after safe unloading. | Trigger repairs with every worker occupied and time the first response. | Worker assignment |
+| Storage capacity | Make me build more warehouses when stock fills up. | A container or facility can hold a limited quantity of goods. | Reserve space for incoming deliveries when orders are accepted. | Send simultaneous loads to a nearly full warehouse and inspect overflow. | Stockpile |
+| Stockpile | Let me mark an area where workers drop materials. | A designated reserve holds supplies for later use. | Accept timber near the sawmill and stone near the quarry. | Remove a timber filter while workers are carrying logs and inspect destinations. | Storage capacity |
+| Maintenance | Make old machines break unless someone looks after them. | Routine servicing prevents equipment failures or restores operating performance. | Schedule lubrication during idle periods before belts wear out. | Skip a service interval and compare downtime against a maintained machine. | Item durability |
+| Research queue | Let me line up the next few things to study. | An ordered list schedules development of future technologies. | Insert missing prerequisite studies before the requested advanced project. | Cancel a prerequisite and inspect the status of dependent research. | Tech tree |
+| Zoning (city building) | Let me mark land for homes, shops or factories. | Land designations determine which buildings can develop in each district. | Place residential strips along streets within walking distance of shops. | Rezone a vacant block and inspect the next building type. | Adjacency bonus |
+| Adjacency bonus | Make a bakery do better next to a mill. | Nearby features improve a building's performance or value. | Give bakeries extra output for sharing an edge with a mill. | Place a mill diagonally and verify the bonus remains inactive. | Zoning (city building) |
+| Idle progression | Keep producing resources while the game runs without my input. | Progress continues while the game runs without active player input. | Let staffed looms weave until their wool supply runs out. | Leave two bundles unattended and compare finished cloth against available wool. | Offline earnings |
+| Offline earnings | Show what I made since I last played. | Resources accrue for time spent away from the game. | Limit unattended mine output to the remaining capacity of storage. | Reopen twice in quick succession and check for duplicate awards. | Idle progression |
 
 ## Simulation and life sims
 
-| Term | What someone might ask for |
-| --- | --- |
-| Needs system | Make people get hungry, lonely and tired over time. |
-| Mood system | Make workers slow down when they are unhappy. |
-| Agent-based simulation | Give every citizen their own home, job and plans. |
-| Time controls | Let me pause or speed up the days. |
-| Crop growth | Make plants grow through stages if I water them. |
-| Seasons | Change which crops grow in spring, summer and autumn. |
-| Animal husbandry | Let me raise chickens and collect their eggs. |
-| Breeding system | Let me pair creatures and pass on their best features. |
-| Genetic inheritance | Make babies take looks and talents from both parents. |
-| Gift giving | Let me win people over with presents they like. |
-| Romance option | Let me date and marry someone in town. |
-| Rumor system | Make news of what I did spread between villagers. |
-| Ecosystem simulation | Make wolves hunt rabbits and rabbits eat the grass. |
-| Population dynamics | Make the town grow when life is good. |
-| Pet care | Make me feed and play with my dog each day. |
-| Generational play | Let me continue as my child when I grow old. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Needs system | Make people get hungry, lonely and tired over time. | Characters have changing requirements that guide their choices and wellbeing. | Let hunger outweigh social visits when food reserves run low. | Close the dining hall and watch whether hungry residents seek alternatives. | Mood system |
+| Mood system | Make workers slow down when they are unhappy. | A character's emotional state responds to events and affects behavior. | Give successful performances a temporary boost to rehearsal enthusiasm. | Let the boost expire and check whether normal rehearsal speed returns. | Needs system |
+| Agent-based simulation | Give every citizen their own home, job and plans. | Individual actors following local rules collectively produce larger patterns. | Give each commuter a workplace, departure time and preferred route. | Close one bridge and observe where individual commuters reroute. | Population dynamics |
+| Time controls | Let me pause or speed up the days. | Players adjust how quickly simulated time moves or pauses. | Allow building orders during pause and begin construction on resume. | Advance the same day at different speeds and compare completed orders. | Idle progression |
+| Crop growth | Make plants grow through stages if I water them. | Plants progress through developmental stages as environmental requirements are met. | Require a watered day before seedlings advance toward flowering. | Skip watering one plot and compare its next stage with neighboring plants. | Seasons |
+| Seasons | Change which crops grow in spring, summer and autumn. | Recurring periods change environmental conditions and available activities. | Reserve winter planting for hardy crops under protective covers. | Plant on autumn's last evening and inspect uncovered sprouts after rollover. | Day and night cycle |
+| Animal husbandry | Let me raise chickens and collect their eggs. | Players raise and manage animals for companionship, production or breeding. | Provide nesting boxes where fed hens leave eggs each morning. | Collect eggs before and after dawn and check for duplicate production. | Breeding system |
+| Breeding system | Let me pair creatures and pass on their best features. | Players pair eligible creatures to produce offspring under defined conditions. | Reserve nursery space before accepting a compatible pairing. | Assign two pairs to the final vacancy and count accepted pairings. | Genetic inheritance |
+| Genetic inheritance | Make babies take looks and talents from both parents. | Offspring receive characteristics according to rules governing parental contributions. | Choose coat markings from one parent and ear shape from either. | Breed identically marked parents and look for unexplained new markings. | Breeding system |
+| Gift giving | Let me win people over with presents they like. | Presenting an item to another character can change their opinion. | Record favorite flowers after a villager reacts enthusiastically. | Give away the last flower and verify both inventory and relationship changes. | Reputation system |
+| Romance option | Let me date and marry someone in town. | A character offers an optional path toward a romantic relationship. | Offer a clear invitation distinct from regular friendship activities. | Decline the invitation and verify ordinary friendship events remain available. | Gift giving |
+| Rumor system | Make news of what I did spread between villagers. | Information spreads as characters share reports through social contact. | Pass market gossip between villagers who meet at the well. | Keep one villager isolated and check whether they repeat the news. | Agent-based simulation |
+| Ecosystem simulation | Make wolves hunt rabbits and rabbits eat the grass. | Species interact with resources and each other across a changing environment. | Let grazers consume vegetation that regrows gradually after rain. | Remove predators and track grazing pressure over several seasons. | Population dynamics |
+| Population dynamics | Make the town grow when life is good. | Births, departures, arrivals and deaths change a population over time. | Tie incoming households to available housing and steady employment. | Fill every home and compare arrivals before and after new construction. | Ecosystem simulation |
+| Pet care | Make me feed and play with my dog each day. | Players tend to a companion animal's recurring needs and activities. | Let walks satisfy exercise while shared play increases trust. | Repeat feeding alone and check whether exercise needs remain unmet. | Animal husbandry |
+| Generational play | Let me continue as my child when I grow old. | Play continues across successive generations with some inherited progress. | Pass the family workshop and its tools to a selected heir. | Retire without a named heir and verify succession remains possible. | Genetic inheritance |
 
 ## Strategy and tactics
 
-| Term | What someone might ask for |
-| --- | --- |
-| Turn-based | Let each side move one after the other. |
-| Simultaneous turns | Let everyone plan in secret and then move together. |
-| Initiative order | Let faster characters take their turns first. |
-| Build order | Plan the best first few things to build. |
-| Unit counter | Make spears beat horses and horses beat archers. |
-| Army supply limit | Limit how many soldiers I can have at once. |
-| Rally point | Send new soldiers to a spot I choose. |
-| Territory control | Reward me for holding areas of the map. |
-| Zone of control | Stop units from slipping past nearby enemies. |
-| Terrain modifier | Make forests safer and swamps slower to cross. |
-| High ground advantage | Give my archers a bonus for standing on a hill. |
-| Cover bonus | Make walls and crates lower the chance I get hit. |
-| Hit chance | Show how likely my shot is to land. |
-| Overwatch | Let a soldier wait and shoot whoever moves next. |
-| Opportunity attack | Punish anyone who walks away from a close fight. |
-| Diplomacy | Let me make deals, threats and treaties with rivals. |
-| Attrition | Wear armies down when they march without supplies. |
-| Tower placement | Let me set up defenses along the path enemies take. |
-| Siege | Let me surround a city until it gives up. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Turn-based | Let each side move one after the other. | Play proceeds in discrete turns that govern when participants act. | Give each unit a movement allowance and one action per turn. | End a turn early and check whether unused movement carries over. | Simultaneous turns |
+| Simultaneous turns | Let everyone plan in secret and then move together. | Participants choose actions independently before their orders resolve together. | Resolve competing claims on a tile by published initiative order. | Send opposing units to one empty tile and compare both players' results. | Turn-based |
+| Initiative order | Let faster characters take their turns first. | A ranking determines the sequence in which combatants act. | Use agility to rank units and alternate tied opponents each round. | Give rivals identical agility and compare their turns across rounds. | Turn-based |
+| Build order | Plan the best first few things to build. | A planned production sequence balances early spending with future capabilities. | Queue an extra worker before expanding the first lumber camp. | Delay the initial harvest and identify the first stalled purchase. | Research queue |
+| Unit counter | Make spears beat horses and horses beat archers. | A particular unit has a matchup advantage against another type. | Give braced spears extra reach against charging cavalry. | Approach the same formation from behind and compare cavalry losses. | Dominant strategy |
+| Army supply limit | Limit how many soldiers I can have at once. | A capacity budget restricts the size or composition of an army. | Charge two supply slots for mounted troops and one for infantry. | Queue cavalry with one slot free and inspect recruitment availability. | Upkeep cost |
+| Rally point | Send new soldiers to a spot I choose. | New or regrouping units automatically move toward an assigned destination. | Let each barracks dispatch recruits to its own flag. | Move the flag during training and observe the next recruit's destination. | Patrol route |
+| Territory control | Reward me for holding areas of the map. | Holding parts of the map grants strategic advantages or rewards. | Pay supply income for each uncontested depot at round end. | Move an opponent onto a depot before payout and inspect income. | Area majority |
+| Zone of control | Stop units from slipping past nearby enemies. | Nearby units restrict enemy movement through the spaces they threaten. | End a march when troops enter a defended neighboring tile. | Approach diagonally and compare stopping behavior with the highlighted boundary. | Opportunity attack |
+| Terrain modifier | Make forests safer and swamps slower to cross. | Ground conditions alter how units move, fight or defend. | Charge infantry an extra movement point when entering marshland. | Cross two marsh tiles and compare movement spent against the preview. | Cover bonus |
+| High ground advantage | Give my archers a bonus for standing on a hill. | An elevated position improves combat performance against targets below. | Extend an archer's range by one tile when shooting downhill. | Aim across a level plateau and check that range stays unchanged. | Cover bonus |
+| Cover bonus | Make walls and crates lower the chance I get hit. | An intervening object gives a target additional protection against attacks. | Reduce hit chances only from directions blocked by the barricade. | Walk around the target and compare attack previews from opposite sides. | Hit chance |
+| Hit chance | Show how likely my shot is to land. | A probability determines whether an attempted attack connects with its target. | Show the final percentage after applying range and cover adjustments. | Compare the displayed extremes with outcomes from guaranteed hits and misses. | Cover bonus |
+| Overwatch | Let a soldier wait and shoot whoever moves next. | A reserved attack fires when an opponent meets a watch condition. | Spend one stored shot when an enemy crosses the marked arc. | Move two enemies through together and count reactions from one guard. | Opportunity attack |
+| Opportunity attack | Punish anyone who walks away from a close fight. | A nearby enemy action can trigger an immediate reactive strike. | Allow one free strike when a foe leaves melee range. | Push a foe away and compare reactions with voluntary retreat. | Overwatch |
+| Diplomacy | Let me make deals, threats and treaties with rivals. | Rival groups negotiate terms that shape relationships and available actions. | Offer temporary passage rights in exchange for food shipments. | Expire a treaty with units abroad and inspect their withdrawal options. | Faction territory |
+| Attrition | Wear armies down when they march without supplies. | Forces gradually lose strength through sustained losses or inadequate supplies. | Reduce unit strength after consecutive turns beyond supply range. | Reconnect the supply road and check when losses stop. | Upkeep cost |
+| Tower placement | Let me set up defenses along the path enemies take. | Players position fixed defenses to influence attack coverage along enemy routes. | Preview firing arcs and blocked angles before confirming a tower. | Place a tower at a bend and compare actual coverage with preview. | Lane defense |
+| Siege | Let me surround a city until it gives up. | An attacker surrounds a fortified position to force capture or surrender. | Let defenders consume stored grain while every supply route is blocked. | Reopen a harbor route and inspect the defender's next supply update. | Attrition |
 
 ## Puzzle design
 
-| Term | What someone might ask for |
-| --- | --- |
-| Match-three | Let me line up three of the same gem to clear them. |
-| Block pushing | Let me shove crates onto the right floor tiles. |
-| Pressure plate | Open the door while something heavy sits on the switch. |
-| Sliding puzzle | Let me slide tiles around until the picture is right. |
-| Logic grid | Let me work out who owns what from a few clues. |
-| Sequence puzzle | Make me press the stones in the correct order. |
-| Pattern recognition | Make me spot the rule behind a row of symbols. |
-| Cipher | Hide a message in a secret code I can crack. |
-| Light beam puzzle | Let me turn mirrors to bounce a beam to a target. |
-| Pipe puzzle | Let me rotate pieces until water reaches the end. |
-| Physics puzzle | Let me use weight and balance to solve the room. |
-| Inventory puzzle | Make me use the right item on the right object. |
-| Hidden object | Make me find small things in a messy picture. |
-| Escape room | Lock me in a room full of connected clues. |
-| Red herring | Add a false clue that sends people the wrong way. |
-| Aha moment | Make the answer click and feel obvious afterward. |
-| Hint system | Offer a small nudge when I have been stuck too long. |
-| Undo button | Let me take back my last move without restarting. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Match-three | Let me line up three of the same gem to clear them. | Aligned groups of at least three matching pieces clear from play. | Accept adjacent swaps that form horizontal or vertical runs. | Create intersecting matches and count the shared piece only once. | Pattern recognition |
+| Block pushing | Let me shove crates onto the right floor tiles. | Players move blocks by pushing them from neighboring positions. | Leave room behind each crate for a final push onto its target. | Push a crate into a corner and check for a recovery option. | Pressure plate |
+| Pressure plate | Open the door while something heavy sits on the switch. | Weight applied to a floor switch activates a linked mechanism. | Hold the gate open while combined weight meets the marked threshold. | Remove one of two weights and inspect the gate state. | Block pushing |
+| Sliding puzzle | Let me slide tiles around until the picture is right. | Pieces slide within constrained spaces to reach a target arrangement. | Scramble a completed picture by performing a series of legal slides. | Reverse the recorded moves and check that the original picture returns. | Undo button |
+| Logic grid | Let me work out who owns what from a few clues. | Clues narrow possible pairings between categories until a consistent solution emerges. | Let players mark impossible links between suspects, rooms and arrival times. | Remove one clue and count whether multiple complete solutions remain. | Cipher |
+| Sequence puzzle | Make me press the stones in the correct order. | Players perform actions in a specific order to solve a challenge. | Play a distinct chime after each correct bell pull. | Enter a wrong final step and inspect how much progress resets. | Pattern recognition |
+| Pattern recognition | Make me spot the rule behind a row of symbols. | Players identify a recurring relationship and apply it to new examples. | Alternate shape rotations with changes in border thickness. | Present an unseen example and ask players to predict the next symbol. | Logic grid |
+| Cipher | Hide a message in a secret code I can crack. | A puzzle message uses a rule to represent text in another form. | Supply a fictional alphabet chart beside a short illustrated inscription. | Check that every inscription symbol appears clearly on the supplied chart. | Pattern recognition |
+| Light beam puzzle | Let me turn mirrors to bounce a beam to a target. | Players redirect light through a layout to illuminate required targets. | Rotate mirrors in fixed steps and highlight each illuminated receiver. | Create a closed reflection loop and check that controls remain responsive. | Pipe puzzle |
+| Pipe puzzle | Let me rotate pieces until water reaches the end. | Connected pipe segments must carry flow between required endpoints. | Mark wet segments as soon as they connect to the inlet. | Leave one branch open and verify whether the leak prevents completion. | Light beam puzzle |
+| Physics puzzle | Let me use weight and balance to solve the room. | Players manipulate physical properties to produce a required outcome. | Balance a platform by moving weights toward or away from its pivot. | Repeat the same arrangement and watch for inconsistent tipping. | Pressure plate |
+| Inventory puzzle | Make me use the right item on the right object. | Progress requires selecting or combining carried objects for a particular situation. | Let a bent hook retrieve keys through a narrow grate. | Use the hook before discovering the lock and verify the keys persist. | Inventory management |
+| Hidden object | Make me find small things in a messy picture. | Players search a detailed scene for specified concealed objects. | Pair each target name with an optional outline preview. | Inspect the smallest target at minimum resolution for obscured details. | Collectible |
+| Escape room | Lock me in a room full of connected clues. | Linked puzzles and discoveries unlock an exit from a confined setting. | Use two independent clue trails that meet at the final lock. | Solve the second trail first and check that both remain completable. | Inventory puzzle |
+| Red herring | Add a false clue that sends people the wrong way. | A misleading clue invites a plausible but ultimately incorrect interpretation. | Give a suspect muddy boots acquired at an unrelated garden party. | Look for accessible evidence that rules out the misleading explanation. | Interrogation |
+| Aha moment | Make the answer click and feel obvious afterward. | A sudden insight makes previously confusing clues or mechanics fit together. | Reveal that two seemingly separate shadows form a single outline. | Ask solvers to explain the connection before trying a similar puzzle. | Hint system |
+| Hint system | Offer a small nudge when I have been stuck too long. | Guidance helps stalled players make progress through a challenge. | Offer a location hint before revealing the required interaction. | Solve the first step independently and request a hint for the next. | Aha moment |
+| Undo button | Let me take back my last move without restarting. | Players can reverse a previous move and restore its earlier state. | Record linked switches and crate positions together for each push. | Undo a push that opened two gates and inspect both gates. | Block pushing |
 
 ## Board and card game rules
 
-| Term | What someone might ask for |
-| --- | --- |
-| Card draw | Let me take new cards at the start of my turn. |
-| Hand limit | Make me throw away extra cards when I hold too many. |
-| Mulligan | Let me swap a bad starting hand for a new one. |
-| Discard pile | Keep used cards in a stack I can look through. |
-| Mana curve | Balance cheap and expensive cards so early turns work. |
-| Card drafting | Let players pick one card and pass the rest along. |
-| Trick-taking | Have everyone play a card and the highest wins the round. |
-| Trump suit | Let one suit beat all the others. |
-| Set collection | Give more points for gathering matching cards. |
-| Worker placement | Let players claim spots on the board with their pieces. |
-| Engine building | Let my cards feed each other until I earn loads. |
-| Area majority | Give points to whoever has the most pieces in a region. |
-| Tile placement | Let players build the map by laying down matching pieces. |
-| Auction | Let players bid against each other for the best card. |
-| Roll and move | Throw a die and go that many spaces. |
-| Hidden role | Secretly make one player the traitor. |
-| Bluffing | Let players lie about their cards and risk being caught. |
-| Victory points | Count up points at the end to see who won. |
-| Kingmaking | A losing player can decide who wins, and that feels unfair. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Card draw | Let me take new cards at the start of my turn. | A player takes cards from a deck into their hand. | Draw two cards at the beginning of each turn. | Start with one card remaining and verify the empty deck rule. | Discard pile |
+| Hand limit | Make me throw away extra cards when I hold too many. | A rule caps the cards a player may retain. | Require discarding down to seven cards at turn end. | Finish with nine cards and check whether exactly two discards suffice. | Card draw |
+| Mulligan | Let me swap a bad starting hand for a new one. | Players replace some or all starting cards before normal play. | Set aside rejected cards until replacements have been drawn. | Replace the entire hand and check for immediate returns of rejected copies. | Card draw |
+| Discard pile | Keep used cards in a stack I can look through. | Used or rejected cards accumulate in a separate stack. | Shuffle discarded cards into a fresh deck when drawing runs short. | Exhaust both piles and watch whether a pending draw terminates. | Card draw |
+| Mana curve | Balance cheap and expensive cards so early turns work. | A deck's distribution of costs affects which turns its cards become playable. | Reserve several low cost options for the opening turns. | Sample starting hands and count those with no affordable early plays. | Mulligan |
+| Card drafting | Let players pick one card and pass the rest along. | Players select cards from shared offers to build individual collections. | Pass remaining packs clockwise after everyone chooses one card. | Trace a single pack around the table and check for missing picks. | Card draw |
+| Trick-taking | Have everyone play a card and the highest wins the round. | Players contribute cards to successive contests won under ranking rules. | Require following the leading suit whenever a matching card is available. | Hold a matching card and try playing a different suit. | Trump suit |
+| Trump suit | Let one suit beat all the others. | Cards of a designated suit outrank ordinary suits when resolving tricks. | Reveal the trump suit before each hand begins. | Compare a low trump against the highest card of the leading suit. | Trick-taking |
+| Set collection | Give more points for gathering matching cards. | Players earn benefits for assembling specified groups of components. | Score one point for each pair of matching flower cards. | Add an unmatched flower and verify the score stays fixed. | Victory points |
+| Worker placement | Let players claim spots on the board with their pieces. | Players allocate limited pieces to action spaces to claim their benefits. | Allow one worker per mine until the round ends. | Attempt a second placement before the first miner returns. | Worker assignment |
+| Engine building | Let my cards feed each other until I earn loads. | Interacting acquisitions produce increasingly effective combinations of actions or resources. | Let orchards supply presses that earn coins for additional orchards. | Activate several presses together and check whether one apple gets spent twice. | Positive feedback loop |
+| Area majority | Give points to whoever has the most pieces in a region. | Relative presence determines which player earns control or rewards within a region. | Award the harbor to the largest fleet at scoring time. | Tie two fleets for first and check the published tie rule. | Territory control |
+| Tile placement | Let players build the map by laying down matching pieces. | Players extend or alter a shared layout by placing individual tiles. | Require every touching road segment to connect across tile edges. | Fit a tile between three neighbors and inspect every shared edge. | Wave function collapse |
+| Auction | Let players bid against each other for the best card. | Competing bids determine who receives a contested asset and its price. | Reserve the leading bidder's coins until another offer surpasses it. | Outbid a player and verify their reserved coins become available again. | Supply and demand |
+| Roll and move | Throw a die and go that many spaces. | A die roll determines how far a piece moves. | Require an exact roll to enter the final space. | Roll beyond the finish and verify the piece stays put. | Dice pool |
+| Hidden role | Secretly make one player the traitor. | A participant's assigned identity or objective remains secret from others. | Give the saboteur a private objective during initial setup. | Pass the device between players and check for exposed role information. | Bluffing |
+| Bluffing | Let players lie about their cards and risk being caught. | Players misrepresent concealed information to influence another participant's decisions. | Allow opponents to challenge a claimed pair before awarding points. | Challenge a genuine pair and verify the challenger receives the penalty. | Hidden role |
+| Victory points | Count up points at the end to see who won. | Scored accomplishments accumulate toward determining the winner of a game. | Award points for completed routes and connected destination pairs. | Complete overlapping routes and check whether shared segments score twice. | Set collection |
+| Kingmaking | A losing player can decide who wins, and that feels unfair. | A player unable to win can determine which rival wins. | Limit direct transfers between opponents during the final scoring round. | Give a trailing player one turn and test both possible winners. | Victory points |
 
 ## Rhythm game rules
 
-| Term | What someone might ask for |
-| --- | --- |
-| Note chart | Lay out which buttons to press for this song. |
-| Timing window | Decide how early or late a press still counts. |
-| Judgment tier | Show perfect, good or miss for every press. |
-| Hold note | Make me keep the button down for the long notes. |
-| Note density | Add more notes to make the harder version busier. |
-| Syncopation | Put some presses between the main beats. |
-| Combo counter | Count how many notes I hit without missing. |
-| Score multiplier | Give me more points while my streak keeps going. |
-| Full combo | Celebrate when I finish a song with no misses. |
-| Life gauge | End the song early if I miss too many notes. |
-| Call and response | Play a pattern and have me copy it back. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Note chart | Lay out which buttons to press for this song. | A timed sequence specifies the actions associated with a musical track. | Align lane cues with percussion hits through each tempo change. | Replay the final chorus and compare cues with the original drum attacks. | Note density |
+| Timing window | Decide how early or late a press still counts. | An accepted interval around a scheduled note determines valid input timing. | Allow slightly more time for early taps on introductory charts. | Press just inside and outside both boundaries and compare results. | Judgment tier |
+| Judgment tier | Show perfect, good or miss for every press. | A named accuracy category reflects how closely input matches expected timing. | Reserve the highest rating for taps nearest the beat. | Tap exactly between two categories and check for a single rating. | Timing window |
+| Hold note | Make me keep the button down for the long notes. | A sustained note asks players to maintain an input over time. | Mark both the initial press and intended release with distinct shapes. | Release halfway through and inspect which portions still earn credit. | Note chart |
+| Note density | Add more notes to make the harder version busier. | The number of required inputs within a time span measures chart activity. | Space dense bursts between quieter measures during the chorus. | Compare peak inputs per second with the average across the song. | Note chart |
+| Syncopation | Put some presses between the main beats. | Accents fall on weaker beats or between expected rhythmic pulses. | Place taps on alternating offbeats against a steady bass drum. | Play the chart slowly and check that accents remain between beats. | Call and response |
+| Combo counter | Count how many notes I hit without missing. | A running count records successive successful actions without a break. | Increase the streak once for each completed chord. | Miss one chord member and inspect whether the streak resets once. | Full combo |
+| Score multiplier | Give me more points while my streak keeps going. | A factor increases points earned from qualifying scoring events. | Double note values after twenty consecutive accurate hits. | Compare awards immediately before and after the twentieth hit. | Combo counter |
+| Full combo | Celebrate when I finish a song with no misses. | A complete performance preserves an unbroken streak across all required notes. | Award a distinct emblem when every required note maintains the streak. | Miss the final release and check whether the emblem still appears. | Combo counter |
+| Life gauge | End the song early if I miss too many notes. | A remaining survival meter determines whether a performance can continue. | Drain the gauge on misses and restore small amounts for accurate notes. | Reach zero on the last note and verify a single outcome. | Fail state |
+| Call and response | Play a pattern and have me copy it back. | Players answer a musical phrase with a corresponding rhythmic pattern. | Play two measures alone before opening the matching response lanes. | Tap during the demonstration and verify those presses earn no credit. | Sequence puzzle |
 
 ## Genre-specific mechanics
 
-| Term | What someone might ask for |
-| --- | --- |
-| Lap system | Make racers go around the track three times. |
-| Qualifying round | Use a timed lap to decide who starts in front. |
-| Salary cap | Limit how much my team can spend on players. |
-| Player scouting | Let me search for young talent to join my team. |
-| Season mode | Play a full year of matches with a final at the end. |
-| Stalker enemy | Have one monster hunt me that I can never kill. |
-| Jump scare | Make something burst out when players least expect it. |
-| Lane defense | Send enemies down set rows that I have to protect. |
-| Auto-battler | Let me set up a team and watch it fight alone. |
-| Monster collecting | Let me catch creatures and build a team with them. |
-| Endless runner | Keep me running forever until I hit something. |
-| Time trial | Let me try to finish the course as fast as possible. |
+| Term | What someone might ask for | Meaning | One way to build it | How to check | Compare |
+| --- | --- | --- | --- | --- | --- |
+| Lap system | Make racers go around the track three times. | A race tracks repeated circuits around a defined course. | Require ordered checkpoint crossings before crediting another circuit. | Reverse across the finish line twice and inspect the lap count. | Time trial |
+| Qualifying round | Use a timed lap to decide who starts in front. | Preliminary performance determines starting order or eligibility for later competition. | Use each driver's fastest valid circuit to establish grid position. | Cut a corner on the fastest lap and inspect the resulting position. | Lap system |
+| Salary cap | Limit how much my team can spend on players. | A roster rule limits combined salary commitments for a team. | Preview remaining payroll space before confirming a transfer. | Offer a contract one unit above available space and check acceptance. | Army supply limit |
+| Player scouting | Let me search for young talent to join my team. | Evaluating potential recruits reveals information about their abilities and prospects. | Narrow a prospect's estimated skill range after each observed match. | Review the same match twice and check for undeserved certainty. | Salary cap |
+| Season mode | Play a full year of matches with a final at the end. | A connected schedule of competitions tracks standings across a season. | Use final league standings to seed a championship bracket. | Tie two teams at the qualification boundary and inspect bracket placement. | Qualifying round |
+| Stalker enemy | Have one monster hunt me that I can never kill. | A persistent pursuer repeatedly threatens players across locations or encounters. | Let the pursuer follow loud activity while respecting marked refuges. | Enter a refuge during pursuit and watch whether the hunter crosses. | Leashing |
+| Jump scare | Make something burst out when players least expect it. | A sudden sensory event aims to provoke a startled reaction. | Break a quiet hallway sequence with a shutter snapping open. | Backtrack through the hallway and check for unintended repeated triggers. | Intensity curve |
+| Lane defense | Send enemies down set rows that I have to protect. | Defenders protect fixed routes against approaching groups of enemies. | Give each lane a separate warning light for incoming attackers. | Switch attackers between lanes and verify the destination warning updates. | Tower placement |
+| Auto-battler | Let me set up a team and watch it fight alone. | Players assemble and position teams before combat resolves automatically. | Offer a formation preview that indicates each unit's initial target. | Swap front and rear units and compare their first engagements. | Party composition |
+| Monster collecting | Let me catch creatures and build a team with them. | Players acquire distinct creatures to complete collections or build teams. | Register new species and let duplicates fill alternate party roles. | Capture a creature with a full party and inspect reserve storage. | Collectible |
+| Endless runner | Keep me running forever until I hit something. | Continuous forward movement challenges players to survive increasingly difficult obstacles. | Keep one reachable landing path through each generated obstacle group. | Test adjacent groups at top speed for impossible consecutive jumps. | Generation constraint |
+| Time trial | Let me try to finish the course as fast as possible. | Players race against the clock to complete a defined course. | Start timing on departure and require every checkpoint before finishing. | Skip an intermediate checkpoint and verify the run earns no record. | Qualifying round |

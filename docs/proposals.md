@@ -1,6 +1,6 @@
 # Proposing vocabulary additions
 
-Research can suggest new games and vocabulary. [proposals.py](../proposals.py) keeps each suggestion in a separate file until a second reviewer has checked its sources and a person has approved it. It needs Python 3.10 or newer, works offline and never runs git.
+Research can suggest new games and vocabulary. [proposals.py](../proposals.py) keeps each suggestion in a separate file until a second reviewer has checked its sources and publication is authorized. [Standing approval](batches.md#standing-approval) is available separately for qualifying batches. The single-proposal tool needs Python 3.10 or newer, works offline and never runs git.
 
 | Step | Who | Command |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ git diff -- data web/catalog.js
 
 ## Limits
 
-- The tool checks structure, not truth. It never opens a URL. It also cannot tell whether the reviewer was independent or whether a person typed the approval. Agents must not run `apply` without a person approving that digest.
+- The tool checks structure, not truth. It never opens a URL. It also cannot tell whether the reviewer was independent or whether a person typed the approval. Single-file `apply` requires an explicit human decision. Scheduled publication uses the separate batch command.
 - Applying one proposal makes other positive reviews stale, because links and lookups depend on the whole catalog. Review those proposals again. A checkout that changes line endings has the same effect.
 - Only exact names and phrases are checked against the old catalog. Try a few paraphrases with `search` during review.
 - A crash or power loss during `apply` can leave `data/.proposals.lock` and `*.proposal.tmp` files behind, possibly with some files updated. Later applies are then refused. Make sure no apply is running, compare `data/` with version control, and only then delete the leftovers.

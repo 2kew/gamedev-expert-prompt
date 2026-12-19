@@ -56,7 +56,7 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
     found = index.resolve(query)
     game_id = found["game"]
     by_id = {term["id"]: term for term in terms}
-    result = dict(query=query, status="unknown", game=None, reviewed=[], choices=[],
+    result = dict(query=query, status="unknown", game=None, reviewed=[], choices=[], glossary=[],
                   candidates=[], brief=None, project=scan, engine=engine, warnings=[])
     if game_id:
         result.update(status="game", game=games[game_id],
@@ -109,6 +109,13 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
         deliberate = compose.NEGATIVE_START.match(remaining.strip().lower().replace("’", "'"))
         if selected or result["choices"] or brief["conflicts"] or brief["excluded"] or deliberate or exact:
             result.update(status=brief["status"], brief=brief)
+            # Two weak gameplay matches shouldn't hide a distinctive vocabulary request.
+            if (not selected and not exact and not deliberate and not brief["excluded"]
+                    and not brief["conflicts"] and not gamedev._mentioned(remaining, terms)
+                    and not compose.NEG.search(remaining.lower())):
+                words = gamedev._stems(remaining) - gamedev.STOPWORDS
+                result["candidates"] = [r for r in candidates if "definition" in r and
+                    len(words & gamedev._stems(r["request"])) >= 3]
         elif candidates:
             result["candidates"] = candidates
             result["status"] = "clarify"
@@ -132,6 +139,11 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
                              ("docs.unity3d.com", "unity")):
             if engine and source != engine and host in url:
                 result["warnings"].append(f"{row['term']} cites {source.title()} documentation. Verify equivalent controls in {engine.title()}.")
+    hits = result["candidates"]
+    result["glossary"] = [row for row in hits if "definition" in row]
+    result["candidates"] = [row for row in hits if "definition" not in row]
+    if result["status"] == "candidate" and result["glossary"]:
+        result["status"] = "mixed" if result["candidates"] else "glossary"
     return result
 
 
@@ -155,6 +167,18 @@ def markdown(result):
         lines += ["", "## Local project · " + scan["engine"]]
         lines.extend("- {path}:{line} — {detail}".format(**item) for item in scan["evidence"])
         lines += scan["guidance"] + scan["warnings"]
+    if result["glossary"]:
+        lines += ["", "## Game development glossary"]
+        for row in result["glossary"]:
+            lines += ["", "### " + row["term"], row["definition"],
+                      "Try — " + row["implementation"], "Check — " + row["check"],
+                      "Compare — " + row["related"]]
+            if note := row.get("note"):
+                lines += ["Technical note — " + note["definition"], "Try — " + note["try"],
+                          "Check — " + note["check"]]
+                if note["compare"]:
+                    lines.append("Compare — " + ", ".join(note["compare"]))
+                lines.append("Engine reference — " + note["url"])
     if result["candidates"]:
         lines += ["", "## Candidate suggestions · verify the fit before building"]
         for row in result["candidates"]:

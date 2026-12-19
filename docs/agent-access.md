@@ -31,7 +31,7 @@ Keep my exceptions, and change the game only when I ask you to build.
 | [Cursor](https://cursor.com/docs/context/rules) | `AGENTS.md` at the root |
 | File-enabled chat | Paste [PROMPT.md](../PROMPT.md) and attach a [topic table](../vocabulary/README.md). Include the relevant [reviewed files](../README.md#browse-the-database) for deeper guidance. |
 
-Start a fresh session in the game. Try *“Use Game Dev Translator. My feet float on uneven stairs. What should I ask for? Tell me which record you found and leave the code alone.”* The agent should find **Foot IK** in the action table, explain how the feet could reach the steps and flag it as a candidate. For **landing recovery**, it can also retrieve the reviewed graph.
+Start a fresh session in the game. Try *“Use Game Dev Translator. My feet float on uneven stairs. What should I ask for? Tell me which record you found and leave the code alone.”* The agent should find **Foot IK** in the action table, explain how the feet could reach the steps and compare Foot locking. For **landing recovery**, it can also retrieve the reviewed graph.
 
 To check the paths yourself, run these from the game root with Python 3.10+. Use `python3` if that is your interpreter's name. All three commands use the standard library. A file-only agent can read the Markdown and JSON directly.
 
@@ -100,17 +100,17 @@ in plain language, keep my exceptions and check this project's code.
 
 | Tool | Use it for | Arguments |
 | --- | --- | --- |
-| `answer` | First pass combining definitions, sources, alternatives, project-independent checks and candidate suggestions | `query`, optional `engine` |
+| `answer` | First pass combining definitions, sources, alternatives, project-independent checks and glossary guidance | `query`, optional `engine` |
 | `search` | Shared words, a term name or an exact game title | `query`, `limit` 1 to 20 |
 | `semantic_search` | Wording that shares few words with any term | `query`, `limit` 1 to 20 |
 | `graph` | Prerequisites, exceptions, alternatives, engine advice and tests | `query`, `depth` 1 to 3, `engine`, `to` |
 | `plan` | A worked build plan | `query` |
 | `compose` | [Combine mechanics](compose.md), rule out IDs and check priorities | `query`, optional `engine`, `include` and `exclude` lists of up to 12 IDs each |
-| `vocabulary` | Candidate names, example requests and optional technical notes | `query`, `limit` 1 to 20 |
+| `vocabulary` | Definitions, implementation ideas, tests, comparisons and optional technical notes | `query`, `limit` 1 to 20 |
 
-For a game title, `answer` offers the linked terms. For a request, separate `reviewed` records and their direct examples from `related_example` and tentative `candidates`. Read the brief's questions, exclusions and conflicts. Only the CLI accepts project paths. For example, run `python tools/game-dev-translator/answer.py "visible flashlight beam" --project .` from the game root.
+For a game title, `answer` offers the linked terms. For a request, separate `reviewed` records and their direct examples from `related_example`, editorial `glossary` entries and any remaining tentative `candidates`. A glossary-only response has status `glossary`. A mixed feature can include both a mechanics brief and glossary results. Read the brief's questions, exclusions and conflicts. Only the CLI accepts project paths. For example, run `python tools/game-dev-translator/answer.py "visible flashlight beam" --project .` from the game root.
 
-`graph` and `plan` return the same JSON as the commands with `--json`. The reviewed `search` and `semantic_search` tools replace the long plan with `has_plan`. The separate `vocabulary` tool returns `status: "baseline"` and rows with term, topic, example request and file path. An optional `note` adds `aliases`, `phrases`, `definition`, `try`, `check`, `compare` and an engine reference in `url`. A baseline row has no reviewed ID or game evidence. Queries are limited to 500 characters, and unknown or mistyped arguments are refused.
+`graph` and `plan` return the same JSON as the commands with `--json`. The reviewed `search` and `semantic_search` tools replace the long plan with `has_plan`. The separate `vocabulary` tool returns `status: "glossary"` with `term`, `topic`, `request`, `source`, `definition`, `implementation`, `check` and `related`. Older two-column tables return `baseline`. Results containing both kinds return `mixed`. An optional `note` adds `aliases`, `phrases`, `definition`, `try`, `check`, `compare` and an engine reference in `url`. Glossary rows have no graph IDs or game-specific evidence. Queries are limited to 500 characters, and unknown or mistyped arguments are refused.
 
 You can also search by meaning from a terminal:
 
@@ -124,7 +124,7 @@ Each result shows `matched`, the text that fitted best, and `score`, its similar
 
 Every call reads the published game and term files again. The tools `answer`, `graph` and `compose` also load `data/graph.json`. Search by meaning processes only the text that changed. Restart after updating the Python files or installing the packages. A request during a multi-file edit can see a mixture of older and newer records or encounter a validation error. Retry after the update finishes.
 
-Both `answer` and `vocabulary` can read the [baseline tables](../vocabulary/README.md). Proposals and research queues are excluded from lookup. The tools cannot modify the catalog. Replace ZIP snapshots manually to update them. Keep the project instruction pointing at the same folder.
+Both `answer` and `vocabulary` can read the [glossary tables](../vocabulary/README.md). Proposals and research queues are excluded from lookup. The tools cannot modify the catalog. Replace ZIP snapshots manually to update them. Keep the project instruction pointing at the same folder.
 
 ## Privacy and hosting
 
