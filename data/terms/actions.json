@@ -23,7 +23,36 @@
     "examples": [
       "league-of-legends"
     ],
-    "reviewed": "2026-12-17"
+    "reviewed": "2026-12-17",
+    "plan": {
+      "question": "Should pausing recharge blink?",
+      "options": [
+        "Use play time for fair duels but longer real waits.",
+        "Count wall time for convenience but reward menu camping."
+      ],
+      "steps": [
+        "Give blink a 4 second delay.",
+        "Stamp readiness on successful arrival.",
+        "Display remaining play time on the icon."
+      ],
+      "cases": [
+        {
+          "when": "Blink lands at second 3",
+          "then": "Set readiness to second 7."
+        },
+        {
+          "when": "A wall blocks departure",
+          "then": "Leave blink ready."
+        }
+      ],
+      "interrupts": [
+        "Freeze the countdown in menus."
+      ],
+      "tests": [
+        "Blink at 3 and again at 7 to cross both gaps.",
+        "Pause at 6 for ten seconds and still see one second left."
+      ]
+    }
   },
   {
     "id": "stamina",
@@ -55,6 +84,35 @@
         "observation": "Sprinting, dashing, sliding and wall jumps all draw on stamina. It regenerates after a cooldown.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How much sprinting leaves a roll available?",
+      "options": [
+        "Share one bar for tactical choices but risk exhaustion.",
+        "Reserve a dodge allowance for safety but shorten runs."
+      ],
+      "steps": [
+        "Start with 60 stamina and price rolls at 20.",
+        "Drain 10 per sprint second down to zero.",
+        "Restore 5 per second after one idle second."
+      ],
+      "cases": [
+        {
+          "when": "Balance equals 20",
+          "then": "Allow one roll."
+        },
+        {
+          "when": "Balance falls below 20",
+          "then": "Dim the roll icon."
+        }
+      ],
+      "interrupts": [
+        "Stop sprint at zero and restart rest timing after spending."
+      ],
+      "tests": [
+        "Sprint four seconds then roll to empty the bar.",
+        "Run five seconds and see a refused roll leave 10."
+      ]
     }
   },
   {
@@ -77,7 +135,36 @@
     "examples": [
       "menace"
     ],
-    "reviewed": "2026-12-17"
+    "reviewed": "2026-12-17",
+    "plan": {
+      "question": "Can a scout attack after moving?",
+      "options": [
+        "Charge by tile for flexible paths but slower planning.",
+        "Sell whole moves for quick decisions but waste short steps."
+      ],
+      "steps": [
+        "Refill 5 points each scout turn.",
+        "Preview one point per tile and 3 per stab.",
+        "Validate path or adjacent enemy before debit."
+      ],
+      "cases": [
+        {
+          "when": "Two steps reach a guard",
+          "then": "Offer the stab."
+        },
+        {
+          "when": "Three steps were taken",
+          "then": "Grey out attacks."
+        }
+      ],
+      "interrupts": [
+        "Invalidate the quote when a door closes."
+      ],
+      "tests": [
+        "Walk two tiles and stab to finish at zero.",
+        "Click an occupied tile and retain all five points."
+      ]
+    }
   },
   {
     "id": "dodge-roll",
@@ -101,7 +188,36 @@
       "gungeon",
       "dead-cells"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Can a roll slip through a closing gate?",
+      "options": [
+        "Sweep a fixed arc of travel for clarity but limit steering.",
+        "Allow turning for corrections but complicate enemy prediction."
+      ],
+      "steps": [
+        "Roll 3 m over 0.3 seconds.",
+        "Latch stick heading and sweep each step.",
+        "Ignore blades only during the first 0.1 seconds."
+      ],
+      "cases": [
+        {
+          "when": "A pillar intervenes",
+          "then": "End travel at contact."
+        },
+        {
+          "when": "Travel ends",
+          "then": "Lock movement for 0.2 seconds."
+        }
+      ],
+      "interrupts": [
+        "Cancel immunity immediately on collision."
+      ],
+      "tests": [
+        "Roll across a blade at 0.05 seconds unharmed.",
+        "Hit a gate at 1 m and stay on its near side."
+      ]
+    }
   },
   {
     "id": "dash",
@@ -123,7 +239,36 @@
     "examples": [
       "hollow-knight"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "When can the courier dash again?",
+      "options": [
+        "Recharge after stopping for regular pacing but penalize long dashes.",
+        "Recharge on pickup for route variety but risk stranding beginners."
+      ],
+      "steps": [
+        "Give one charge and a 15 m/s burst.",
+        "Sample heading once and sweep for 0.2 seconds.",
+        "Return the charge one second after stopping."
+      ],
+      "cases": [
+        {
+          "when": "The stick reverses midburst",
+          "then": "Continue forward."
+        },
+        {
+          "when": "A crate blocks travel",
+          "then": "Stop against its face."
+        }
+      ],
+      "interrupts": [
+        "Clear residual burst velocity on stun."
+      ],
+      "tests": [
+        "Dash east across 3 m of clear ground.",
+        "Stop after 0.1 seconds and reject another dash at second 1."
+      ]
+    }
   },
   {
     "id": "permadeath",
@@ -147,7 +292,36 @@
       "dead-cells",
       "risk-of-rain"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "What survives a fatal expedition?",
+      "options": [
+        "Keep recipes for progression but soften loss.",
+        "Erase all progress for tension but discourage experimentation."
+      ],
+      "steps": [
+        "Start a run with one life and an empty pack.",
+        "Record learned recipes on the profile.",
+        "Mark a fatal run closed before showing retry."
+      ],
+      "cases": [
+        {
+          "when": "The explorer suspends alive",
+          "then": "Save that exact pack."
+        },
+        {
+          "when": "The explorer dies",
+          "then": "Retire the pack and suspend record."
+        }
+      ],
+      "interrupts": [
+        "Reject stale resumes by checking the closed run identifier."
+      ],
+      "tests": [
+        "Learn soup then die and start with soup knowledge only.",
+        "Suspend with two apples and resume with exactly two."
+      ]
+    }
   },
   {
     "id": "checkpoint",
@@ -178,6 +352,35 @@
         "observation": "The map spawns the player at the checkpoint matching the world entry. If that name is absent from the map, the start spawn handles the entry.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "Where should the miner return after a cave collapse?",
+      "options": [
+        "Snapshot a beacon for reliable retries but rewind later gains.",
+        "Save each room for shorter walks but risk unsafe entrances."
+      ],
+      "steps": [
+        "Place a beacon 2 m before a lift.",
+        "Capture the clear pad, lift position and gate state.",
+        "Restore those flags before spawning at full health."
+      ],
+      "cases": [
+        {
+          "when": "The beacon lights",
+          "then": "Make this snapshot active and retain the prior one as a backup."
+        },
+        {
+          "when": "A rock kills the miner",
+          "then": "Reset falling rocks before returning control."
+        }
+      ],
+      "interrupts": [
+        "If the restored pad is blocked, restore the last safe snapshot or use the protected mine entrance."
+      ],
+      "tests": [
+        "Die upstairs and retry beside the parked lift.",
+        "Pass an unlit beacon and retain the earlier spawn."
+      ]
     }
   },
   {
@@ -210,7 +413,36 @@
       "risk-of-rain",
       "valheim"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "How should two players hold the vault open?",
+      "options": [
+        "Require simultaneous pressure for coordination but restrict movement.",
+        "Latch switches for freedom but allow sequential solving."
+      ],
+      "steps": [
+        "Assign red and blue players matching plates.",
+        "Count only the assigned occupant on each plate.",
+        "Drive one gate from both live signals."
+      ],
+      "cases": [
+        {
+          "when": "Both plates register",
+          "then": "Raise the gate."
+        },
+        {
+          "when": "One player leaves a plate",
+          "then": "Start closing once the threshold clears."
+        }
+      ],
+      "interrupts": [
+        "On disconnect clear both signals and escort occupants to the entry pad."
+      ],
+      "tests": [
+        "Stand together on matching plates and see the vault open.",
+        "Swap players between plates and keep the vault shut."
+      ]
+    }
   },
   {
     "id": "destructible-terrain",
@@ -233,6 +465,35 @@
     "examples": [
       "noita"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "How fine should tunnel cuts be?",
+      "options": [
+        "Remove tiles for cheap saves but stepped edges.",
+        "Carve contours for smooth caves but costly collision updates."
+      ],
+      "steps": [
+        "Fill a hillside with solid half metre tiles.",
+        "Remove tiles whose centres lie within 1 m of impact.",
+        "Rebuild affected colliders and adjacent walking links before movement."
+      ],
+      "cases": [
+        {
+          "when": "A tile centre lies on the radius",
+          "then": "Clear that tile."
+        },
+        {
+          "when": "A chunk changes",
+          "then": "Save its changed cells."
+        }
+      ],
+      "interrupts": [
+        "Hold walkers outside dirty chunks until rebuilding finishes."
+      ],
+      "tests": [
+        "Dig across a chunk seam and walk through after reload.",
+        "Strike empty space twice and see no new debris."
+      ]
+    }
   }
 ]

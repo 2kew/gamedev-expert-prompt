@@ -9,8 +9,8 @@ Optional: gamedev.py works without it. Install requirements-agent.txt first.
 The default transport is stdio, where the client starts this script itself. HTTP listens on
 127.0.0.1 only and has no login. See docs/agent-access.md before hosting it.
 
-Every call reads data/games.json, data/terms/*.json and data/graph.json again, so published
-edits show up without a restart. Vocabulary and answer also read glossary tables, notes and evidence.
+Published inputs are checked on each call. Validated glossary indexes are shared while the
+public file contents and catalog identities are unchanged.
 No tool takes a path, writes a file or starts a process.
 """
 
@@ -20,6 +20,11 @@ import io
 import json
 import sys
 import threading
+import stat
+import hashlib
+import kit
+import profiles
+import systems as planning
 from argparse import Namespace
 from pathlib import Path
 from typing import Annotated, Any, Literal
@@ -47,6 +52,8 @@ except ImportError as error:
 
 INSTRUCTIONS = """\
 Use answer for a complete first pass on a game idea, including evidence and project-independent checks.
+Use systems for compound goals with rules and exceptions. Use profile for game-specific
+analysis. Use implementation with an exact ID and engine to retrieve tested portable code.
 For graphics, animation authoring, audio, networking and production, use vocabulary for more options.
 Use atlas with the exact name to get relationships, proposed experiments or a path to another term.
 For gameplay, start with search or semantic_search, then pass the chosen term id to graph
@@ -75,6 +82,7 @@ def _has_word(text):
 Text = Annotated[
     str, Field(strict=True, min_length=1, max_length=semantic.MAX_QUERY), AfterValidator(_has_word)
 ]
+Engine = Literal["unity", "unreal", "godot", "bevy", "threejs", "custom"]
 Query = Annotated[
     Text, Field(description="Short description in the player's words, a term, its id or a game title")
 ]
@@ -131,10 +139,53 @@ def _captured(command, args, *catalog):
     return json.loads(out.getvalue())
 
 
+class _GlossaryCache:
+    """Never reuse results across data roots or hide edits behind coarse file timestamps."""
+
+    def __init__(self, folder):
+        self.folder = Path(folder)
+        self.lock = threading.Lock()
+        self.current = None
+
+    def _digest(self, terms):
+        folder = self.folder
+        info = folder.lstat()
+        if (not stat.S_ISDIR(info.st_mode) or
+                getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+            raise gamedev.DataError(["Invalid glossary directory"])
+        paths = sorted(folder.glob("*.md")) + baseline.evidence_paths(folder)
+        notes = folder / "notes.json"
+        problems = []
+        if baseline._local_file(notes, problems, optional=True):
+            paths.append(notes)
+        fingerprints = []
+        for path in paths:
+            if baseline._local_file(path, problems):
+                fingerprints.append((path, hashlib.sha256(path.read_bytes()).digest()))
+        if problems:
+            raise gamedev.DataError(problems)
+        return fingerprints, [gamedev._names(t) for t in terms]
+
+    def index(self, terms):
+        with self.lock:
+            try:
+                digest = self._digest(terms)
+                if self.current and self.current[0] == digest:
+                    return self.current[1]
+                snapshot = baseline.GlossaryIndex(baseline.load(self.folder), terms)
+                if digest != self._digest(terms):
+                    raise gamedev.DataError(["Glossary changed while loading. Retry the request."])
+                self.current = digest, snapshot
+                return snapshot
+            except OSError as error:
+                raise gamedev.DataError(["Glossary files unavailable"]) from error
+
+
 def build_server(
     data_dir=gamedev.DATA_DIR, index=None, port=8000, vocabulary_dir=baseline.VOCABULARY_DIR
 ):
     data_dir = Path(data_dir)
+    cache = _GlossaryCache(vocabulary_dir)
     index = index or semantic.SemanticIndex()
     server = StrictMCP(
         "gamedev-translator",
@@ -173,13 +224,48 @@ def build_server(
 
     @server.tool(annotations=READ_ONLY)
     @_catalog_errors()
-    def answer(query: Query, engine: Literal["unity", "unreal", "godot"] | None = None) -> dict[str, Any]:
+    def answer(query: Query, engine: Engine | None = None) -> dict[str, Any]:
         """Explain a request with mechanics, direct game evidence, connected systems and tests.
 
         Candidates are tentative. Check status and conflicts before building. For local project
         inspection, use answer.py --project directly. This server never accepts project paths.
         """
-        return translator.answer(query, engine, catalog=catalog(with_graph=True), folder=vocabulary_dir)
+        data = catalog(with_graph=True)
+        try:
+            glossary = cache.index(data[0])
+        except gamedev.DataError:
+            glossary = None
+        return translator.answer(query, engine, catalog=data, folder=vocabulary_dir, glossary=glossary)
+
+    @server.tool(annotations=READ_ONLY)
+    @_catalog_errors()
+    def systems(query: Query) -> dict[str, Any]:
+        """Design connected systems with state owners, dependency phases, interactions and checks."""
+        terms, games, graph_data = catalog(with_graph=True)
+        try:
+            rows = cache.index(terms).rows
+        except gamedev.DataError:
+            result = planning.design(query, [], terms, graph_data, games)
+            result["unknowns"].append("The glossary is unavailable. Only mechanics and built-in rules were used.")
+            return result
+        return planning.design(query, rows, terms, graph_data, games)
+
+    @server.tool(annotations=READ_ONLY)
+    @_catalog_errors()
+    def profile(query: Query, limit: Limit = 1) -> dict[str, Any]:
+        """Look up profiles by game name or AppID. Separate observations from proposed tests."""
+        rows = profiles.load()
+        return {"query": query, "available": bool(rows), "results": profiles.search(query, rows, limit)}
+
+    @server.tool(annotations=READ_ONLY)
+    @_catalog_errors()
+    def implementation(query: Query, engine: Engine | None = None, limit: Limit = 5) -> dict[str, Any]:
+        """Find portable gameplay rules. An exact rule ID and engine also return code and test cases."""
+        results = kit.find(query, limit)
+        code = None
+        if engine and results and gamedev._joined(results[0]["id"]) == gamedev._joined(query):
+            code = kit.show(results[0]["id"], engine)
+        return {"query": query, "results": results, "implementation": code}
 
     @server.tool(annotations=READ_ONLY)
     @_catalog_errors()
@@ -228,7 +314,7 @@ def build_server(
             int, Field(strict=True, ge=1, le=3, description="Links to follow. No effect with 'to'")
         ] = 1,
         engine: Annotated[
-            Literal["unity", "unreal", "godot"] | None,
+            Engine | None,
             Field(description="Only show advice for this engine. No effect with 'to'"),
         ] = None,
         to: Annotated[
@@ -247,7 +333,7 @@ def build_server(
     @_catalog_errors()
     def compose(
         query: Query,
-        engine: Literal["unity", "unreal", "godot"] | None = None,
+        engine: Engine | None = None,
         include: Annotated[list[Text], Field(max_length=12)] | None = None,
         exclude: Annotated[list[Text], Field(max_length=12)] | None = None,
     ) -> dict[str, Any]:
@@ -281,7 +367,7 @@ def build_server(
         With to, find a shortest path. A comparison or alternative is not a prerequisite.
         """
         terms, games, graph_data = catalog(with_graph=True, optional=True)
-        rows = baseline.load(vocabulary_dir)
+        rows = cache.index(terms).rows
         index = connections.build(rows, terms, graph_data, games=games)
         node = index.describe(query)
         return {"query": query, "node": baseline.example_page(node, query, example_offset) if node else None,
@@ -299,7 +385,7 @@ def build_server(
         """
         terms, _ = catalog()
         try:
-            rows = baseline.load(vocabulary_dir)
+            glossary = cache.index(terms)
         except gamedev.DataError as error:
             for problem in error.problems[:5]:
                 print(f"error: {problem}", file=sys.stderr)
@@ -307,7 +393,7 @@ def build_server(
                 f"The baseline vocabulary has {len(error.problems)} problem(s). "
                 "Run: python vocabulary.py check. The other tools work without it."
             ) from None
-        return baseline.search_result(query, rows, terms, limit, example_offset=example_offset)
+        return glossary.search(query, limit, example_offset=example_offset)
 
     return server
 

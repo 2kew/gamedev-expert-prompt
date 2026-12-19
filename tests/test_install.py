@@ -35,7 +35,10 @@ class InstallTests(unittest.TestCase):
         run(install.ROOT / "install.py", self.game)
         self.assertEqual((self.tool / ".gdignore").read_bytes(), b"")
         for name in ("index.html", "web/catalog.js", "skills/gamedev-translator/SKILL.md",
-                     "playground/index.html", "project.py", "compose.py", "LICENSE"):
+                     "playground/index.html", "project.py", "compose.py", "LICENSE",
+                     "vocabulary/patterns.md", "data/terms/design-patterns-36.json",
+                     "profiles/catalog.js", "vocabulary/evidence/patterns.json",
+                     "vocabulary/evidence/expanded.json", "kit/packs/tabletop.py"):
             self.assertTrue((self.tool / name).is_file(), name)
         self.assertIn(b"landing-recovery", run(install.DEST / "gamedev.py", "graph",
                                               "landing-recovery", "--json"))
@@ -221,6 +224,25 @@ class InstallTests(unittest.TestCase):
         (package / "__init__.py").touch()
         self.assertIn("Python package", self.invoke(code=1))
         self.assertEqual((self.tool / "README.md").read_bytes(), b"first")
+
+    def test_managed_kit_does_not_allow_neighboring_modules(self):
+        packs = self.tool / "kit" / "packs"
+        packs.mkdir(parents=True)
+        (packs.parent / "__init__.py").touch()
+        (packs / "__init__.py").touch()
+        install.check_imports(self.tool)
+        (packs / "surprise.py").touch()
+        with self.assertRaisesRegex(ValueError, "Unmanaged Python module"):
+            install.check_imports(self.tool)
+
+    def test_research_script_neighbors_are_checked(self):
+        folder = self.tool / "research"
+        folder.mkdir(parents=True)
+        (folder / "storefront.py").touch()
+        install.check_imports(self.tool)
+        (folder / "surprise.py").touch()
+        with self.assertRaisesRegex(ValueError, "Unmanaged Python module"):
+            install.check_imports(self.tool)
 
     def test_shadowing_link(self):
         self.fixture()

@@ -1,0 +1,455 @@
+[
+  {
+    "query": "Guards track my trail by smell, but showers erase it and I can lure them away with food.",
+    "include": [
+      "scent",
+      "weather",
+      "bait",
+      "memory",
+      "decision",
+      "investigation"
+    ],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [
+      [
+        "weather",
+        "scent"
+      ],
+      [
+        "scent",
+        "memory"
+      ],
+      [
+        "bait",
+        "decision"
+      ],
+      [
+        "memory",
+        "decision"
+      ],
+      [
+        "decision",
+        "investigation"
+      ]
+    ]
+  },
+  {
+    "query": "Rain should remove my scent before the next patrol arrives.",
+    "include": [
+      "scent",
+      "weather"
+    ],
+    "exclude": [],
+    "edge": [
+      "weather",
+      "scent",
+      "exposure"
+    ],
+    "status": "proposal",
+    "requires": [
+      [
+        "weather",
+        "scent"
+      ],
+      [
+        "scent",
+        "memory"
+      ]
+    ]
+  },
+  {
+    "query": "Hounds can track my smell and follow meat without rain.",
+    "include": [
+      "scent",
+      "bait"
+    ],
+    "exclude": [
+      "weather"
+    ],
+    "status": "proposal",
+    "requires": [
+      [
+        "scent",
+        "memory"
+      ],
+      [
+        "bait",
+        "decision"
+      ]
+    ]
+  },
+  {
+    "query": "Send guards to investigate my footsteps without smell.",
+    "include": [
+      "noise",
+      "investigation"
+    ],
+    "exclude": [
+      "scent"
+    ],
+    "status": "proposal",
+    "requires": [
+      [
+        "noise",
+        "memory"
+      ],
+      [
+        "decision",
+        "investigation"
+      ]
+    ]
+  },
+  {
+    "query": "Let enemies remember where they last saw me when I duck behind cover.",
+    "include": [
+      "sight",
+      "memory"
+    ],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [
+      [
+        "sight",
+        "memory"
+      ]
+    ]
+  },
+  {
+    "query": "Enemies should combine line of sight with footsteps.",
+    "include": [
+      "sight",
+      "noise"
+    ],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [
+      [
+        "sight",
+        "memory"
+      ],
+      [
+        "noise",
+        "memory"
+      ]
+    ]
+  },
+  {
+    "query": "Rain should water my crops automatically.",
+    "include": [
+      "weather",
+      "farming"
+    ],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [
+      [
+        "weather",
+        "farming"
+      ]
+    ]
+  },
+  {
+    "query": "Use items from my inventory when crafting a tool.",
+    "include": [
+      "inventory",
+      "crafting"
+    ],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [
+      [
+        "inventory",
+        "crafting"
+      ]
+    ]
+  },
+  {
+    "query": "Let me craft with ingredients from the backpack without a market.",
+    "include": [
+      "inventory",
+      "crafting"
+    ],
+    "exclude": [
+      "market"
+    ],
+    "status": "proposal",
+    "requires": [
+      [
+        "inventory",
+        "crafting"
+      ]
+    ]
+  },
+  {
+    "query": "Let players buy and sell things from their inventory.",
+    "include": [
+      "market",
+      "inventory"
+    ],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [
+      [
+        "inventory",
+        "market"
+      ]
+    ]
+  },
+  {
+    "query": "Random loot in a procedural dungeon should be reproducible.",
+    "include": [
+      "loot",
+      "dungeon"
+    ],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [
+      [
+        "dungeon",
+        "loot"
+      ]
+    ]
+  },
+  {
+    "query": "Make the NPC dialogue change when a quest completes.",
+    "include": [
+      "quest",
+      "dialogue"
+    ],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [
+      [
+        "quest",
+        "dialogue"
+      ]
+    ]
+  },
+  {
+    "query": "Show light shafts in fog at 60 FPS.",
+    "include": [
+      "beam",
+      "fog",
+      "budget"
+    ],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [
+      [
+        "beam",
+        "fog"
+      ],
+      [
+        "fog",
+        "budget"
+      ]
+    ]
+  },
+  {
+    "query": "Change the music with the rhythm of my attacks.",
+    "include": [
+      "music",
+      "rhythm"
+    ],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [
+      [
+        "rhythm",
+        "music"
+      ]
+    ]
+  },
+  {
+    "query": "Caption directional sound effects for deaf players.",
+    "include": [
+      "sound",
+      "captions"
+    ],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [
+      [
+        "sound",
+        "captions"
+      ]
+    ]
+  },
+  {
+    "query": "I want client prediction in online multiplayer.",
+    "include": [
+      "online",
+      "prediction"
+    ],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [
+      [
+        "online",
+        "prediction"
+      ]
+    ]
+  },
+  {
+    "query": "Guards follow scent but rain must not affect it.",
+    "include": [
+      "scent"
+    ],
+    "exclude": [],
+    "edge": [
+      "weather",
+      "scent",
+      "independent"
+    ],
+    "status": "proposal",
+    "requires": [
+      [
+        "weather",
+        "scent"
+      ]
+    ]
+  },
+  {
+    "query": "Improve the information scent of the level select menu.",
+    "include": [],
+    "exclude": [
+      "scent"
+    ],
+    "status": "proposal"
+  },
+  {
+    "query": "The unexplored part of the map needs fog of war.",
+    "include": [],
+    "exclude": [
+      "fog"
+    ],
+    "status": "proposal"
+  },
+  {
+    "query": "Zxabba qxvvzt foopli.",
+    "include": [],
+    "exclude": [],
+    "status": "unknown"
+  },
+  {
+    "query": "Guards track scent in rain",
+    "include": [
+      "weather",
+      "scent"
+    ],
+    "exclude": [],
+    "status": "clarify",
+    "requires": [
+      [
+        "scent",
+        "memory"
+      ]
+    ],
+    "forbid_dependencies": [
+      [
+        "weather",
+        "scent"
+      ]
+    ]
+  },
+  {
+    "query": "Rain affects scent.",
+    "include": [
+      "weather",
+      "scent"
+    ],
+    "exclude": [],
+    "status": "clarify",
+    "requires": [
+      [
+        "scent",
+        "memory"
+      ]
+    ],
+    "forbid_dependencies": [
+      [
+        "weather",
+        "scent"
+      ]
+    ]
+  },
+  {
+    "query": "Guards track scent in rain and clear obstacles.",
+    "include": [
+      "weather",
+      "scent"
+    ],
+    "exclude": [],
+    "status": "clarify",
+    "requires": [
+      [
+        "scent",
+        "memory"
+      ]
+    ],
+    "forbid_dependencies": [
+      [
+        "weather",
+        "scent"
+      ]
+    ]
+  },
+  {
+    "query": "Guards track scent in rain and clear tracks of debris.",
+    "include": [
+      "weather",
+      "scent"
+    ],
+    "exclude": [],
+    "status": "clarify",
+    "requires": [
+      [
+        "scent",
+        "memory"
+      ]
+    ],
+    "forbid_dependencies": [
+      [
+        "weather",
+        "scent"
+      ]
+    ]
+  },
+  {
+    "query": "Change music with the rhythm of our attacks.",
+    "include": [
+      "music",
+      "rhythm"
+    ],
+    "exclude": [],
+    "status": "proposal",
+    "requires": [
+      [
+        "rhythm",
+        "music"
+      ]
+    ]
+  },
+  {
+    "query": "Guards follow scent trails in rain that washes away debris.",
+    "include": [
+      "weather",
+      "scent"
+    ],
+    "exclude": [],
+    "status": "clarify",
+    "requires": [
+      [
+        "scent",
+        "memory"
+      ]
+    ],
+    "forbid_dependencies": [
+      [
+        "weather",
+        "scent"
+      ]
+    ]
+  }
+]

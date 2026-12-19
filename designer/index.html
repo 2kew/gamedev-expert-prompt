@@ -1,0 +1,101 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>System designer · Game Dev Translator</title>
+<link rel="stylesheet" href="designer.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to designer</a>
+<header class="wrap">
+  <a class="brand" href="../index.html"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#8662ef" d="M1 18h6v-6h6v6H7v6H1zM8 26h6v-6h6v6h-6v6H8z"/><path fill="#c4acff" d="M15 2h21v21h-7v-9l-7 7-6-6 7-7h-8z"/></svg>Game Dev Translator</a>
+  <nav aria-label="Main"><a href="../index.html">Field guide</a><a href="../profiles/index.html">Games</a><a href="../references/index.html">Reference finder</a><a href="../labs/index.html">Visual Labs</a><a href="../playground/index.html">Motion Lab ↗</a><span aria-current="page">System designer</span></nav>
+  <button id="brief">Brief <span id="count">0</span></button>
+</header>
+<main class="wrap" id="main">
+  <div class="bar">
+    <h1>System designer</h1>
+    <div class="actions">
+      <span id="state" role="status">Session only</span>
+      <button id="save">Save locally</button><button id="undo" disabled>Undo</button>
+      <button id="export">Export JSON</button><button id="import">Import JSON</button>
+      <input hidden type="file" id="file" accept=".json,application/json">
+    </div>
+  </div>
+  <p class="meta">Recovery JSON and prompts include your private notes in plain text. Local saves may stay in this browser only.</p>
+  <p id="missing" role="status"></p>
+  <p id="warning" role="alert"></p><div id="recovery" class="actions"></div>
+  <p id="status" role="status"></p>
+  <noscript>Enable JavaScript to edit this offline brief.</noscript>
+  <div class="columns">
+    <section id="editor" aria-label="Design brief">
+      <div class="section">
+        <h2>What should change?</h2>
+        <div id="intent"></div>
+        <div class="actions"><button id="examples">Try an example</button><button id="edit">Edit details</button><button id="jump">View preview</button></div>
+      </div>
+      <details id="evidence" open>
+        <summary>Evidence <span id="total"></span></summary>
+        <div class="section">
+          <label>Find a guide term<input id="query" type="search" placeholder="Try coyote time or god rays" autocomplete="off"></label>
+          <p id="matches" role="status"></p><div id="results"></div><div id="items"></div>
+        </div>
+      </details>
+      <details id="details">
+        <summary>Scope &amp; dependencies</summary>
+        <div class="section" id="scope"></div>
+      </details>
+      <details id="transitions">
+        <summary>States &amp; transitions</summary>
+        <div class="section">
+          <div id="state-fields"></div>
+          <p>Ranges include both endpoints. For the same event, higher priority runs first. Blank priority means zero.</p>
+          <div id="rules"></div>
+          <div class="actions"><button id="add-rule">Add transition</button><button id="example-rule">Add ledge example</button></div>
+        </div>
+      </details>
+      <details id="acceptance">
+        <summary>Acceptance checks</summary>
+        <div class="section">
+          <div id="checks"></div><button id="add-check">Add check</button>
+          <div id="verification"></div>
+        </div>
+      </details>
+      <section class="section" aria-labelledby="review"><h2 id="review">Review</h2><div id="issues"></div></section>
+    </section>
+    <details id="preview">
+      <summary>Preview <span id="issue-count"></span></summary>
+      <div class="section">
+        <div class="actions"><button class="primary" id="copy">Copy prompt</button><button id="download">Download .md</button></div>
+        <p id="ready"></p>
+        <textarea readonly aria-label="Live Markdown prompt" id="prompt" spellcheck="false"></textarea>
+        <p role="status" id="copy-status"></p>
+      </div>
+    </details>
+  </div>
+</main>
+<dialog aria-labelledby="title"><h2 id="title"></h2><div id="body"></div><p id="error" role="alert"></p><div class="actions" id="options"></div></dialog>
+<script>
+  window.addEventListener('error',event=>{
+    if(!(event.target instanceof HTMLScriptElement)) return;
+    const message=document.getElementById('missing');
+    if(!message.textContent) message.textContent='Some tools are unavailable. Export your edits, restore these files and reload — ';
+    message.append(event.target.getAttribute('src')+' ');
+  },true);
+</script>
+<script src="../web/catalog.js"></script>
+<script src="../profiles/catalog.js"></script>
+<script src="../labs/scenes.js"></script>
+<script src="../labs/stage.js"></script>
+<script src="../labs/light.js"></script>
+<script src="../labs/surface.js"></script>
+<script src="../labs/terrain.js"></script>
+<script src="../labs/dynamics.js"></script>
+<script src="../labs/motion.js"></script>
+<script src="../labs/image.js"></script>
+<script src="../web/handoff.js"></script>
+<script src="model.js"></script>
+<script src="examples.js"></script><script src="designer.js"></script>
+</body></html>

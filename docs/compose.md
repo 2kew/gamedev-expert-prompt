@@ -17,7 +17,7 @@ After [installation](install.md), run `python tools/game-dev-translator/compose.
 - **clarify** means a decision remains. “Slow down when I land a hit” could mean freezing the fighters or slowing the world. Choose `hitstop` or `slow-motion` and rerun with the ID.
 - **conflict** means a rule needs something you excluded, or you explicitly included and excluded the same mechanic. Resolve it before building.
 
-Use repeatable `--with ID` and `--exclude ID` for precise additions or exclusions. Use `--engine unity`, `--engine unreal` or `--engine godot` when working without a game folder. A mismatch with a detected engine stops the command. The read-only MCP tool `compose` takes `query`, optional lists of reviewed IDs in `include` and `exclude`, and optional `engine`. Project paths stay on the CLI.
+Use repeatable `--with ID` and `--exclude ID` for precise additions or exclusions. Use `--engine` with `unity`, `unreal`, `godot`, `threejs`, `bevy` or `custom` when working without a game folder. A mismatch with a detected engine stops the command. The read-only MCP tool `compose` takes `query`, optional lists of reviewed IDs in `include` and `exclude`, and optional `engine`. Project paths stay on the CLI.
 
 ## Test the landing rule
 

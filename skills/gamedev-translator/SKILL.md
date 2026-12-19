@@ -9,6 +9,8 @@ Help people recognize the behavior they want. They can make every decision in ev
 
 For a broad or mixed request, use the read-only `answer` tool or `python answer.py "short request" --json` when available. For a trusted game in scope you can add `--project PATH` locally. Never send paths through MCP. Use the game's own code to confirm the active scene, engine and integration points. Present direct observations with their sources, label nearby examples by the term they illustrate and keep candidate suggestions tentative. Honor exclusions even if lookup misses them. Resolve open choices before implementing. Use the focused lookups below for details or if this tool is absent.
 
+For several interacting behaviors, use `systems` or `python systems.py "player goal" --json`. Trace one input through state changes to the player-visible result. Review unresolved decisions, exclusions and dependencies before proposing code. For a specific game, use `profile` or `python profiles.py "game title"`. Check the edition and keep advertised features, interpretation and proposed playtests separate. Use `implementation` or `python -m kit show rule-id --engine godot` to inspect a small tested function. Match the engine, units and ownership of state to the project. Verify the integration separately. For an editable brief, open `designer/index.html` locally. Keep recovery files private.
+
 Use `atlas` or `python atlas.py show "Light shafts"` for a named term's experiment and connections. Use `python atlas.py path "Impact speed" "Landing recovery"` to trace interactions. Only an explicit requirement implies a dependency. Keep A/B settings provisional. A game example supports its stated observation only. MAME records describe emulated configurations. For paged examples, repeat the same vocabulary or atlas query with `example_offset` set to `next_offset`. For comparisons, try `labs/index.html`. For screenshots or clips, `references/index.html` can compare local frames and suggest hypotheses. Pixels alone cannot identify the implementation.
 
 ## Technical and art requests
@@ -47,7 +49,7 @@ Use a familiar game when confident. Name the specific action and outcome someone
 
 ## Follow the knowledge graph
 
-For behavioral requests, use `python gamedev.py graph "short description" --json` from the checkout. Add `--engine unity`, `--engine unreal` or `--engine godot` only when it fits the project. Without Python, read the node by term ID in `data/graph.json` and resolve each target in the term files.
+For behavioral requests, use `python gamedev.py graph "short description" --json` from the checkout. Add `--engine` with `unity`, `unreal`, `godot`, `threejs`, `bevy` or `custom` only when it fits the project. Without Python, read the node by term ID in `data/graph.json` and resolve each target in the term files.
 
 - Keep the player's exact constraints separately. A match names a topic. It cannot enforce “don't,” “unless,” “only” or a project-specific exception. For “slow down on landing unless I was running fast or jumped high,” brake only on slow, low landings. For “keep my speed,” remove braking from every row. Confirm the sample time if it changes the result.
 - Resolve exclusions before tuning. If fast landings are exempt, discard the example ramp that increases braking with speed. Keep zero braking at and above the cutoff. Any smoothing must stay inside the eligible range.

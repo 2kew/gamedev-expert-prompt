@@ -66,11 +66,63 @@ test('offline image, game and local recording handoff', {skip:!process.env.GUIDE
   await click('#pin');
   await page.locator('#scrub').evaluate(s=>{s.value='0.60';s.dispatchEvent(new Event('input'))});
   await page.waitForFunction(()=>document.querySelector('#delta').textContent.includes('100.0% of samples'));
+  await click('#scan');
+  await page.waitForFunction(()=>document.querySelectorAll('#strip button').length===12);
+  assert.match(await page.textContent('tbody'),/Possible cut/);
+  assert.equal(await page.locator('tbody tr').count(),12);
+  await page.setViewportSize({width:320,height:700});
+  assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
+  await page.setViewportSize({width:1280,height:720});
+  assert.ok(await page.evaluate(()=>[...document.querySelectorAll('#strip canvas')].every(c=>c.width<=160)));
+  await click('#capture');
+  const [snapshot]=await page.evaluate(()=>window.referenceEvidence());
+  assert.equal(snapshot.config.samples.length,12);
+  assert.equal(snapshot.config.temporal,true);
+  assert.equal(snapshot.config.frames[0].source,snapshot.config.frames[1].source);
+  assert.ok(snapshot.config.samples.some(s=>s.change?.flags.includes('cut')));
+  await click('#next');
+  await page.waitForFunction(()=>document.querySelector('#seconds').valueAsNumber>.6);
+  await click('#prev');
+  await page.waitForFunction(()=>document.querySelector('#seconds').valueAsNumber<.6);
+  await click('#markOut');
+  assert.match(await page.textContent('#revision'),/Previous/);
+  await page.evaluate(()=>{
+    document.querySelector('#scan').click();
+    document.querySelector('#cancel').click();
+  });
+  assert.match(await page.textContent('#sampling'),/canceled/);
+  await page.evaluate(()=>{
+    const progress=document.querySelector('#progress');
+    new MutationObserver((_,observer)=>{
+      if(progress.value>=2){
+        observer.disconnect();
+        document.querySelector('#full').click();
+      }
+    }).observe(progress,{attributes:true});
+    document.querySelector('#scan').click();
+  });
+  await page.waitForFunction(()=>document.querySelector('#progress').hidden);
+  assert.match(await page.textContent('#revision'),/Previous/);
+  assert.deepEqual(await page.evaluate(()=>window.referenceEvidence()),[snapshot]);
   await click('#matches button');
-  assert.match(await page.textContent('#kept'),/Auto exposure/);
+  assert.match(await page.textContent('#kept'),/Cut or flash/);
   await click('#pin');
-  assert.doesNotMatch(await page.textContent('#kept'),/Auto exposure/);
+  assert.doesNotMatch(await page.textContent('#kept'),/Cut or flash/);
+  // Keep the live clip when replacing the pin with an unrelated still.
+  await file('another-still.png','image/png',Buffer.from(bytes,'base64'));
+  await page.waitForFunction(()=>document.querySelector('#frameLabel').textContent.includes('100 × 100'));
+  assert.ok(await page.isVisible('#timeline'));
+  assert.ok(await page.isHidden('#sequence'));
+  await click('#align');
+  assert.doesNotMatch(await page.textContent('#delta'),/Time B|pan|subject motion/);
+  await page.fill('#seconds','0.8');
+  await page.press('#seconds','Enter');
+  await page.waitForFunction(()=>document.querySelector('#time').textContent==='0.800 s');
+  await click('#swap');
+  assert.ok(await page.isVisible('#timeline'));
+  assert.equal(await page.textContent('#clipLabel'),'Clip A');
   await click('#clear');
+  assert.equal(await page.locator('#strip canvas').count(),0);
   assert.equal(await page.textContent('#hex'),'');
   assert.ok(await page.isHidden('#observed'));
   await file('broken.png','image/png',Buffer.from('not an image'));

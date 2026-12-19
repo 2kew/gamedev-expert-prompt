@@ -9,36 +9,90 @@
 <link rel="stylesheet" href="reference.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to viewer</a>
 <header>
   <a href="../index.html" class="brand"><img src="../assets/icon.svg" alt="" width="34" height="34">Game Dev Translator</a>
-  <nav><a href="../index.html">Field guide</a><a href="../labs/index.html">Visual Labs</a><a href="../playground/index.html">Motion Lab</a></nav>
+  <nav><a href="../index.html">Field guide</a><a href="../profiles/index.html">Games</a><a href="../designer/index.html">System designer</a><a href="../labs/index.html">Visual Labs</a><a href="../playground/index.html">Motion Lab</a></nav>
 </header>
-<main>
+<main id="main">
   <div class="top"><div><p class="flag">REFERENCE FINDER</p><h1>What are you seeing?</h1></div>
     <button id="export" class="primary">Download brief ↓</button></div>
   <div class="desk">
     <section>
-      <div id="stage">
-        <canvas width="960" height="540" aria-label="Still frame of the selected reference"></canvas>
-        <div id="frameLabel">Lab sample</div>
-        <div id="dropLabel" hidden>Drop a screenshot or video here</div>
-      </div>
-      <div id="timeline" hidden>
-        <label for="scrub">Frame</label><input type="range" id="scrub" step="0.01" min="0" max="0" value="0">
-        <output id="time" for="scrub">0 s</output><button id="pin">Pin frame</button>
-      </div>
-      <div class="actions">
+      <div class="actions picker">
         <input id="file" type="file" hidden accept="image/png,image/jpeg,image/webp,image/bmp,video/mp4,video/webm,video/quicktime">
-        <button id="choose">Choose screenshot or video</button>
-        <button id="clear">Clear</button>
+        <button id="choose" class="primary">Choose screenshot or video</button>
+        <button id="add" hidden>Add B</button>
+        <button id="swap" hidden>Swap A and B</button>
+        <button id="clear">Clear all</button>
         <button id="sample">Lab sample</button>
       </div>
       <p id="status" role="status">Drop a file onto the frame. Media stays in this tab.</p>
+      <dialog id="destination">
+        <form method="dialog"><h2>Where should this go?</h2>
+          <button value="0">Replace A</button> <button value="1">Replace B</button>
+          <button value="cancel" autofocus>Cancel</button>
+        </form>
+      </dialog>
+      <div id="stage">
+        <div id="views"></div>
+        <div id="dropLabel" hidden>Drop a screenshot or video here</div>
+      </div>
+      <p id="frameLabel">Lab sample</p>
+      <div id="timeline" hidden>
+        <label for="scrub" id="clipLabel">Clip</label><input type="range" id="scrub" step="0.001" min="0" max="0" value="0">
+        <output id="time" for="scrub">0 s</output>
+        <label>Seconds <input id="seconds" type="number" min="0" step="any"></label>
+        <button id="seek">Go</button><button id="pin">Pin frame to A</button>
+        <button id="other" hidden>Control other clip</button>
+      </div>
+      <div id="pair" hidden>
+        <div class="actions">
+          <label>View <select id="view"><option value="both">Side by side</option><option value="0">A only</option><option value="1">B only</option><option value="diff" disabled>Difference</option></select></label>
+          <button id="align">Confirm centered overlap</button>
+        </div>
+        <p id="alignment"></p>
+      </div>
+      <details id="region">
+        <summary>Compare a region</summary>
+        <p>Drag across a view or enter percentages from its top left. The same region applies to both sources.</p>
+        <form id="crop">
+          <label>X %<input id="x" type="number" required min="0" max="99.9" step="any" value="0"></label>
+          <label>Y %<input id="y" type="number" required min="0" max="99.9" step="any" value="0"></label>
+          <label>Width %<input id="w" type="number" required min="0.1" max="100" step="any" value="100"></label>
+          <label>Height %<input id="h" type="number" required min="0.1" max="100" step="any" value="100"></label>
+          <button>Apply region</button><button type="button" id="full">Full frame</button>
+        </form>
+        <p id="cropError" role="status"></p>
+      </details>
+      <section id="sequence" hidden>
+        <h2>Sample a range</h2>
+        <div class="actions">
+          <button id="markIn">Mark in</button><button id="markOut">Mark out</button><button id="resetRange">Whole clip</button>
+          <span id="range"></span><button id="scan">Sample range</button><button id="cancel" hidden>Cancel</button>
+        </div>
+        <progress id="progress" aria-label="Samples decoded" max="12" hidden></progress>
+        <p id="sampling" role="status"></p>
+      </section>
+      <section id="results" hidden>
+        <p id="revision"></p>
+        <div class="actions" id="steps"><button id="prev">Previous sample</button><button id="next">Next sample</button></div>
+        <div id="strip"></div>
+        <table><caption>Changes since preceding sample</caption>
+          <thead><tr><th>Time (s)</th><th>Area</th><th>Δ luma</th><th>Signal</th></tr></thead><tbody></tbody>
+        </table>
+      </section>
       <section id="observed" hidden>
-        <h2>Measured in this frame</h2>
+        <h2 id="reading">Measured in this frame</h2>
         <div id="palette"></div><p id="hex"></p>
         <dl></dl>
-        <p id="delta"></p>
+        <div id="hist" role="img"></div>
+        <p id="delta"></p><p id="caution"></p>
+        <details><summary>How to read the measurements</summary>
+          <p>Luma weights display RGB by 21.26%, 71.52% and 7.22%. Contrast is its standard deviation. Saturation is RGB range divided by peak. Edges average absolute neighbor differences. The histogram runs dark to light in ten equal bins. Near white exceeds 93%. Potential clipping counts luma ≤2% or ≥98%. Edge angle is clockwise from horizontal in 15° bins for gradients over 10%, with at least 15% of total edge weight.</p>
+          <p>Hatching marks absolute luma differences above 10 percentage points (pp). Changes ignore color alone. Motion compares textured 7 × 7 patches within ±10 grid pixels. At least six matches and 65% agreement within one pixel suggest common movement. A cut flag requires over 65% changed and strong residual change or a large brightness jump. Sparse samples can miss events or repeat a decoded frame.</p>
+        </details>
+        <button id="capture">Include measurement snapshot</button>
       </section>
     </section>
     <section class="panel">
@@ -51,6 +105,8 @@
         <option value="glow">A glow around bright edges</option>
         <option value="blur">A soft background</option>
         <option value="surface">Highlights on a surface</option>
+        <option value="air">Haze or faded distance</option>
+        <option value="pose">A turn or sliding foot</option>
         <option value="motion">A trail behind moving objects</option>
         <option value="camera">How the camera follows</option>
         <option value="impact">A pause on contact</option>
@@ -73,13 +129,21 @@
     <label for="notes">Your goal and exceptions</label>
     <textarea id="notes" rows="3" maxlength="2000" placeholder="Keep the moving shadows, but leave the overall brightness alone."></textarea>
     <p id="kept" role="status"></p>
+    <div id="snapshots"></div>
     <button id="save" class="primary">Download brief ↓</button>
-    <p>Includes measurements, selected ideas, chosen citations and your notes. No files, frames or filenames are saved.</p>
+    <button id="prompt">Download Codex analysis prompt</button>
+    <button id="send-design">Send to System designer</button>
+    <details><summary>Optional media export</summary>
+      <p>Includes visible source content from the measured crops and current range samples. Review for private details before sharing. Nothing is sent to Codex.</p>
+      <button id="sheet">Save contact sheet PNG</button>
+    </details>
+    <p>Text downloads include measurements, selected ideas, chosen citations and your notes. They exclude frames and filenames. Snapshots last until reload. Reselect files after reloading.</p>
   </section>
 </main>
 <script src="../web/catalog.js"></script>
 <script src="../labs/scenes.js"></script>
 <script src="measure.js"></script>
 <script src="reference.js"></script>
+<script src="../web/handoff.js"></script>
 </body>
 </html>

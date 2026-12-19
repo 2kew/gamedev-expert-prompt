@@ -1,0 +1,2067 @@
+[
+  {
+    "id": "electromagnetic-ghost-detection",
+    "term": "Electromagnetic ghost detection",
+    "aliases": [],
+    "phrases": [
+      "Let me sweep the rooms for electrical signs of a haunting."
+    ],
+    "definition": "A field meter registers electromagnetic activity associated with a manifestation.",
+    "implementation": "Emit a decaying field at each disturbance and sample its strength at the held probe.",
+    "tradeoff": "Ordinary electrical noise can make weak clues hard to interpret.",
+    "related": [
+      "equipment-slot"
+    ],
+    "examples": [
+      "steam-app-1985420",
+      "steam-app-1618540"
+    ],
+    "observations": {
+      "steam-app-1985420": {
+        "url": "https://store.steampowered.com/app/1985420/",
+        "locator": "Steam snapshot 6acd6844, AppID 1985420, About the game [649,658)",
+        "kind": "behavior",
+        "observation": "The listing for This is a Ghost describes tracking activity with electromagnetic radar reaching fifty meters.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1618540": {
+        "url": "https://store.steampowered.com/app/1618540/",
+        "locator": "Steam snapshot 6acd6844, AppID 1618540, About the game [427,442)",
+        "kind": "behavior",
+        "observation": "The listing for Ghost Exorcism INC. describes offering an electromagnetic detector alongside an entity analyzer.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "thermometer-survey",
+    "term": "Thermometer survey",
+    "aliases": [],
+    "phrases": [
+      "I want to compare room temperatures for signs of ghosts."
+    ],
+    "definition": "A hand thermometer lets investigators use local temperature as paranormal evidence.",
+    "implementation": "Blend a room temperature offset into the probe reading over two seconds after crossing a doorway.",
+    "tradeoff": "Slow readings can turn room searches into waiting.",
+    "related": [
+      "environmental-storytelling"
+    ],
+    "examples": [
+      "steam-app-739630",
+      "steam-app-1568620"
+    ],
+    "observations": {
+      "steam-app-739630": {
+        "url": "https://store.steampowered.com/app/739630/",
+        "locator": "Steam snapshot 6acd6844, AppID 739630, About the game [730,742)",
+        "kind": "behavior",
+        "observation": "The listing for Phasmophobia describes using thermometers among the tools for collecting paranormal clues.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1568620": {
+        "url": "https://store.steampowered.com/app/1568620/",
+        "locator": "Steam snapshot 6acd6844, AppID 1568620, About the game [2341,2366)",
+        "kind": "behavior",
+        "observation": "The listing for MetaPhysical describes gathering creature evidence with equipment including thermometers.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "ghost-box-conversation",
+    "term": "Ghost box conversation",
+    "aliases": [],
+    "phrases": [
+      "Let me address a spirit through a handheld radio."
+    ],
+    "definition": "An investigator uses a dedicated communication device as a channel to the dead.",
+    "implementation": "Route questions through the powered receiver and play eligible replies from its speaker.",
+    "tradeoff": "Static can obscure the only useful reply.",
+    "related": [
+      "equipment-slot"
+    ],
+    "examples": [
+      "steam-app-2541890",
+      "steam-app-739630"
+    ],
+    "observations": {
+      "steam-app-2541890": {
+        "url": "https://store.steampowered.com/app/2541890/",
+        "locator": "Steam snapshot 6acd6844, AppID 2541890, About the game [1260,1280)",
+        "kind": "behavior",
+        "observation": "The listing for Abnormality describes speaking directly to a ghost through spirit boxes.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-739630": {
+        "url": "https://store.steampowered.com/app/739630/",
+        "locator": "Steam snapshot 6acd6844, AppID 739630, About the game [1061,1079)",
+        "kind": "behavior",
+        "observation": "The listing for Phasmophobia describes using a spirit box for voiced contact during electronic voice sessions.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "talking-board-seance",
+    "term": "Talking board séance",
+    "aliases": [],
+    "phrases": [
+      "Let me ask the dead questions over a letter board."
+    ],
+    "definition": "A séance board mediates communication between the investigator and a spirit.",
+    "implementation": "Queue answer letters and slide the pointer to each marked position before revealing the transcript.",
+    "tradeoff": "Long answers hold the group at one prop.",
+    "related": [
+      "sequence-puzzle"
+    ],
+    "examples": [
+      "steam-app-1169020",
+      "steam-app-1481210"
+    ],
+    "observations": {
+      "steam-app-1169020": {
+        "url": "https://store.steampowered.com/app/1169020/",
+        "locator": "Steam snapshot 6acd6844, AppID 1169020, About the game [2596,2612)",
+        "kind": "behavior",
+        "observation": "The listing for Dark Fall: Ghost Vigil describes communicating with ghosts by means of a talking board.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1481210": {
+        "url": "https://store.steampowered.com/app/1481210/",
+        "locator": "Steam snapshot 6acd6844, AppID 1481210, About the game [1164,1184)",
+        "kind": "behavior",
+        "observation": "The listing for Psychoscopy describes using a board to speak with willing supernatural beings.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "electronic-voice-phenomena",
+    "term": "Electronic voice phenomena",
+    "aliases": [],
+    "phrases": [
+      "Let me investigate a haunting through recorded spirit voices."
+    ],
+    "definition": "An electronic voice session provides audible evidence of a supernatural presence.",
+    "implementation": "Mix a spectral voice into a recorder buffer only during an active session and tag its timestamp.",
+    "tradeoff": "Players without clear audio need an equivalent transcript.",
+    "related": [
+      "collectible"
+    ],
+    "examples": [
+      "steam-app-1169020",
+      "steam-app-1605310"
+    ],
+    "observations": {
+      "steam-app-1169020": {
+        "url": "https://store.steampowered.com/app/1169020/",
+        "locator": "Steam snapshot 6acd6844, AppID 1169020, About the game [2464,2489)",
+        "kind": "behavior",
+        "observation": "The listing for Dark Fall: Ghost Vigil describes using dictaphone recordings of electronic voice phenomena to locate activity.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1605310": {
+        "url": "https://store.steampowered.com/app/1605310/",
+        "locator": "Steam snapshot 6acd6844, AppID 1605310, About the game [1641,1653)",
+        "kind": "behavior",
+        "observation": "The listing for Heltons Haunted Hotel describes using a recorder for electronic voice phenomena alongside other ghost hunting instruments.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "spoken-spirit-requests",
+    "term": "Spoken spirit requests",
+    "aliases": [],
+    "phrases": [
+      "I want the ghost to understand what I ask it to do."
+    ],
+    "definition": "Recognized speech lets the meaning of a request influence a spirit response.",
+    "implementation": "Map accepted phrases to request identifiers and pass only confident matches to the haunting script.",
+    "tradeoff": "Recognition errors can unfairly block players with some accents.",
+    "related": [
+      "player-agency"
+    ],
+    "examples": [
+      "steam-app-1618540",
+      "steam-app-1708460"
+    ],
+    "observations": {
+      "steam-app-1618540": {
+        "url": "https://store.steampowered.com/app/1618540/",
+        "locator": "Steam snapshot 6acd6844, AppID 1618540, About the game [1028,1052)",
+        "kind": "behavior",
+        "observation": "The listing for Ghost Exorcism INC. describes using a microphone to address entities that understand requests and can be upset.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1708460": {
+        "url": "https://store.steampowered.com/app/1708460/",
+        "locator": "Steam snapshot 6acd6844, AppID 1708460, About the game [1936,1954)",
+        "kind": "behavior",
+        "observation": "The listing for Obsideo describes speaking into a microphone to ghosts that interpret speech and choose replies.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "spirit-provocation",
+    "term": "Spirit provocation",
+    "aliases": [],
+    "phrases": [
+      "I want to risk upsetting a ghost by choosing the wrong approach."
+    ],
+    "definition": "Certain investigator actions aggravate a spirit instead of helping the investigation.",
+    "implementation": "Associate provocative interactions with a temperament profile and raise agitation on a matching event.",
+    "tradeoff": "Unclear triggers make consequences feel arbitrary.",
+    "related": [
+      "risk-and-reward"
+    ],
+    "examples": [
+      "steam-app-1481210",
+      "steam-app-1552760"
+    ],
+    "observations": {
+      "steam-app-1481210": {
+        "url": "https://store.steampowered.com/app/1481210/",
+        "locator": "Steam snapshot 6acd6844, AppID 1481210, About the game [980,997)",
+        "kind": "behavior",
+        "observation": "The listing for Psychoscopy describes choosing defenses that can anger some beings while protecting against others.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1552760": {
+        "url": "https://store.steampowered.com/app/1552760/",
+        "locator": "Steam snapshot 6acd6844, AppID 1552760, About the game [1004,1013)",
+        "kind": "behavior",
+        "observation": "The listing for Ghostist describes risking anger when addressing the wrong ghost type during banishment.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "haunting-temperament",
+    "term": "Haunting temperament",
+    "aliases": [],
+    "phrases": [
+      "Give spirits different dispositions even when I recognize their kind."
+    ],
+    "definition": "A case assigns the haunting a behavioral disposition alongside its identity.",
+    "implementation": "Store disposition separately from species and use it to weight event frequency.",
+    "tradeoff": "Rare behavior can be mistaken for a different species.",
+    "related": [
+      "weighted-random"
+    ],
+    "examples": [
+      "steam-app-1568620",
+      "steam-app-1985420"
+    ],
+    "observations": {
+      "steam-app-1568620": {
+        "url": "https://store.steampowered.com/app/1568620/",
+        "locator": "Steam snapshot 6acd6844, AppID 1568620, About the game [1067,1084)",
+        "kind": "behavior",
+        "observation": "The listing for MetaPhysical describes discovering on site whether the creature is shy or aggressive with aggression reshuffled between levels.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1985420": {
+        "url": "https://store.steampowered.com/app/1985420/",
+        "locator": "Steam snapshot 6acd6844, AppID 1985420, About the game [93,119)",
+        "kind": "behavior",
+        "observation": "The listing for This is a Ghost describes uncovering a behavioral category alongside the identity of the entity.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "haunting-biography",
+    "term": "Haunting biography",
+    "aliases": [],
+    "phrases": [
+      "I want to learn who lived here and why they stayed."
+    ],
+    "definition": "The investigation asks for details of a spirit's former life beyond its supernatural class.",
+    "implementation": "Link records to a persistent spirit identifier and award separate credit for matching the correct history.",
+    "tradeoff": "Similar names can make otherwise fair cases confusing.",
+    "related": [
+      "environmental-storytelling"
+    ],
+    "examples": [
+      "steam-app-1872860",
+      "steam-app-1985420"
+    ],
+    "observations": {
+      "steam-app-1872860": {
+        "url": "https://store.steampowered.com/app/1872860/",
+        "locator": "Steam snapshot 6acd6844, AppID 1872860, About the game [875,887)",
+        "kind": "behavior",
+        "observation": "The listing for Conrad Stevenson's Paranormal P.I. describes learning the history of ghosts and why they linger to satisfy an investigation.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1985420": {
+        "url": "https://store.steampowered.com/app/1985420/",
+        "locator": "Steam snapshot 6acd6844, AppID 1985420, About the game [1074,1087)",
+        "kind": "behavior",
+        "observation": "The listing for This is a Ghost describes investigating identity and the year and cause of death as contract details.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "paranormal-evidence-income",
+    "term": "Paranormal evidence income",
+    "aliases": [],
+    "phrases": [
+      "Let me fund the next investigation with the proof I bring back."
+    ],
+    "definition": "Documented supernatural activity generates income when delivered to an audience or client.",
+    "implementation": "Issue one payment per authenticated event identifier when the case file is submitted.",
+    "tradeoff": "Easy events can become repetitive sources of cash.",
+    "related": [
+      "resource-faucet"
+    ],
+    "examples": [
+      "steam-app-739630",
+      "steam-app-1481210"
+    ],
+    "observations": {
+      "steam-app-739630": {
+        "url": "https://store.steampowered.com/app/739630/",
+        "locator": "Steam snapshot 6acd6844, AppID 739630, About the game [287,305)",
+        "kind": "behavior",
+        "observation": "The listing for Phasmophobia describes recording evidence for sale to a ghost removal team.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1481210": {
+        "url": "https://store.steampowered.com/app/1481210/",
+        "locator": "Steam snapshot 6acd6844, AppID 1481210, About the game [390,404)",
+        "kind": "behavior",
+        "observation": "The listing for Psychoscopy describes earning a living by sharing evidence and paranormal videos online.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "possessed-vessel-search",
+    "term": "Possessed vessel search",
+    "aliases": [],
+    "phrases": [
+      "I want to work out which ordinary belonging holds the curse."
+    ],
+    "definition": "A haunting is bound to a particular object that investigators must locate.",
+    "implementation": "Assign the curse to one reachable prop and route all vessel tests through its persistent identifier.",
+    "tradeoff": "Searching every small prop may overwhelm the investigation.",
+    "related": [
+      "hidden-object"
+    ],
+    "examples": [
+      "steam-app-2201070",
+      "steam-app-2115390"
+    ],
+    "observations": {
+      "steam-app-2201070": {
+        "url": "https://store.steampowered.com/app/2201070/",
+        "locator": "Steam snapshot 6acd6844, AppID 2201070, About the game [284,309)",
+        "kind": "behavior",
+        "observation": "The listing for Phylakterion describes testing objects for signs such as a missing reflection to locate a possessed item.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-2115390": {
+        "url": "https://store.steampowered.com/app/2115390/",
+        "locator": "Steam snapshot 6acd6844, AppID 2115390, About the game [671,711)",
+        "kind": "behavior",
+        "observation": "The listing for Project Unknown describes finding the belongings that hold curses as part of an exorcism.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "exorcism-protocol-selection",
+    "term": "Exorcism protocol selection",
+    "aliases": [],
+    "phrases": [
+      "Make my diagnosis change how I end the haunting."
+    ],
+    "definition": "The correct method of banishment depends on what investigators discover.",
+    "implementation": "Map each entity profile to a ritual recipe and check the attempted method before clearing the site.",
+    "tradeoff": "A mistaken diagnosis can waste a long investigation.",
+    "related": [
+      "quest-prerequisite"
+    ],
+    "examples": [
+      "steam-app-1568620",
+      "steam-app-1708460"
+    ],
+    "observations": {
+      "steam-app-1568620": {
+        "url": "https://store.steampowered.com/app/1568620/",
+        "locator": "Steam snapshot 6acd6844, AppID 1568620, About the game [2445,2478)",
+        "kind": "behavior",
+        "observation": "The listing for MetaPhysical describes choosing among different ways to defeat a creature according to its type.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1708460": {
+        "url": "https://store.steampowered.com/app/1708460/",
+        "locator": "Steam snapshot 6acd6844, AppID 1708460, About the game [823,859)",
+        "kind": "behavior",
+        "observation": "The listing for Obsideo describes changing the approach to exorcism according to which instruments the ghost affects.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "possession-rescue",
+    "term": "Possession rescue",
+    "aliases": [],
+    "phrases": [
+      "Let me save the person under the spell."
+    ],
+    "definition": "The rite ends a possession by separating a supernatural influence from its human host.",
+    "implementation": "Store the possession as a link between two actors and release the host to a recovery state when the rite completes.",
+    "tradeoff": "Protecting a mobile host can make ritual staging difficult.",
+    "related": [
+      "main-quest"
+    ],
+    "examples": [
+      "steam-app-2585270",
+      "steam-app-2976900"
+    ],
+    "observations": {
+      "steam-app-2585270": {
+        "url": "https://store.steampowered.com/app/2585270/",
+        "locator": "Steam snapshot 6acd6844, AppID 2585270, About the game [50,72)",
+        "kind": "behavior",
+        "observation": "The listing for KAMLA describes playing a priest seeking to cure a woman of demonic possession.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-2976900": {
+        "url": "https://store.steampowered.com/app/2976900/",
+        "locator": "Steam snapshot 6acd6844, AppID 2976900, About the game [511,540)",
+        "kind": "behavior",
+        "observation": "The listing for Unpossess: Exorcism Simulator describes conducting a ritual to release a person from demonic influence.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "ritual-ingredient-hunt",
+    "term": "Ritual ingredient hunt",
+    "aliases": [],
+    "phrases": [
+      "I want to gather the things we need for the ceremony."
+    ],
+    "definition": "An exorcism requires recovering ritual materials dispersed around the site.",
+    "implementation": "Assign each required ingredient a reachable spawn and count distinct deliveries at the altar.",
+    "tradeoff": "A single overlooked component can stall the finale.",
+    "related": [
+      "set-collection"
+    ],
+    "examples": [
+      "steam-app-2585270",
+      "steam-app-1552760"
+    ],
+    "observations": {
+      "steam-app-2585270": {
+        "url": "https://store.steampowered.com/app/2585270/",
+        "locator": "Steam snapshot 6acd6844, AppID 2585270, About the game [755,786)",
+        "kind": "behavior",
+        "observation": "The listing for KAMLA describes finding recipe objects scattered around a house for a rite at a holy fire.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1552760": {
+        "url": "https://store.steampowered.com/app/1552760/",
+        "locator": "Steam snapshot 6acd6844, AppID 1552760, About the game [896,912)",
+        "kind": "behavior",
+        "observation": "The listing for Ghostist describes collecting scattered bones with an exorcism kit for a banishment attempt.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "restless-spirit-resolution",
+    "term": "Restless spirit resolution",
+    "aliases": [],
+    "phrases": [
+      "I want solving a ghost's unfinished story to let it move on."
+    ],
+    "definition": "Reconstructing a spirit's past is a requirement for releasing it.",
+    "implementation": "Bind the release event to completion of the resident's story puzzle and the final interaction.",
+    "tradeoff": "A mandatory story puzzle can frustrate groups that prefer fieldwork.",
+    "related": [
+      "quest-chain"
+    ],
+    "examples": [
+      "steam-app-2903710",
+      "steam-app-1916310"
+    ],
+    "observations": {
+      "steam-app-2903710": {
+        "url": "https://store.steampowered.com/app/2903710/",
+        "locator": "Steam snapshot 6acd6844, AppID 2903710, About the game [1279,1306)",
+        "kind": "behavior",
+        "observation": "The listing for Lost Lullabies: The Orphanage Chronicles describes solving puzzles about a ghost's past after identifying its type to perform an exorcism.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1916310": {
+        "url": "https://store.steampowered.com/app/1916310/",
+        "locator": "Steam snapshot 6acd6844, AppID 1916310, About the game [3,25)",
+        "kind": "behavior",
+        "observation": "The listing for Remnant Records describes understanding spirits through clues about their lives to help them cross over.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "spoken-exorcism",
+    "term": "Spoken exorcism",
+    "aliases": [],
+    "phrases": [
+      "I want to finish a rite by reciting its words."
+    ],
+    "definition": "The player invokes a verbal formula as part of an exorcism.",
+    "implementation": "Enable a recitation action at a prepared altar and accept either recognized speech or a text equivalent.",
+    "tradeoff": "Speech recognition can interrupt the climax.",
+    "related": [
+      "input-remapping"
+    ],
+    "examples": [
+      "steam-app-1568620",
+      "steam-app-2585270"
+    ],
+    "observations": {
+      "steam-app-1568620": {
+        "url": "https://store.steampowered.com/app/1568620/",
+        "locator": "Steam snapshot 6acd6844, AppID 1568620, About the game [2520,2539)",
+        "kind": "behavior",
+        "observation": "The listing for MetaPhysical describes using voice recognition to perform an exorcism with a built in alternative for mute players.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-2585270": {
+        "url": "https://store.steampowered.com/app/2585270/",
+        "locator": "Steam snapshot 6acd6844, AppID 2585270, About the game [1160,1180)",
+        "kind": "behavior",
+        "observation": "The listing for KAMLA describes saying a closing prayer after assembling ritual items at the fire.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "haunted-relic-display",
+    "term": "Haunted relic display",
+    "aliases": [],
+    "phrases": [
+      "I want my office to show what I brought back from old cases."
+    ],
+    "definition": "The home base exhibits supernatural objects retained from investigations.",
+    "implementation": "Persist earned relic identifiers and rebuild the display from that list on entering the lobby.",
+    "tradeoff": "A large collection can make the lobby hard to navigate.",
+    "related": [
+      "collectible"
+    ],
+    "examples": [
+      "steam-app-1872860",
+      "steam-app-2976900"
+    ],
+    "observations": {
+      "steam-app-1872860": {
+        "url": "https://store.steampowered.com/app/1872860/",
+        "locator": "Steam snapshot 6acd6844, AppID 1872860, About the game [1196,1210)",
+        "kind": "behavior",
+        "observation": "The listing for Conrad Stevenson's Paranormal P.I. describes placing a relic in the office museum after resolving a haunting.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-2976900": {
+        "url": "https://store.steampowered.com/app/2976900/",
+        "locator": "Steam snapshot 6acd6844, AppID 2976900, About the game [975,989)",
+        "kind": "behavior",
+        "observation": "The listing for Unpossess: Exorcism Simulator describes showcasing a collection of haunted objects in the lobby before cases.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "spirit-containment",
+    "term": "Spirit containment",
+    "aliases": [],
+    "phrases": [
+      "Let me trap a ghost before deciding what to do with it."
+    ],
+    "definition": "Capturing a spirit changes it from a roaming presence to a contained one.",
+    "implementation": "Transfer a spirit identifier into a vacant trap and suspend its world events in the same update.",
+    "tradeoff": "An easy capture can deflate the remainder of a case.",
+    "related": [
+      "inventory-reservation"
+    ],
+    "examples": [
+      "steam-app-2645490",
+      "steam-app-1985420"
+    ],
+    "observations": {
+      "steam-app-2645490": {
+        "url": "https://store.steampowered.com/app/2645490/",
+        "locator": "Steam snapshot 6acd6844, AppID 2645490, About the game [725,745)",
+        "kind": "behavior",
+        "observation": "The listing for Ghostbane describes holding captured ghosts in capsules at headquarters for observation.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1985420": {
+        "url": "https://store.steampowered.com/app/1985420/",
+        "locator": "Steam snapshot 6acd6844, AppID 1985420, About the game [121,136)",
+        "kind": "behavior",
+        "observation": "The listing for This is a Ghost describes trapping the identified presence and banishing it.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "paranormal-specialist-team",
+    "term": "Paranormal specialist team",
+    "aliases": [],
+    "phrases": [
+      "Let me choose a role that changes how I help investigate."
+    ],
+    "definition": "Investigators contribute different supernatural or practical abilities according to their chosen profession.",
+    "implementation": "Give the medium a presence reading and the caretaker a door opening action through separate role tables.",
+    "tradeoff": "Required specialties can make small teams feel incomplete.",
+    "related": [
+      "asymmetric-co-op"
+    ],
+    "examples": [
+      "steam-app-1916310",
+      "steam-app-1474390"
+    ],
+    "observations": {
+      "steam-app-1916310": {
+        "url": "https://store.steampowered.com/app/1916310/",
+        "locator": "Steam snapshot 6acd6844, AppID 1916310, About the game [1138,1158)",
+        "kind": "behavior",
+        "observation": "The listing for Remnant Records describes choosing roles such as a bodyguard who breaks doors or a medium connected to the dead.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1474390": {
+        "url": "https://store.steampowered.com/app/1474390/",
+        "locator": "Steam snapshot 6acd6844, AppID 1474390, About the game [777,801)",
+        "kind": "behavior",
+        "observation": "The listing for Broken : Paranormal investigation describes playing as specialists including a psychic and a scientist with distinct talents.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "psychic-presence-sense",
+    "term": "Psychic presence sense",
+    "aliases": [],
+    "phrases": [
+      "Let me sense where the spirit is without a detector."
+    ],
+    "definition": "A gifted investigator can perceive the presence of the dead directly.",
+    "implementation": "Sample nearby spirit positions for the medium and pulse a directional indicator toward the closest one.",
+    "tradeoff": "A precise signal can make conventional equipment obsolete.",
+    "related": [
+      "first-person-camera"
+    ],
+    "examples": [
+      "steam-app-1568620",
+      "steam-app-945710"
+    ],
+    "observations": {
+      "steam-app-1568620": {
+        "url": "https://store.steampowered.com/app/1568620/",
+        "locator": "Steam snapshot 6acd6844, AppID 1568620, About the game [3272,3295)",
+        "kind": "behavior",
+        "observation": "The listing for MetaPhysical describes giving the medium the ability to locate a creature and anticipate a hunt.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-945710": {
+        "url": "https://store.steampowered.com/app/945710/",
+        "locator": "Steam snapshot 6acd6844, AppID 945710, About the game [200,220)",
+        "kind": "behavior",
+        "observation": "The listing for DreadOut 2 describes playing a student with an innate ability to sense and see ghosts.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "competitive-haunting",
+    "term": "Competitive haunting",
+    "aliases": [],
+    "phrases": [
+      "I want a friend to play the haunting while we investigate."
+    ],
+    "definition": "Opposing players take the roles of spirits and the people trying to expel them.",
+    "implementation": "Assign separate action lists and victory conditions to the haunting and investigation teams.",
+    "tradeoff": "Experienced spirits may overwhelm first time investigators.",
+    "related": [
+      "asymmetric-co-op"
+    ],
+    "examples": [
+      "steam-app-1568620",
+      "steam-app-915810"
+    ],
+    "observations": {
+      "steam-app-1568620": {
+        "url": "https://store.steampowered.com/app/1568620/",
+        "locator": "Steam snapshot 6acd6844, AppID 1568620, About the game [672,695)",
+        "kind": "behavior",
+        "observation": "The listing for MetaPhysical describes competing as a creature or as a hunter who can exorcise a friend's ghost.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-915810": {
+        "url": "https://store.steampowered.com/app/915810/",
+        "locator": "Steam snapshot 6acd6844, AppID 915810, About the game [288,314)",
+        "kind": "behavior",
+        "observation": "The listing for Midnight Ghost Hunt describes playing on opposing ghost and hunter sides in four against four matches.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "shifting-case-clues",
+    "term": "Shifting case clues",
+    "aliases": [],
+    "phrases": [
+      "Make me search the property again when I take a new case."
+    ],
+    "definition": "A new investigation relocates its evidence within the same haunted site.",
+    "implementation": "Seed a shuffle of reachable clue sockets when creating a case and retain it for returning players.",
+    "tradeoff": "Random positions can weaken a clue's connection to its surroundings.",
+    "related": [
+      "spawn-point"
+    ],
+    "examples": [
+      "steam-app-2903710",
+      "steam-app-1568620"
+    ],
+    "observations": {
+      "steam-app-2903710": {
+        "url": "https://store.steampowered.com/app/2903710/",
+        "locator": "Steam snapshot 6acd6844, AppID 2903710, About the game [1925,1946)",
+        "kind": "behavior",
+        "observation": "The listing for Lost Lullabies: The Orphanage Chronicles describes shifting clues and investigation locations around an orphanage each session.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1568620": {
+        "url": "https://store.steampowered.com/app/1568620/",
+        "locator": "Steam snapshot 6acd6844, AppID 1568620, About the game [1998,2016)",
+        "kind": "behavior",
+        "observation": "The listing for MetaPhysical describes randomizing note positions along with ghost names and difficulty.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "procedural-haunting-history",
+    "term": "Procedural haunting history",
+    "aliases": [],
+    "phrases": [
+      "Give each contract a different story to unravel."
+    ],
+    "definition": "A case generator varies the history behind the haunting between investigations.",
+    "implementation": "Select a resident, event and motive from compatible sets and insert their identifiers into every related document.",
+    "tradeoff": "Reusable story fragments can become recognizable quickly.",
+    "related": [
+      "environmental-storytelling"
+    ],
+    "examples": [
+      "steam-app-1916310",
+      "steam-app-1502010"
+    ],
+    "observations": {
+      "steam-app-1916310": {
+        "url": "https://store.steampowered.com/app/1916310/",
+        "locator": "Steam snapshot 6acd6844, AppID 1916310, About the game [1344,1364)",
+        "kind": "behavior",
+        "observation": "The listing for Remnant Records describes presenting a fresh story to decipher in each generated contract.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1502010": {
+        "url": "https://store.steampowered.com/app/1502010/",
+        "locator": "Steam snapshot 6acd6844, AppID 1502010, About the game [847,875)",
+        "kind": "behavior",
+        "observation": "The listing for Friki describes presenting a newly generated story with paranormal investigations.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "investigation-equipment-progression",
+    "term": "Investigation equipment progression",
+    "aliases": [],
+    "phrases": [
+      "I want better field gear as I close cases."
+    ],
+    "definition": "Successful paranormal work opens access to more capable investigative equipment.",
+    "implementation": "Record contract payouts and unlock the advanced catalog when the investigator reaches the required rank.",
+    "tradeoff": "Late equipment can trivialize early case types.",
+    "related": [
+      "tool-tier"
+    ],
+    "examples": [
+      "steam-app-1618540",
+      "steam-app-1481210"
+    ],
+    "observations": {
+      "steam-app-1618540": {
+        "url": "https://store.steampowered.com/app/1618540/",
+        "locator": "Steam snapshot 6acd6844, AppID 1618540, About the game [1306,1338)",
+        "kind": "behavior",
+        "observation": "The listing for Ghost Exorcism INC. describes gaining access to stronger exorcism equipment through contract experience.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1481210": {
+        "url": "https://store.steampowered.com/app/1481210/",
+        "locator": "Steam snapshot 6acd6844, AppID 1481210, About the game [1611,1628)",
+        "kind": "behavior",
+        "observation": "The listing for Psychoscopy describes earning money to unlock improved investigation equipment and additional characters.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "voluntary-case-withdrawal",
+    "term": "Voluntary case withdrawal",
+    "aliases": [],
+    "phrases": [
+      "Let me call off the investigation while I can still get out."
+    ],
+    "definition": "Investigators can choose to leave a haunting before completing the case.",
+    "implementation": "Offer an exit interaction that closes field objectives and records an incomplete outcome without marking the site cleared.",
+    "tradeoff": "A costless exit can encourage repeated restarts.",
+    "related": [
+      "risk-and-reward"
+    ],
+    "examples": [
+      "steam-app-1872860",
+      "steam-app-1568620"
+    ],
+    "observations": {
+      "steam-app-1872860": {
+        "url": "https://store.steampowered.com/app/1872860/",
+        "locator": "Steam snapshot 6acd6844, AppID 1872860, About the game [1240,1279)",
+        "kind": "behavior",
+        "observation": "The listing for Conrad Stevenson's Paranormal P.I. describes ending an investigation at will to regroup at the office.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1568620": {
+        "url": "https://store.steampowered.com/app/1568620/",
+        "locator": "Steam snapshot 6acd6844, AppID 1568620, About the game [1910,1935)",
+        "kind": "behavior",
+        "observation": "The listing for MetaPhysical describes leaving the job by car when trouble arises.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "darkness-anxiety",
+    "term": "Darkness anxiety",
+    "aliases": [],
+    "phrases": [
+      "Make long stretches without light wear on my nerves."
+    ],
+    "definition": "Remaining in darkness erodes the character's composure.",
+    "implementation": "Accumulate exposure below a sampled light threshold and drain resolve after a grace period.",
+    "tradeoff": "Brightness boundaries can feel arbitrary.",
+    "related": [
+      "resource-depletion"
+    ],
+    "examples": [
+      "steam-app-1583850",
+      "steam-app-2872990"
+    ],
+    "observations": {
+      "steam-app-1583850": {
+        "url": "https://store.steampowered.com/app/1583850/",
+        "locator": "Steam snapshot 6acd6844, AppID 1583850, About the game [944,963)",
+        "kind": "behavior",
+        "observation": "The listing for Asleep - Ato 1 describes losing sanity and attracting danger after lingering in darkness.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-2872990": {
+        "url": "https://store.steampowered.com/app/2872990/",
+        "locator": "Steam snapshot 6acd6844, AppID 2872990, About the game [1588,1616)",
+        "kind": "behavior",
+        "observation": "The listing for School Paranormal Laboratory describes experiencing quicker sanity loss in darkness while investigating with a headlamp.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "restorative-light",
+    "term": "Restorative light",
+    "aliases": [],
+    "phrases": [
+      "Let me recover my nerve under a lamp."
+    ],
+    "definition": "Illumination actively replenishes lost composure.",
+    "implementation": "Add recovery ticks inside powered light volumes and cap overlapping contributions.",
+    "tradeoff": "Players may wait at each lamp until fully recovered.",
+    "related": [
+      "recoverable-health"
+    ],
+    "examples": [
+      "steam-app-2091720",
+      "steam-app-342550"
+    ],
+    "observations": {
+      "steam-app-2091720": {
+        "url": "https://store.steampowered.com/app/2091720/",
+        "locator": "Steam snapshot 6acd6844, AppID 2091720, About the game [339,364)",
+        "kind": "behavior",
+        "observation": "The listing for Nightmare describes combining items into lights that raise sanity.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-342550": {
+        "url": "https://store.steampowered.com/app/342550/",
+        "locator": "Steam snapshot 6acd6844, AppID 342550, About the game [1571,1590)",
+        "kind": "behavior",
+        "observation": "The listing for Phantasmal: Survival Horror Roguelike describes using light sources to regain sanity at the risk of detection.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "sanity-countdown",
+    "term": "Sanity countdown",
+    "aliases": [],
+    "phrases": [
+      "Give me a reason to hurry through quiet passages."
+    ],
+    "definition": "Composure ebbs with elapsed play time even without a scare.",
+    "implementation": "Subtract a fixed amount per active simulation second and suspend the drain on pause.",
+    "tradeoff": "Reading optional notes becomes expensive.",
+    "related": [
+      "resource-depletion"
+    ],
+    "examples": [
+      "steam-app-2263240",
+      "steam-app-1847810"
+    ],
+    "observations": {
+      "steam-app-2263240": {
+        "url": "https://store.steampowered.com/app/2263240/",
+        "locator": "Steam snapshot 6acd6844, AppID 2263240, About the game [928,946)",
+        "kind": "behavior",
+        "observation": "The listing for Deep In The Snowy Night describes losing sanity at a steady slow rate alongside managing stamina.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1847810": {
+        "url": "https://store.steampowered.com/app/1847810/",
+        "locator": "Steam snapshot 6acd6844, AppID 1847810, About the game [191,214)",
+        "kind": "behavior",
+        "observation": "The listing for Tkium Exclusion Area describes gradually losing sanity during a search for an exit.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "fright-on-sight",
+    "term": "Fright on sight",
+    "aliases": [],
+    "phrases": [
+      "Make witnessing a creature shake my character."
+    ],
+    "definition": "Seeing a frightening presence raises distress even without physical contact.",
+    "implementation": "Require an unobstructed view and charge stress once per sighting.",
+    "tradeoff": "Looking at the floor can become an optimal strategy.",
+    "related": [
+      "line-of-sight"
+    ],
+    "examples": [
+      "steam-app-1987080",
+      "steam-app-342550"
+    ],
+    "observations": {
+      "steam-app-1987080": {
+        "url": "https://store.steampowered.com/app/1987080/",
+        "locator": "Steam snapshot 6acd6844, AppID 1987080, About the game [3252,3274)",
+        "kind": "behavior",
+        "observation": "The listing for Inside the Backrooms describes gaining anxiety and losing visibility upon seeing an entity.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-342550": {
+        "url": "https://store.steampowered.com/app/342550/",
+        "locator": "Steam snapshot 6acd6844, AppID 342550, About the game [1172,1199)",
+        "kind": "behavior",
+        "observation": "The listing for Phantasmal: Survival Horror Roguelike describes losing sanity from facing frightening creatures or lingering in darkness.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "paranormal-shock",
+    "term": "Paranormal shock",
+    "aliases": [],
+    "phrases": [
+      "Make each impossible event take a toll."
+    ],
+    "definition": "Experiencing a supernatural incident consumes a portion of mental resilience.",
+    "implementation": "Tag incidents with stress values and deduplicate multiple effects from one incident.",
+    "tradeoff": "Coincident events can create abrupt difficulty spikes.",
+    "related": [
+      "status-buildup"
+    ],
+    "examples": [
+      "steam-app-2901570",
+      "steam-app-3138780"
+    ],
+    "observations": {
+      "steam-app-2901570": {
+        "url": "https://store.steampowered.com/app/2901570/",
+        "locator": "Steam snapshot 6acd6844, AppID 2901570, About the game [327,355)",
+        "kind": "behavior",
+        "observation": "The listing for Footage describes building anxiety from paranormal events with consequences for stamina.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-3138780": {
+        "url": "https://store.steampowered.com/app/3138780/",
+        "locator": "Steam snapshot 6acd6844, AppID 3138780, About the game [640,661)",
+        "kind": "behavior",
+        "observation": "The listing for Do No Harm describes encountering sanity affecting anomalies during daily medical work.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "forbidden-knowledge-cost",
+    "term": "Forbidden knowledge cost",
+    "aliases": [],
+    "phrases": [
+      "Let me trade peace of mind for answers."
+    ],
+    "definition": "Consulting an occult source risks mental reserves in return for information.",
+    "implementation": "Associate each revelation with a resolve cost shown before confirmation.",
+    "tradeoff": "Cautious players may miss important context.",
+    "related": [
+      "risk-and-reward"
+    ],
+    "examples": [
+      "steam-app-739630",
+      "steam-app-2194530"
+    ],
+    "observations": {
+      "steam-app-739630": {
+        "url": "https://store.steampowered.com/app/739630/",
+        "locator": "Steam snapshot 6acd6844, AppID 739630, About the game [894,921)",
+        "kind": "behavior",
+        "observation": "The listing for Phasmophobia describes using cursed possessions for information or powers at a sanity cost.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-2194530": {
+        "url": "https://store.steampowered.com/app/2194530/",
+        "locator": "Steam snapshot 6acd6844, AppID 2194530, About the game [466,484)",
+        "kind": "behavior",
+        "observation": "The listing for Yog-Sothoth’s Yard describes risking sanity by consulting oracles.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "distress-medication",
+    "term": "Distress medication",
+    "aliases": [],
+    "phrases": [
+      "Let me save a calming dose for a bad moment."
+    ],
+    "definition": "A consumable reduces accumulated psychological distress.",
+    "implementation": "Consume one dose on successful use and clamp the anxiety reduction at zero.",
+    "tradeoff": "Stockpiles can erase tension late in a run.",
+    "related": [
+      "consumable"
+    ],
+    "examples": [
+      "steam-app-2901570",
+      "steam-app-1267400"
+    ],
+    "observations": {
+      "steam-app-2901570": {
+        "url": "https://store.steampowered.com/app/2901570/",
+        "locator": "Steam snapshot 6acd6844, AppID 2901570, About the game [1081,1091)",
+        "kind": "behavior",
+        "observation": "The listing for Footage describes finding pills that reduce anxiety and preserve stamina.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1267400": {
+        "url": "https://store.steampowered.com/app/1267400/",
+        "locator": "Steam snapshot 6acd6844, AppID 1267400, About the game [2025,2046)",
+        "kind": "behavior",
+        "observation": "The listing for Test Of Courage describes taking found pills to recover sanity or health.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "fear-impaired-running",
+    "term": "Fear impaired running",
+    "aliases": [],
+    "phrases": [
+      "Make panic interfere with my escape."
+    ],
+    "definition": "High distress reduces the character's capacity to run.",
+    "implementation": "Scale available sprint duration by distress and recalculate it after recovery.",
+    "tradeoff": "Failed escapes can become harder to recover from.",
+    "related": [
+      "sprint"
+    ],
+    "examples": [
+      "steam-app-418000",
+      "steam-app-2901570"
+    ],
+    "observations": {
+      "steam-app-418000": {
+        "url": "https://store.steampowered.com/app/418000/",
+        "locator": "Steam snapshot 6acd6844, AppID 418000, About the game [1153,1184)",
+        "kind": "behavior",
+        "observation": "The listing for Demented describes slowing movement and eventually disabling sprint at low sanity thresholds.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-2901570": {
+        "url": "https://store.steampowered.com/app/2901570/",
+        "locator": "Steam snapshot 6acd6844, AppID 2901570, About the game [367,386)",
+        "kind": "behavior",
+        "observation": "The listing for Footage describes losing stamina as anxiety rises during paranormal encounters.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "distress-desaturation",
+    "term": "Distress desaturation",
+    "aliases": [],
+    "phrases": [
+      "Let color drain from the scene when my nerve fails."
+    ],
+    "definition": "Loss of composure reduces perceived color saturation.",
+    "implementation": "Drive world saturation from normalized resolve while excluding essential interface markers.",
+    "tradeoff": "Color dependent puzzles may become unreadable.",
+    "related": [
+      "first-person-camera"
+    ],
+    "examples": [
+      "steam-app-2226640",
+      "steam-app-418000"
+    ],
+    "observations": {
+      "steam-app-2226640": {
+        "url": "https://store.steampowered.com/app/2226640/",
+        "locator": "Steam snapshot 6acd6844, AppID 2226640, About the game [1119,1135)",
+        "kind": "behavior",
+        "observation": "The listing for December 1914 describes seeing colors fade and vision distort at low sanity.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-418000": {
+        "url": "https://store.steampowered.com/app/418000/",
+        "locator": "Steam snapshot 6acd6844, AppID 418000, About the game [1191,1210)",
+        "kind": "behavior",
+        "observation": "The listing for Demented describes switching to a monochrome picture at ten percent sanity.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "panic-vision-loss",
+    "term": "Panic vision loss",
+    "aliases": [],
+    "phrases": [
+      "Make it harder to see clearly when frightened."
+    ],
+    "definition": "Anxiety reduces usable visibility during exploration.",
+    "implementation": "Strengthen a peripheral blur mask as fear increases while preserving the center reticle.",
+    "tradeoff": "Strong visual effects can cause discomfort.",
+    "related": [
+      "vision-cone"
+    ],
+    "examples": [
+      "steam-app-1987080",
+      "steam-app-418000"
+    ],
+    "observations": {
+      "steam-app-1987080": {
+        "url": "https://store.steampowered.com/app/1987080/",
+        "locator": "Steam snapshot 6acd6844, AppID 1987080, About the game [3350,3365)",
+        "kind": "behavior",
+        "observation": "The listing for Inside the Backrooms describes experiencing poor visibility as anxiety grows on seeing an entity.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-418000": {
+        "url": "https://store.steampowered.com/app/418000/",
+        "locator": "Steam snapshot 6acd6844, AppID 418000, About the game [926,948)",
+        "kind": "behavior",
+        "observation": "The listing for Demented describes reducing the field of vision according to sanity.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "panic-episodes",
+    "term": "Panic episodes",
+    "aliases": [],
+    "phrases": [
+      "Give overwhelming stress a sudden recognizable peak."
+    ],
+    "definition": "Accumulated distress can trigger a discrete episode of panic.",
+    "implementation": "Latch the episode at threshold crossing and require recovery below a lower threshold before rearming.",
+    "tradeoff": "An episode during a precision task can feel unfair.",
+    "related": [
+      "internal-cooldown"
+    ],
+    "examples": [
+      "steam-app-1394960",
+      "steam-app-22340"
+    ],
+    "observations": {
+      "steam-app-1394960": {
+        "url": "https://store.steampowered.com/app/1394960/",
+        "locator": "Steam snapshot 6acd6844, AppID 1394960, About the game [1468,1481)",
+        "kind": "behavior",
+        "observation": "The listing for Winter Survival describes facing panic attacks alongside hallucinations in a survival setting.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-22340": {
+        "url": "https://store.steampowered.com/app/22340/",
+        "locator": "Steam snapshot 6acd6844, AppID 22340, About the game [425,438)",
+        "kind": "behavior",
+        "observation": "The listing for Call of Cthulhu®: Dark Corners of the Earth describes experiencing panic attacks among several effects of fluctuating sanity.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "distress-driven-environment-changes",
+    "term": "Distress driven environment changes",
+    "aliases": [],
+    "phrases": [
+      "Make familiar rooms change as my character unravels."
+    ],
+    "definition": "Mental condition determines which version of the surroundings appears.",
+    "implementation": "Switch room dressing sets at resolve thresholds and persist the active variant across doors.",
+    "tradeoff": "Players may interpret deliberate changes as continuity errors.",
+    "related": [
+      "environmental-storytelling"
+    ],
+    "examples": [
+      "steam-app-3599470",
+      "steam-app-3304510"
+    ],
+    "observations": {
+      "steam-app-3599470": {
+        "url": "https://store.steampowered.com/app/3599470/",
+        "locator": "Steam snapshot 6acd6844, AppID 3599470, About the game [966,981)",
+        "kind": "behavior",
+        "observation": "The listing for Final Fall describes exploring a hospital that changes with the protagonist's mental condition.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-3304510": {
+        "url": "https://store.steampowered.com/app/3304510/",
+        "locator": "Steam snapshot 6acd6844, AppID 3304510, About the game [562,584)",
+        "kind": "behavior",
+        "observation": "The listing for Phantom's Estate describes seeing surroundings warp as sanity slips away.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "sanity-dependent-haunting-intensity",
+    "term": "Sanity dependent haunting intensity",
+    "aliases": [],
+    "phrases": [
+      "Make the haunting push harder when I lose my nerve."
+    ],
+    "definition": "A decline in composure increases the pressure exerted by a haunting.",
+    "implementation": "Adjust the interval between disturbances using the group's current resolve band.",
+    "tradeoff": "A struggling group can enter a steep downward spiral.",
+    "related": [
+      "positive-feedback-loop"
+    ],
+    "examples": [
+      "steam-app-3304510",
+      "steam-app-1583850"
+    ],
+    "observations": {
+      "steam-app-3304510": {
+        "url": "https://store.steampowered.com/app/3304510/",
+        "locator": "Steam snapshot 6acd6844, AppID 3304510, About the game [668,695)",
+        "kind": "behavior",
+        "observation": "The listing for Phantom's Estate describes facing increasingly aggressive spirits as sanity falls.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1583850": {
+        "url": "https://store.steampowered.com/app/1583850/",
+        "locator": "Steam snapshot 6acd6844, AppID 1583850, About the game [1060,1083)",
+        "kind": "behavior",
+        "observation": "The listing for Asleep - Ato 1 describes drawing more danger as darkness erodes sanity.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "power-from-madness",
+    "term": "Power from madness",
+    "aliases": [],
+    "phrases": [
+      "Let me risk losing control for a burst of strength."
+    ],
+    "definition": "Severe mental deterioration grants a useful advantage alongside its hazards.",
+    "implementation": "Apply a strength bonus and a perception penalty together below a critical resolve threshold.",
+    "tradeoff": "Skilled players may intentionally maintain extreme distress.",
+    "related": [
+      "buff"
+    ],
+    "examples": [
+      "steam-app-2171560",
+      "steam-app-418000"
+    ],
+    "observations": {
+      "steam-app-2171560": {
+        "url": "https://store.steampowered.com/app/2171560/",
+        "locator": "Steam snapshot 6acd6844, AppID 2171560, About the game [761,783)",
+        "kind": "behavior",
+        "observation": "The listing for Morbid: The Lords of Ire describes gaining power at substantial personal risk by embracing madness.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-418000": {
+        "url": "https://store.steampowered.com/app/418000/",
+        "locator": "Steam snapshot 6acd6844, AppID 418000, About the game [1234,1255)",
+        "kind": "behavior",
+        "observation": "The listing for Demented describes gaining high speed and resistance to being pushed at critically low sanity.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "fatal-stress",
+    "term": "Fatal stress",
+    "aliases": [],
+    "phrases": [
+      "Let the tension itself end a run if I ignore it."
+    ],
+    "definition": "Reaching critical distress can cause failure independently of bodily damage.",
+    "implementation": "Check the stress limit after each update and latch a distinct defeat reason.",
+    "tradeoff": "A second failure track increases monitoring demands.",
+    "related": [
+      "damage-gate"
+    ],
+    "examples": [
+      "steam-app-2762980",
+      "steam-app-1847810"
+    ],
+    "observations": {
+      "steam-app-2762980": {
+        "url": "https://store.steampowered.com/app/2762980/",
+        "locator": "Steam snapshot 6acd6844, AppID 2762980, About the game [1025,1053)",
+        "kind": "behavior",
+        "observation": "The listing for Face Your Fear describes managing potentially fatal stress inside a home.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1847810": {
+        "url": "https://store.steampowered.com/app/1847810/",
+        "locator": "Steam snapshot 6acd6844, AppID 1847810, About the game [713,731)",
+        "kind": "behavior",
+        "observation": "The listing for Tkium Exclusion Area describes risking death through loss of sanity while seeking an exit.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "household-scares",
+    "term": "Household scares",
+    "aliases": [],
+    "phrases": [
+      "I want visitors to jump when I animate furniture."
+    ],
+    "definition": "A ghost earns fear reactions by activating household props near witnesses.",
+    "implementation": "Give each prop a scare radius and register witnesses at the animation's peak.",
+    "tradeoff": "Repeated tricks quickly lose surprise.",
+    "related": [
+      "environmental-storytelling"
+    ],
+    "examples": [
+      "steam-app-461750",
+      "steam-app-270630"
+    ],
+    "observations": {
+      "steam-app-461750": {
+        "url": "https://store.steampowered.com/app/461750/",
+        "locator": "Steam snapshot 6acd6844, AppID 461750, About the game [463,490)",
+        "kind": "behavior",
+        "observation": "The listing for Ghoul Kid describes possessing household objects to frighten visitors.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-270630": {
+        "url": "https://store.steampowered.com/app/270630/",
+        "locator": "Steam snapshot 6acd6844, AppID 270630, About the game [201,239)",
+        "kind": "behavior",
+        "observation": "The listing for Haunt the House: Terrortown describes taking over objects to frighten people in locations including a museum.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "frightened-evacuation",
+    "term": "Frightened evacuation",
+    "aliases": [],
+    "phrases": [
+      "Make clearing the building by frightening everyone my goal."
+    ],
+    "definition": "The haunting succeeds when frightened occupants abandon the premises.",
+    "implementation": "Count living occupants crossing an exit in flight and close the objective when none remain.",
+    "tradeoff": "One stranded occupant can block victory.",
+    "related": [
+      "main-quest"
+    ],
+    "examples": [
+      "steam-app-270630",
+      "steam-app-2390220"
+    ],
+    "observations": {
+      "steam-app-270630": {
+        "url": "https://store.steampowered.com/app/270630/",
+        "locator": "Steam snapshot 6acd6844, AppID 270630, About the game [338,356)",
+        "kind": "behavior",
+        "observation": "The listing for Haunt the House: Terrortown describes trying to frighten everyone away before the night ends.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-2390220": {
+        "url": "https://store.steampowered.com/app/2390220/",
+        "locator": "Steam snapshot 6acd6844, AppID 2390220, About the game [46,80)",
+        "kind": "behavior",
+        "observation": "The listing for Expel describes playing a ghost driving investigators out of its house.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "poltergeist-levitation",
+    "term": "Poltergeist levitation",
+    "aliases": [],
+    "phrases": [
+      "Let me make furniture hover as a ghost."
+    ],
+    "definition": "A spirit suspends household objects in midair.",
+    "implementation": "Disable gravity on selected props while held and restore the previous setting on release.",
+    "tradeoff": "Floating props can obstruct doorways.",
+    "related": [
+      "gravity-scale"
+    ],
+    "examples": [
+      "steam-app-915810",
+      "steam-app-421740"
+    ],
+    "observations": {
+      "steam-app-915810": {
+        "url": "https://store.steampowered.com/app/915810/",
+        "locator": "Steam snapshot 6acd6844, AppID 915810, About the game [1343,1369)",
+        "kind": "behavior",
+        "observation": "The listing for Midnight Ghost Hunt describes using supernatural powers to levitate furniture.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-421740": {
+        "url": "https://store.steampowered.com/app/421740/",
+        "locator": "Steam snapshot 6acd6844, AppID 421740, About the game [1094,1110)",
+        "kind": "behavior",
+        "observation": "The listing for Goetia describes lifting and floating objects as a poltergeist.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "afterlife-assistance",
+    "term": "Afterlife assistance",
+    "aliases": [],
+    "phrases": [
+      "Let me keep helping the investigation after I die."
+    ],
+    "definition": "A departed teammate retains actions that contribute to the living group's objectives.",
+    "implementation": "Switch defeated players to a spirit task list and replicate completed tasks to the team.",
+    "tradeoff": "Useful spirit powers may encourage early sacrifice.",
+    "related": [
+      "asymmetric-co-op"
+    ],
+    "examples": [
+      "steam-app-2201070",
+      "steam-app-1946300"
+    ],
+    "observations": {
+      "steam-app-2201070": {
+        "url": "https://store.steampowered.com/app/2201070/",
+        "locator": "Steam snapshot 6acd6844, AppID 2201070, About the game [1166,1182)",
+        "kind": "behavior",
+        "observation": "The listing for Phylakterion describes continuing to help teammates after dying.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1946300": {
+        "url": "https://store.steampowered.com/app/1946300/",
+        "locator": "Steam snapshot 6acd6844, AppID 1946300, About the game [1691,1709)",
+        "kind": "behavior",
+        "observation": "The listing for Masks Of Deception describes returning as a ghost with separate tasks involving books and sacred pages.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "ghost-power-selection",
+    "term": "Ghost power selection",
+    "aliases": [],
+    "phrases": [
+      "Let me choose what kind of haunting I can perform."
+    ],
+    "definition": "A spirit player selects supernatural powers that define its capabilities.",
+    "implementation": "Store selected ability identifiers in the ghost profile and populate actions on manifestation.",
+    "tradeoff": "A poor selection can leave few useful actions in some rooms.",
+    "related": [
+      "equipment-slot"
+    ],
+    "examples": [
+      "steam-app-2434400",
+      "steam-app-915810"
+    ],
+    "observations": {
+      "steam-app-2434400": {
+        "url": "https://store.steampowered.com/app/2434400/",
+        "locator": "Steam snapshot 6acd6844, AppID 2434400, About the game [1916,1942)",
+        "kind": "behavior",
+        "observation": "The listing for Ghost Simulator describes choosing powers including dream invasion and possession.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-915810": {
+        "url": "https://store.steampowered.com/app/915810/",
+        "locator": "Steam snapshot 6acd6844, AppID 915810, About the game [1493,1506)",
+        "kind": "behavior",
+        "observation": "The listing for Midnight Ghost Hunt describes selecting ghost perks such as increased weight or greater possession range.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "investigating-your-own-death",
+    "term": "Investigating your own death",
+    "aliases": [],
+    "phrases": [
+      "Let me piece together how I became a ghost."
+    ],
+    "definition": "A deceased protagonist investigates the circumstances of their own death.",
+    "implementation": "Attach recovered memories to a personal timeline and unlock the final reconstruction when required events are known.",
+    "tradeoff": "Early guesses can undermine the closing revelation.",
+    "related": [
+      "hidden-objectives"
+    ],
+    "examples": [
+      "steam-app-1967430",
+      "steam-app-2434400"
+    ],
+    "observations": {
+      "steam-app-1967430": {
+        "url": "https://store.steampowered.com/app/1967430/",
+        "locator": "Steam snapshot 6acd6844, AppID 1967430, About the game [11,21)",
+        "kind": "behavior",
+        "observation": "The listing for Ghost Trick: Phantom Detective describes investigating the protagonist's murder as an amnesiac ghost before sunrise.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-2434400": {
+        "url": "https://store.steampowered.com/app/2434400/",
+        "locator": "Steam snapshot 6acd6844, AppID 2434400, About the game [1384,1411)",
+        "kind": "behavior",
+        "observation": "The listing for Ghost Simulator describes uncovering how the ghost protagonist died through an intertwined family story.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "unfinished-business",
+    "term": "Unfinished business",
+    "aliases": [],
+    "phrases": [
+      "Let me complete a last request so a ghost can rest."
+    ],
+    "definition": "Fulfilling a dead person's outstanding wish allows that spirit to depart.",
+    "implementation": "Link each wish to its requesting spirit and retire only that apparition on fulfillment.",
+    "tradeoff": "Similar requests can reduce spirits to errands.",
+    "related": [
+      "side-quest"
+    ],
+    "examples": [
+      "steam-app-3354980",
+      "steam-app-2761940"
+    ],
+    "observations": {
+      "steam-app-3354980": {
+        "url": "https://store.steampowered.com/app/3354980/",
+        "locator": "Steam snapshot 6acd6844, AppID 3354980, About the game [431,456)",
+        "kind": "behavior",
+        "observation": "The listing for Scary Shadow Spot - Bitter Glass describes helping ghosts find peace by granting their final wishes.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-2761940": {
+        "url": "https://store.steampowered.com/app/2761940/",
+        "locator": "Steam snapshot 6acd6844, AppID 2761940, About the game [467,486)",
+        "kind": "behavior",
+        "observation": "The listing for Haunted Arcade describes helping an arcade ghost move on from unfinished business.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "camera-exorcism",
+    "term": "Camera exorcism",
+    "aliases": [],
+    "phrases": [
+      "Let me use my camera to fight spirits."
+    ],
+    "definition": "A camera aimed at a ghost serves as a weapon against it.",
+    "implementation": "On shutter release apply a spirit effect only to visible spectral targets inside the frame.",
+    "tradeoff": "A narrow view can make close encounters disorienting.",
+    "related": [
+      "aimed-shot"
+    ],
+    "examples": [
+      "steam-app-2130460",
+      "steam-app-945710"
+    ],
+    "observations": {
+      "steam-app-2130460": {
+        "url": "https://store.steampowered.com/app/2130460/",
+        "locator": "Steam snapshot 6acd6844, AppID 2130460, About the game [1085,1106)",
+        "kind": "behavior",
+        "observation": "The listing for FATAL FRAME / PROJECT ZERO: Mask of the Lunar Eclipse describes inflicting damage by photographing ghosts through a special viewfinder.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-945710": {
+        "url": "https://store.steampowered.com/app/945710/",
+        "locator": "Steam snapshot 6acd6844, AppID 945710, About the game [849,866)",
+        "kind": "behavior",
+        "observation": "The listing for DreadOut 2 describes defeating intangible ghosts with a phone camera.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "spectral-viewfinder",
+    "term": "Spectral viewfinder",
+    "aliases": [],
+    "phrases": [
+      "I want the camera to reveal what my eyes miss."
+    ],
+    "definition": "Looking through a device exposes otherwise hidden supernatural details.",
+    "implementation": "Enable a spectral render layer only for the camera preview and captured image.",
+    "tradeoff": "Players may scan the entire world through the device.",
+    "related": [
+      "hidden-object"
+    ],
+    "examples": [
+      "steam-app-2901570",
+      "steam-app-1995880"
+    ],
+    "observations": {
+      "steam-app-2901570": {
+        "url": "https://store.steampowered.com/app/2901570/",
+        "locator": "Steam snapshot 6acd6844, AppID 2901570, About the game [752,775)",
+        "kind": "behavior",
+        "observation": "The listing for Footage describes using a smartphone camera to see a ghost.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1995880": {
+        "url": "https://store.steampowered.com/app/1995880/",
+        "locator": "Steam snapshot 6acd6844, AppID 1995880, About the game [597,628)",
+        "kind": "behavior",
+        "observation": "The listing for Afterdream describes interacting with hidden objects through a strange camera lens.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "random-scare-scheduling",
+    "term": "Random scare scheduling",
+    "aliases": [],
+    "phrases": [
+      "Keep me guessing about when the next scare will happen."
+    ],
+    "definition": "Optional scares occur at unpredictable points independently of fixed plot beats.",
+    "implementation": "Draw an eligible scare at random intervals outside protected story windows.",
+    "tradeoff": "A poor roll can leave long uneventful stretches.",
+    "related": [
+      "random-encounter"
+    ],
+    "examples": [
+      "steam-app-467660",
+      "steam-app-1168690"
+    ],
+    "observations": {
+      "steam-app-467660": {
+        "url": "https://store.steampowered.com/app/467660/",
+        "locator": "Steam snapshot 6acd6844, AppID 467660, About the game [1818,1852)",
+        "kind": "behavior",
+        "observation": "The listing for Paranormal Activity: The Lost Soul describes mixing unpredictable scares into the experience beyond scripted story moments.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1168690": {
+        "url": "https://store.steampowered.com/app/1168690/",
+        "locator": "Steam snapshot 6acd6844, AppID 1168690, About the game [2514,2555)",
+        "kind": "behavior",
+        "observation": "The listing for HELLSEED: All Chapters describes varying the distribution of sudden scares in parts of the game.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "horror-without-startle-cues",
+    "term": "Horror without startle cues",
+    "aliases": [],
+    "phrases": [
+      "Build dread without suddenly startling me."
+    ],
+    "definition": "The design sustains fear while deliberately excluding jump scares.",
+    "implementation": "Replace abrupt reveals with sustained changes in familiar sights and sounds that develop over several seconds.",
+    "tradeoff": "Subtle developments can pass unnoticed.",
+    "related": [
+      "environmental-storytelling"
+    ],
+    "examples": [
+      "steam-app-1288310",
+      "steam-app-1609230"
+    ],
+    "observations": {
+      "steam-app-1288310": {
+        "url": "https://store.steampowered.com/app/1288310/",
+        "locator": "Steam snapshot 6acd6844, AppID 1288310, About the game [1325,1339)",
+        "kind": "behavior",
+        "observation": "The listing for Firework describes building horror with barely visible ghosts and no jump scares.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1609230": {
+        "url": "https://store.steampowered.com/app/1609230/",
+        "locator": "Steam snapshot 6acd6844, AppID 1609230, About the game [1972,1985)",
+        "kind": "behavior",
+        "observation": "The listing for Scarlet Hollow describes relying on dread and tension while excluding jump scares.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "fear-responsive-webcam",
+    "term": "Fear responsive webcam",
+    "aliases": [],
+    "phrases": [
+      "Let the horror react when I look frightened."
+    ],
+    "definition": "Optional camera input estimates player reactions and adjusts the horror experience.",
+    "implementation": "With consent process frames locally and apply a bounded intensity change after sustained expression signals.",
+    "tradeoff": "Expressions are unreliable indicators of how someone feels.",
+    "related": [
+      "player-agency"
+    ],
+    "examples": [
+      "steam-app-1791680",
+      "steam-app-342260"
+    ],
+    "observations": {
+      "steam-app-1791680": {
+        "url": "https://store.steampowered.com/app/1791680/",
+        "locator": "Steam snapshot 6acd6844, AppID 1791680, About the game [623,642)",
+        "kind": "behavior",
+        "observation": "The listing for KAREN SEES describes using webcam input to detect reactions and exploit fear during play.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-342260": {
+        "url": "https://store.steampowered.com/app/342260/",
+        "locator": "Steam snapshot 6acd6844, AppID 342260, About the game [2176,2206)",
+        "kind": "behavior",
+        "observation": "The listing for Nevermind describes using webcam feedback in a thriller that grows harder when fear takes over.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "scream-failure",
+    "term": "Scream failure",
+    "aliases": [],
+    "phrases": [
+      "Make me start over if I scream during a scare."
+    ],
+    "definition": "A loud real world vocal reaction immediately fails the attempt.",
+    "implementation": "Compare microphone peaks against a calibrated limit and latch one restart per sustained outburst.",
+    "tradeoff": "Background noise can trigger an undeserved restart.",
+    "related": [
+      "checkpoint"
+    ],
+    "examples": [
+      "steam-app-3375300",
+      "steam-app-2625510"
+    ],
+    "observations": {
+      "steam-app-3375300": {
+        "url": "https://store.steampowered.com/app/3375300/",
+        "locator": "Steam snapshot 6acd6844, AppID 3375300, About the game [1415,1440)",
+        "kind": "behavior",
+        "observation": "The listing for Dark Shadows describes restarting the game when the microphone picks up a scream.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-2625510": {
+        "url": "https://store.steampowered.com/app/2625510/",
+        "locator": "Steam snapshot 6acd6844, AppID 2625510, About the game [588,605)",
+        "kind": "behavior",
+        "observation": "The listing for Don't Shout Together describes restarting everyone when one team member screams.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "silence-challenge-calibration",
+    "term": "Silence challenge calibration",
+    "aliases": [],
+    "phrases": [
+      "Let me tune the sound limit before the scares start."
+    ],
+    "definition": "A pregame microphone setup establishes which noises threaten a silence challenge.",
+    "implementation": "Preview the failure threshold against live input and retain it per microphone.",
+    "tradeoff": "A generous setting can remove most of the challenge.",
+    "related": [
+      "threshold-switch"
+    ],
+    "examples": [
+      "steam-app-2832560",
+      "steam-app-2625510"
+    ],
+    "observations": {
+      "steam-app-2832560": {
+        "url": "https://store.steampowered.com/app/2832560/",
+        "locator": "Steam snapshot 6acd6844, AppID 2832560, About the game [1059,1089)",
+        "kind": "behavior",
+        "observation": "The listing for Silent describes adjusting microphone settings on entry before a challenge where sound causes a restart.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-2625510": {
+        "url": "https://store.steampowered.com/app/2625510/",
+        "locator": "Steam snapshot 6acd6844, AppID 2625510, About the game [1176,1213)",
+        "kind": "behavior",
+        "observation": "The listing for Don't Shout Together describes calibrating sensitivity before play because quiet sounds can register as screams.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "timed-silence-survival",
+    "term": "Timed silence survival",
+    "aliases": [],
+    "phrases": [
+      "Make us endure a whole stretch of scares without making noise."
+    ],
+    "definition": "Survival requires keeping microphone input below a limit for a fixed duration.",
+    "implementation": "Track eligible quiet seconds and resolve any noise breach before granting completion on the final tick.",
+    "tradeoff": "Repeated early failures can make later scenes inaccessible.",
+    "related": [
+      "risk-and-reward"
+    ],
+    "examples": [
+      "steam-app-2709940",
+      "steam-app-2625510"
+    ],
+    "observations": {
+      "steam-app-2709940": {
+        "url": "https://store.steampowered.com/app/2709940/",
+        "locator": "Steam snapshot 6acd6844, AppID 2709940, About the game [566,588)",
+        "kind": "behavior",
+        "observation": "The listing for Shhh! describes surviving ten minutes of haunted exploration without making a sound.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-2625510": {
+        "url": "https://store.steampowered.com/app/2625510/",
+        "locator": "Steam snapshot 6acd6844, AppID 2625510, About the game [756,781)",
+        "kind": "behavior",
+        "observation": "The listing for Don't Shout Together describes avoiding screams for a timed escape where standing still halts progress.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "found-footage-viewpoint",
+    "term": "Found footage viewpoint",
+    "aliases": [],
+    "phrases": [
+      "Let me explore through the recording somebody left behind."
+    ],
+    "definition": "Playable horror scenes are presented as footage captured by a camera inside the story.",
+    "implementation": "Bind the exploration view to a recorder and carry its time display across cuts within a clip.",
+    "tradeoff": "Persistent recording overlays can obscure details.",
+    "related": [
+      "first-person-camera"
+    ],
+    "examples": [
+      "steam-app-400510",
+      "steam-app-2709940"
+    ],
+    "observations": {
+      "steam-app-400510": {
+        "url": "https://store.steampowered.com/app/400510/",
+        "locator": "Steam snapshot 6acd6844, AppID 400510, About the game [274,316)",
+        "kind": "behavior",
+        "observation": "The listing for The Final Take describes reliving recordings made from several characters' perspectives.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-2709940": {
+        "url": "https://store.steampowered.com/app/2709940/",
+        "locator": "Steam snapshot 6acd6844, AppID 2709940, About the game [539,562)",
+        "kind": "behavior",
+        "observation": "The listing for Shhh! describes exploring haunted places through a video camera lens.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "unsettling-tape-discovery",
+    "term": "Unsettling tape discovery",
+    "aliases": [],
+    "phrases": [
+      "Let me play a strange cassette I find in the house."
+    ],
+    "definition": "Playback of a recovered recording reveals a disturbing story within the larger adventure.",
+    "implementation": "Unlock the tape's playback scene on collection and mark it viewed only at the final frame.",
+    "tradeoff": "Mandatory viewing can slow repeated attempts.",
+    "related": [
+      "collectible"
+    ],
+    "examples": [
+      "steam-app-2166060",
+      "steam-app-3064140"
+    ],
+    "observations": {
+      "steam-app-2166060": {
+        "url": "https://store.steampowered.com/app/2166060/",
+        "locator": "Steam snapshot 6acd6844, AppID 2166060, About the game [305,330)",
+        "kind": "behavior",
+        "observation": "The listing for Amanda the Adventurer describes playing mysterious cartoon tapes found beside an attic television.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-3064140": {
+        "url": "https://store.steampowered.com/app/3064140/",
+        "locator": "Steam snapshot 6acd6844, AppID 3064140, About the game [140,156)",
+        "kind": "behavior",
+        "observation": "The listing for Thou Shalt Not Kill describes watching a tape found in a forest that reveals an unsettling story.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "hidden-video-clues",
+    "term": "Hidden video clues",
+    "aliases": [],
+    "phrases": [
+      "Give me a reason to inspect that creepy recording closely."
+    ],
+    "definition": "Players uncover clues by examining scenes presented as recorded footage.",
+    "implementation": "Author a clue region over a frame interval and preserve its legibility at supported resolutions.",
+    "tradeoff": "Short appearances can penalize players with limited vision.",
+    "related": [
+      "hidden-object"
+    ],
+    "examples": [
+      "steam-app-2166060",
+      "steam-app-400510"
+    ],
+    "observations": {
+      "steam-app-2166060": {
+        "url": "https://store.steampowered.com/app/2166060/",
+        "locator": "Steam snapshot 6acd6844, AppID 2166060, About the game [1335,1364)",
+        "kind": "behavior",
+        "observation": "The listing for Amanda the Adventurer describes solving escape room style puzzles using clues concealed in cartoon recordings.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-400510": {
+        "url": "https://store.steampowered.com/app/400510/",
+        "locator": "Steam snapshot 6acd6844, AppID 400510, About the game [533,558)",
+        "kind": "behavior",
+        "observation": "The listing for The Final Take describes discovering hidden clues and messages by replaying levels presented as recorded footage.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  },
+  {
+    "id": "horror-footage-audience",
+    "term": "Horror footage audience",
+    "aliases": [],
+    "phrases": [
+      "Let the scariest moments I film draw a crowd."
+    ],
+    "definition": "The player attracts an in game audience by recording frightening encounters.",
+    "implementation": "Award audience interest for distinct scary events visible inside the active recording frame.",
+    "tradeoff": "Chasing spectacle can undermine the sense of danger.",
+    "related": [
+      "score-chaining"
+    ],
+    "examples": [
+      "steam-app-2881650",
+      "steam-app-1379050"
+    ],
+    "observations": {
+      "steam-app-2881650": {
+        "url": "https://store.steampowered.com/app/2881650/",
+        "locator": "Steam snapshot 6acd6844, AppID 2881650, About the game [720,745)",
+        "kind": "behavior",
+        "observation": "The listing for Content Warning describes gaining more attention by filming scary events and uploading the footage.",
+        "reviewed": "2026-12-18"
+      },
+      "steam-app-1379050": {
+        "url": "https://store.steampowered.com/app/1379050/",
+        "locator": "Steam snapshot 6acd6844, AppID 1379050, About the game [1623,1646)",
+        "kind": "behavior",
+        "observation": "The listing for Mystical Mayhem describes streaming exploration of a haunted mansion to attract viewers.",
+        "reviewed": "2026-12-18"
+      }
+    },
+    "reviewed": "2026-12-18"
+  }
+]

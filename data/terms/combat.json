@@ -100,6 +100,35 @@
         "observation": "Cammy follows an opening hit with a link and then a cancel while her opponent is still unable to act.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "Can repeated jabs indefinitely trap a guard?",
+      "options": [
+        "Cap continuous stun for escape but shorten long strings.",
+        "Refresh freely for rhythm but risk helpless loops."
+      ],
+      "steps": [
+        "Give each jab 0.3 seconds of stun.",
+        "Disable attacks and movement until expiry.",
+        "Refresh on impact up to 0.6 seconds from the first hit."
+      ],
+      "cases": [
+        {
+          "when": "Another jab lands at 0.2 seconds",
+          "then": "Extend expiry to 0.5 seconds."
+        },
+        {
+          "when": "The cap is reached",
+          "then": "Grant 0.2 seconds of stun immunity."
+        }
+      ],
+      "interrupts": [
+        "Clear timers on guard removal."
+      ],
+      "tests": [
+        "Strike at 0 and 0.2 seconds and observe attacks resume at 0.5.",
+        "Jab every tenth second and still see control at 0.6."
+      ]
     }
   },
   {
@@ -131,6 +160,35 @@
         "observation": "Orcane can consume the puddle underfoot to increase both the reach and knockback of a Strong Attack.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How far can a blast launch a sentry?",
+      "options": [
+        "Cap impulse speed for safe landings but flatten powerful hits.",
+        "Use uncapped physics for variety but risk tunnelling."
+      ],
+      "steps": [
+        "Place a sentry beside a powder barrel.",
+        "Add outward velocity and limit resultant speed to 12 m/s.",
+        "Sweep motion and restore steering linearly over 0.5 seconds."
+      ],
+      "cases": [
+        {
+          "when": "A wall blocks flight",
+          "then": "Remove velocity into the wall."
+        },
+        {
+          "when": "A quarter second passes",
+          "then": "Allow half steering."
+        }
+      ],
+      "interrupts": [
+        "Use facing as the launch direction at coincident centres."
+      ],
+      "tests": [
+        "Detonate west of a stationary sentry and see eastward travel.",
+        "Stack two blasts and measure at most 12 m/s."
+      ]
     }
   },
   {
@@ -157,7 +215,36 @@
     "examples": [
       "into-the-breach"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Can the brute turn during its warning?",
+      "options": [
+        "Fix the arc for fair escapes but allow baiting.",
+        "Track movement for pressure but shorten reaction time."
+      ],
+      "steps": [
+        "Mark a 90 degree axe arc reaching 3 m.",
+        "Freeze the brute's heading at windup.",
+        "Resolve that same arc after 0.6 seconds."
+      ],
+      "cases": [
+        {
+          "when": "A hero stays inside",
+          "then": "Deal one axe hit."
+        },
+        {
+          "when": "The hero sidesteps outside",
+          "then": "Swing through empty ground."
+        }
+      ],
+      "interrupts": [
+        "Erase the warning and pending hit on stun."
+      ],
+      "tests": [
+        "Stand 2 m ahead and take damage at 0.6 seconds.",
+        "Interrupt at 0.5 seconds and see no damage."
+      ]
+    }
   },
   {
     "id": "active-frames",
@@ -189,6 +276,35 @@
         "observation": "Tusk's standing heavy punch stays active long enough to hit an opponent who thought the attack had missed.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "Which blade poses can connect?",
+      "options": [
+        "Use pose markers for alignment but require authoring.",
+        "Use elapsed time for simplicity but risk animation drift."
+      ],
+      "steps": [
+        "Animate a 20 frame slash.",
+        "Open contact on frame 6 and close before 10.",
+        "Record struck opponents per swing."
+      ],
+      "cases": [
+        {
+          "when": "A fresh overlap occurs on frame 9",
+          "then": "Apply damage."
+        },
+        {
+          "when": "Overlap persists after a hit",
+          "then": "Suppress repeats."
+        }
+      ],
+      "interrupts": [
+        "Close contact and discard the list on stagger."
+      ],
+      "tests": [
+        "Hold two foes inside throughout and hit each once.",
+        "Enter on frame 10 and remain unharmed."
+      ]
     }
   },
   {
@@ -220,6 +336,35 @@
         "observation": "The glossary illustrates spherical attack regions in Melee.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "Should the sword trail extend reach?",
+      "options": [
+        "Fit steel closely for precision but demand accurate spacing.",
+        "Include sparks for generosity but risk phantom hits."
+      ],
+      "steps": [
+        "Give a sabre a 1 m blade and longer trail.",
+        "Anchor a narrow damage strip from guard to tip.",
+        "Sweep against vulnerable shapes during frames 5 through 7."
+      ],
+      "cases": [
+        {
+          "when": "Steel crosses a torso",
+          "then": "Register contact."
+        },
+        {
+          "when": "Only sparks touch",
+          "then": "Ignore the overlap."
+        }
+      ],
+      "interrupts": [
+        "Disable the strip on sheathing."
+      ],
+      "tests": [
+        "Cut a target 0.9 m along the blade.",
+        "Place its nearest surface at 1.1 m and miss."
+      ]
     }
   },
   {
@@ -251,6 +396,35 @@
         "observation": "During Shadow Cold Shoulder, Glacius loses the vulnerable region below his waist, so a low strike can miss.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "Should arrows hit a crouching cape?",
+      "options": [
+        "Use joint shapes for precision but require pose checks.",
+        "Use one body capsule for speed but catch empty air."
+      ],
+      "steps": [
+        "Give the archer a 1.8 m movement capsule.",
+        "Fit separate head and torso shapes to bones.",
+        "Test arrows against those shapes after posing."
+      ],
+      "cases": [
+        {
+          "when": "An arrow touches only cloth",
+          "then": "Let it pass."
+        },
+        {
+          "when": "The head sphere intersects",
+          "then": "Resolve head damage."
+        }
+      ],
+      "interrupts": [
+        "Refresh bones before testing a sudden crouch."
+      ],
+      "tests": [
+        "Fire through the standing chest and register a hit.",
+        "Duck below a 1.6 m shot and take no capsule hit."
+      ]
     }
   },
   {
@@ -274,7 +448,36 @@
     "examples": [
       "gungeon"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Which dangers can a roll evade?",
+      "options": [
+        "Filter strikes for reliable dodges but retain floor risk.",
+        "Ignore all damage for clarity but bypass traps."
+      ],
+      "steps": [
+        "Give a roll 18 frames.",
+        "Reject weapon contacts on frames 4 through 9.",
+        "Route lava ticks outside that filter."
+      ],
+      "cases": [
+        {
+          "when": "A spear lands on frame 4",
+          "then": "Discard its damage."
+        },
+        {
+          "when": "Lava ticks on frame 6",
+          "then": "Apply heat damage."
+        }
+      ],
+      "interrupts": [
+        "Clear protection when a wall interrupts travel."
+      ],
+      "tests": [
+        "Roll through a frame 9 slash unharmed.",
+        "Repeat on frame 10 and lose health."
+      ]
+    }
   },
   {
     "id": "parry",
@@ -305,6 +508,35 @@
         "observation": "The game permits high, low and airborne parries. The short delay afterward can make a counterattack possible.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How late can a shield catch steel?",
+      "options": [
+        "Reward fresh presses for precision but punish early guards.",
+        "Allow held deflection for accessibility but weaken timing play."
+      ],
+      "steps": [
+        "Open a 100 ms parry on shield press.",
+        "Compare contact time with the opening timestamp.",
+        "Consume success and enable a 300 ms riposte."
+      ],
+      "cases": [
+        {
+          "when": "Steel arrives after 80 ms",
+          "then": "Deflect the blade."
+        },
+        {
+          "when": "Steel arrives after 120 ms",
+          "then": "Use ordinary guard."
+        }
+      ],
+      "interrupts": [
+        "Cancel the riposte on stagger."
+      ],
+      "tests": [
+        "Press 50 ms before contact and counter 200 ms later.",
+        "Catch two simultaneous blades and deflect only the first."
+      ]
     }
   },
   {
@@ -338,6 +570,35 @@
         "observation": "Hugo's Clap returns control so quickly that a retaliatory attack can be hard to land.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "Should a missed swing leave a longer opening?",
+      "options": [
+        "Shorten confirmed recovery for momentum but vary rhythm.",
+        "Fix recovery for learnability but weaken miss punishment."
+      ],
+      "steps": [
+        "End axe contact on frame 12.",
+        "Latch whether damage landed.",
+        "Lock walking and attacks for 6 more frames on hit or 12 on miss."
+      ],
+      "cases": [
+        {
+          "when": "Steel connects",
+          "then": "Permit walking on frame 19."
+        },
+        {
+          "when": "The axe misses",
+          "then": "Resume on frame 25."
+        }
+      ],
+      "interrupts": [
+        "Let knockdown replace the lock and discard its timer."
+      ],
+      "tests": [
+        "Hold forward after hitting and move on frame 19.",
+        "Whiff and verify a frame 24 jab fails."
+      ]
     }
   },
   {
@@ -432,7 +693,36 @@
     "examples": [
       "undertale"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "How precise should the follow-up press be?",
+      "options": [
+        "Use a symmetric window for clarity but allow anticipation.",
+        "Accept only late presses for reaction play but increase latency sensitivity."
+      ],
+      "steps": [
+        "Mark hammer impact at 500 ms.",
+        "Compare the first repeat press with that marker.",
+        "Settle 20 base damage plus 5 within 60 ms either way at 560 ms."
+      ],
+      "cases": [
+        {
+          "when": "The repeat arrives at 440 ms",
+          "then": "Award the bonus."
+        },
+        {
+          "when": "No repeat arrives",
+          "then": "Keep base damage."
+        }
+      ],
+      "interrupts": [
+        "Discard the pending award if impact misses."
+      ],
+      "tests": [
+        "Press at 550 ms and see 25 damage.",
+        "Press at 430 then 500 ms and see only 20."
+      ]
+    }
   },
   {
     "id": "nonlethal-resolution",
@@ -453,7 +743,36 @@
     "examples": [
       "undertale"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "What earns a peaceful surrender?",
+      "options": [
+        "Require trust for story payoff but gate impatient players.",
+        "Offer a bribe for flexibility but favour wealthy parties."
+      ],
+      "steps": [
+        "Give a patrol captain two missing scouts.",
+        "Add one trust for each distinct rescue.",
+        "Offer a truce at two trust."
+      ],
+      "cases": [
+        {
+          "when": "The captain accepts",
+          "then": "Stand down the patrol and record peace."
+        },
+        {
+          "when": "Only one scout returns",
+          "then": "Keep negotiation locked."
+        }
+      ],
+      "interrupts": [
+        "Close talks on renewed hostility before agreement."
+      ],
+      "tests": [
+        "Rescue both and exit with the captain alive and quest complete.",
+        "Report the same rescue twice and retain one trust."
+      ]
+    }
   },
   {
     "id": "slow-motion",

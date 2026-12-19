@@ -44,7 +44,8 @@ SECRET_PARAM = re.compile(
 )
 # "A*" is a real name, so a single asterisk is allowed.
 MARKUP = re.compile(r"`|\*\*|\]\(|</?[A-Za-z][^>]*>")
-ENGINES = {"unity": "Unity", "unreal": "Unreal", "godot": "Godot"}
+ENGINES = {"unity": "Unity", "unreal": "Unreal", "godot": "Godot",
+           "threejs": "Three.js", "bevy": "Bevy", "custom": "Custom"}
 # type: (heading for a term's own links, verb for a single link). Only "requires" is a
 # prerequisite. The order here is the order links are shown and followed.
 LINK_TYPES = {
@@ -70,10 +71,14 @@ class DataError(Exception):
 
 def _unique_keys(pairs):
     # json.loads silently keeps the last duplicate key, which would hide a lost game.
-    for key, count in Counter(key for key, _ in pairs).items():
-        if count > 1:
-            raise ValueError(f"duplicate key {key!r}")
-    return dict(pairs)
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        seen = set()
+        for key, _ in pairs:
+            if key in seen:
+                raise ValueError(f"duplicate key {key!r}")
+            seen.add(key)
+    return result
 
 
 def _read_json(path, label, expected, problems):
@@ -183,7 +188,7 @@ def _is_https(url):
 
 def _printable(value):
     # Some blank glyphs and default-ignorable code points pass str.isprintable().
-    return value.isprintable() and not INVISIBLE.search(value)
+    return value.isprintable() and (value.isascii() or not INVISIBLE.search(value))
 
 
 def _source_url(url):
@@ -568,10 +573,15 @@ def _stem(word):
     return word[:-1] if word.endswith("e") and len(word) > 3 else word
 
 
+_WORD = re.compile(r"[^\W_]+")
+
+
 def _words(text):
-    text = unicodedata.normalize("NFKD", text.casefold())
-    text = "".join(char for char in text if not unicodedata.combining(char))
-    return re.findall(r"[^\W_]+", re.sub("['’]", "", text))
+    text = text.casefold()
+    if not text.isascii():
+        text = unicodedata.normalize("NFKD", text)
+        text = "".join(char for char in text if not unicodedata.combining(char))
+    return _WORD.findall(text.replace("'", "").replace("’", ""))
 
 
 def _stems(text):
@@ -616,7 +626,7 @@ class LookupIndex:
         self._titles = defaultdict(list)
         self._linked = defaultdict(list)
         for order, (key, game) in enumerate(games.items()):
-            for name in _game_names(key, game):
+            for name in dict.fromkeys(_game_names(key, game)):
                 self._titles[_joined(name)].append((order, key, _stems(name)))
         for pos, term in enumerate(terms):
             for key in term["examples"]:
@@ -682,7 +692,7 @@ class LookupIndex:
                         matches[word][pos] = max(matches[word].get(pos, (0, 0)), FIELDS["game"])
         return matches
 
-    def search(self, query, limit=5):
+    def search(self, query, limit=5, *, exclude=()):
         """Return up to `limit` (score, term) pairs, best first."""
         whole = _joined(query)
         if whole in self._titles:
@@ -690,6 +700,8 @@ class LookupIndex:
             positions = {
                 pos for _, key, _ in self._titles[whole] for pos in self._linked.get(key, ())
             }
+            if exclude:
+                positions.difference_update(exclude)
             # Keep the game's own featured observations first as scoped examples accumulate.
             matches = sorted((self.terms[pos] for pos in positions),
                              key=lambda t: (bool(t.get("observations")), t["id"]))
@@ -699,9 +711,17 @@ class LookupIndex:
         query_words = _stems(query)
         content = query_words - WEAK_STEMS
         matches = self._matches(query_words, runs)
+        game_matches = {pos for run in runs for _, key, _ in self._titles.get(run, ())
+                        for pos in self._linked.get(key, ())}
+        population = len(self.terms) - len(exclude)
+        if exclude:
+            # Drop direct glossary hits before estimating document frequency.
+            # Never mutate the shared postings.
+            matches = {word: {p: hit for p, hit in entries.items() if p not in exclude}
+                       for word, entries in matches.items()}
         # Rare words identify a mechanic better than common ones such as "jump".
         weight = {
-            word: 1 + math.log(len(self.terms) / len(hits)) if hits else UNKNOWN_WORD_WEIGHT
+            word: 1 + math.log(population / len(hits)) if hits else UNKNOWN_WORD_WEIGHT
             for word, hits in matches.items()
         }
         total = sum(weight[word] for word in content)
@@ -724,6 +744,8 @@ class LookupIndex:
                 candidates.update(matches[word])
         ranked = []
         for pos in candidates:
+            if pos in exclude:
+                continue
             score = evidence = 0.0
             for word in query_words:
                 if pos not in matches[word]:
@@ -752,6 +774,11 @@ class LookupIndex:
                 if size:
                     closest = max(closest, 2 * len(phrase_words & query_words) / size)
             score += 30 * closest**2
+            if (pos not in game_matches and pos not in named and len(content) >= 3
+                    and self._phrases[pos] and closest < .5):
+                # Isolated words from different fields can match a fragment of
+                # a technical name without explaining the requested action.
+                score *= .25 + 1.5 * closest
             ranked.append((round(score, 2), self.terms[pos]))
 
         ranked.sort(key=lambda item: (-item[0], item[1]["id"]))

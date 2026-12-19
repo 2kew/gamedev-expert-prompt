@@ -38,27 +38,46 @@
     return svg;
   }
   all('[data-icon]').forEach(node => node.replaceWith(icon(node.dataset.icon)));
-  const scenes = window.LabScenes;
-  if (!scenes?.length) {
+  const stage = window.LabStage;
+  if (!stage || !window.LabScenes?.length) {
     $('#saved').disabled = true;
     return;
   }
-
-  const contexts = all('canvas').map(canvas => canvas.getContext('2d'));
+  const scenes = window.LabScenes.map(row => row.createSide ? row : stage.adapt(row));
+  const canvases = all('.views canvas');
+  const buffers = canvases.map(() => document.createElement('canvas'));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = matchMedia('(width < 680px)');
+  const plot = element('div');
+  plot.id = 'inputPlot';
+  plot.hidden = true;
+  $('.views').after(plot);
+  const lowerGrid = element('button','Start fresh at 256 × 144');
+  lowerGrid.hidden = true;
+  $('#cadence').after(lowerGrid);
   const seed = 1729;
   const sides = ['A','B'];
-  const dialog = $('dialog');
+  const dialog = $('#handoffDialog');
+  const picker = $('#picker');
   const time = $('#time');
   const storagePrefix = 'visual-labs.v1.';
   const sessions = new Map();
-  let scene, state, metrics, playing = false, frame, start;
+  let scene, state, metrics, playing = false, frame;
   let audible = false, solo = 'A';
+  let instances = [], pair, generation = 0, pending, forcedCPU = false, restoring;
+  let reducedBlit = false, stride = 1, speed = 0, cadence = 0;
+  const spatial = () => scene.renderer === 'G';
+  const clock = () => state.tick / 60;
+  const grid = () => [state.width,state.width*9/16];
+  const camera = () => state.lens ? {fov:state.lens} : {};
+  const isValid = (n,{min,max,step}) => Number.isFinite(n) && n >= min && n <= max &&
+    Math.abs((n-min)/step - Math.round((n-min)/step)) < 1e-6;
 
   function warn() {
     all('.warning').forEach(p => p.hidden = false);
   }
   const sessionOnly = new Map();
+  window.labDirty = () => [...sessionOnly.keys()].some(key => key.startsWith('handoff.'));
   function read(key) {
     return sessionOnly.has(key) ? sessionOnly.get(key) : durable(key);
   }
@@ -81,31 +100,39 @@
     }
   }
 
-  function freshState() {
-    const saved = read(scene.id);
-    const profiles = scene.presets.map(({values}, i) => {
-      const profile = {...values};
-      for (const {key,min,max,step} of scene.controls) {
-        const n = saved?.[sides[i]]?.[key];
-        if (Number.isFinite(n) && n >= min && n <= max &&
-            Math.abs((n-min)/step - Math.round((n-min)/step)) < 1e-6) profile[key] = n;
-      }
-      return profile;
-    });
-    const middle = scene.markers[Math.floor(scene.markers.length/2)];
-    return {
-      A: profiles[0], B: profiles[1], edit: saved?.edit === 'B' ? 'B' : 'A',
-      overlay: typeof saved?.overlay === 'boolean' ? saved.overlay : ['movement','vfx'].includes(scene.id),
-      t: reduced.matches ? middle?.t ?? scene.duration * .45 : 0,
-      resume: !reduced.matches
+  function freshState(saved = read(scene.id)) {
+    const defaults = {
+      edit:scene.pack ? 'B' : 'A',view:'B',chosen:'B',parameter:0,overlay:['movement','vfx'].includes(scene.id),
+      tick:scene.pack ? scene.diagnosticTick : scene.markers[Math.floor(scene.markers.length/2)]?.tick ?? scene.diagnosticTick,
+      speed:'1',loop:true,stack:false,
+      width:384, calibration:/^(light-(0[6-9]|1[012])|surface-0[56])$/.test(scene.id), lens:0
     };
+    for (const [i,side] of sides.entries()) {
+      defaults[side] = {...scene.presets[i].values};
+      for (const c of scene.controls) {
+        const n = saved?.[side]?.[c.key];
+        if (isValid(n,c)) defaults[side][c.key] = n;
+      }
+    }
+    for (const key of ['edit','view','chosen']) if (sides.includes(saved?.[key])) defaults[key] = saved[key];
+    for (const key of ['overlay','loop','stack']) if (typeof saved?.[key] === 'boolean') defaults[key] = saved[key];
+    if (['.25','.5','1','2'].includes(saved?.speed)) defaults.speed = saved.speed;
+    if (Number.isInteger(saved?.tick) && saved.tick >= 0 && saved.tick <= scene.durationTicks) defaults.tick = saved.tick;
+    if (Number.isInteger(saved?.parameter) && scene.controls[saved.parameter]) defaults.parameter = saved.parameter;
+    if (saved?.width === 256 || saved?.grid?.[0] === 256) defaults.width = 256;
+    if (spatial()) {
+      if (typeof saved?.calibration === 'boolean') defaults.calibration = saved.calibration;
+      const lens = saved?.lens ?? saved?.camera?.fov;
+      if ([32,44].includes(lens)) defaults.lens = lens;
+    }
+    return defaults;
   }
   function persist() {
-    const {A,B,edit,overlay} = state;
-    store(scene.id, {A,B,edit,overlay});
+    store(scene.id,{...state,schema:2,revision:scene.revision});
   }
-  const number = n => String(Math.round(n*10000)/10000);
-  const units = (n,unit) => number(n) + (unit ? ' ' + unit : '');
+  const number = n => String(Number(n.toFixed(8)));
+  const units = (n,unit,precision = 8) => n == null ? 'Unavailable' :
+    number(Number(n.toFixed(precision))) + (unit ? ' ' + unit : '');
   const signed = (n,unit) => (n > 0 ? '+' : '') + units(n,unit);
   const seconds = n => n.toFixed(2) + ' s';
   function fill(range) {
@@ -148,7 +175,7 @@
   function audio(shouldPlay) {
     if (!audible) return;
     try {
-      scene.sound(state.t,state[solo],shouldPlay)?.catch(audioUnavailable);
+      scene.sound(clock(),state[solo],shouldPlay)?.catch(audioUnavailable);
     } catch {
       audioUnavailable();
     }
@@ -179,8 +206,15 @@
     if (playing) audio(true);
   });
 
-  function readings() {
-    const body = $('tbody');
+  function describe(row) {
+    const {label,A,B,delta,unit,precision} = row;
+    const effect = delta == null ? 'cannot compare' : delta === 0 ? 'equal' : delta > 0 ? 'B is higher' : 'B is lower';
+    return label + ' · A ' + units(A,unit,precision) + ' · B ' + units(B,unit,precision) +
+      ' · B − A ' + signed(delta,unit) + ' (' + effect + ')';
+  }
+
+  function renderTable() {
+    const body = $('.readings tbody');
     if (body.rows.length !== metrics.length) {
       body.replaceChildren(...metrics.map(() => {
         const tr = element('tr');
@@ -190,35 +224,278 @@
         return tr;
       }));
     }
-    metrics.forEach(({label,A,B,delta,unit},i) => {
+    metrics.forEach(({label,A,B,delta,unit,provenance,precision},i) => {
       const cells = body.rows[i].cells;
-      [label,units(A,unit),units(B,unit),signed(delta,unit)].forEach((text,j) => {
+      [label + ' · ' + provenance,units(A,unit,precision),units(B,unit,precision),signed(delta,unit)].forEach((text,j) => {
         if (cells[j].textContent !== text) cells[j].textContent = text;
       });
     });
+    $('#difference').textContent = describe(metrics[0]);
+  }
+  function compareMetrics(a,b) {
+    return a.map(({label,value,unit,precision,provenance},i) => {
+      const other = b[i];
+      if (other.label !== label || other.unit !== unit) throw Error('Mismatched metric');
+      const places = Math.max(precision,other.precision);
+      const delta = value == null || other.value == null || provenance !== other.provenance ?
+        null : Number((other.value-value).toFixed(places));
+      return {label,unit,A:value,B:other.value,delta,precision:places,
+        provenance:provenance === other.provenance ? provenance : provenance + ' / ' + other.provenance};
+    });
+  }
+  function fallbackSamples() {
+    $('#play').disabled = $('#replay').disabled = true;
+    $('.stage').setAttribute('aria-busy','false');
+    plot.hidden = false;
+    $('#recovery').hidden = false;
+    let outputs;
+    if (scene.sampleSignal) {
+      try {
+        outputs = compareMetrics(...sides.map(side => scene.sampleSignal(state[side],state.tick,seed,grid())));
+      } catch {
+        // A failed signal calculation must not leave a previous pair on screen.
+      }
+    }
+    $('#measurements').textContent = outputs ? 'CPU output samples' : 'CPU input samples';
+    $('#recovery span').textContent = 'Canvas 2D unavailable. ' + (outputs ?
+      'Showing simulated signals. Rendered pixels unavailable.' :
+      'Showing inputs only. ' + (spatial() ? 'GPU effects and output measurements unavailable.' : 'Pixel and signal outputs unavailable.'));
+    metrics = outputs || scene.controls.map(({key,label,unit}) => ({
+      label,unit,A:state.A[key],B:state.B[key],delta:Number((state.B[key]-state.A[key]).toFixed(8)),
+      precision:8,provenance:'input'
+    }));
+    renderTable();
+    const rows = outputs || [metrics[state.parameter]];
+    plot.replaceChildren(element('strong','Tick ' + state.tick));
+    for (const row of rows) {
+      const plotted = value => value == null ? null : Number(value.toFixed(row.precision));
+      const {min,max} = outputs ? {min:0,max:Math.max(plotted(row.A),plotted(row.B)) || 1} : scene.controls[state.parameter];
+      plot.append(element('div',row.label + ' · ' + units(min,row.unit) + ' to ' + units(max,row.unit,row.precision)));
+      for (const side of sides) {
+        const value = units(row[side],row.unit,row.precision);
+        const label = element('label',side + ' ' + value);
+        if (row[side] != null) {
+          const meter = element('meter');
+          meter.min = min;
+          meter.max = max;
+          meter.value = plotted(row[side]);
+          meter.setAttribute('aria-label',side + ' ' + row.label);
+          meter.setAttribute('aria-valuetext',value);
+          label.append(meter);
+        }
+        plot.append(label);
+      }
+    }
+    $('#effects').textContent = rows.map(describe).join('. ');
+    $('#feedback').textContent = $('#recovery span').textContent + ' Tick ' + state.tick + '. ' + $('#effects').textContent;
+    timelinePosition();
+    persist();
+  }
+  function readings() {
+    renderTable();
+    const summaries = pair.map(({description},i) => sides[i] + ' · ' + profileName(sides[i]) +
+      (description && description !== scene.question ? ' — ' + description : ''));
+    $('#effects').textContent = summaries.join('  /  ').replace(/\.$/,'') + '. ' + metrics.map(describe).join('. ');
+    $('#lock').textContent = 'Seed ' + seed + ' · 60 Hz · Grid ' + grid().join(' × ') +
+      ' · ' + pair.map(({renderer,source,samples},i) => sides[i] + ' ' + renderer + ' ' +
+        source.join(' × ') + ' · ' + samples + (samples === 1 ? ' sample' : ' samples')).join(' / ');
+    if (!playing) {
+      $('#feedback').textContent = $('#viewStatus').textContent + '. ' + seconds(clock()) + '. ' + $('#effects').textContent;
+      persist();
+    }
+  }
+  function timelinePosition() {
+    time.value = clock();
+    time.setAttribute('aria-valuetext',seconds(clock()) + ', tick ' + state.tick);
+    fill(time);
+    $('#elapsed').textContent = seconds(clock());
+    all('#markers button').forEach((b,i) => pressed(b,!playing && state.tick === scene.markers[i].tick));
   }
 
-  function draw() {
-    const [a,b] = contexts.map((ctx,i) => {
-      ctx.save();
-      ctx.imageSmoothingEnabled = false;
-      const result = scene.draw(ctx,state.t,state[sides[i]],state.overlay,seed);
-      ctx.restore();
-      return result;
+  // Neither visible canvas is touched until both independent histories have caught up.
+  function commit(results) {
+    if (results.some(r => r.tick !== state.tick || r.revision !== scene.revision ||
+        r.renderer !== results[0].renderer || r.grid.join() !== grid().join())) {
+      throw Error('Mismatched comparison');
+    }
+    const [a,b] = results;
+    metrics = compareMetrics(a.metrics,b.metrics);
+    const width = reducedBlit && playing ? Math.min(256,state.width) : state.width;
+    canvases.forEach((canvas,i) => {
+      if (canvas.width !== width) {
+        canvas.width = width;
+        canvas.height = width*9/16;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(buffers[i],0,0,canvas.width,canvas.height);
+      canvas.hidden = false;
     });
-    metrics = a.map(({label,value,unit},i) => ({
-      label,unit,A:value,B:b[i].value,delta:Number(number(b[i].value-value))
-    }));
+    if (playing && pair && pair[0].tick !== state.tick) {
+      samples++;
+      advance += state.tick === 0 ? 1 : state.tick-pair[0].tick;
+    }
+    pair = results;
+    $('#save').disabled = false;
+    $('#seekStatus').hidden = true;
+    $('.stage').setAttribute('aria-busy','false');
+    $('#recovery').hidden = !a.fallback;
+    if (a.fallback) $('#recovery span').textContent = 'CPU diagram · WebGL unavailable. Pixel effects may be missing. Differences require both readings.';
     readings();
-    time.value = state.t;
-    time.setAttribute('aria-valuetext',seconds(state.t));
-    fill(time);
-    $('#elapsed').textContent = seconds(state.t);
+    timelinePosition();
+    if (restoring) {
+      const saved = restoring;
+      restoring = null;
+      if (saved.revision !== scene.revision || String(saved.grid) !== String(grid()) ||
+          saved.seed !== seed || saved.step !== 1/60 || saved.calibration !== state.calibration ||
+          sides.some((side,i) => {
+            const old = saved.sources?.[side], current = results[i];
+            return old?.renderer !== current.renderer || old?.fallback !== current.fallback ||
+              old?.samples !== current.samples || String(old?.source) !== String(current.source);
+          })) {
+        explain('Saved quality or revision differs or is unknown. This is a fresh run of both sides. The original capture stays separate.','#quality');
+      }
+    }
     if (playing) audio(true);
   }
+
+  function cancelWork() {
+    ++generation;
+    clearTimeout(pending);
+    pending = undefined;
+  }
+  function draw() {
+    cancelWork();
+    if (!plot.hidden) return fallbackSamples();
+    const token = generation, to = state.tick;
+    $('#save').disabled = true;
+    function seekPair() {
+      if (token !== generation) return;
+      pending = undefined;
+      try {
+        // Spend at most one short burst per task, yielding even on a fast device.
+        const deadline = performance.now()+6;
+        let ready;
+        for (let i = 0; i < 12; i++) {
+          ready = instances.map(instance => instance.seek(to,scene.temporal ? 1 : 4));
+          if (!ready.includes(false) || performance.now() >= deadline) break;
+        }
+        if (ready.includes(false)) {
+          $('#seekStatus').hidden = false;
+          $('.stage').setAttribute('aria-busy','true');
+          pending = setTimeout(seekPair,0);
+          return;
+        }
+        const results = instances.map((instance,i) => instance.render(buffers[i],state.overlay));
+        if (token === generation) commit(results);
+      } catch {
+        if (token === generation) recover();
+      }
+    }
+    seekPair();
+  }
+  function dispose() {
+    cancelWork();
+    plot.hidden = lowerGrid.hidden = true;
+    $('#measurements').textContent = 'Measurements';
+    $('#play').disabled = $('#replay').disabled = false;
+    instances.forEach(instance => instance.dispose());
+    instances = [];
+    pair = null;
+    metrics = null;
+    $('#save').disabled = true;
+    $('#seekStatus').hidden = true;
+    $('.readings tbody').replaceChildren();
+    for (const id of ['difference','effects','lock','cadence']) $('#' + id).textContent = '';
+    canvases.forEach(canvas => canvas.hidden = true);
+  }
+  function rebuild() {
+    dispose();
+    const [width,height] = grid();
+    reducedBlit = false;
+    stride = 1;
+    speed = cadence = 0;
+    try {
+      if (canvases.some(canvas => !canvas.getContext('2d'))) return fallbackSamples();
+      sides.forEach((side,i) => {
+        buffers[i].width = width;
+        buffers[i].height = height;
+        const instance = scene.createSide(side,{},{width,height,cpu:forcedCPU,calibration:state.calibration});
+        instances.push(instance);
+        instance.reset(state[side],seed,camera());
+      });
+      draw();
+    } catch {
+      recover();
+    }
+  }
+  function recover() {
+    pause();
+    if (spatial() && !forcedCPU) {
+      forcedCPU = true;
+      rebuild();
+      return;
+    }
+    dispose();
+    fallbackSamples();
+  }
+  window.addEventListener('labstagecontextlost',() => {
+    if (spatial()) {
+      pause();
+      forcedCPU = true;
+      rebuild();
+    }
+  });
+  $('#retry').onclick = () => {
+    pause();
+    forcedCPU = spatial() && !stage.retry();
+    rebuild();
+  };
+
+  let lastTime, debt, samples, advance, windowStart, lateSince;
   function tick(now) {
-    state.t = Math.round(Math.max(0,now-start)) % Math.round(scene.duration*1000) / 1000;
-    draw();
+    if (!playing) return;
+    const rate = Number(state.speed);
+    const elapsed = now - lastTime;
+    lastTime = now;
+    debt = Math.min(8,debt + elapsed*rate*.06);
+    if (!pending && debt >= stride) {
+      const n = Math.min(6,Math.floor(debt));
+      debt -= n;
+      // Every stateful instance replays all intervening ticks in seek().
+      if (state.tick === scene.durationTicks) {
+        if (!state.loop) return pause();
+        state.tick = 0;
+      } else state.tick = Math.min(scene.durationTicks,state.tick+n);
+      draw();
+      if (!playing) return;
+    }
+    const interval = now-windowStart;
+    if (interval >= 1000) {
+      speed = advance*1000/(60*interval);
+      cadence = samples*1000/interval;
+      const target = (narrow.matches ? 30 : 60)*Math.min(rate,1)/stride;
+      if (cadence < target*.85 || speed < rate*.85) {
+        lateSince ??= windowStart;
+        if (now-lateSince >= 2000) {
+          if (!reducedBlit) reducedBlit = true;
+          else if (stride < 3) stride++;
+          else {
+            pause();
+            lowerGrid.hidden = state.width === 256;
+            const message = 'Playback paused at ' + speed.toFixed(2) + '× actual. Step through the comparison' +
+              (lowerGrid.hidden ? ' at the smallest grid.' : ' or start a fresh run at 256 × 144.');
+            $('#cadence').textContent = $('#feedback').textContent = message;
+            return;
+          }
+          lateSince = now;
+        }
+      } else lateSince = undefined;
+      $('#cadence').textContent = cadence.toFixed(1) + ' pairs/s · ' + speed.toFixed(2) + '× actual' +
+        (reducedBlit ? ' · Reduced display size. Pause to step or choose a smaller measurement grid.' : '');
+      samples = advance = 0;
+      windowStart = now;
+    }
     frame = requestAnimationFrame(tick);
   }
   function playbackButton() {
@@ -227,95 +504,148 @@
     button.replaceChildren(icon(label.toLowerCase()));
     button.title = label;
     button.setAttribute('aria-label',label);
-    all('#markers button').forEach((b,i) => pressed(b,!playing && Math.abs(state.t-scene.markers[i].t)<.0001));
+    timelinePosition();
   }
   function pause() {
     cancelAnimationFrame(frame);
+    const wasPlaying = playing;
     playing = false;
     audio(false);
     playbackButton();
+    if (wasPlaying && !pending && pair?.[0].tick === state.tick) {
+      if (reducedBlit) commit(pair);
+      else readings();
+    }
   }
   function play() {
-    if (playing || document.hidden || dialog.open) return;
-    if (state.t >= scene.duration) state.t = 0;
+    if (playing || document.hidden || dialog.open || picker.open || !instances.length) return;
+    lowerGrid.hidden = true;
+    $('#cadence').textContent = '';
+    if (state.tick >= scene.durationTicks) seek(0);
     playing = true;
     playbackButton();
-    start = performance.now() - state.t*1000;
+    lastTime = windowStart = performance.now();
+    debt = samples = advance = 0;
+    lateSince = undefined;
     draw();
-    frame = requestAnimationFrame(tick);
+    if (playing) frame = requestAnimationFrame(tick);
   }
-  function seek(t) {
-    state.t = t;
+  function seek(tick) {
     pause();
+    if (!instances.length && plot.hidden) return;
+    state.tick = Math.max(0,Math.min(scene.durationTicks,tick));
+    timelinePosition();
     draw();
   }
   $('#play').onclick = () => playing ? pause() : play();
   $('#replay').onclick = () => { seek(0); play(); };
-  time.oninput = () => seek(time.valueAsNumber);
+  $('#cancel').onclick = () => seek(pair?.[0].tick ?? 0);
+  $('#backStep').onclick = () => seek(state.tick-1);
+  $('#step').onclick = () => seek(state.tick+1);
+  time.oninput = () => seek(Math.round(time.valueAsNumber*60));
   time.onpointerdown = () => pause();
   time.onkeydown = event => {
-    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
     event.preventDefault();
-    const step = event.key === 'ArrowLeft' ? -1 : 1;
-    const t = (Math.round(state.t*100)+step)/100;
-    seek(Math.max(0,Math.min(scene.duration,t)));
+    seek(state.tick + (['ArrowLeft','ArrowDown'].includes(event.key) ? -1 : 1));
   };
   function timeline() {
     time.max = scene.duration;
     $('#duration').textContent = seconds(scene.duration);
     $('#ticks').replaceChildren();
     $('#markers').replaceChildren();
-    for (const {t,label} of scene.markers) {
-      const tick = element('i');
-      tick.style.left = t/scene.duration*100+'%';
-      $('#ticks').append(tick);
+    for (const {tick,label} of scene.markers) {
+      const mark = element('i');
+      mark.style.left = tick/scene.durationTicks*100+'%';
+      $('#ticks').append(mark);
       const b = element('button',label);
-      b.prepend(element('span',seconds(t)));
-      b.onclick = () => seek(t);
+      b.prepend(element('span',seconds(tick/60)));
+      b.onclick = () => seek(tick);
       $('#markers').append(b);
     }
   }
-
   function profileName(side) {
     return scene.presets.find(({values}) =>
       scene.controls.every(({key}) => values[key] === state[side][key]))?.name || 'Custom';
   }
   function showTuning() {
-    $('#desk').dataset.side = state.edit;
-    all('[data-profile]').forEach(b => {
+    const desk = $('#desk');
+    desk.dataset.side = state.edit;
+    desk.dataset.view = state.view;
+    desk.classList.toggle('stacked',$('#stack').checked);
+    for (const b of all('[data-profile]')) {
       const side = b.dataset.profile;
-      pressed(b,side === state.edit);
+      pressed(b,narrow.matches ? side === state.view : side === state.edit);
       b.querySelector('span').textContent = profileName(side);
-    });
+      b.title = (narrow.matches ? 'View ' : 'Edit ') + side;
+      b.setAttribute('aria-label',b.title + ', ' + profileName(side));
+    }
     all('[data-edit]').forEach(b => pressed(b,b.dataset.edit === state.edit));
     all('#presets button').forEach(b => pressed(b,b.textContent === profileName(state.edit)));
     $('#reset span').textContent = 'Reset ' + state.edit;
-    all('#controls input').forEach((range,i) => {
-      const {key,unit} = scene.controls[i];
+    all('#controls input[type=range]').forEach((range,i) => {
+      const {key,label,unit} = scene.controls[i];
       const value = state[state.edit][key];
-      const text = units(value,unit);
       range.value = value;
-      range.setAttribute('aria-valuetext',text);
-      range.closest('label').querySelector('.value').textContent = text;
+      range.setAttribute('aria-label',label + ', edit ' + state.edit);
+      range.setAttribute('aria-valuetext',units(value,unit));
+      range.closest('label').querySelector('.value').textContent = units(value,unit);
       fill(range);
     });
+    for (const field of all('#controls input[type=number]')) {
+      field.value = state[field.dataset.side][field.dataset.key];
+    }
+    const c = scene.controls[state.parameter];
+    $('#parameter').selectedIndex = state.parameter;
+    const field = $('#quick');
+    field.min = c.min;
+    field.max = c.max;
+    field.step = c.step;
+    field.value = state[state.edit][c.key];
+    field.setAttribute('aria-label',c.label + ' ' + state.edit + ' ' + c.unit);
+    $('#quickUnit').textContent = c.unit;
+    $('#viewStatus').textContent = 'Viewing ' + (narrow.matches && !$('#stack').checked ? state.view : 'A and B') +
+      ' · Editing ' + state.edit;
+    $('#chosen').value = state.chosen;
+    $('#overlay').checked = state.overlay;
+    $('#grid').value = state.width;
+    $('#lens').value = state.lens;
+    $('#calibration').checked = state.calibration;
+    for (const control of [$('#calibration').parentElement,$('#lens').parentElement,$('#resetCamera')]) control.hidden = !spatial();
   }
-  function update(message='') {
+  function update(changed = []) {
+    pause();
     showTuning();
-    draw();
-    persist();
-    $('#feedback').textContent = message;
+    if (!plot.hidden) return fallbackSamples();
+    if (instances.length) {
+      for (const side of changed) instances[sides.indexOf(side)].reset(state[side],seed,camera());
+      draw();
+    }
+  }
+  function changeNumber(field,i,side) {
+    const c = scene.controls[i];
+    const value = field.valueAsNumber;
+    if (!isValid(value,c)) {
+      showTuning();
+      $('#feedback').textContent = 'Use ' + c.min + ' to ' + c.max + ' in steps of ' + c.step;
+      return;
+    }
+    state.edit = side;
+    state.parameter = i;
+    state[side][c.key] = value;
+    update([side]);
   }
   function makeControls() {
     $('#presets').replaceChildren(...scene.presets.map(({name,values}) => {
       const b = element('button',name);
       b.onclick = () => {
         state[state.edit] = {...values};
-        update('Applied ' + name + ' to ' + state.edit);
+        update([state.edit]);
       };
       return b;
     }));
-    $('#controls').replaceChildren(...scene.controls.map(({key,label,min,max,step}) => {
+    $('#parameter').replaceChildren(...scene.controls.map(c => element('option',c.label)));
+    $('#controls').replaceChildren(...scene.controls.map(({key,label,min,max,step,unit},i) => {
       const row = element('span',label);
       row.className = 'row';
       const value = element('span');
@@ -324,48 +654,117 @@
       row.append(value);
       const range = element('input');
       Object.assign(range,{type:'range',min,max,step});
-      range.oninput = () => {
-        state[state.edit][key] = range.valueAsNumber;
-        update();
-      };
+      range.oninput = () => changeNumber(range,i,state.edit);
       const wrapper = element('label');
       wrapper.append(row,range);
-      return wrapper;
+      const group = element('div');
+      group.append(wrapper);
+      const fields = element('div');
+      fields.className = 'numbers';
+      for (const side of sides) {
+        const field = element('input');
+        Object.assign(field,{type:'number',min,max,step});
+        Object.assign(field.dataset,{side,key});
+        field.setAttribute('aria-label',side + ' ' + label + ' ' + unit);
+        field.onchange = () => changeNumber(field,i,side);
+        const caption = element('label',side);
+        caption.append(field);
+        fields.append(caption);
+      }
+      group.append(fields);
+      return group;
     }));
-    $('#overlay').checked = state.overlay;
     showTuning();
   }
-  all('[data-edit],[data-profile]').forEach(b => b.onclick = () => {
-    state.edit = b.dataset.edit || b.dataset.profile;
+  function selectSide() {
     showTuning();
-    persist();
+    if (!plot.hidden) return fallbackSamples();
+    if (!playing && pair && !pending) readings();
+  }
+  all('[data-edit],[data-profile]').forEach(b => b.onclick = () => {
+    if (b.dataset.profile && narrow.matches) state.view = b.dataset.profile;
+    else state.edit = b.dataset.edit || b.dataset.profile;
+    selectSide();
   });
+  narrow.addEventListener('change',selectSide);
+  $('#speed').onchange = $('#loop').onchange = $('#stack').onchange = () => {
+    state.speed = $('#speed').value;
+    state.loop = $('#loop').checked;
+    state.stack = $('#stack').checked;
+    persist();
+    selectSide();
+  };
+  $('#viewEdit').onclick = () => {
+    state.view = state.edit;
+    state.stack = $('#stack').checked = false;
+    persist();
+    selectSide();
+  };
+  $('#chosen').onchange = () => {
+    state.chosen = $('#chosen').value;
+    selectSide();
+  };
+  $('#parameter').onchange = () => {
+    state.parameter = $('#parameter').selectedIndex;
+    selectSide();
+  };
+  $('#quick').onchange = () => changeNumber($('#quick'),state.parameter,state.edit);
+  for (const id of ['less','more']) $('#' + id).onclick = () => {
+    const field = $('#quick');
+    if (id === 'more') field.stepUp();
+    else field.stepDown();
+    field.onchange();
+  };
   $('#duplicate').onclick = () => {
     state.B = {...state.A};
     state.edit = 'B';
-    update('Copied A to B. Editing B.');
+    update(['B']);
+  };
+  $('#swap').onclick = () => {
+    pause();
+    [state.A,state.B] = [state.B,state.A];
+    instances.reverse();
+    update();
   };
   $('#reset').onclick = () => {
     state[state.edit] = {...scene.presets[sides.indexOf(state.edit)].values};
-    update('Reset ' + state.edit);
+    update([state.edit]);
   };
   $('#overlay').onchange = () => {
     state.overlay = $('#overlay').checked;
-    draw();
-    persist();
+    update();
+  };
+  function changeLock() {
+    pause();
+    state.width = Number($('#grid').value);
+    state.lens = Number($('#lens').value);
+    state.calibration = $('#calibration').checked;
+    rebuild();
+  }
+  $('#resetCamera').onclick = () => {
+    $('#lens').value = 0;
+    changeLock();
+  };
+  for (const id of ['grid','calibration','lens']) $('#' + id).onchange = changeLock;
+  lowerGrid.onclick = () => {
+    $('#grid').value = '256';
+    changeLock();
+    $('#play').focus();
   };
 
   // Each lab and its notes have independent writes. Typing in an open dialog
   // must never publish a stale snapshot over another tab's newer comparison.
   const captures = new Map();
+  window.labEvidence = () => structuredClone([...captures.values()]);
   const failedNotes = new Map();
   function noteConflict(id) {
     if (!failedNotes.has(id)) return false;
     const saved = durable('handoff.' + id + '.notes');
     const snapshot = durable('handoff.' + id);
     const before = failedNotes.get(id);
-    return saved === undefined || snapshot === undefined || saved !== before.notes ||
-      JSON.stringify(snapshot) !== before.snapshot;
+    // Unknown storage state permits local edits only. Never infer a competing write.
+    if (saved === undefined || snapshot === undefined) return null;
+    return saved !== (before.notes ?? null) || JSON.stringify(snapshot) !== (before.snapshot ?? 'null');
   }
   function storeNotes(id,notes) {
     const key = 'handoff.' + id;
@@ -374,7 +773,7 @@
     const name = key + '.notes';
     const before = {notes:durable(name),snapshot:JSON.stringify(durable(key))};
     if (notes === null) failedNotes.delete(id);
-    if (sessionOnly.has(key) || noteConflict(id)) sessionOnly.set(name,notes);
+    if (sessionOnly.has(key) || noteConflict(id) !== false) sessionOnly.set(name,notes);
     else store(name,notes);
     if (sessionOnly.has(name) && notes !== null) {
       if (!failedNotes.has(id)) failedNotes.set(id,before);
@@ -394,8 +793,8 @@
       }
       if (item.id !== id || !Array.isArray(item.controls) || !Array.isArray(item.metrics) ||
           !item.profiles || !Array.isArray(item.terms) || !Number.isFinite(item.timeSeconds) ||
-          !item.metrics.every(row => Number.isFinite(row?.delta)) ||
-          ![...item.controls,...item.metrics].every(row => Number.isFinite(row?.A) && Number.isFinite(row.B))) continue;
+          !item.metrics.every(row => row && [row.A,row.B,row.delta].every(n => n === null || Number.isFinite(n))) ||
+          !item.controls.every(row => Number.isFinite(row?.A) && Number.isFinite(row.B))) continue;
       const notes = read('handoff.' + id + '.notes');
       const fallback = notes === undefined ? captures.get(id)?.notes ?? item.notes : item.notes;
       const text = typeof notes === 'string' ? notes : fallback;
@@ -413,16 +812,25 @@
     const controls = scene.controls.map(({key,label,unit}) => ({
       key,label,unit,A:state.A[key],B:state.B[key]
     }));
+    const sources = Object.fromEntries(pair.map(({source,samples,renderer,fallback},i) =>
+      [sides[i],{source,samples,renderer,fallback}]));
     const item = {
+      schema:2,revision:scene.revision,chosen:state.chosen,tick:state.tick,step:1/60,
+      A:{...state.A},B:{...state.B},camera:camera(),calibration:state.calibration,
+      exposure:scene.id === 'light-15' ? 'adaptation' : 'scene default',
+      grid:grid(),sources,display:{size:[canvases[0].width,canvases[0].height],cadence,speed},
+      limits:scene.limits ?? $('#limits').textContent,
       id:scene.id,title:scene.title,question:scene.question,seed,input:scene.input,
-      timeSeconds:state.t,durationSeconds:scene.duration,overlay:state.overlay,
+      timeSeconds:clock(),durationSeconds:scene.duration,overlay:state.overlay,
       profiles:{A:profileName('A'),B:profileName('B')},controls,metrics,
       terms:scene.terms,notes:captures.get(scene.id)?.notes || ''
     };
     // Embedded notes double as a fallback for legacy handoffs without a notes key.
     const key = 'handoff.' + scene.id;
-    if (noteConflict(scene.id)) return;
-    store(key,item);
+    const conflict = noteConflict(scene.id);
+    if (conflict) return;
+    if (conflict === null) sessionOnly.set(key,item);
+    else store(key,item);
     if (!sessionOnly.has(key) && failedNotes.has(scene.id)) {
       failedNotes.get(scene.id).snapshot = JSON.stringify(item);
     }
@@ -433,10 +841,21 @@
   function markdown(item) {
     const lines = [
       '## ' + item.title + ' · ' + item.question, '',
+      '- Experiment — ' + item.id + ' · Revision ' + (item.revision ?? 'unknown'),
+      '- Keep — ' + (item.chosen ?? 'unspecified'),
       '- Input — ' + item.input,
       '- Seed — ' + item.seed,
       '- Time — ' + item.timeSeconds + ' s of ' + item.durationSeconds + ' s',
+      '- Tick — ' + (item.tick ?? 'unknown') + (item.step === 1/60 ? ' at 60 Hz' : ''),
       '- Overlays — ' + (item.overlay ? 'on' : 'off'),
+      '- Grid — ' + (item.grid?.join(' × ') ?? 'unknown'),
+      '- Lens — ' + (item.camera?.fov ? item.camera.fov + '°' : 'scene default') +
+        ' · Calibration ' + (item.calibration ?? 'unknown') + ' · Exposure ' + (item.exposure ?? 'unknown'),
+      ...sides.map(side => {
+        const path = item.sources?.[side];
+        return '- ' + side + ' renderer — ' + (path ? path.renderer + (path.fallback ? ' (fallback)' : '') +
+          ' · ' + path.source.join(' × ') + ' · ' + path.samples + ' samples' : 'unknown');
+      }),
       '- A — ' + item.profiles.A,
       '- B — ' + item.profiles.B,
       '', '### Settings', '',
@@ -445,8 +864,9 @@
         '| ' + [label,units(A,unit),units(B,unit)].join(' | ') + ' |'),
       '', '### Measurements', '',
       '| Metric | A | B | Δ B − A |', '| --- | ---: | ---: | ---: |',
-      ...item.metrics.map(({label,A,B,unit,delta}) =>
-        '| ' + [label,units(A,unit),units(B,unit),signed(delta,unit)].join(' | ') + ' |'),
+      ...item.metrics.map(({label,A,B,unit,delta,precision,provenance}) =>
+        '| ' + [label + ' · ' + (provenance ?? 'unknown'),units(A,unit,precision),units(B,unit,precision),signed(delta,unit)].join(' | ') + ' |'),
+      '', 'Limits — ' + (item.limits ?? 'unknown'),
       '', 'Field guide terms — ' + item.terms.join(', ')
     ];
     if (item.notes) lines.push('', '### Notes', '', ...item.notes.split('\n').map(line => '    ' + line));
@@ -513,7 +933,13 @@
       showCaptures();
       ($('#captures button') || $('#close')).focus();
     };
-    row.append(element('h3'),remove);
+    const restore = element('button','Restore');
+    restore.onclick = () => {
+      dialog.close();
+      window.restoreLab(id,captures.get(id));
+      $('#question').focus();
+    };
+    row.append(element('h3'),restore,remove);
     const label = element('label','Notes for ' + title);
     const notes = element('textarea');
     notes.rows = 2;
@@ -550,12 +976,13 @@
   function openHandoff(save) {
     pause();
     silence();
+    if (save && (!pair || pending)) return;
     refreshCaptures();
     if (save) saveCapture();
     showCaptures();
     dialog.showModal();
     dialog.scrollTop = 0;
-    if (save) $('#captures [data-id="' + scene.id + '"]').scrollIntoView({block:'nearest'});
+    if (save) $('#captures [data-id="' + scene.id + '"]')?.scrollIntoView({block:'nearest'});
   }
   $('#saved').onclick = () => openHandoff(false);
   $('#save').onclick = () => openHandoff(true);
@@ -582,32 +1009,135 @@
   };
 
   const nav = $('#experiments');
-  const tabs = scenes.map(({id,title}) => {
+  const tabs = scenes.filter(row => !row.pack).map(({id,title}) => {
     const link = element('a',title);
     link.prepend(icon(id));
     link.href = '#' + id;
     nav.append(link);
     return link;
   });
-  function selectLab() {
-    const next = scenes.find(s => s.id === location.hash.slice(1)) || scenes[0];
-    if (scene === next) return;
+  const packNames = ['all','core','light','surface','terrain','dynamics','motion','image'];
+  const pageSize = 12;
+  let filter = 'all', pageIndex = 0, results = scenes;
+  const catalog = scenes.map(row => {
+    const pack = row.pack || 'core';
+    const aliases = row.id === 'light-01' ? 'god rays light shafts' : '';
+    const keywords = slug([row.id,row.title,pack,row.question,row.mechanism,row.prompt,...row.terms,
+      ...row.controls.map(c => c.label),aliases].join(' '));
+    return {row,pack,keywords};
+  });
+  function showResults() {
+    const query = slug($('#search').value).split('-');
+    results = catalog.filter(({pack,keywords}) => (filter === 'all' || pack === filter) &&
+      query.every(word => keywords.includes(word))).map(entry => entry.row);
+    const pages = Math.ceil(results.length/pageSize);
+    $('#matches').textContent = results.length ? results.length + ' matching experiments' :
+      'No matches. Try a shorter term or clear filters.';
+    $('#page').textContent = (results.length ? pageIndex+1 : 0) + ' / ' + pages;
+    $('#prevPage').disabled = !pageIndex;
+    $('#nextPage').disabled = pageIndex+1 >= pages;
+    for (const b of all('#packs button')) pressed(b,b.dataset.pack === filter);
+    const start = pageIndex*pageSize;
+    const buttons = results.slice(start,start+pageSize).map(row => {
+      const b = element('button');
+      b.append(element('span',row.id),element('strong',row.title),element('span',row.question));
+      if (row === scene) b.setAttribute('aria-current','true');
+      b.onclick = () => {
+        picker.close();
+        navigate(row);
+      };
+      return b;
+    });
+    $('#results').replaceChildren(...buttons);
+    $('#results').scrollTop = 0;
+  }
+  function search() {
+    pageIndex = 0;
+    showResults();
+  }
+  for (const pack of packNames) {
+    const size = catalog.filter(c => pack === 'all' || c.pack === pack).length;
+    const b = element('button',pack[0].toUpperCase() + pack.slice(1) + ' (' + size + ')');
+    b.dataset.pack = pack;
+    b.disabled = !size;
+    b.onclick = () => { filter = pack; search(); };
+    $('#packs').append(b);
+  }
+  if (scenes.length < 105) {
+    $('#incomplete').textContent = 'Some packs are missing. Restore the extracted script files and reload for all 105 experiments.';
+    $('#incomplete').hidden = false;
+  }
+  $('#browse').textContent = 'Browse ' + scenes.length + ' labs';
+  $('#browse').onclick = () => {
+    pause();
+    showResults();
+    picker.showModal();
+    $('#search').focus();
+  };
+  $('#search').oninput = search;
+  $('#search').onkeydown = e => {
+    if (e.key === 'Enter' || e.key === 'Escape') {
+      e.preventDefault();
+      if (e.key === 'Escape') picker.close();
+      else $('#results button')?.click();
+    }
+  };
+  $('#clear').onclick = () => {
+    filter = 'all';
+    $('#search').value = '';
+    search();
+    $('#search').focus();
+  };
+  $('#dismiss').onclick = () => picker.close();
+  $('#nextPage').onclick = () => { pageIndex++; showResults(); };
+  $('#prevPage').onclick = () => { pageIndex--; showResults(); };
+  function navigate(row) {
+    if (!location.hash.startsWith('#gdt1=')) location.hash = row.id;
+    else {
+      // A different lab starts fresh. Retain the return destination without
+      // carrying the previous lab's controls or evidence into this one.
+      try {
+        const {route} = window.Handoff.readLink();
+        const next = {v:1,route:{...route,id:row.id},items:[],draft:null};
+        window.Handoff.validate(next,true);
+        history.replaceState(null,'','#gdt1='+encodeURIComponent(JSON.stringify(next)));
+      } catch { location.hash = row.id; }
+    }
+    selectLab(row);
+  }
+  function adjacent(offset) {
+    const list = results.includes(scene) ? results : scenes;
+    navigate(list[(list.indexOf(scene)+offset+list.length)%list.length]);
+  }
+  $('#previous').onclick = () => adjacent(-1);
+  $('#next').onclick = () => adjacent(1);
+
+  function selectLab(next,restore) {
+    if (scene === next && !restore) return;
     if (scene) {
-      state.resume = playing;
       pause();
       silence();
+      dispose();
     }
     scene = next;
-    state = sessions.get(scene.id) || freshState();
+    restoring = restore;
+    const previous = sessions.get(scene.id) || freshState();
+    state = restore ? freshState({...restore,speed:previous.speed,loop:previous.loop,stack:previous.stack}) : previous;
+    $('#speed').value = state.speed;
+    $('#loop').checked = state.loop;
+    $('#stack').checked = state.stack;
     sessions.set(scene.id,state);
     const index = scenes.indexOf(scene);
     tabs.forEach(tab => tab.removeAttribute('aria-current'));
-    tabs[index].setAttribute('aria-current','location');
+    const selected = tabs.find(tab => tab.hash.slice(1) === scene.id);
+    if (selected) selected.setAttribute('aria-current','location');
     $('#title').textContent = scene.title;
-    $('#index').textContent = String(index+1).padStart(2,'0') + ' / ' + String(scenes.length).padStart(2,'0');
+    $('#index').textContent = String(index+1).padStart(2,'0') + ' / ' + scenes.length;
     $('#question').textContent = scene.question;
     $('#prompt').textContent = scene.prompt;
-    $('#input').textContent = scene.input;
+    $('#input').textContent = scene.input === scene.prompt ? 'Shared input · 60 ticks per second' : scene.input;
+    $('#mechanism').textContent = scene.mechanism || scene.input;
+    $('#limits').textContent = scene.limits || 'These examples use a simplified model. Test the same settings in your game before adopting them.';
     $('#audioControls').hidden = !scene.sound;
     $('#audioStatus').textContent = '';
     solo = 'A';
@@ -617,16 +1147,54 @@
     timeline();
     count();
     playbackButton();
-    draw();
-    persist();
     $('#desk').hidden = false;
     $('#error').hidden = true;
-    const active = tabs[index].getBoundingClientRect();
-    const strip = nav.getBoundingClientRect();
-    nav.scrollLeft += active.left - strip.left - (strip.width-active.width)/2;
+    $('#missing').hidden = true;
+    $('#quality').hidden = true;
     document.title = scene.title + ' · Visual Labs · Game Dev Translator';
-    if (state.resume && !reduced.matches) play();
+    rebuild();
+    if (selected) {
+      const active = selected.getBoundingClientRect();
+      const strip = nav.getBoundingClientRect();
+      nav.scrollLeft += active.left - strip.left - (strip.width-active.width)/2;
+    }
   }
+  function explain(text,selector = '#missing') {
+    $(selector).hidden = false;
+    $(selector).textContent = text;
+    $('#feedback').textContent = text;
+  }
+  window.restoreLab = (id,config) => {
+    const next = scenes.find(row => row.id === id);
+    if (!next) {
+      explain('Experiment unavailable. Restore the missing pack files and reload.');
+      return false;
+    }
+    if (!location.hash.startsWith('#gdt1=')) location.hash = id;
+    if (config?.controls && !config.A) {
+      config = {...config,tick:Math.round(config.timeSeconds*60)};
+      for (const side of sides) config[side] = Object.fromEntries(config.controls.map(c => [c.key,c[side]]));
+    }
+    selectLab(next,config);
+    return true;
+  };
+  function route() {
+    if (location.hash.startsWith('#gdt1=')) {
+      if (!scene) selectLab(scenes[0]);
+      return;
+    }
+    const id = location.hash.slice(1);
+    const next = scenes.find(row => row.id === id);
+    $('#missing').hidden = true;
+    selectLab(next || scenes[0]);
+    if (!next && id) explain('Experiment unavailable. Check the link or restore any missing packs and reload.');
+  }
+  nav.onclick = event => {
+    const tab = event.target.closest('a');
+    if (!tab || !location.hash.startsWith('#gdt1=')) return;
+    event.preventDefault();
+    navigate(scenes.find(row => row.id === tab.hash.slice(1)));
+  };
   nav.onkeydown = event => {
     const step = {ArrowRight:1,ArrowLeft:-1}[event.key];
     if (!step) return;
@@ -638,10 +1206,18 @@
   function suspend() {
     pause();
     silence();
+    if (pending) cancelWork();
   }
-  document.addEventListener('visibilitychange',() => { if (document.hidden) suspend(); });
+  document.addEventListener('visibilitychange',() => {
+    if (document.hidden) suspend();
+    else if (!$('#seekStatus').hidden && !pending) draw();
+  });
   window.addEventListener('pagehide',suspend);
-  reduced.addEventListener('change',() => { if (reduced.matches) suspend(); });
-  window.addEventListener('hashchange',selectLab);
-  selectLab();
+  reduced.addEventListener('change',() => { if (reduced.matches) { pause(); silence(); } });
+  $('.skip').onclick = event => {
+    event.preventDefault();
+    $('#question').focus();
+  };
+  window.addEventListener('hashchange',route);
+  route();
 })();

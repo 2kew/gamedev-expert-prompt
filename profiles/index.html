@@ -1,0 +1,56 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Games · Game Dev Translator</title>
+<link rel="stylesheet" href="profiles.css">
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="../index.html"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#8662ef" d="M1 18h6v-6h6v6H7v6H1zM8 26h6v-6h6v6h-6v6H8z"/><path fill="#c4acff" d="M15 2h21v21h-7v-9l-7 7-6-6 7-7h-8z"/></svg>Game Dev Translator</a>
+  <nav aria-label="Main"><a href="../index.html">Field guide</a><span aria-current="page">Games</span><a href="../references/index.html">Reference finder</a><a href="../labs/index.html">Visual Labs</a><a href="../playground/index.html">Motion Lab ↗</a><a href="../designer/index.html">System designer</a></nav>
+  <button id="brief" aria-haspopup="dialog">Brief <span id="count">0</span></button>
+</header>
+<main class="wrap">
+  <div class="bar">
+    <h1>Games</h1>
+    <div class="actions"><button id="send-design" disabled>Send to System designer</button></div>
+  </div>
+  <p class="meta">Session only. Export recovery JSON to keep selections. Recovery files are plain text.</p>
+  <div id="warning" role="alert"></div>
+  <p id="limit" role="alert" hidden>Brief full. Remove an observation or export your selections before starting a new brief.</p>
+  <noscript>Enable JavaScript to browse the offline catalog.</noscript>
+  <div id="workspace" hidden>
+    <section id="browser" aria-label="Find a game">
+      <label for="search">Search games</label>
+      <input id="search" type="search" placeholder="Title, AppID, system or cue">
+      <div class="filters">
+        <label>Genre<select id="genre"><option value="">All genres</option></select></label>
+        <label>System<select id="area"><option value="">All systems</option></select></label>
+      </div>
+      <div class="bar"><span id="total" role="status"></span><button id="clear">Clear filters</button></div>
+      <div id="selected"></div>
+      <div id="results"></div>
+      <div class="bar" id="pager">
+        <button id="prev">Previous</button><span id="position"></span><button id="next">Next</button>
+      </div>
+    </section>
+    <article id="detail" hidden>
+      <button id="back">← Back to results</button>
+      <div id="profile"></div>
+    </article>
+  </div>
+</main>
+<dialog aria-labelledby="brief-title">
+  <div class="bar"><h2 id="brief-title">Included observations</h2><button id="close" autofocus>Close</button></div>
+  <p>Selections stay on this page until you leave or reload. Send them to System designer to continue.</p>
+  <div id="items"></div>
+</dialog>
+<script src="../web/catalog.js"></script>
+<script src="catalog.js"></script>
+<script src="../web/handoff.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

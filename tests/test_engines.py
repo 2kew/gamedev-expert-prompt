@@ -18,7 +18,8 @@ class AdviceTests(unittest.TestCase):
         rows = vocabulary.load()
         self.assertGreaterEqual(len(rows), 1198)
         terms, _ = gamedev.load(gamedev.DATA_DIR)
-        hosts = {"godot": "docs.godotengine.org", "unity": "docs.unity3d.com", "unreal": "dev.epicgames.com"}
+        hosts = {"godot": "docs.godotengine.org", "unity": "docs.unity3d.com", "unreal": "dev.epicgames.com",
+                 "threejs": "threejs.org", "bevy": "docs.rs", "custom": "gameprogrammingpatterns.com"}
         keys = {"engine", "domain", "components", "approach", "pitfall", "performance", "check", "url"}
         for engine, host in hosts.items():
             for concept in [r["term"] for r in rows] + [t["id"] for t in terms]:
@@ -48,7 +49,23 @@ class AdviceTests(unittest.TestCase):
             self.assertEqual(expected, [r["domain"] for r in rows])
         for group in zip(*results):
             for key in ("approach", "pitfall", "performance", "check", "url"):
-                self.assertEqual(3, len({row[key] for row in group}))
+                self.assertEqual(len(results), len({row[key] for row in group}))
+
+    def test_library_and_custom_routes(self):
+        for engine, movement, shot, post in (
+            ("bevy", "FixedUpdate", "MeshRayCast", "Camera3d"),
+            ("threejs", "Object3D", "Raycaster", "EffectComposer"),
+            ("custom", "fixed simulation step", "ray query", "fullscreen pass"),
+        ):
+            scan = {"engine": "unknown", "evidence": [{"kind": "controller", "detail": "PRIVATE"}]}
+            rows = engines.advise(engine, ["wall-jump", "Hitscan", "Bloom"], scan)
+            for row, component in zip(rows, [movement, shot, post], strict=True):
+                self.assertIn(component, row["components"])
+                self.assertNotIn("editor version", row["pitfall"])
+                self.assertNotIn("PRIVATE", json.dumps(row))
+        self.assertEqual([], engines.advise(None, ["wall-jump"], scan))
+        with self.assertRaises(ValueError):
+            engines.advise("custom", ["wall-jump"], {"engine": "bevy"})
 
     def test_precise_terms_variants_and_rule_fallback(self):
         for engine in gamedev.ENGINES:
@@ -129,6 +146,16 @@ class ProjectLeadTests(unittest.TestCase):
         self.assertIn("NavigationAgent2D", guard["components"])
         clue = {"evidence": [{"kind": "combat", "detail": "OnTriggerEnter2D"}]}
         self.assertIn("Physics2D.OverlapCircle", engines.advise("unity", ["hitbox"], clue)[0]["components"])
+
+    def test_dependency_scan_selects_library_guidance(self):
+        self.write("package.json", '{"dependencies":{"three":"^0.180.0"}}')
+        self.write("src/PRIVATE.ts", "new THREE.PerspectiveCamera()")
+        scan = project.inspect_project(self.root)
+        row, = engines.advise(None, ["camera-damping"], scan)
+        self.assertEqual("threejs", row["engine"])
+        self.assertIn("PerspectiveCamera", row["approach"])
+        self.assertNotIn("PRIVATE", json.dumps(row))
+        self.assertIn("revision", row["pitfall"])
 
     def test_unity_2d_and_pipeline(self):
         self.write("ProjectSettings/ProjectVersion.txt", "m_EditorVersion: 2022.3.1f1")

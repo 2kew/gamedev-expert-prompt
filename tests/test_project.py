@@ -26,6 +26,69 @@ class ProjectTests(unittest.TestCase):
         path.write_text(text, encoding="utf-8")
         return path
 
+    def test_threejs_dependencies_and_scan_limits(self):
+        self.write("package.json", '{"devDependencies":{"three":"^0.180.0"},"scripts":{"start":"PRIVATE"}}')
+        self.write("src/game.tsx", "new THREE.PerspectiveCamera()\nnew THREE.AnimationMixer(PRIVATE)")
+        for path in ("node_modules/a.js", "target/a.rs", "secrets/a.ts", "lib.min.js", "a.d.ts"):
+            self.write(path, "CharacterController")
+        scan = project.inspect_project(self.root)
+        self.assertEqual(("threejs", None, 2), (scan["engine"], scan["version"], scan["files_scanned"]))
+        self.assertEqual(["threejs", "PerspectiveCamera", "AnimationMixer"], [e["detail"] for e in scan["evidence"]])
+        self.assertNotIn("PRIVATE", json.dumps(scan))
+        self.assertNotIn("0.180", json.dumps(scan))
+        with patch.object(project, "MAX_FILES", 1):
+            self.assertEqual("threejs", project.inspect_project(self.root)["engine"])
+        with patch.object(project, "MAX_FILE_BYTES", 10):
+            self.assertEqual("unknown", project.inspect_project(self.root)["engine"])
+        self.write("project.godot", 'config/features=PackedStringArray("4.2")')
+        mixed = project.inspect_project(self.root)
+        self.assertEqual(("unknown", None), (mixed["engine"], mixed["version"]))
+        self.assertEqual(["threejs", "godot"], [e["detail"] for e in mixed["evidence"] if e["kind"] == "engine"])
+
+    @unittest.skipIf(project.tomllib is None, "TOML parsing requires Python 3.11")
+    def test_bevy_dependency_forms(self):
+        self.write("src/game.rs", "app.add_systems(FixedUpdate, move_player);\nlet jump_buffer = PRIVATE;")
+        for manifest in ('[dependencies]\nbevy = "0.15"', '[workspace.dependencies.bevy]\nversion = "0.15"',
+                         '[dependencies]\ngame = { package = "bevy", path = "PRIVATE" }',
+                         '[target.\'cfg(windows)\'.dependencies]\ngame = { package = "bevy", version = "0.15" }',
+                         '[dependencies]\nbevy.workspace = true'):
+            self.write("Cargo.toml", manifest)
+            scan = project.inspect_project(self.root)
+            self.assertEqual(("bevy", None), (scan["engine"], scan["version"]))
+            self.assertEqual(["bevy", "MovePlayer", "jump-buffering"], [e["detail"] for e in scan["evidence"]])
+            self.assertNotIn("PRIVATE", json.dumps(scan))
+        self.write("package.json", '{"dependencies":{"three":"*"}}')
+        self.assertEqual("unknown", project.inspect_project(self.root)["engine"])
+
+    def test_threejs_npm_alias_target(self):
+        for spec, expected in (("npm:another-package@1", "unknown"), ("npm:three-extra@1", "unknown"),
+                               ("npm:three@^0.180.0", "threejs")):
+            with self.subTest(spec=spec):
+                self.write("package.json", json.dumps({"dependencies": {"three": spec}}))
+                self.assertEqual(expected, project.inspect_project(self.root)["engine"])
+
+    def test_fixed_update_alone_is_not_a_controller(self):
+        self.write("Assets/Music.cs", "AudioSource music;\nvoid FixedUpdate() { music.Play(); }")
+        scan = project.inspect_project(self.root)
+        self.assertEqual(["audio"], [item["kind"] for item in scan["evidence"]])
+
+    def test_unrelated_manifests_malformed_content_and_no_guess_from_source(self):
+        self.write("nested/package.json", '{"dependencies":{"three":"*"}}')
+        self.write("app.mjs", "new THREE.WebGLRenderer()")
+        self.write("player.c", "PlayerMovement")
+        self.write("Cargo.toml", '[package]\nname="bevy"\n[dependencies]\nbevy={package="other",version="1"}')
+        for value in ('{"scripts":{"three":"PRIVATE"}}', '{"dependencies":{"three":1}}',
+                      '["three"]', '{"three":"PRIVATE"', '[' * 5000):
+            self.write("package.json", value)
+            scan = project.inspect_project(self.root)
+            self.assertEqual("unknown", scan["engine"])
+            self.assertEqual(["WebGLRenderer", "PlayerMovement"], [e["detail"] for e in scan["evidence"]])
+            self.assertNotIn("PRIVATE", json.dumps(scan))
+        self.write("Cargo.toml", '[dependencies]\nbevy="PRIVATE')
+        self.assertNotIn("PRIVATE", json.dumps(project.inspect_project(self.root)))
+        with patch.object(project, "tomllib", None):
+            self.assertIn("3.11", " ".join(project.inspect_project(self.root)["warnings"]))
+
     def test_unity(self):
         self.write("ProjectSettings/ProjectVersion.txt", "\ufeffm_EditorVersion: 6000.0.31f1\n")
         self.write("Assets/Hero.cs", """// Rigidbody is an old approach
@@ -128,7 +191,7 @@ Move->BrakingDecelerationWalking = 100;
     def test_hard_linked_scripts_and_markers_skipped_at_both_checks(self):
         external = self.root.parent / "other.txt"
         external.write_text('config/features=PackedStringArray("4.4")\nCharacterBody2D', encoding="utf-8")
-        names = ["project.godot", "hero.gd"]
+        names = ["project.godot", "hero.gd", "package.json", "Cargo.toml", "game.rs", "game.ts"]
         try:
             for name in names:
                 (self.root / name).hardlink_to(external)

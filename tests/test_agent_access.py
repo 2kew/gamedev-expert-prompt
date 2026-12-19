@@ -39,7 +39,8 @@ if HAS_MCP:
     except ImportError:  # Its name in older 1.x releases.
         from mcp.client.streamable_http import streamablehttp_client as streamable_http_client
 
-TOOLS = {"search", "semantic_search", "graph", "plan", "vocabulary", "compose", "answer", "atlas"}
+TOOLS = {"search", "semantic_search", "graph", "plan", "vocabulary", "compose", "answer", "atlas",
+         "profile", "systems", "implementation"}
 
 
 class FakeModel:
@@ -246,6 +247,19 @@ class ToolTests(GraphCase):
         self.assertTrue(result.isError, arguments)
         return result.content[0].text
 
+    def test_systems_profiles_and_source_code_have_no_path_arguments(self):
+        result = self.call("systems", query="Rain washes my scent away and I distract guards with food")
+        self.assertTrue(result["compound"])
+        self.assertTrue(result["phases"])
+        for engine in gamedev.ENGINES:
+            result = self.call("implementation", query="coyote-time", engine=engine)
+            self.assertTrue(result["implementation"]["code"])
+            self.assertEqual(result["implementation"]["engine"], engine)
+        self.assertIsNone(self.call("implementation", query="jump")["implementation"])
+        for name in ("profile", "systems", "implementation"):
+            self.refused(name, query="jump", path=".")
+        self.refused("implementation", query="jump", engine="shell")
+
     def test_tools_are_read_only_and_closed(self):
         tools = self.session(lambda client: client.list_tools()).tools
         self.assertEqual({tool.name for tool in tools}, TOOLS)
@@ -340,7 +354,7 @@ class ToolTests(GraphCase):
 
     def test_unexpected_catalog_errors_stay_in_the_server_log(self):
         with mock.patch.object(gamedev, "load", side_effect=PermissionError(str(self.data))):
-            for name in TOOLS:
+            for name in TOOLS - {"profile", "implementation"}:
                 with self.subTest(name=name), contextlib.redirect_stderr(io.StringIO()) as log:
                     message = self.refused(name, query="jump")
                     self.assertIn("gamedev.py check", message)

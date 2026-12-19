@@ -90,6 +90,35 @@
         "observation": "The typing challenge adapts to the skill of the typist, accommodating players who enter words at different speeds.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "When should the game offer relief?",
+      "options": [
+        "Offer bounded assistance for agency but interrupt retries.",
+        "Apply automatically for speed but hide changes."
+      ],
+      "steps": [
+        "Count consecutive defeats against one boss.",
+        "Offer twenty percent damage reduction after three.",
+        "Apply once only with consent."
+      ],
+      "cases": [
+        {
+          "when": "Assist is accepted",
+          "then": "Reduce ten damage to eight."
+        },
+        {
+          "when": "Assist is declined",
+          "then": "Keep ten."
+        }
+      ],
+      "interrupts": [
+        "Clear assistance and streak on reset."
+      ],
+      "tests": [
+        "Accept after three defeats and take eight.",
+        "Die three more times and never reduce below eight."
+      ]
     }
   },
   {
@@ -120,6 +149,35 @@
         "observation": "Continuous Directors accumulate credits over time. Each monster spawn card has a cost that draws on that allowance.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How many brutes can share an arena?",
+      "options": [
+        "Budget active threats for control but require release tracking.",
+        "Limit by headcount for simplicity but ignore strength."
+      ],
+      "steps": [
+        "Allow six active threat points.",
+        "Price brutes at four and scouts at one.",
+        "Admit at most two foes per wave tick."
+      ],
+      "cases": [
+        {
+          "when": "A brute enters",
+          "then": "Leave two points."
+        },
+        {
+          "when": "It falls",
+          "then": "Return four points."
+        }
+      ],
+      "interrupts": [
+        "Release despawned costs exactly once."
+      ],
+      "tests": [
+        "Spawn a brute then two scouts across ticks and fill budget.",
+        "Attempt a second living brute and defer it."
+      ]
     }
   },
   {
@@ -218,6 +276,35 @@
         "observation": "Attacking an opposing formation from behind awards a 40% flanking bonus.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "Which side positions count as useful flanks?",
+      "options": [
+        "Score reachable side lanes for pressure but require path checks.",
+        "Use fixed flank anchors for speed but risk stale targets."
+      ],
+      "steps": [
+        "Record last seen player position beside a crate.",
+        "Sample exposed angles on both sides.",
+        "Reject travel longer than four seconds."
+      ],
+      "cases": [
+        {
+          "when": "Two attackers choose",
+          "then": "Reserve distinct reachable spots."
+        },
+        {
+          "when": "No side route qualifies",
+          "then": "Hold cover."
+        }
+      ],
+      "interrupts": [
+        "Release reservations on route failure."
+      ],
+      "tests": [
+        "Provide two three second routes and see opposite approaches.",
+        "Hide player and verify routes use only last seen location."
+      ]
     }
   },
   {
@@ -239,7 +326,36 @@
     "examples": [
       "stardew-valley"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "What takes precedence over the workday?",
+      "options": [
+        "Use timed overrides for events but require restoration.",
+        "Rewrite daily routes for simplicity but duplicate schedules."
+      ],
+      "steps": [
+        "Send a baker to work from eight until sixteen.",
+        "Assign home outside that interval.",
+        "Override noon through fourteen for festival days."
+      ],
+      "cases": [
+        {
+          "when": "Noon arrives during festival",
+          "then": "Walk to plaza."
+        },
+        {
+          "when": "Time jumps to fifteen",
+          "then": "Resume bakery duty."
+        }
+      ],
+      "interrupts": [
+        "Cancel obsolete travel after clock jumps."
+      ],
+      "tests": [
+        "Advance from morning through evening and finish home.",
+        "Skip the whole festival and see no delayed plaza trip."
+      ]
+    }
   },
   {
     "id": "relationship-system",
@@ -262,7 +378,36 @@
     "examples": [
       "stardew-valley"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "When should a villager share a secret?",
+      "options": [
+        "Unlock once by affinity for clarity but invite grinding.",
+        "Require a specific favor for meaning but constrain friendships."
+      ],
+      "steps": [
+        "Track trust separately for two villagers.",
+        "Award two for each distinct favor.",
+        "Unlock a private scene at six trust."
+      ],
+      "cases": [
+        {
+          "when": "Third favor completes",
+          "then": "Offer the scene."
+        },
+        {
+          "when": "Scene finishes",
+          "then": "Record it as seen."
+        }
+      ],
+      "interrupts": [
+        "Leave interrupted scenes available."
+      ],
+      "tests": [
+        "Help one villager three times and unlock only their story.",
+        "Repeat a credited favor and gain no extra trust."
+      ]
+    }
   },
   {
     "id": "dialogue-flags",
@@ -365,6 +510,35 @@
         "observation": "Decisions affect which characters survive and lead to different endings for the three protagonists and their city.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How far should a rescue decision branch?",
+      "options": [
+        "Diverge for one mission for visible impact but limit consequences.",
+        "Split campaigns for deeper impact but double content."
+      ],
+      "steps": [
+        "Offer rescue of engineer or courier.",
+        "Store the chosen survivor before leaving.",
+        "Route the next mission by survivor."
+      ],
+      "cases": [
+        {
+          "when": "Engineer survives",
+          "then": "Repair a bridge."
+        },
+        {
+          "when": "Courier survives",
+          "then": "Deliver a warning."
+        }
+      ],
+      "interrupts": [
+        "Rejoin at council only after the chosen mission."
+      ],
+      "tests": [
+        "Reload each rescue and see its distinct objective.",
+        "Try starting both missions and keep only the recorded route."
+      ]
     }
   },
   {
@@ -387,7 +561,36 @@
     "examples": [
       "outer-wilds"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Which discoveries cross midnight?",
+      "options": [
+        "Keep knowledge alone for clean puzzles but reset collected tools.",
+        "Preserve one item for convenience but complicate events."
+      ],
+      "steps": [
+        "Snapshot town at sunrise.",
+        "Whitelist learned bell order for persistence.",
+        "Restore inventory positions and clock at midnight."
+      ],
+      "cases": [
+        {
+          "when": "A bell pattern was learned",
+          "then": "Keep its notebook entry."
+        },
+        {
+          "when": "A key was collected",
+          "then": "Return it to its hook."
+        }
+      ],
+      "interrupts": [
+        "Recreate the noon parade once after restoring baseline."
+      ],
+      "tests": [
+        "Loop twice and observe one parade each day.",
+        "Carry a key at midnight and wake without it."
+      ]
+    }
   },
   {
     "id": "ability-gating",
@@ -419,6 +622,35 @@
         "observation": "New abilities and items open paths into parts of the world that were previously out of reach.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How should players return to an unreachable shelf?",
+      "options": [
+        "Use a nearby lift for quick return but shorten exploration.",
+        "Require retracing for familiarity but add travel."
+      ],
+      "steps": [
+        "Show a three meter shelf above a two meter jump.",
+        "Teach a four meter vault in the quarry.",
+        "Open a lift back to the shelf base."
+      ],
+      "cases": [
+        {
+          "when": "Player returns trained",
+          "then": "Allow vault onto shelf."
+        },
+        {
+          "when": "Player arrives untrained",
+          "then": "Keep upper path inaccessible."
+        }
+      ],
+      "interrupts": [
+        "Save training before lift travel."
+      ],
+      "tests": [
+        "Take the lift and clear the shelf with vault.",
+        "Approach from the side before training and find no bypass."
+      ]
     }
   },
   {
@@ -442,7 +674,36 @@
       "hollow-knight",
       "dead-cells"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Where should the shortcut unlock?",
+      "options": [
+        "Open from deep inside for discovery but lengthen first trip.",
+        "Allow either end for convenience but skip exploration."
+      ],
+      "steps": [
+        "Connect plaza to mill then canal.",
+        "Put save benches in plaza and canal.",
+        "Latch the canal gate from inside toward plaza."
+      ],
+      "cases": [
+        {
+          "when": "Canal lever is pulled",
+          "then": "Open a permanent two way link."
+        },
+        {
+          "when": "Player reloads",
+          "then": "Restore the gate state."
+        }
+      ],
+      "interrupts": [
+        "Keep the long route open during unlocking."
+      ],
+      "tests": [
+        "Walk from either bench to the other through opened gate.",
+        "Try plaza latch first and require the mill route."
+      ]
+    }
   },
   {
     "id": "emergent-gameplay",
@@ -463,6 +724,35 @@
     "examples": [
       "baba-is-you"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Can movable objects complete a circuit?",
+      "options": [
+        "Combine material properties for discovery but multiply interactions.",
+        "Author specific combinations for control but limit surprises."
+      ],
+      "steps": [
+        "Place two powered contacts one crate width apart.",
+        "Make metal crates and half crate width metal stools pushable conductors and wooden crates pushable insulators.",
+        "Resolve pushes then trace power through touching conductors between contacts."
+      ],
+      "cases": [
+        {
+          "when": "A metal crate bridges contacts",
+          "then": "Power the gate."
+        },
+        {
+          "when": "A wooden crate fits instead",
+          "then": "Keep gate dark."
+        }
+      ],
+      "interrupts": [
+        "Recompute power when a bridge moves away."
+      ],
+      "tests": [
+        "Push two touching metal stools across the gap and open the gate.",
+        "Break contact with one stool and cut power."
+      ]
+    }
   }
 ]

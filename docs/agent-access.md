@@ -86,7 +86,7 @@ command = "C:/path/to/repo/.venv-agent/Scripts/python.exe"
 args = ["C:/path/to/repo/translator_mcp.py"]
 ```
 
-For a client with a server form, select **stdio**, name it `gamedev-translator`, use the Python path as the command and supply the script path as one argument. The client launches it. Reconnect and look for the eight tools below. When the installation lives outside the game, use this project instruction in place of the folder-specific block.
+For a client with a server form, select **stdio**, name it `gamedev-translator`, use the Python path as the command and supply the script path as one argument. The client launches it. Reconnect and look for the eleven tools below. When the installation lives outside the game, use this project instruction in place of the folder-specific block.
 
 ```text
 Use gamedev-translator. Try answer for mixed requests. For rendering, audio, animation tools, networking
@@ -101,6 +101,9 @@ in plain language, keep my exceptions and check this project's code.
 | Tool | Use it for | Arguments |
 | --- | --- | --- |
 | `answer` | First pass combining definitions, sources, alternatives, project-independent checks and glossary guidance | `query`, optional `engine` |
+| `systems` | Connected rules, event flow, build order, constraints and acceptance checks | `query` |
+| `profile` | Documented game features, design interpretations and unknowns by title or Steam AppID | `query`, optional `limit` 1 to 20 |
+| `implementation` | Find portable gameplay code. An exact ID with an engine returns code and cases | `query`, optional `engine` and `limit` 1 to 20 |
 | `search` | Shared words, a term name or an exact game title | `query`, `limit` 1 to 20 |
 | `semantic_search` | Wording that shares few words with any term | `query`, `limit` 1 to 20 |
 | `graph` | Prerequisites, exceptions, alternatives, engine advice and tests | `query`, `depth` 1 to 3, `engine`, `to` |

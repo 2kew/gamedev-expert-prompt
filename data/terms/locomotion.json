@@ -122,6 +122,35 @@
         "observation": "The target field of view responds to the length of the XY velocity vector. Vertical motion on Z contributes nothing to that measurement.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "Should moving platforms count toward speed?",
+      "options": [
+        "Subtract support motion for gait accuracy but hide travel speed.",
+        "Use world motion for navigation but animate idle riders."
+      ],
+      "steps": [
+        "Sample velocity after movement in meters per second.",
+        "Subtract support velocity then remove the up component.",
+        "Display remaining vector length as relative ground speed."
+      ],
+      "cases": [
+        {
+          "when": "Horizontal components are three and four",
+          "then": "Report five."
+        },
+        {
+          "when": "Vertical speed increases",
+          "then": "Keep the same reading."
+        }
+      ],
+      "interrupts": [
+        "Clear support velocity on detachment."
+      ],
+      "tests": [
+        "Ride at two while walking three forward and read three.",
+        "Travel vertically alone and read zero."
+      ]
     }
   },
   {
@@ -154,6 +183,35 @@
         "observation": "A short downward ray from above the player's position returns the floor actor, contact normal and position correction on a solid hit.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "What constitutes a real landing?",
+      "options": [
+        "Require walkable support for reliability but tune slope limits.",
+        "Use any foot overlap for speed but misread walls."
+      ],
+      "steps": [
+        "Probe contacts under the feet each step.",
+        "Accept normals within 45 degrees of up.",
+        "Track support transitions after a jump or sustained absence."
+      ],
+      "cases": [
+        {
+          "when": "A jumper regains support",
+          "then": "Emit one landing."
+        },
+        {
+          "when": "A wall brushes the feet",
+          "then": "Stay airborne."
+        }
+      ],
+      "interrupts": [
+        "Suppress landing effects after a single missed contact without jumping."
+      ],
+      "tests": [
+        "Jump onto a thirty degree ramp and count one landing.",
+        "Slide against a vertical wall and count none."
+      ]
     }
   },
   {
@@ -188,6 +246,35 @@
         "observation": "The character model assigns a 0.125 second blend when switching from Run to Skid.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How quickly should the landing pose arrive?",
+      "options": [
+        "Blend over a short interval for continuity but soften impact.",
+        "Snap on contact for precision but risk popping."
+      ],
+      "steps": [
+        "Start landing playback at its foot contact frame.",
+        "Blend from current airborne pose over 120 milliseconds.",
+        "Keep planted feet aligned during transition."
+      ],
+      "cases": [
+        {
+          "when": "Half the interval passes",
+          "then": "Mix both poses equally."
+        },
+        {
+          "when": "Blend finishes",
+          "then": "Use landing pose alone."
+        }
+      ],
+      "interrupts": [
+        "Start interruptions from the current mixed pose."
+      ],
+      "tests": [
+        "Land and check both feet stay planted through 120 milliseconds.",
+        "Jump at sixty milliseconds and see no snap back to falling."
+      ]
     }
   },
   {
@@ -219,6 +306,35 @@
         "observation": "In animation-driven AI movement, the animator supplies the displacement for an update. A move to a position can shorten that step before it is passed to physics.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "Who moves the character during a lunge?",
+      "options": [
+        "Use clip displacement for alignment but handle collisions.",
+        "Drive by controller for precision but risk sliding."
+      ],
+      "steps": [
+        "Author a two meter lunge over half a second.",
+        "Disable ordinary forward travel during playback.",
+        "Sweep each sampled displacement against walls."
+      ],
+      "cases": [
+        {
+          "when": "The lane is clear",
+          "then": "Advance the authored distance."
+        },
+        {
+          "when": "A wall blocks travel",
+          "then": "Stop at contact."
+        }
+      ],
+      "interrupts": [
+        "Discard blocked motion before returning control."
+      ],
+      "tests": [
+        "Play unobstructed and measure two meters.",
+        "Place a wall halfway and see no delayed second meter."
+      ]
     }
   },
   {
@@ -251,6 +367,35 @@
         "observation": "Normal and Skidding have distinct entry, update and exit handlers. A sufficiently sharp reversal at speed switches the player into Skidding.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "Which transition wins a conflict?",
+      "options": [
+        "Prioritize stun for certainty but interrupt attacks.",
+        "Queue transitions for responsiveness but risk stale actions."
+      ],
+      "steps": [
+        "Allow attacks only from idle or run.",
+        "Collect attack and stun requests per tick.",
+        "Select stun first and retain outgoing state."
+      ],
+      "cases": [
+        {
+          "when": "Running receives attack alone",
+          "then": "Exit run and begin attack."
+        },
+        {
+          "when": "Both requests arrive",
+          "then": "Enter stun alone."
+        }
+      ],
+      "interrupts": [
+        "Run outgoing cleanup once before winner entry."
+      ],
+      "tests": [
+        "Attack from idle and count one entry.",
+        "Try attacking while stunned and remain stunned."
+      ]
     }
   },
   {
@@ -282,6 +427,35 @@
         "observation": "The backup steam circuit switches on at 20% accumulator charge and stays on until charge reaches 90%.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How wide should the intensity gap be?",
+      "options": [
+        "Separate thresholds for stability but delay recovery.",
+        "Smooth samples for subtle shifts but lag sudden danger."
+      ],
+      "steps": [
+        "Feed threat values from zero to one.",
+        "Enter intense music at 0.7.",
+        "Exit only below 0.4."
+      ],
+      "cases": [
+        {
+          "when": "Threat hits 0.7",
+          "then": "Start intense music."
+        },
+        {
+          "when": "Threat returns to 0.5",
+          "then": "Keep current intensity."
+        }
+      ],
+      "interrupts": [
+        "Reset to calm when encounter ends."
+      ],
+      "tests": [
+        "Replay 0.71 then 0.65 then 0.69 and count one transition.",
+        "Drop to exactly 0.4 and stay intense."
+      ]
     }
   },
   {
@@ -379,7 +553,36 @@
     "examples": [
       "celeste"
     ],
-    "reviewed": "2026-12-17"
+    "reviewed": "2026-12-17",
+    "plan": {
+      "question": "Can a jumper reuse one wall?",
+      "options": [
+        "Lock the source until landing for control but prevent vertical repeats.",
+        "Allow repeated kicks for freedom but bypass shafts."
+      ],
+      "steps": [
+        "Check airborne wall distance within twenty centimeters.",
+        "Require input toward a wall not yet used for a kick since landing.",
+        "Launch away at four meters per second and upward at six."
+      ],
+      "cases": [
+        {
+          "when": "A valid press occurs",
+          "then": "Consume it and remember that wall."
+        },
+        {
+          "when": "Opposite wall is reached",
+          "then": "Allow a fresh kick."
+        }
+      ],
+      "interrupts": [
+        "Clear wall history on landing."
+      ],
+      "tests": [
+        "Kick from left and verify rightward velocity.",
+        "Press again against the same wall before landing and reject."
+      ]
+    }
   },
   {
     "id": "drifting",

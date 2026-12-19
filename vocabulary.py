@@ -11,6 +11,8 @@ Exit codes: 0 success, 1 missing or malformed files, 2 bad usage.
 """
 
 import argparse
+from collections import defaultdict
+from functools import cached_property, lru_cache
 import re
 import stat
 import sys
@@ -42,16 +44,19 @@ def source_key(address):
     return url._replace(netloc=url.netloc.lower(), path=url.path or "/", fragment="").geturl()
 
 
-def _claim(term, item):
+def _claim(term, item, source_key=source_key, game_key=gamedev._joined):
     # A second source can support the same observation. Relabeling or re-dating
     # an existing citation does not turn it into another example.
     source = source_key(item["url"])
-    return term, gamedev._joined(item["game"]), source, gamedev._fold(item["observation"])
+    return term, game_key(item["game"]), source, gamedev._fold(item["observation"])
 
 
 def _attach_examples(rows, located, problems):
     glossary = {r["term"]: r for r in rows if "definition" in r}
-    seen = {_claim(term, e) for term, row in glossary.items() for e in row.get("examples", [])}
+    # Keep title and URL normalization local to a single validation pass.
+    source = lru_cache(maxsize=65536)(source_key)
+    game = lru_cache(maxsize=65536)(gamedev._joined)
+    seen = {_claim(term, e, source, game) for term, row in glossary.items() for e in row.get("examples", [])}
     pending = []
     valid_urls = set()
     for where, item in located:
@@ -63,7 +68,7 @@ def _attach_examples(rows, located, problems):
         term = item["term"]
         if term not in glossary:
             problems.append(f"{where}: unknown glossary term {term!r}")
-        claim = _claim(term, item)
+        claim = _claim(term, item, source, game)
         if claim in seen:
             problems.append(f"{where}: duplicate claim for {term!r} in {item['game']!r}")
         seen.add(claim)
@@ -291,43 +296,123 @@ def example_page(row, query, offset=0, limit=6):
             "example_offset": offset, "next_offset": offset+limit if offset+limit < len(ordered) else None}
 
 
+def _evidence_words(row):
+    """Index a bounded sample without promoting game or edition names."""
+    words = set()
+    for item in row.get("examples", ())[:4]:
+        body = item["observation"].removeprefix("The listing for " + item["game"] + " describes ")
+        if not body.startswith(("The Steam listing for ", "The listing for ")):
+            words.update(gamedev._stems(body) - gamedev._stems(item["game"]))
+    return frozenset(words)
+
+
+class GlossaryRanking(gamedev.LookupIndex):
+    """Words shared across an entry's meaning and examples strengthen weak matches.
+
+    Technical headings often use entirely different words from player requests.
+    Give concrete actions in implementation and test steps comparable weight,
+    and count each field once so long articles cannot dominate by repetition.
+    """
+    @cached_property
+    def _postings(self):
+        postings = defaultdict(dict)
+        for pos, record in enumerate(self.terms):
+            fields = (
+                (" ".join(gamedev._names(record)), 8),
+                (" ".join(record["phrases"]), 7),
+                (record["definition"], 5),
+                (record["implementation"], 4),
+                (record["tradeoff"], 4),
+            )
+            for text, weight in fields:
+                for word in gamedev._stems(text):
+                    previous = postings[word].get(pos)
+                    rank = weight if previous is None else min(12, previous[0] + weight * .4)
+                    postings[word][pos] = rank, 1.0
+            for word in record["evidence_words"]:
+                previous = postings[word].get(pos)
+                if previous:
+                    postings[word][pos] = min(12, previous[0] + 1.2), 1.0
+                else:
+                    # An observation can support a match, but a single word
+                    # heard in an example must not establish it on its own.
+                    postings[word][pos] = 3, .25
+        return postings
+
+
+class GlossaryIndex:
+    """One validated catalog snapshot, shared by batch searches and agent tools."""
+
+    def __init__(self, rows, terms):
+        self.rows = rows
+        self.visible = visible(rows, terms)
+        self.keys = [defaultdict(list) for _ in range(4)]
+        self.positions = {}
+        self.records = []
+        self.titles = defaultdict(set)
+        self.by_game = defaultdict(list)
+        game_key = lru_cache(maxsize=65536)(gamedev._joined)
+        for row in self.visible:
+            name = row["term"]
+            note = row.get("note", {})
+            aliases = note.get("aliases", [])
+            phrases = [row["request"], *note.get("phrases", [])]
+            for group, values in zip(self.keys, ([name], aliases,
+                    [name.partition(" (")[0]] if name.endswith(")") else [], phrases)):
+                for key in set(map(gamedev._joined, values)):
+                    group[key].append(row)
+            games = list(dict.fromkeys(e["game"] for e in row.get("examples", ())))
+            for game in games:
+                key = game_key(game)
+                self.titles[key].add(game)
+                self.by_game[key].append(row)
+            self.positions[name] = len(self.records)
+            self.records.append({
+                "id": name, "term": name, "aliases": aliases, "phrases": phrases,
+                "definition": row["topic"] + " " + row.get("definition", ""),
+                "implementation": row.get("implementation", ""), "tradeoff": row.get("check", ""),
+                "examples": games, "row": row, "evidence_words": _evidence_words(row),
+            })
+
+    @cached_property
+    def ranking(self):
+        games = {title: {"title": title} for titles in self.titles.values() for title in titles}
+        return GlossaryRanking(self.records, games)
+
+    def title(self, query, canonical=None):
+        words = gamedev._stems(query)
+        whole = gamedev._joined(query)
+        matches = [title for key in gamedev._runs(query) | {whole}
+                   for title in self.titles.get(key, ())
+                   if key == whole or (words and words <= gamedev._stems(title))]
+        if canonical and gamedev._joined(canonical) == whole:
+            return canonical
+        if (canonical and gamedev._joined(canonical) in gamedev._runs(query)
+                and words and words <= gamedev._stems(canonical)):
+            matches.append(canonical)
+        return max(matches, key=lambda t: (len(gamedev._joined(t)), t == canonical, t),
+                   default=canonical)
+
+    def search(self, query, limit=5, *, example_offset=0):
+        whole = gamedev._joined(query)
+        results = {row["term"]: row for group in self.keys for row in group.get(whole, ())}
+        if len(results) < limit:
+            # Direct names were already selected. Their score must not suppress
+            # related, weaker hits. Keep exact player phrases in the ranking.
+            excluded = {self.positions[r["term"]] for group in self.keys[:3]
+                        for r in group.get(whole, ())}
+            ranked = self.ranking.search(query, limit, exclude=excluded)
+            for _, record in ranked:
+                results.setdefault(record["term"], record["row"])
+        hits = [example_page(row, query, example_offset) for row in list(results.values())[:limit]]
+        types = {"glossary" if "definition" in r else "baseline" for r in (hits or self.rows)}
+        status = types.pop() if len(types) == 1 else "mixed"
+        return {"query": query, "status": status, "results": hits}
+
+
 def search_result(query, rows, terms, limit=5, *, example_offset=0):
     """The JSON answer shared by this command and the MCP tool."""
-    whole = gamedev._joined(query)
-    exact, aliased, qualified, described, others = [], [], [], [], []
-    games = {}
-    for row in visible(rows, terms):
-        note = row.get("note", {})
-        aliases = note.get("aliases", [])
-        phrases = [row["request"], *note.get("phrases", [])]
-        if gamedev._joined(row["term"]) == whole:
-            exact.append(row)
-        elif whole in map(gamedev._joined, aliases):
-            aliased.append(row)
-        elif row["term"].endswith(")") and gamedev._joined(row["term"].partition(" (")[0]) == whole:
-            qualified.append(row)
-        else:
-            # Keep exact examples in the scoring pool so they still filter out weak matches.
-            if whole in map(gamedev._joined, phrases):
-                described.append(row)
-            titles = list(dict.fromkeys(e["game"] for e in row.get("examples", [])))
-            for title in titles:
-                games[title] = {"title": title}
-            # The shape gamedev.search ranks. These records never join the reviewed ones.
-            others.append({
-                "id": row["term"], "term": row["term"], "aliases": aliases,
-                "phrases": phrases, "definition": row["topic"] + " " + row.get("definition", ""),
-                "implementation": row.get("implementation", ""), "tradeoff": row.get("check", ""),
-                "examples": titles, "row": row,
-            })
-    results = exact + aliased + qualified + described
-    if len(results) < limit:
-        results.extend(record["row"] for _, record in gamedev.search(query, others, games, limit)
-                       if record["row"] not in described)
-    hits = [example_page(row, query, example_offset) for row in results[:limit]]
-    types = {"glossary" if "definition" in row else "baseline" for row in (hits or rows)}
-    status = types.pop() if len(types) == 1 else "mixed"
-    return {"query": query, "status": status, "results": hits}
+    return GlossaryIndex(rows, terms).search(query, limit, example_offset=example_offset)
 
 
 def command_check(args, rows, terms):

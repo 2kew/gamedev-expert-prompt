@@ -1,6 +1,6 @@
 # Game development vocabulary
 
-All **5,441 terms across 298 topics** include an everyday request, a definition, an implementation idea, a concrete test and a comparison. Each has at least one [game example](evidence/) with a source and locator. Separate Codex reviewers checked the entries and evidence. Try the proposed steps and tests in your own project. The [evidence guide](../docs/evidence.md) explains which claims the sources support.
+All **10,919 terms across 688 topics** include an everyday request, a definition, an implementation idea, a concrete test and a comparison. Each has at least one [game example](evidence/) with a source and locator. Separate Codex reviewers checked the entries and evidence. Try the proposed steps and tests in your own project. The [evidence guide](../docs/evidence.md) explains which claims the sources support.
 
 Browse by subject, search from the translator folder or call the MCP `vocabulary` tool.
 
@@ -13,6 +13,7 @@ Browse by subject, search from the translator folder or call the MCP `vocabulary
 | [Production](production.md) | 8 | 82 | Animation authoring, rigs, sound, music, networking, editor workflows, content builds and runtime debugging |
 | [Arcade](arcade.md) | 1 | 18 | Emulated inputs, display timing, audio and cabinet settings |
 | [Platforms](platforms.md) | 2 | 13 | Co-op formats, control and display options with [store feature evidence](../docs/storefront.md) |
+| [Gameplay patterns](patterns.md) | 390 | 5,478 | Two publisher examples per rule across traversal, combat, strategy, simulation, storytelling, puzzles, sports and cooperative play |
 | [Specialists](specialists.md) | 215 | 4,212 | Rendering, motion, audio, art, AI, interfaces, combat, strategy, programming, multiplayer and narrative |
 
 ```sh

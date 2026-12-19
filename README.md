@@ -12,12 +12,26 @@ Try **Land heavily without losing speed**. Add Landing recovery to your brief, t
 
 Try **God rays** to find **Light shafts**. Follow **Volumetric lighting** under **Compare** to explore how to make a flashlight beam visible in dusty air. Add it to a brief to send your agent a proposed change, a test and an engine reference. The [field guide](docs/guide.md) keeps these suggestions separate from reviewed mechanics and observations about games like **Celeste**.
 
+## From a game idea to a test
+
+Suppose guards can follow your scent, rain washes it away and food can distract them. The [system planner](docs/systems.md) splits that request into rules, identifies which systems exchange events and gives you a build order. Leave out what rain does and the planner asks you to decide.
+
+```sh
+python systems.py "Guards follow my scent, rain washes it away and I can distract them with food."
+python -m kit show rain-washout --engine godot
+```
+
+The [gameplay kit](docs/kit.md) includes 1,031 reusable rules with source code, numeric examples and integration advice for six engine targets. You supply the world state and connect the result to your game.
+
+Open [System designer](designer/index.html) to write down the states, transitions and acceptance checks. It flags overlapping conditions and lets you review evidence before merging it. Use recovery JSON to move a draft between offline pages. Review it before sharing because it can contain private notes and measurements.
+
 ## Explore and compare
 
-* Open [Visual Labs](labs/index.html) and play two versions of the same scene side by side. Tune movement, combat, lighting, camera, materials, animation, guard perception, audio or particles. [Save the comparison](docs/labs.md) with your notes and export it for an agent.
+* Search the 505 profiles in [Games](profiles/index.html) for **Sekiro**. Follow the evidence for deflection and posture, compare it with the proposed playtest, then include one observation in a design. The [profile guide](docs/profiles.md) explains what the sources can establish.
+* Open [Visual Labs](labs/index.html) and choose from 105 experiments, including 91 depth-tested 3D scenes. Play two versions side by side. Try changing the water level on a 3D terrain survey, comparing the same frame of two wave simulations or varying a camera setting. The nine original experiments keep their shortcuts. [Save the comparison](docs/labs.md) with your notes and export it for an agent.
 * Open [Reference finder](references/index.html) to [compare frames](docs/references.md) from a screenshot or recording, or look up a game by name. The viewer processes media locally. A visual match is a hypothesis to test.
 * Use the [design atlas](docs/atlas.md) to trace a connection or choose a test. Try `python atlas.py path "Impact speed" "Landing recovery"`. The original glossary includes 586 distinct A/B comparisons. The additional technical terms have shorter implementation notes and checks.
-* Give [one request with constraints](docs/intent.md), such as “Give landings weight with no speed loss and let me jump immediately.” Add a trusted project path to get [engine-specific advice](docs/engines.md) for Unity, Godot or Unreal.
+* Give [one request with constraints](docs/intent.md), such as “Give landings weight with no speed loss and let me jump immediately.” Add a trusted project path to get [engine-specific advice](docs/engines.md) for Unity, Godot, Unreal, Three.js, Bevy or a custom engine.
 
 ## Ask about your project
 
@@ -55,7 +69,7 @@ python install.py "../My Game"
 
 This [installs the tools](docs/install.md) under `tools/game-dev-translator/` and adds a block to your game's `AGENTS.md`. Use `--dry-run` to preview. Start a fresh Codex session in the game and ask *“Slow down when I land unless I'm running fast or jumping high. Which systems need to agree?”*
 
-To [compose a brief](docs/compose.md) yourself, run this from the game root. The [project scanner](docs/project.md) checks for Unity, Unreal and Godot markers and points to possible existing controllers, animation and input logic.
+To [compose a brief](docs/compose.md) yourself, run this from the game root. The [project scanner](docs/project.md) checks for Unity, Unreal, Godot, Three.js and Bevy markers and points to possible existing controllers, animation and input logic.
 
 ```sh
 python tools/game-dev-translator/compose.py "slow down when I land unless I was running fast or jumped high" --project .
@@ -78,16 +92,21 @@ Keep my exceptions, and change the game only when I ask you to build.
 
 See [setup for Codex, Claude Code, Cursor and chat](docs/agent-access.md) for where to paste this, how to use one installation across games and how to verify a lookup.
 
+## Evaluate and improve the catalog
+
+Run `python evaluate.py --strict` for retrieval and system checks, or `python quality.py --limit 5` to inspect five research leads. Both run offline. The [quality guide](docs/quality.md) explains how to interpret misses and optionally include local feedback.
+
 ## Browse the vocabulary
 
-The [glossary](vocabulary/README.md) covers **5,441 terms across 298 topics**. Each entry includes a plain-language request, a definition, an implementation idea, a check, a comparison and at least one reviewed example. The [specialist glossary](vocabulary/specialists.md) covers subjects from light transport to quest design.
+The [glossary](vocabulary/README.md) covers **10,919 terms across 688 topics**. Each entry includes a plain-language request, a definition, an implementation idea, a check, a comparison and at least one reviewed example. The [specialist glossary](vocabulary/specialists.md) covers subjects from light transport to quest design.
 
 Open **Glossary** in the field guide to search by game. Try `python vocabulary.py search "Light shafts" --limit 1` to see how moving branches affect sunbeams in Fallout 4. Use the source and locator to check what the example shows.
 
-The glossary contains **26,099 observations across 5,349 game labels**. These include 14,964 [emulated configurations](docs/arcade.md) and 5,723 [advertised features](docs/storefront.md). The other 5,412 observations cover behavior, implementation and production. Labels can distinguish editions, mods and sample projects. See [how the evidence was checked](docs/evidence.md).
+The glossary contains **120,935 observations across 40,324 game labels**. **5,524 terms** have examples from at least two games. The observations include 14,964 [emulated configurations](docs/arcade.md), 89,603 [advertised features](docs/storefront.md) and 10,956 [publisher descriptions of gameplay](vocabulary/patterns.md). The other 5,412 observations cover behavior, implementation and production. Labels can distinguish editions, mods and sample projects. See [how the evidence was checked](docs/evidence.md).
 
 | I want to explore… | Start with… |
 | --- | --- |
+| Gameplay rules with two publisher examples each | [Gameplay patterns](vocabulary/patterns.md) |
 | Movement, animation, cameras, weapons or vehicles | [Action and controls](vocabulary/action.md) |
 | Enemy behavior, worlds, story, progression or genre rules | [Game systems](vocabulary/systems.md) |
 | Interfaces, accessibility, graphics, sound, multiplayer or performance | [Presentation and technology](vocabulary/technology.md) |
@@ -136,7 +155,7 @@ If the player pressed jump just before contact, a buffered jump can take priorit
 | --- | --- |
 | The name of a mechanic | `search "press jump before I land"` |
 | The reasons behind one design | `graph landing-recovery` |
-| Engine-specific starting points and documentation | Add `--engine unity`, `--engine unreal` or `--engine godot` to a graph query. Check the project version and movement model. |
+| Engine-specific starting points and documentation | Add `--engine` with `unity`, `unreal`, `godot`, `threejs`, `bevy` or `custom` to a graph query. Check the project version and movement model. |
 | A few more connections | Set `--depth` from 1 to 3. Each relationship applies to its own source. |
 | A route between two mechanics | Use `--to` with a second term. This finds a shortest directed path across all link types. It ignores depth and engine filters. A path can include alternatives or exceptions. |
 | A worked design with tuning and test cases | `plan landing-recovery` |
@@ -235,7 +254,7 @@ Search for the desired effect on its own. For “heavy hammer hits with no scree
 
 ## Browse the database
 
-The [mechanics catalog](data/terms/) contains **1,584 connected mechanics** with implementation ideas, tradeoffs, tests and game examples. **511 worked plans** walk through a design choice, implementation steps, boundary cases and interruptions. Try `python gamedev.py plan "grappling hook"` or `python gamedev.py graph "behavior tree"`.
+The [mechanics catalog](data/terms/) contains **7,062 connected mechanics** with implementation ideas, tradeoffs, tests and game examples. **2,659 worked plans** walk through a design choice, implementation steps, boundary cases and interruptions. Try `python gamedev.py plan "grappling hook"` or `python gamedev.py graph "behavior tree"`.
 
 The [game index](data/games.json) holds titles, aliases and general observations. A mechanic can supply a more specific observation for that game. Use its `observations[game_id]` when present, including the locator and review date. [The lookup script](gamedev.py) resolves these automatically. The glossary covers additional titles without a separate game record. Use `python vocabulary.py search "Fallout 4"` to see those examples.
 
@@ -267,6 +286,8 @@ python gamedev.py check
 python vocabulary.py check
 python build_guide.py --check
 python gamedev.py stale --days 180
+python evaluate.py --strict
+python quality.py --limit 0
 python -m unittest discover -s tests
 ```
 

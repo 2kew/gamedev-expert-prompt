@@ -24,7 +24,36 @@
     "examples": [
       "celeste"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "How long can a late jump wait?",
+      "options": [
+        "Give a fixed grace period for consistency but extend reach.",
+        "Scale by speed for distance control but vary timing."
+      ],
+      "steps": [
+        "Start 100 milliseconds on unpowered ledge departure.",
+        "Accept a jump during that interval.",
+        "Spend grace upon takeoff."
+      ],
+      "cases": [
+        {
+          "when": "A press arrives after eighty milliseconds",
+          "then": "Launch normally."
+        },
+        {
+          "when": "The timer expires",
+          "then": "Require support again."
+        }
+      ],
+      "interrupts": [
+        "Reset grace on landing and suppress it on deliberate jumps."
+      ],
+      "tests": [
+        "Walk off and jump at 99 milliseconds.",
+        "Jump deliberately then press again after twenty milliseconds and stay single jump."
+      ]
+    }
   },
   {
     "id": "jump-buffering",
@@ -123,6 +152,35 @@
         "observation": "The Jump action has a 0.1 second press buffer. The shared input cleanup can consume that pending press.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "Which attack survives recovery?",
+      "options": [
+        "Keep newest command for responsiveness but replace older intent.",
+        "Keep first command for certainty but ignore corrections."
+      ],
+      "steps": [
+        "Buffer one attack for 150 milliseconds during recovery.",
+        "Overwrite on a new press.",
+        "Consume once when legal before expiry."
+      ],
+      "cases": [
+        {
+          "when": "Recovery ends after 100 milliseconds",
+          "then": "Start queued attack."
+        },
+        {
+          "when": "Recovery lasts 160 milliseconds",
+          "then": "Discard command."
+        }
+      ],
+      "interrupts": [
+        "Clear pending attack on weapon change."
+      ],
+      "tests": [
+        "Press twice late and see one followup.",
+        "Switch weapons before recovery ends and see none."
+      ]
     }
   },
   {
@@ -154,6 +212,35 @@
         "observation": "For a manual jump, continuing to hold the button sustains upward velocity for a short window. Early release ends that window and lets gravity take over.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "What separates a hop from a full jump?",
+      "options": [
+        "Cap ascent on release for control but create abrupt changes.",
+        "Build thrust while held for smoothness but delay takeoff."
+      ],
+      "steps": [
+        "Launch upward at eight meters per second.",
+        "Apply downward acceleration of ten meters per second squared.",
+        "Limit upward speed to four on release while rising."
+      ],
+      "cases": [
+        {
+          "when": "Release is immediate",
+          "then": "Peak near 0.8 meters."
+        },
+        {
+          "when": "Button stays held",
+          "then": "Peak near 3.2 meters."
+        }
+      ],
+      "interrupts": [
+        "Ignore releases during descent."
+      ],
+      "tests": [
+        "Tap over a half meter curb and hold over two meters.",
+        "Tap toward a meter ledge and fall short."
+      ]
     }
   },
   {
@@ -179,7 +266,36 @@
     "examples": [
       "celeste"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "How much should gravity soften near the peak?",
+      "options": [
+        "Reduce acceleration in a speed band for float but extend jumps.",
+        "Pause briefly at peak for drama but freeze motion."
+      ],
+      "steps": [
+        "Apply gravity of twelve meters per second squared.",
+        "Check vertical speed magnitude below one meter per second.",
+        "Require jump still held for relief."
+      ],
+      "cases": [
+        {
+          "when": "Both conditions hold",
+          "then": "Use downward acceleration of four."
+        },
+        {
+          "when": "Button releases",
+          "then": "Restore twelve immediately."
+        }
+      ],
+      "interrupts": [
+        "Clear relief on collision."
+      ],
+      "tests": [
+        "Hold through the band and cross it in about half a second.",
+        "Reach zero vertical speed and still begin falling."
+      ]
+    }
   },
   {
     "id": "double-jump",
@@ -208,6 +324,35 @@
         "observation": "An airborne fighter can jump a second time before touching down.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "Which jump spends the air charge?",
+      "options": [
+        "Spend ground grace first for forgiveness but extend reach.",
+        "Spend air immediately for simplicity but penalize ledge slips."
+      ],
+      "steps": [
+        "Grant one air charge on landing.",
+        "Allow eighty milliseconds of ground grace after walking off.",
+        "Require a new press per launch."
+      ],
+      "cases": [
+        {
+          "when": "A press uses grace",
+          "then": "Keep the air charge."
+        },
+        {
+          "when": "A later airborne press arrives",
+          "then": "Launch and consume the charge."
+        }
+      ],
+      "interrupts": [
+        "Reset only on valid floor contact."
+      ],
+      "tests": [
+        "Jump then press again aloft and gain a second rise.",
+        "Hold continuously and gain no extra launch."
+      ]
     }
   },
   {
@@ -229,7 +374,36 @@
     "examples": [
       "celeste"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "How far can a head collision shift the jumper?",
+      "options": [
+        "Try tiny offsets for forgiveness but risk visible nudges.",
+        "Stop immediately for precision but snag near misses."
+      ],
+      "steps": [
+        "Set lateral correction limit to four centimeters.",
+        "Test both sides in centimeter steps on upward impact.",
+        "Sweep the full corrected path before accepting."
+      ],
+      "cases": [
+        {
+          "when": "Two centimeters clears the edge",
+          "then": "Shift two and continue rising."
+        },
+        {
+          "when": "Both sides are blocked",
+          "then": "Stop ascent."
+        }
+      ],
+      "interrupts": [
+        "Cancel correction if the horizontal sweep hits another wall."
+      ],
+      "tests": [
+        "Clip a corner by one centimeter and clear it.",
+        "Overlap by five centimeters and remain below."
+      ]
+    }
   },
   {
     "id": "air-control",
@@ -260,6 +434,35 @@
         "observation": "Airborne steering moves horizontal velocity toward the camera-relative input direction. The adjustment rate depends on movement and facing.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "Can steering erase launch momentum?",
+      "options": [
+        "Cap added steering for preservation but allow fast flight.",
+        "Cap total velocity for control but weaken launch pads."
+      ],
+      "steps": [
+        "Store pad velocity separately from steering.",
+        "Accelerate steering at eight meters per second squared.",
+        "Limit steering speed to four meters per second."
+      ],
+      "cases": [
+        {
+          "when": "Right input lasts half a second",
+          "then": "Add four rightward."
+        },
+        {
+          "when": "Left input opposes a ten meter per second launch",
+          "then": "Retain at least six forward."
+        }
+      ],
+      "interrupts": [
+        "Merge velocity on landing."
+      ],
+      "tests": [
+        "Reverse steering from four to negative four over one second.",
+        "Launch at ten with neutral input and keep ten."
+      ]
     }
   },
   {
@@ -289,6 +492,35 @@
         "observation": "Below the turning threshold, ground movement approaches requested horizontal velocity by an acceleration step scaled by elapsed time.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How long should sprint buildup take?",
+      "options": [
+        "Use constant acceleration for timing but lose easing.",
+        "Use a curve for texture but complicate prediction."
+      ],
+      "steps": [
+        "Target six meters per second from rest.",
+        "Choose half a second to reach full speed.",
+        "Increase speed by twelve times elapsed seconds per tick."
+      ],
+      "cases": [
+        {
+          "when": "A quarter second passes",
+          "then": "Reach three meters per second."
+        },
+        {
+          "when": "Speed reaches six",
+          "then": "Stop increasing."
+        }
+      ],
+      "interrupts": [
+        "Recompute acceleration when changing target duration."
+      ],
+      "tests": [
+        "Run for half a second and reach six.",
+        "Apply a long frame and never overshoot six."
+      ]
     }
   },
   {
@@ -325,6 +557,35 @@
         "observation": "With no movement input, horizontal velocity approaches zero. The player controller applies a smaller friction rate in the air.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How quickly should neutral input stop motion?",
+      "options": [
+        "Brake at a fixed rate for predictable stops but longer fast slides.",
+        "Stop instantly for precision but lose weight."
+      ],
+      "steps": [
+        "Begin at six meters per second.",
+        "Brake by fifteen meters per second squared on release.",
+        "Use twice that braking for reversal."
+      ],
+      "cases": [
+        {
+          "when": "Neutral lasts 0.2 seconds",
+          "then": "Retain three meters per second."
+        },
+        {
+          "when": "Reverse lasts 0.2 seconds",
+          "then": "Reach zero."
+        }
+      ],
+      "interrupts": [
+        "Clamp braking at rest before applying reverse drive."
+      ],
+      "tests": [
+        "Release for 0.4 seconds and stop.",
+        "Remain neutral another second and never drift backward."
+      ]
     }
   },
   {
@@ -357,6 +618,35 @@
         "observation": "The Linux joystick handler sets a directional bit only when a normalized axis goes below the negative threshold or above the positive threshold.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "What stick radius should suppress drift?",
+      "options": [
+        "Use radial filtering for smooth diagonals but tune by device.",
+        "Filter axes separately for simplicity but distort angles."
+      ],
+      "steps": [
+        "Normalize stick travel to one.",
+        "Ignore radius through 0.2.",
+        "Scale remaining magnitude by subtracting 0.2 then dividing by 0.8."
+      ],
+      "cases": [
+        {
+          "when": "Radius reaches 0.6",
+          "then": "Output half strength."
+        },
+        {
+          "when": "Radius reaches one",
+          "then": "Output full strength."
+        }
+      ],
+      "interrupts": [
+        "Return zero before normalizing a centered vector."
+      ],
+      "tests": [
+        "Push diagonally at 0.6 and preserve direction at half speed.",
+        "Rest at 0.19 and see no motion."
+      ]
     }
   },
   {
@@ -378,7 +668,36 @@
     "examples": [
       "tlou-2"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "How should crouch persist after release?",
+      "options": [
+        "Toggle on press for comfort but retain hidden state.",
+        "Hold for direct feedback but require sustained input."
+      ],
+      "steps": [
+        "Offer hold and toggle crouch settings.",
+        "Track fresh button edges.",
+        "Flip stance once per press in toggle mode."
+      ],
+      "cases": [
+        {
+          "when": "Button stays down",
+          "then": "Keep current stance."
+        },
+        {
+          "when": "Second fresh press occurs",
+          "then": "Stand if clear."
+        }
+      ],
+      "interrupts": [
+        "Clear crouch request on entering a vehicle."
+      ],
+      "tests": [
+        "Tap and release in toggle mode and remain crouched.",
+        "Hold in hold mode then release and stand."
+      ]
+    }
   },
   {
     "id": "auto-pickup",
@@ -399,6 +718,35 @@
     "examples": [
       "tlou-2"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "What can a passing hero collect?",
+      "options": [
+        "Filter by item type for convenience but leave manual loot.",
+        "Collect all for speed but fill bags unexpectedly."
+      ],
+      "steps": [
+        "Mark coins automatic and relics manual.",
+        "Search within one meter.",
+        "Ask inventory to accept each eligible stack."
+      ],
+      "cases": [
+        {
+          "when": "A coin fits",
+          "then": "Credit it then remove pickup."
+        },
+        {
+          "when": "Bag is full",
+          "then": "Leave pickup in place."
+        }
+      ],
+      "interrupts": [
+        "Lock accepted pickups against duplicate contacts."
+      ],
+      "tests": [
+        "Walk within half a meter and receive one coin.",
+        "Stand on a relic and leave it untouched."
+      ]
+    }
   }
 ]

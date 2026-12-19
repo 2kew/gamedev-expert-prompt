@@ -31,6 +31,35 @@
         "observation": "The horizontal camera holds position while the player is between 144 and 159 pixels from the left of a 320-pixel view.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How far can the runner pace without scrolling?",
+      "options": [
+        "Use a rectangle for stable framing but abrupt starts.",
+        "Use a soft margin for gradual motion but slight drift."
+      ],
+      "steps": [
+        "Centre a 6 by 4 m box on the view.",
+        "Measure runner offset in camera axes.",
+        "Shift each axis only by its excess."
+      ],
+      "cases": [
+        {
+          "when": "The runner moves 2 m right",
+          "then": "Keep the camera still."
+        },
+        {
+          "when": "The runner reaches 4 m right",
+          "then": "Pan right 1 m."
+        }
+      ],
+      "interrupts": [
+        "Clamp the view at stage borders even if the runner leaves the box."
+      ],
+      "tests": [
+        "Pace between offsets of minus 3 and plus 3 m without scrolling.",
+        "Rise 3 m vertically and see exactly 1 m of lift."
+      ]
     }
   },
   {
@@ -63,6 +92,35 @@
         "observation": "The update moves the camera through a fraction of its remaining distance to the target. The fraction depends on elapsed time.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How quickly should the view settle behind a cart?",
+      "options": [
+        "Halve error periodically for smooth pursuit but a long tail.",
+        "Cap speed for predictable travel but risk losing fast carts."
+      ],
+      "steps": [
+        "Park the cart 8 m ahead of the camera target.",
+        "Halve the gap every 0.2 seconds using elapsed time.",
+        "Apply the same decay separately along each axis."
+      ],
+      "cases": [
+        {
+          "when": "One half life passes",
+          "then": "Leave 4 m outstanding."
+        },
+        {
+          "when": "The cart reverses",
+          "then": "Recompute from the current view."
+        }
+      ],
+      "interrupts": [
+        "Snap directly to the exit on portal travel."
+      ],
+      "tests": [
+        "After 0.6 seconds measure a 1 m gap at both 30 and 60 fps.",
+        "Teleport 50 m and see no pan through intervening rooms."
+      ]
     }
   },
   {
@@ -96,6 +154,35 @@
         "observation": "Walking right moves the player's framing toward the left of the screen, opening space ahead. The horizontal framing point stays between 40% and 60% of screen width.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "Should a brief backstep reverse the view?",
+      "options": [
+        "Require sustained motion for stability but delay reveals.",
+        "Follow facing instantly for scouting but amplify jitter."
+      ],
+      "steps": [
+        "Run along a bridge at 4 m/s.",
+        "Require 0.3 seconds of continuous heading.",
+        "Slide the view bias toward 2 m ahead at 5 m/s."
+      ],
+      "cases": [
+        {
+          "when": "A reversal lasts 0.1 seconds",
+          "then": "Retain the prior bias."
+        },
+        {
+          "when": "The new direction qualifies",
+          "then": "Slide toward its signed limit."
+        }
+      ],
+      "interrupts": [
+        "At rest reset the heading timer and ease to centre."
+      ],
+      "tests": [
+        "Run right one second and measure 2 m of lead.",
+        "Tap left twice with a stop between taps and never acquire left lead."
+      ]
     }
   },
   {
@@ -118,7 +205,36 @@
     "examples": [
       "tlou-2"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Can an impact shake the view without moving aim?",
+      "options": [
+        "Offset rendering for accurate shots but expose screen edges.",
+        "Shake world props for stable borders but extra animation work."
+      ],
+      "steps": [
+        "Give hammer landings an 8 pixel shake envelope.",
+        "Decay amplitude linearly over 0.4 seconds.",
+        "Scale by comfort setting after computing aim rays."
+      ],
+      "cases": [
+        {
+          "when": "Half the pulse elapses",
+          "then": "Limit displacement to 4 pixels."
+        },
+        {
+          "when": "Intensity is zero",
+          "then": "Draw the base view."
+        }
+      ],
+      "interrupts": [
+        "Clear all pulses on camera cuts."
+      ],
+      "tests": [
+        "Hold aim on a bell through the shock and hit it.",
+        "Wait 0.4 seconds and find zero residual offset."
+      ]
+    }
   },
   {
     "id": "parallax-scrolling",
@@ -140,7 +256,36 @@
     "examples": [
       "hollow-knight"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "How slowly should the ridge cross the skyline?",
+      "options": [
+        "Scroll a painted strip for low cost but limited depth.",
+        "Place distant geometry for perspective but increase scene cost."
+      ],
+      "steps": [
+        "Build a 100 m camera track with 20 m view width.",
+        "Provide 45 m of mountain art aligned at the start.",
+        "Shift it left by one quarter of rightward camera travel."
+      ],
+      "cases": [
+        {
+          "when": "The camera advances 40 m",
+          "then": "Move mountains 10 m left."
+        },
+        {
+          "when": "The camera returns",
+          "then": "Restore the original alignment."
+        }
+      ],
+      "interrupts": [
+        "Recompute from absolute position after fast travel."
+      ],
+      "tests": [
+        "Traverse all 100 m and see 25 m of ridge motion.",
+        "Inspect both endpoints and find no uncovered edge."
+      ]
+    }
   },
   {
     "id": "aim-assist",
@@ -162,7 +307,36 @@
     "examples": [
       "tlou-2"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Where should controller slowdown begin?",
+      "options": [
+        "Reduce sensitivity near visible foes for control but slow target changes.",
+        "Add gentle attraction for tracking but risk unwanted steering."
+      ],
+      "steps": [
+        "Place a drone 10 m downrange.",
+        "Check visibility and angular error every stick sample.",
+        "Scale stick turn rate to 70 percent within 4 degrees."
+      ],
+      "cases": [
+        {
+          "when": "Error equals 4 degrees",
+          "then": "Apply slowdown."
+        },
+        {
+          "when": "Cover hides the drone",
+          "then": "Restore normal gain."
+        }
+      ],
+      "interrupts": [
+        "Clear assistance when switching to mouse input."
+      ],
+      "tests": [
+        "Command 100 degrees per second near the drone and read 70 initially.",
+        "Centre the stick and see no automatic rotation."
+      ]
+    }
   },
   {
     "id": "target-lock",
@@ -188,7 +362,36 @@
     "examples": [
       "tlou-2"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "When should a lock abandon a hidden foe?",
+      "options": [
+        "Keep identity through brief cover but delay switching.",
+        "Drop immediately for clarity but require frequent reacquisition."
+      ],
+      "steps": [
+        "Place two visible sentries near screen centre.",
+        "On press store the one with least angular error.",
+        "Track that identity while visible and hold last bearing through cover."
+      ],
+      "cases": [
+        {
+          "when": "A rival crosses centre",
+          "then": "Keep the original sentry."
+        },
+        {
+          "when": "Cover persists for 0.5 seconds",
+          "then": "Release the lock."
+        }
+      ],
+      "interrupts": [
+        "Clear the target immediately on defeat or manual release."
+      ],
+      "tests": [
+        "Hide the sentry for 0.3 seconds and resume tracking on return.",
+        "Defeat the target and see no automatic jump to its rival."
+      ]
+    }
   },
   {
     "id": "hit-flash",
@@ -219,6 +422,35 @@
         "observation": "Taking damage increases the player’s screen tint up to a cap of 150. The tint strength then decays with elapsed time.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How often should a rapid volley flash a foe?",
+      "options": [
+        "Limit white pulses for comfort but merge feedback.",
+        "Outline each impact for precision but add clutter."
+      ],
+      "steps": [
+        "Give a dummy a white tint control.",
+        "Pulse for 80 ms on confirmed damage.",
+        "Enforce 250 ms between starts and offer a dim outline mode."
+      ],
+      "cases": [
+        {
+          "when": "A hit removes health",
+          "then": "Start an eligible pulse."
+        },
+        {
+          "when": "A shield absorbs everything",
+          "then": "Leave tint unchanged."
+        }
+      ],
+      "interrupts": [
+        "Restore original material settings when recycling the dummy."
+      ],
+      "tests": [
+        "Land hits 300 ms apart and see two pulses.",
+        "Land five hits over 100 ms and see only one flash."
+      ]
     }
   },
   {
@@ -249,6 +481,35 @@
         "observation": "While speech plays, the ScummVM implementation targets 82/128 of the music group volume for Full Throttle. It restores the normal target when speech ends.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How should overlapping lines affect music?",
+      "options": [
+        "Count speakers for even levels but track every exit.",
+        "Mix by voice loudness for nuance but risk pumping."
+      ],
+      "steps": [
+        "Start music at its chosen base gain.",
+        "Fade 6 dB below base over 0.1 seconds on first speech.",
+        "Release over 0.4 seconds after the last line."
+      ],
+      "cases": [
+        {
+          "when": "A second line begins",
+          "then": "Keep the same reduced target."
+        },
+        {
+          "when": "One of two speakers stops",
+          "then": "Maintain attenuation."
+        }
+      ],
+      "interrupts": [
+        "Remove interrupted lines from the active set immediately."
+      ],
+      "tests": [
+        "Overlap two lines and hear one reduction followed by one recovery.",
+        "Skip all dialogue and recover full music within 0.4 seconds."
+      ]
     }
   },
   {

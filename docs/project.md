@@ -27,7 +27,7 @@ For other systems, start with [engine-specific advice](engines.md) and follow th
 
 | Field | Meaning |
 | --- | --- |
-| `engine` | `unity`, `godot`, `unreal` or `unknown`. Missing or multiple root markers give `unknown`. |
+| `engine` | `unity`, `godot`, `unreal`, `threejs`, `bevy` or `unknown`. Missing or multiple recognized root markers give `unknown`. |
 | `version` | A recognized version string or `null`. Confirm the editor version separately. |
 | `evidence` | Records with `kind`, project-relative `path`, one-based `line` and `detail`. An engine marker refers to the file itself at line 1. Other kinds are `version`, `controller`, `animation`, `root-motion`, `rendering`, `audio`, `ai`, `camera`, `networking`, `vfx`, `materials`, `combat` and `mechanic`. Mechanic leads include a catalog `term_id` for a graph lookup. |
 | `warnings` | Uncertainties and scan limits encountered. |
@@ -36,7 +36,14 @@ For other systems, start with [engine-specific advice](engines.md) and follow th
 
 The scanner looks for Unity's `ProjectSettings/ProjectVersion.txt` and `m_EditorVersion`, Godot's `project.godot` and `config/features`, or a root `.uproject` and its numeric `EngineAssociation`. The Godot value is a feature version. An explicit Godot `renderer/rendering_method` can also yield a fixed `Forward+`, `Mobile` or `Compatibility` label. The scan does not resolve platform overrides. In a repository with several games, point the scan at one game at a time.
 
-An unknown engine is a successful scan. Invalid, inaccessible or linked roots raise `ValueError` in Python and exit with status 1 in the CLI. Bad command syntax exits with status 2.
+Two more root files can provide dependency evidence.
+
+- **Three.js** uses a nonempty string for `three` in a root `package.json` dependency, dev dependency, peer dependency or optional dependency table. An `npm:` alias under that key must also name `three` as its target.
+- **Bevy** uses a direct `bevy` dependency in root `Cargo.toml`, including [renamed crates, target tables and workspace declarations](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html). Automatic detection needs Python 3.11+ for [tomllib](https://docs.python.org/3/library/tomllib.html). On Python 3.10 the scanner warns and still reads Rust sources.
+
+The scanner never runs package managers or follows dependency paths. A declaration may belong to tooling or an inactive target. Both dependency-based results leave `version` null. Check the resolved build separately. CDN imports, lockfiles, nested manifests and source identifiers alone do not select an engine.
+
+An unknown engine is a successful scan. For a homegrown engine, pass `engines.advise("custom", concepts, scan)` explicitly when the root is unknown. See [engine advice](engines.md) for the Python API. Invalid, inaccessible or linked roots raise `ValueError` in Python and exit with status 1 in the CLI. Bad command syntax exits with status 2.
 
 ## Scope and privacy
 
@@ -46,7 +53,7 @@ The scanner skips symlinks, files with multiple hard links, Windows reparse poin
 
 | Priority after markers | Extensions |
 | --- | --- |
-| Scripts | `.cs`, `.gd`, `.cpp`, `.h`, `.hpp` |
+| Scripts | `.cs`, `.gd`, `.cpp`, `.h`, `.hpp`, `.c`, `.cc`, `.cxx`, `.lua`, `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.tsx`, `.rs` |
 | Scenes and resources | `.tscn`, `.tres`, `.prefab`, `.unity`, `.controller` |
 | Shaders and media settings | `.gdshader`, `.shader`, `.shadergraph`, `.hlsl`, `.mat`, `.mixer`, `.anim` |
 

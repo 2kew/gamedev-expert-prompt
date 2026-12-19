@@ -91,7 +91,9 @@ def pool(root, today):
     first_edition = _evidence_counts([r for r in glossary if r["source"] in original_files])
     observations = [example for row in glossary for example in row.get("examples", [])]
     machine_links = sum(e["locator"].startswith("MAME 0.289 emulation,") for e in observations)
-    store_links = sum(e["locator"].startswith("Steam snapshot ") for e in observations)
+    steam = [e["locator"] for e in observations if e["locator"].startswith("Steam snapshot ")]
+    store_links = sum(", Categories / " in locator for locator in steam)
+    passage_links = sum(", About the game [" in locator for locator in steam)
     evidence["by_topic"] = {topic: _evidence_counts(group) for topic, group in topics.items()}
     rows = vocabulary.visible(original, terms, retain_evidence=False)
     complete = sum("definition" in r for r in rows)
@@ -143,7 +145,8 @@ def pool(root, today):
         "glossary": {"game_evidence": evidence, "original": first_edition,
                      "emulated_configuration_links": machine_links,
                      "advertised_feature_links": store_links,
-                     "other_links": len(observations) - machine_links - store_links,
+                     "publisher_passage_links": passage_links,
+                     "other_links": len(observations) - machine_links - store_links - passage_links,
                      "by_topic": dict(Counter(r["topic"] for r in rows if "definition" in r)),
                      "technical_notes": sum("note" in r and "definition" in r for r in rows)},
         "candidates": {"game_leads": len(leads), "concepts": len(rows) - complete,
@@ -258,6 +261,7 @@ def dashboard(report):
               "Original edition: {verified}/{total} covered".format(**report["glossary"]["original"]),
               f"Emulated configurations: {report['glossary']['emulated_configuration_links']} of the above links",
               f"Store feature listings: {report['glossary']['advertised_feature_links']} of the above links",
+              f"Publisher passages: {report['glossary']['publisher_passage_links']} of the above links",
               "{game_leads} game leads | {concepts} candidate concepts"
               .format(**report["candidates"]), "", "Today's research (leads only)"]
     for k, stats in report["today"].items():

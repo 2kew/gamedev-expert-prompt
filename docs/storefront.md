@@ -19,3 +19,9 @@ Only exact values from the Categories field qualify. Achievement examples also r
 The expected 5,723 rows cover 27 features and 2,997 AppIDs. The SHA-256 of the UTF-8 output with LF endings is `783db25701adaa1ab0360caff1930deebcdb7134834151e82e58cdb0f9123a3f`. A separate review checked each row against the snapshot.
 
 The three-feature cap applies to the extraction. Two additional examples use the descriptions of [Death Road to Canada](https://store.steampowered.com/app/252610/Death_Road_to_Canada/) and [Guacamelee! Super Turbo Championship Edition](https://store.steampowered.com/app/275390/). Both descriptions specify same-screen cooperation. A shared or split screen category alone cannot establish a shared camera.
+
+## December supplement
+
+Run the same command with `--supplement` to reproduce the additional 83,880 observations across 25 features and 36,539 AppIDs. The UTF-8 JSON with LF endings has SHA-256 `6dfa78e11b299df1d21249be579614c2c8d1b90af3536d1742eade3f8ea8231c`. The date in the file records the original review on 2026-12-18. Replaying the extraction leaves this date unchanged.
+
+The broader selection requires ten positive reviews and allows six categories per title, with no category cap. It additionally screens for benchmark and preview names. These rules cannot guarantee the release status of every listing. The `--expanded` flag prints the full broader selection in TSV format. The supplement removes pairs of feature and normalized game title already present in the five earlier evidence files identified by the extractor. The category method supports only advertised features. Separate gameplay descriptions have their own passage locators.

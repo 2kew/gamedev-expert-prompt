@@ -7,6 +7,24 @@ const fs = require('node:fs');
 const os = require('node:os');
 const url = pathToFileURL(path.join(__dirname,'../index.html')).href;
 
+test('every bundled glossary citation round-trips exactly',()=>{
+  const vm=require('node:vm');
+  const root=path.join(__dirname,'..');
+  const bundled=vm.runInNewContext(fs.readFileSync(path.join(root,'web/catalog.js'),'utf8')+
+    '\nguideData.names');
+  const entries=new Map(bundled.map(row=>[row.term,row.examples||[]]));
+  const folder=path.join(root,'vocabulary/evidence');
+  const offsets=new Map();
+  for(const file of fs.readdirSync(folder).filter(f=>f.endsWith('.json')).sort()){
+    for(const {term,...note} of JSON.parse(fs.readFileSync(path.join(folder,file),'utf8'))){
+      const index=offsets.get(term)||0;
+      assert.deepEqual({...entries.get(term)?.[index]},note,term+' citation '+index);
+      offsets.set(term,index+1);
+    }
+  }
+  for(const [term,notes] of entries)assert.equal(notes.length,offsets.get(term)||0,term);
+});
+
 const options = {
   skip: !process.env.GUIDE_CHROME && 'Set GUIDE_CHROME and make playwright-core available to run this suite'
 };

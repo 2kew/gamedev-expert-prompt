@@ -128,7 +128,12 @@
     try {
       sessionStorage.setItem(sessionKey,JSON.stringify({keys:[...picks],games:Object.fromEntries(pickedGames),goal:$('#goal').value,
         limits:$('#limits').value,mode:$('#mode').value,manualMode}));
-    } catch { $('#count').title='Draft kept on this page only'; }
+      window.guideDirty=false;
+    } catch {
+      window.guideDirty=!!(picks.size||$('#goal').value||$('#limits').value);
+      $('#count').title='Draft kept on this page only';
+      $('#notice').textContent='Session only. Export recovery JSON before leaving.';
+    }
   }
   function visibleRows() {
     for (const r of results[tab].slice(shown,shown+40)) {
@@ -515,6 +520,24 @@
     a.href=URL.createObjectURL(new Blob([$('#preview').value],{type:'text/markdown;charset=utf-8'}));
     a.download='mechanics-brief.md'; a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  };
+  window.showGuideRoute=id=>{
+    const row=byKey.get(id);
+    if(row)openRow(row);
+  };
+  window.guideEvidence=()=>{
+    const items=[];
+    for(const id of picks){
+      const row=byKey.get(id);
+      items.push({kind:'term',id,revision:1,config:{}});
+      const selected=pickedGames.get(id);
+      if(selected&&row.kind==='names'){
+        const index=row.examples.findIndex(e=>gameKey(e.game)===selected);
+        if(index!==-1)items.push({kind:'observation',id,revision:1,config:{index}});
+      }
+    }
+    const goal=$('#goal').value,preserve=$('#limits').value;
+    return [items,goal||preserve?{goal,preserve}:null];
   };
   createScene($('canvas')).cover();
   save();

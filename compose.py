@@ -100,6 +100,13 @@ def resolve_request(text, terms, games, index=None):
         if len(named) > 1:
             return [], sorted(named), ["Which behavior should take priority?"]
     if re.search(r"\b(?:jump|press|tap).*\bbefore\b.*\bland", text):
+        # Explicitly storing the input rules out an immediate midair jump.
+        if NEGATIVE_START.match(text):
+            return [], [], ["What should happen instead? Keep the stated exclusion."]
+        if (re.search(r"\b(?:remember|store|queue|buffer|save)\s+(?:(?:my|the|an?|early|next) )*"
+                      r"jump(?:\s+(?:button|input|press|tap|command))?\b", text)
+                and not re.search(r"\b(?:not|never|no|without|instead|or|and)\b|n't", text)):
+            return ["jump-buffering"], [], []
         return [], ["jump-buffering", "double-jump"], ["Store an early press until touchdown, or jump in midair?"]
     if re.search(r"\b(?:land(?:ings?|s)?|touch ?down|hit the ground)\b", text) and (
             POSE.search(text) or re.search(r"\b(?:slow|brak\w*|heav\w*|jump\w*|weight|recovery)\b", text)

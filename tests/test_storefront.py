@@ -1,4 +1,5 @@
 import hashlib
+import json
 import runpy
 import tempfile
 import unittest
@@ -59,6 +60,17 @@ class StoreTest(unittest.TestCase):
         self.assertEqual(records, list(store.extract(reversed(rows))))
         self.assertEqual(sum(r[1] == "Earlier" for r in records), 3)
 
+    def test_broader_cohort_keeps_explicit_feature_and_review_requirements(self):
+        many = "Multi-player," + ",".join(store.FEATURES)
+        rows = [game("Nine", "9", Positive="9", Categories=many),
+                game("Ten", "10", Positive="10", Categories=many),
+                game("Hidden", "11", Positive="999", **{"Content descriptors": "5"})]
+        self.assertEqual(list(store.extract(rows)), [])
+        result = list(store.extract(rows, expanded=True))
+        self.assertEqual(len(result), 6)
+        self.assertEqual({r[1] for r in result}, {"Ten"})
+        self.assertEqual(len({r[0] for r in result}), 6)
+
     def test_snapshot_is_verified_before_parsing(self):
         with tempfile.TemporaryDirectory() as d:
             file = Path(d) / "snapshot.csv"
@@ -68,3 +80,39 @@ class StoreTest(unittest.TestCase):
             digest = hashlib.sha256(file.read_bytes()).hexdigest()
             with mock.patch.dict(store.verified_rows.__globals__, {"DIGEST": digest}):
                 self.assertEqual(list(store.verified_rows(file)), [{"AppID": "1", "Name": "Example"}])
+
+    def test_supplement_replays_review_date_and_filters_existing_pairs(self):
+        rows = [game("One Game"), game("Blip (Open Alpha)", "2"),
+                game("VR Benchmark Kanojo", "3"), game("Saint Paul Pre-Alpha", "4")]
+        with tempfile.TemporaryDirectory() as d:
+            directory = Path(d)
+            for name in ("localization-user-research", "multiplayer-communities", "systems", "technology"):
+                (directory / f"{name}.json").write_text("[]", encoding="utf-8")
+            (directory / "storefront.json").write_text(json.dumps([
+                {"term": "Achievement", "game": "one game!"}]), encoding="utf-8")
+            records = list(store.supplement(rows, directory))
+            self.assertEqual([(r["term"], r["game"], r["reviewed"]) for r in records],
+                             [("Keyboard accessibility", "One Game", "2026-12-18")])
+
+    def test_cli_supplement_serialization(self):
+        import io
+        import sys
+        buffer = io.BytesIO()
+        stream = io.TextIOWrapper(buffer, encoding="utf-8")
+        row = game("Voyage™ fixture")
+        with mock.patch.dict(store.main.__globals__, {"verified_rows": lambda path: [row]}), \
+                mock.patch.object(sys, "argv", ["storefront.py", "fixture.csv", "--supplement"]), \
+                mock.patch.object(sys, "stdout", stream):
+            store.main()
+            stream.flush()
+        output = buffer.getvalue()
+        records = list(store.supplement([row], ROOT / "vocabulary/evidence"))
+        self.assertEqual(len(records), 2)
+        self.assertEqual(output, ("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":"))
+                                                    for r in records) + "\n]\n").encode("utf8"))
+
+    def test_published_supplement_matches_documented_digest(self):
+        path = ROOT / "vocabulary/evidence/expanded.json"
+        digest = hashlib.sha256(path.read_text(encoding="utf8").encode("utf8")).hexdigest()
+        self.assertEqual(digest, "6dfa78e11b299df1d21249be579614c2c8d1b90af3536d1742eade3f8ea8231c")
+        self.assertIn(digest, (ROOT / "docs/storefront.md").read_text(encoding="utf8"))

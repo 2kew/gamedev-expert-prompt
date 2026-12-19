@@ -11,6 +11,9 @@ import vocabulary
 UNITY = "https://docs.unity3d.com/6000.0/Documentation/"
 GODOT = "https://docs.godotengine.org/en/stable/"
 UNREAL = "https://dev.epicgames.com/documentation/en-us/unreal-engine/"
+THREE = "https://threejs.org/docs/pages/"
+BEVY = "https://docs.rs/bevy/latest/bevy/prelude/struct."
+PATTERNS = "https://gameprogrammingpatterns.com/"
 
 
 def _guide(domain, components, approach, pitfall, performance, check, url):
@@ -524,6 +527,477 @@ _UNREAL = {
         UNREAL + "unreal-insights-in-unreal-engine"),
 }
 
+_THREE = {
+    "movement": _guide(
+        "movement", "Object3D|Vector3",
+        "Integrate input and velocity in fixed steps, resolve contacts in game code and copy the pose to Object3D before rendering.",
+        "Changing position alone bypasses collision checks.",
+        "Reuse temporary vectors in the step loop.",
+        "Compare distance and landing at two render rates.",
+        THREE + "Object3D.html"),
+    "combat": _guide(
+        "combat", "Box3|Object3D",
+        "Test world bounds during active ticks and store damaged actor IDs per swing.",
+        "Rotated meshes can leave empty corners in axis-aligned bounds.",
+        "Cull distant meshes before rebuilding bounds.",
+        "Graze a rotated target and count accepted contacts.",
+        THREE + "Box3.html"),
+    "hitscan": _guide(
+        "combat", "Raycaster|Layers",
+        "Cast from the muzzle toward the view target and resolve the nearest eligible intersection including cover.",
+        "Back faces may be skipped by mesh ray tests.",
+        "Restrict candidate layers before intersecting.",
+        "Fire across a thin double-sided barrier.",
+        THREE + "Raycaster.html"),
+    "hitstop": _guide(
+        "combat", "AnimationMixer|AnimationAction",
+        "Pause the struck action and restore its prior state from a separate game timer.",
+        "A paused action cannot advance its own expiry.",
+        "Track one deadline per affected mixer.",
+        "Hit twice and verify the action resumes once.",
+        THREE + "AnimationAction.html"),
+    "animation": _guide(
+        "animation", "AnimationMixer|AnimationAction",
+        "Bind a mixer to the model, crossfade its actions and advance once per frame in seconds.",
+        "Sharing one animated root can bind tracks to the wrong object.",
+        "Measure active tracks across visible models.",
+        "Blend into a run and inspect hip motion during the fade.",
+        THREE + "AnimationMixer.html"),
+    "ik": _guide(
+        "animation", "SkinnedMesh|Bone",
+        "Use a game or addon solver after clip evaluation to align the leg chain to a sampled ground target.",
+        "A target in world space needs conversion into the rig frame.",
+        "Skip probes for airborne feet.",
+        "Rotate the model and check planted toes.",
+        THREE + "SkinnedMesh.html"),
+    "camera": _guide(
+        "camera", "PerspectiveCamera|Object3D",
+        "Follow a smoothed pivot and update the projection matrix after changing aspect or field of view.",
+        "Controls can overwrite the follow pose.",
+        "Reuse the follow target vector.",
+        "Resize the canvas while orbiting a moving player.",
+        THREE + "PerspectiveCamera.html"),
+    "shake": _guide(
+        "camera", "Object3D|PerspectiveCamera",
+        "Offset a camera child from its rest pose with a decaying impulse after follow.",
+        "Orbit controls on the same child can erase shake.",
+        "Accumulate one offset per rendered view.",
+        "Set intensity to zero during a burst and check the pivot.",
+        THREE + "Object3D.html"),
+    "graphics": _guide(
+        "graphics", "WebGLRenderer|Scene",
+        "Check output color space and light intensities in a small WebGL scene before enabling shadows.",
+        "A second color conversion can wash out highlights.",
+        "Compare renderer.info draw calls with shadows enabled.",
+        "Render the same neutral swatch under one light.",
+        THREE + "WebGLRenderer.html"),
+    "fog": _guide(
+        "graphics", "Scene|FogExp2",
+        "Set scene fog for distance haze. Use a separate scattering pass for volumetric shafts.",
+        "Distance haze cannot capture local light beams.",
+        "Profile extra passes at device pixel ratio.",
+        "Move a light behind cover and inspect the beam separately from haze.",
+        THREE + "FogExp2.html"),
+    "post": _guide(
+        "graphics", "EffectComposer|RenderPass",
+        "For WebGL, add the scene pass then the effect and final output pass. Render through the composer.",
+        "WebGPU needs a separate pipeline. Drawing the scene again can overwrite the effect.",
+        "Measure render target memory on resize.",
+        "Toggle the effect on bright edges after resizing.",
+        THREE + "EffectComposer.html"),
+    "materials": _guide(
+        "materials", "MeshStandardMaterial",
+        "Bind roughness and normal textures as data and clone the material before per-object edits.",
+        "A shared material edit changes every mesh using it.",
+        "Count material variants and dispose of unused clones.",
+        "Turn one of two matching props glossy.",
+        THREE + "MeshStandardMaterial.html"),
+    "vfx": _guide(
+        "vfx", "Points|BufferGeometry",
+        "Store particle positions in a buffer and flag modified attributes for upload after simulation.",
+        "Stale geometry bounds can hide an expanding burst.",
+        "Measure bytes uploaded per burst.",
+        "Follow the outer particles across the frustum edge.",
+        THREE + "Points.html"),
+    "audio": _guide(
+        "audio", "AudioListener|AudioLoader",
+        "Attach one listener to the active view and load buffers before triggering playback after user interaction.",
+        "Browser audio may remain suspended until a gesture.",
+        "Reuse decoded buffers across emitters.",
+        "Test first playback after a fresh page load and click.",
+        THREE + "AudioListener.html"),
+    "duck": _guide(
+        "audio", "AudioListener|Audio",
+        "Route music through a shared Web Audio gain stage and ramp it down while dialogue is active.",
+        "Restoring on the first line ending can bury overlapping speech.",
+        "Schedule gain changes only at voice transitions.",
+        "Interrupt one of two active voices and listen for a gain jump.",
+        THREE + "Audio.html"),
+    "spatial": _guide(
+        "audio", "PositionalAudio|AudioListener",
+        "Parent the sound to a moving mesh and tune reference distance in scene units.",
+        "Listener scale and scene scale can disagree.",
+        "Limit concurrent positional nodes.",
+        "Orbit a fixed source with the listening camera.",
+        THREE + "PositionalAudio.html"),
+    "music": _guide(
+        "audio", "AudioListener|Audio",
+        "Use the listener audio context clock to schedule Web Audio buffer sources on a shared beat grid.",
+        "Frame callbacks alone can miss the beat.",
+        "Measure scheduling headroom during asset loads.",
+        "Switch stems while stalling one render frame.",
+        THREE + "AudioListener.html"),
+    "ai": _guide(
+        "ai", "Raycaster|Vector3",
+        "Use filtered sight rays to feed a game-owned decision loop and a separate navigation solution.",
+        "Rendering visibility alone cannot establish a walkable route.",
+        "Stagger perception casts across agents.",
+        "Place a visible goal beyond a gap.",
+        THREE + "Raycaster.html"),
+    "networking": _guide(
+        "networking", "Object3D|snapshot buffer",
+        "Use an application transport to buffer timestamped remote poses and interpolate display objects before render.",
+        "Interpolated transforms can lag authoritative collision state.",
+        "Track snapshot queue depth per remote object.",
+        "Drop one pose update while moving the view.",
+        THREE + "Object3D.html"),
+    "systems": _guide(
+        "systems", "Scene|Object3D",
+        "Keep rules in game state and map stable actor IDs to view objects when scenes change.",
+        "Removing a mesh can leave rule callbacks alive.",
+        "Count retained objects after scene unload.",
+        "Reload the scene and trigger a single state transition.",
+        THREE + "Scene.html"),
+    "ui": _guide(
+        "ui", "WebGLRenderer|canvas overlay",
+        "Drive a DOM overlay from state changes and map canvas coordinates using its displayed rectangle.",
+        "A focused control can also trigger game input.",
+        "Measure layout work during resizes.",
+        "Tab out of a menu and check pointer alignment.",
+        THREE + "WebGLRenderer.html"),
+    "tools": _guide(
+        "tools", "WebGLRenderer.info",
+        "Sample draw calls and triangles around a repeatable WebGL scene transition.",
+        "Multiple render passes can reset counters between draws.",
+        "Compare calls per complete frame and GPU time separately.",
+        "Repeat with shadows off and record the call delta.",
+        THREE + "WebGLRenderer.html"),
+}
+
+_BEVY = {
+    "movement": _guide(
+        "movement", "FixedUpdate|Query|Transform",
+        "Buffer input edges, consume them once in FixedUpdate and write the resolved pose in one movement system.",
+        "A render frame can contain zero or several fixed steps.",
+        "Track fixed steps per frame during hitches.",
+        "Tap jump between ticks and count consumed edges.",
+        BEVY + "FixedUpdate.html"),
+    "combat": _guide(
+        "combat", "FixedUpdate|Query|Entity",
+        "Compare attack and hurt volumes in a fixed system or physics plugin and record hit entities per attack.",
+        "Deferred removal can leave a defeated entity visible to later systems.",
+        "Count candidate pairs per combat system run.",
+        "Hit two hurt volumes on a single entity in one tick.",
+        BEVY + "Query.html"),
+    "hitscan": _guide(
+        "combat", "MeshRayCast|Ray3d",
+        "Use a filtered mesh ray for visible geometry or the physics plugin for authoritative colliders. Include blocking entities.",
+        "A render mesh can differ from the collision shape.",
+        "Count mesh tests per accepted fire command.",
+        "Compare shots at visible and invisible cover.",
+        BEVY + "MeshRayCast.html"),
+    "hitstop": _guide(
+        "combat", "Timer|AnimationPlayer",
+        "Store a freeze timer on each affected entity and gate its action systems until an independent timing system clears it.",
+        "Gating the timer system too can freeze the entity indefinitely.",
+        "Query only entities with active freeze state.",
+        "Freeze one entity and verify the other keeps attacking.",
+        BEVY + "Timer.html"),
+    "animation": _guide(
+        "animation", "AnimationGraph|AnimationPlayer|AnimationTransitions",
+        "Resolve the player entity in the loaded scene and drive graph transitions from gameplay state.",
+        "The player may live below the spawned scene root.",
+        "Count active graph nodes during blends.",
+        "Respawn the scene and verify the new player receives transitions.",
+        BEVY + "AnimationTransitions.html"),
+    "ik": _guide(
+        "animation", "GlobalTransform|Transform",
+        "Schedule a project solver after animation writes and convert planted targets into joint-local space before transform propagation.",
+        "Global transforms may still reflect the previous propagation.",
+        "Limit chain iterations per visible rig.",
+        "Step onto a rotating support and inspect the knee.",
+        BEVY + "GlobalTransform.html"),
+    "camera": _guide(
+        "camera", "Camera3d|Transform",
+        "Order the follow system after target movement and before transform propagation. Use Camera2d for a 2D view.",
+        "Unordered transform writers can introduce a frame of jitter.",
+        "Filter the camera query by a dedicated marker.",
+        "Pan during a fixed-step catch-up frame.",
+        BEVY + "Camera3d.html"),
+    "shake": _guide(
+        "camera", "Transform|Camera3d",
+        "Store impulses on the view entity and compose a bounded offset after the base camera system.",
+        "A follow system running later can replace the offset.",
+        "Query only views with live impulses.",
+        "Despawn the source and check the camera settles.",
+        BEVY + "Transform.html"),
+    "graphics": _guide(
+        "graphics", "PointLight|Camera3d",
+        "Spawn a reference light and compare its intensity and shadows with camera exposure held constant.",
+        "An exposure change can mask a lighting change.",
+        "Measure shadow cost as light entities increase.",
+        "Compare a fixed surface across two light ranges.",
+        BEVY + "PointLight.html"),
+    "fog": _guide(
+        "graphics", "DistanceFog|Camera3d",
+        "Configure distance fog on the viewing camera. Check volumetric features separately for shadowed shafts.",
+        "Distance falloff alone cannot reproduce local scattering.",
+        "Compare GPU cost with each view enabled.",
+        "Switch cameras and inspect the far geometry.",
+        BEVY + "DistanceFog.html"),
+    "post": _guide(
+        "graphics", "Camera3d|camera effects",
+        "Configure the effect on the active camera and verify its plugin and render requirements for the selected Bevy release.",
+        "A second camera can composite over the processed view.",
+        "Measure render passes per camera.",
+        "Toggle one view effect with two cameras active.",
+        BEVY + "Camera3d.html"),
+    "materials": _guide(
+        "materials", "StandardMaterial|Assets",
+        "Store a separate material handle for independent changes and edit the corresponding asset.",
+        "Cloned handles still reference the same asset.",
+        "Count distinct material assets during respawns.",
+        "Change one entity and compare a sibling with its original handle.",
+        BEVY + "StandardMaterial.html"),
+    "vfx": _guide(
+        "vfx", "Sprite|Commands|Timer",
+        "Spawn short-lived sprite entities or use a particle plugin and expire bursts with a cleanup system.",
+        "Deferred spawns may miss a same-frame initialization query.",
+        "Track entity churn at peak emission.",
+        "Check entity counts after a burst and state exit.",
+        BEVY + "Sprite.html"),
+    "audio": _guide(
+        "audio", "AudioPlayer|PlaybackSettings",
+        "Spawn an audio entity with the desired playback and cleanup settings after the asset is ready.",
+        "A persistent looping entity can survive the game state that spawned it.",
+        "Track live audio entities after transitions.",
+        "Exit and re-enter a level and count loops.",
+        BEVY + "AudioPlayer.html"),
+    "duck": _guide(
+        "audio", "AudioSink|Query",
+        "Mark music entities and ramp their sinks from a resource counting active dialogue lines.",
+        "A sink may appear later than its player entity.",
+        "Update only music sinks while the gain changes.",
+        "Start a new music entity halfway through speech.",
+        BEVY + "AudioSink.html"),
+    "spatial": _guide(
+        "audio", "SpatialListener|PlaybackSettings",
+        "Enable spatial playback on the moving emitter and place the listener on the intended view entity.",
+        "An unexpected listener transform can reverse the stereo image.",
+        "Count spatial emitters in the active world.",
+        "Move an emitter past both sides of the listener.",
+        BEVY + "SpatialListener.html"),
+    "music": _guide(
+        "audio", "AudioPlayer|Resource",
+        "Store desired cue and beat state in a resource. Use a scheduling backend for sample-accurate stem starts.",
+        "System execution time does not guarantee audio sample alignment.",
+        "Measure cue readiness before each transition.",
+        "Delay stem loading and verify the fallback cue.",
+        BEVY + "AudioPlayer.html"),
+    "ai": _guide(
+        "ai", "Query|Timer",
+        "Query perception components on a timer and order decision systems before steering. Supply navigation separately.",
+        "A deferred state change may reach steering a tick late.",
+        "Record processed agents per schedule run.",
+        "Remove a target entity while an agent pursues it.",
+        BEVY + "Query.html"),
+    "networking": _guide(
+        "networking", "FixedUpdate|Resource",
+        "Feed a transport plugin into a tick-indexed input resource and apply validated commands before simulation.",
+        "Local entity IDs may differ between worlds. Map stable network IDs explicitly.",
+        "Measure queued commands per fixed tick.",
+        "Join after entity respawn and verify the ID mapping.",
+        BEVY + "FixedUpdate.html"),
+    "systems": _guide(
+        "systems", "Resource|Component|Query",
+        "Put shared rules in a resource and query mutable per-entity state in an ordered system.",
+        "An unnecessary mutable resource borrow can serialize systems.",
+        "Inspect scheduling overlap for independent queries.",
+        "Reset one entity while another uses the same rules.",
+        BEVY + "Query.html"),
+    "ui": _guide(
+        "ui", "Node|Changed",
+        "Filter changes to your UI state component, validate intent in game state and refresh the affected UI nodes.",
+        "An interaction change can also indicate hover or release.",
+        "Count updated nodes per input.",
+        "Hover, press and release once and count submitted actions.",
+        BEVY + "Node.html"),
+    "tools": _guide(
+        "tools", "App|system schedules",
+        "Isolate a slow schedule and trace its systems with the relevant diagnostic plugins enabled.",
+        "A deferred command flush may shift work beyond the spawning system.",
+        "Compare schedule time with entity counts held constant.",
+        "Repeat the capture with one system disabled.",
+        BEVY + "App.html"),
+}
+
+_CUSTOM = {
+    "movement": _guide(
+        "movement", "input queue|fixed simulation step|motion resolver",
+        "Sample input, integrate velocity on a fixed clock and commit one collision-resolved pose before interpolation.",
+        "Discarding leftover time makes speed depend on frame rate.",
+        "Budget catch-up steps and record discarded time.",
+        "Replay identical input with uneven frame pacing.",
+        PATTERNS + "game-loop.html"),
+    "combat": _guide(
+        "combat", "contact query|attack ledger",
+        "Check contacts only inside the attack window and deduplicate by attack and target identity.",
+        "Reused actor slots can inherit old hit records.",
+        "Count narrow-phase tests per swing.",
+        "Reallocate a target slot between attacks.",
+        PATTERNS + "spatial-partition.html"),
+    "hitscan": _guide(
+        "combat", "ray query|collision mask",
+        "Trace from the firing origin, sort by distance and stop at the first blocking surface.",
+        "Ignoring static world geometry permits shooting through walls.",
+        "Measure spatial cells visited by each ray.",
+        "Line up two targets behind partial cover.",
+        PATTERNS + "spatial-partition.html"),
+    "hitstop": _guide(
+        "combat", "simulation clock|freeze deadline",
+        "Suspend selected actor updates until an unpaused clock reaches the stored deadline.",
+        "Input expiry can continue while movement is suspended.",
+        "Bound the number of outstanding deadlines.",
+        "Queue an input on the final frozen tick.",
+        PATTERNS + "game-loop.html"),
+    "animation": _guide(
+        "animation", "pose evaluator|blend weights",
+        "Evaluate clips against a common skeleton, blend local poses and apply root displacement once.",
+        "Loop wrap can produce a backward displacement spike.",
+        "Measure joints evaluated per character.",
+        "Cross a loop boundary during a turn.",
+        PATTERNS + "update-method.html"),
+    "ik": _guide(
+        "animation", "ground probe|joint solver",
+        "Capture each foot anchor at contact and solve the leg after sampling the authored pose.",
+        "Unreachable targets can snap the knee straight.",
+        "Cap solver iterations and measure residual error.",
+        "Raise a step beyond leg reach.",
+        PATTERNS + "update-method.html"),
+    "camera": _guide(
+        "camera", "view transform|obstruction sweep",
+        "Follow the interpolated target, sweep to the desired eye and ease back after obstruction.",
+        "Smoothing before collision can put the eye through geometry.",
+        "Count sweeps at tight corners.",
+        "Back toward a pillar and then sidestep.",
+        PATTERNS + "game-loop.html"),
+    "shake": _guide(
+        "camera", "view offset|impulse envelope",
+        "Sum decaying impulses over the clean view pose and expose a zero intensity setting.",
+        "Feeding the displaced pose into aiming can bias shots.",
+        "Cap impulses processed per view.",
+        "Hold aim on a marker until the shake ends.",
+        PATTERNS + "update-method.html"),
+    "graphics": _guide(
+        "graphics", "render queue|light culling",
+        "Group visible draws by pass and record which lights affect each group.",
+        "Culling in the wrong coordinate space drops visible lights.",
+        "Track state switches and shaded pixels.",
+        "Move one light across a cell boundary.",
+        PATTERNS + "spatial-partition.html"),
+    "fog": _guide(
+        "graphics", "depth buffer|scattering pass",
+        "Reconstruct distance from depth and integrate density along each view ray for volumetric lighting.",
+        "Reversed depth or the wrong near plane distorts falloff.",
+        "Measure samples per pixel and temporal reuse.",
+        "Move through the volume and watch for trails.",
+        PATTERNS + "game-loop.html"),
+    "post": _guide(
+        "graphics", "render targets|fullscreen pass",
+        "Draw into a separate target, apply the filter and composite UI at the intended stage.",
+        "Reading and writing the same target can corrupt pixels.",
+        "Measure intermediate bandwidth per frame.",
+        "Resize during an effect and inspect borders.",
+        PATTERNS + "game-loop.html"),
+    "materials": _guide(
+        "materials", "material definition|instance parameters",
+        "Separate immutable surface data from per-instance overrides in draw submissions.",
+        "Reusing a parameter block too soon can alter queued draws.",
+        "Measure parameter uploads per batch.",
+        "Submit contrasting instances in reverse order.",
+        PATTERNS + "flyweight.html"),
+    "vfx": _guide(
+        "vfx", "particle pool|emitter",
+        "Reset pooled particles on allocation and return them on lifetime expiry.",
+        "Stale velocities can leak into a reused slot.",
+        "Log pool high-water mark and dropped emissions.",
+        "Exhaust the pool and trigger a second burst.",
+        PATTERNS + "object-pool.html"),
+    "audio": _guide(
+        "audio", "voice manager|mix bus",
+        "Queue playback requests to the mixer and route related voices through one gain stage.",
+        "Blocking resource loads on the audio thread can cause dropouts.",
+        "Record buffer underruns at peak voice count.",
+        "Start several uncached sounds during a scene transition.",
+        PATTERNS + "event-queue.html"),
+    "duck": _guide(
+        "audio", "sidechain envelope|music bus",
+        "Drive music attenuation from dialogue activity with explicit attack and release times.",
+        "Short gaps can cause audible pumping.",
+        "Measure envelope work per audio block.",
+        "Play rapid lines separated by brief silence.",
+        PATTERNS + "event-queue.html"),
+    "spatial": _guide(
+        "audio", "listener pose|emitter pose",
+        "Transform emitter positions into listener space and compute gain and panning separately.",
+        "Handedness mismatches can invert left and right.",
+        "Cull inaudible voices before filtering.",
+        "Rotate the listener in place beside a source.",
+        PATTERNS + "update-method.html"),
+    "music": _guide(
+        "audio", "sample clock|cue queue",
+        "Convert beat boundaries to sample positions and enqueue transitions before the next mix block.",
+        "Rounding each beat independently of absolute time can accumulate drift.",
+        "Monitor queue lead time in samples.",
+        "Loop a cue for several minutes against a click.",
+        PATTERNS + "event-queue.html"),
+    "ai": _guide(
+        "ai", "perception cache|decision state",
+        "Refresh observations at a bounded rate and select steering goals from explicit state transitions.",
+        "A cached observation can outlive its target.",
+        "Track decision time by agent priority.",
+        "Hide the target and inspect the search timeout.",
+        PATTERNS + "state.html"),
+    "networking": _guide(
+        "networking", "command stream|snapshot history",
+        "Validate sequenced commands at the authority and reconcile predicted state with acknowledged snapshots.",
+        "Replaying commands can duplicate one-shot effects.",
+        "Measure history size and replay ticks after correction.",
+        "Duplicate a packet during a correction.",
+        PATTERNS + "command.html"),
+    "systems": _guide(
+        "systems", "rule table|state transition",
+        "Validate commands against immutable rules and commit state changes before notifying observers.",
+        "Reentrant callbacks can apply a transition twice.",
+        "Count notifications per committed action.",
+        "Replay a rejected action and compare state hashes.",
+        PATTERNS + "state.html"),
+    "ui": _guide(
+        "ui", "focus stack|input router",
+        "Give the top panel first access to input and restore its previous focus on close.",
+        "An unconsumed close action can trigger gameplay.",
+        "Count layout invalidations per selection change.",
+        "Close nested panels with a held button.",
+        PATTERNS + "command.html"),
+    "tools": _guide(
+        "tools", "frame timer|trace buffer",
+        "Timestamp each update phase and retain a bounded window around a missed deadline.",
+        "Timing instrumentation can add synchronization stalls.",
+        "Measure trace overhead on an idle frame.",
+        "Repeat a scripted hitch with tracing disabled.",
+        PATTERNS + "game-loop.html"),
+}
+
 # Topic routing is intentionally exact. A phrase such as "weapon bloom" should
 # never select post-processing by substring. Unlisted rule topics use systems.
 _TOPICS = {
@@ -644,7 +1118,8 @@ def _index():
     return routes
 
 
-_GUIDES = {"unity": _UNITY, "godot": _GODOT, "unreal": _UNREAL}
+_GUIDES = {"unity": _UNITY, "godot": _GODOT, "unreal": _UNREAL,
+           "threejs": _THREE, "bevy": _BEVY, "custom": _CUSTOM}
 _BASELINE = {"unity": "Unity 6.0", "godot": "Godot 4", "unreal": "Unreal Engine 5"}
 _KINDS = {
     "graphics": ("rendering",), "animation": ("root-motion", "animation"),
@@ -692,7 +1167,7 @@ def _variant(engine, key, signals):
     if engine == "godot" and key == "spatial" and "AudioStreamPlayer2D" in signals and "AudioStreamPlayer3D" not in signals:
         key = "spatial2d"
     guides = _GUIDES[engine]
-    if key == "post" and (engine != "unity" or signals & {"HDRenderPipelineAsset", "HDAdditionalCameraData"}):
+    if key == "post" and ("post" not in guides or engine == "unity" and signals & {"HDRenderPipelineAsset", "HDAdditionalCameraData"}):
         key = "graphics"
     guide = guides[key]
     if engine == "godot":
@@ -728,6 +1203,13 @@ def _context(row, scan, signals):
         row["pitfall"] = "The scan suggests URP. Verify the active quality level before following HDRP steps. " + row["pitfall"]
     if domain == "movement" and signals & _LABELS["root-motion"]:
         row["pitfall"] += " Check root motion for a second displacement on the same tick."
+    if engine == "custom":
+        return
+    if engine in {"threejs", "bevy"}:
+        if scan:
+            row["pitfall"] += (" Verify the installed Three.js revision and renderer."
+                               if engine == "threejs" else " Verify the Bevy crate version and enabled features.")
+        return
     version = scan.get("version")
     if isinstance(version, str) and re.fullmatch(r"[0-9]{1,4}\.[0-9]{1,3}(?:\.[0-9]{1,4}(?:[abfp][0-9]{1,3})?)?", version):
         label = "feature version" if engine == "godot" else "project version"

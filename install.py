@@ -21,7 +21,13 @@ FILES = """
 .gitignore LICENSE README.md CONTRIBUTING.md PROMPT.md assets/icon.svg
 gamedev.py answer.py compose.py project.py vocabulary.py semantic.py translator_mcp.py
 atlas.py research/atlas.json research/arcade.py research/storefront.py engines.py intent.py
-labs/index.html labs/labs.css labs/labs.js labs/scenes.js
+designer/index.html designer/designer.js designer/designer.css designer/examples.js designer/model.js
+systems.py quality.py profiles.py profiles/games.json evaluate.py research/design-queries.json research/features.py
+kit/__init__.py kit/__main__.py kit/rules.py kit/ports.py kit/check.py
+kit/packs/__init__.py kit/packs/_rounding.py kit/packs/motion.py kit/packs/survival.py kit/packs/systems.py
+kit/packs/vehicles.py kit/packs/flight.py kit/packs/production.py kit/packs/settlement.py kit/packs/rendering.py
+kit/packs/sound.py kit/packs/tactics.py kit/packs/tabletop.py
+labs/index.html labs/labs.css labs/labs.js labs/scenes.js labs/stage.js labs/light.js labs/terrain.js labs/dynamics.js labs/motion.js labs/image.js
 references/index.html references/reference.css references/reference.js references/measure.js
 proposals.py research.py pipeline.py batches.py intake.py research/games.tsv requirements-agent.txt
 skills/gamedev-translator/SKILL.md skills/gamedev-translator/agents/openai.yaml
@@ -34,12 +40,16 @@ data/terms/design-combat.json data/terms/design-strategy.json
 vocabulary/README.md vocabulary/action.md vocabulary/systems.md vocabulary/technology.md
 vocabulary/platforms.md vocabulary/graphics.md vocabulary/production.md vocabulary/arcade.md vocabulary/specialists.md vocabulary/notes.json
 docs/agent-access.md docs/proposals.md docs/research.md docs/batches.md docs/install.md
-index.html web/catalog.js web/guide.js web/guide.css
+index.html web/catalog.js web/guide.js web/guide.css web/handoff.js labs/surface.js profiles/catalog.js profiles/index.html profiles/app.js profiles/profiles.css
 playground/README.md playground/index.html playground/app.js playground/brief.js
 playground/physics.js playground/scene.js playground/style.css
+vocabulary/patterns.md
 """.split()
+FILES.extend(f"data/terms/design-patterns-{i:02}.json" for i in range(1, 37))
 OPTIONAL = ("docs/compose.md", "docs/project.md", "docs/guide.md", "docs/evidence.md", "docs/engines.md",
-            "docs/atlas.md", "docs/intent.md", "docs/labs.md", "docs/references.md", "docs/arcade.md", "docs/storefront.md")
+            "docs/atlas.md", "docs/intent.md", "docs/labs.md", "docs/references.md", "docs/arcade.md", "docs/storefront.md",
+            "docs/kit.md", "docs/stage.md", "docs/systems.md", "docs/quality.md", "docs/profiles.md",
+            "docs/designer.md")
 LEGACY_BLOCK = b"""<!-- game-dev-translator:start -->
 For game design and gameplay requests, read
 tools/game-dev-translator/skills/gamedev-translator/SKILL.md.
@@ -120,16 +130,20 @@ def directory(path):
             raise ValueError(f"Expected an existing directory: {path}")
 
 
-def check_imports(target):
+def check_imports(target, prefix=""):
     """A neighboring module can intercept imports when an installed script runs."""
     if checked(target) is None:
         return
     suffixes = (".py", ".pyw", ".pyc", ".pyo", ".pyd", ".so")
     for path in target.iterdir():
         info = checked(path)
-        if path.name not in FILES and path.name.lower().endswith(suffixes):
+        relative = prefix + path.name
+        if relative not in FILES and path.name.lower().endswith(suffixes):
             raise ValueError(f"Unmanaged Python module in translator folder: {path}")
         if info and stat.S_ISDIR(info.st_mode) and path.name.isidentifier():
+            if relative == "research" or relative + "/__init__.py" in FILES:
+                check_imports(path, relative + "/")
+                continue
             for child in path.iterdir():
                 name = child.name.lower()
                 if name.startswith("__init__.") and name.endswith(suffixes):

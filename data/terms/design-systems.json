@@ -11626,7 +11626,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should training affect success rolls?",
+      "options": [
+        "Add dice for tactile growth but crowd the tray.",
+        "Improve thresholds for compact rolls but cap growth."
+      ],
+      "steps": [
+        "Start with one six sided die.",
+        "Add one per rank.",
+        "Count faces five and six as hits."
+      ],
+      "cases": [
+        {
+          "when": "A novice rolls five",
+          "then": "Count one hit."
+        },
+        {
+          "when": "Rank two rolls six four five",
+          "then": "Count two hits."
+        }
+      ],
+      "interrupts": [
+        "Freeze rank during the throw."
+      ],
+      "tests": [
+        "Train twice and roll three dice.",
+        "Attempt untrained and still roll once."
+      ]
+    }
   },
   {
     "id": "point-buy",
@@ -11655,7 +11684,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Where does exceptional strength get expensive?",
+      "options": [
+        "Double late costs for diversity but penalize specialists.",
+        "Use flat costs for clarity but favor extremes."
+      ],
+      "steps": [
+        "Allocate eight points with attributes starting at one.",
+        "Charge one per step through four then two.",
+        "Record each purchase price for refunds."
+      ],
+      "cases": [
+        {
+          "when": "Strength rises to five",
+          "then": "Deduct two."
+        },
+        {
+          "when": "That step is undone",
+          "then": "Restore two."
+        }
+      ],
+      "interrupts": [
+        "Reject purchases exceeding remaining points."
+      ],
+      "tests": [
+        "Reach five and retain three points.",
+        "With one left attempt five and keep four."
+      ]
+    }
   },
   {
     "id": "min-maxing",
@@ -11684,7 +11742,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Does pure attack dominate long fights?",
+      "options": [
+        "Tie swings to endurance for tradeoffs but weaken bursts late.",
+        "Cap attack for simplicity but limit specialization."
+      ],
+      "steps": [
+        "Split six points between attack and endurance.",
+        "Deal four plus attack per swing.",
+        "Allow two plus endurance swings across two three turn fights."
+      ],
+      "cases": [
+        {
+          "when": "All six go to attack",
+          "then": "Preview two swings of ten."
+        },
+        {
+          "when": "Points split evenly",
+          "then": "Preview five swings of seven."
+        }
+      ],
+      "interrupts": [
+        "Restore stamina after both fights only."
+      ],
+      "tests": [
+        "Compare totals of twenty and thirty five.",
+        "Check first swing and see pure attack still leads."
+      ]
+    }
   },
   {
     "id": "glass-cannon",
@@ -11713,7 +11800,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What makes a missed blast dangerous?",
+      "options": [
+        "Lock dodges after firing for commitment but punish misses.",
+        "Drain shields instead for mobility but complicate health reads."
+      ],
+      "steps": [
+        "Give a mage 30 health and a 60 damage bolt.",
+        "Charge for one second.",
+        "Lock dodges for two seconds after release."
+      ],
+      "cases": [
+        {
+          "when": "A bolt hits a 50 health guard",
+          "then": "Defeat it immediately."
+        },
+        {
+          "when": "A nearby guard lands a 30 damage blow",
+          "then": "Defeat the mage."
+        }
+      ],
+      "interrupts": [
+        "Cancel unfinished charges on stun."
+      ],
+      "tests": [
+        "Miss and verify dodge returns after two seconds.",
+        "Try dodging at 1.9 seconds and remain exposed."
+      ]
+    }
   },
   {
     "id": "party-composition",
@@ -11742,7 +11858,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How strict should team coverage be?",
+      "options": [
+        "Warn on gaps for freedom but permit risky squads.",
+        "Require roles for reliability but block experiments."
+      ],
+      "steps": [
+        "Fill three expedition slots.",
+        "Scan skills for healing and interruption.",
+        "List missing roles beside two reserve bandages."
+      ],
+      "cases": [
+        {
+          "when": "Only fighters join",
+          "then": "Show both warnings."
+        },
+        {
+          "when": "A medic joins",
+          "then": "Clear healing warning alone."
+        }
+      ],
+      "interrupts": [
+        "Refresh coverage on dismissal."
+      ],
+      "tests": [
+        "Depart without medic and heal with a bandage.",
+        "Bench the only interrupter and restore its warning."
+      ]
+    }
   },
   {
     "id": "resource-faucet",
@@ -11771,7 +11916,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which payouts create new coins?",
+      "options": [
+        "Log mint events for exact attribution but require source tags.",
+        "Sample wallets for cheap trends but obscure sources."
+      ],
+      "steps": [
+        "Enable only quests and bounties as mint sources.",
+        "Tag quest grants of five and bounties of three.",
+        "Record trades as paired transfers."
+      ],
+      "cases": [
+        {
+          "when": "One quest completes",
+          "then": "Increase quest issuance by five."
+        },
+        {
+          "when": "A bounty pays",
+          "then": "Add three under bounties."
+        }
+      ],
+      "interrupts": [
+        "Ignore repeated payout identifiers."
+      ],
+      "tests": [
+        "Claim both and read eight newly issued.",
+        "Trade five back and forth and still read eight."
+      ]
+    }
   },
   {
     "id": "soft-currency",
@@ -11800,7 +11974,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can a last place finish cover repairs?",
+      "options": [
+        "Guarantee a finish purse for recovery but reward slow runs.",
+        "Pay by distance for flexibility but invite farming."
+      ],
+      "steps": [
+        "Charge six coins per dent.",
+        "Pay finishers eight coins plus four for winning.",
+        "Offer repairs from the race wallet."
+      ],
+      "cases": [
+        {
+          "when": "A rookie finishes last",
+          "then": "Credit eight."
+        },
+        {
+          "when": "One dent is fixed",
+          "then": "Spend six."
+        }
+      ],
+      "interrupts": [
+        "Settle each race result once."
+      ],
+      "tests": [
+        "Finish last with one dent and retain two after repairs.",
+        "Request two repairs with eight and refuse the twelve coin bill."
+      ]
+    }
   },
   {
     "id": "hard-currency",
@@ -11829,7 +12032,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should players verify premium spending?",
+      "options": [
+        "Preview the remainder for confidence but add confirmation.",
+        "Show receipts afterward for speed but risk surprises."
+      ],
+      "steps": [
+        "Offer a 100 gem pack for two dollars in a test store.",
+        "Credit only confirmed receipts once.",
+        "Preview the 60 gem cape and remaining wallet balance before confirmation."
+      ],
+      "cases": [
+        {
+          "when": "The pack clears",
+          "then": "Show 100 gems."
+        },
+        {
+          "when": "Cape purchase completes",
+          "then": "Grant ownership and show 40."
+        }
+      ],
+      "interrupts": [
+        "Cancel before confirmation to release the quote."
+      ],
+      "tests": [
+        "Buy pack then cape and inspect the remaining 40.",
+        "Cancel the cape at preview and retain 100 without ownership."
+      ]
+    }
   },
   {
     "id": "inflation",
@@ -11858,7 +12090,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which prices reveal declining purchasing power?",
+      "options": [
+        "Track fixed quantities for comparability but miss substitutions.",
+        "Track actual carts for relevance but mix quantities."
+      ],
+      "steps": [
+        "Price two loaves and one lamp weekly.",
+        "Record local sale medians.",
+        "Compare each basket with a ten coin baseline."
+      ],
+      "cases": [
+        {
+          "when": "Bread costs three and lamps six",
+          "then": "Report twelve coins."
+        },
+        {
+          "when": "Costs return to baseline",
+          "then": "Clear the increase."
+        }
+      ],
+      "interrupts": [
+        "Mark weeks missing lamp sales incomplete."
+      ],
+      "tests": [
+        "Double rewards and record baskets ten twelve fourteen over three scripted weeks for a 40 percent rise.",
+        "Double pay with unchanged prices and show zero inflation."
+      ]
+    }
   },
   {
     "id": "supply-and-demand",
@@ -11887,7 +12148,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How quickly should grain prices react?",
+      "options": [
+        "Step daily for stability but lag shocks.",
+        "Reprice every order for responsiveness but invite spikes."
+      ],
+      "steps": [
+        "Start grain at five coins per sack.",
+        "Tally daily orders against deliveries.",
+        "Move one coin toward scarcity or surplus above a floor of two."
+      ],
+      "cases": [
+        {
+          "when": "Ten orders meet six sacks",
+          "then": "Raise tomorrow's quote to six."
+        },
+        {
+          "when": "Six orders meet twenty sacks",
+          "then": "Cut one coin."
+        }
+      ],
+      "interrupts": [
+        "Reset counts after posting."
+      ],
+      "tests": [
+        "Follow one shortage with one surplus and return to five.",
+        "Match ten with ten and hold price."
+      ]
+    }
   },
   {
     "id": "vendor",
@@ -11916,7 +12206,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What if a merchant cannot afford the stack?",
+      "options": [
+        "Require full payment for certainty but reject bulk offers.",
+        "Buy affordable units for convenience but split stacks."
+      ],
+      "steps": [
+        "Stock a smith with nine coins.",
+        "Quote scrap at three coins each beside funds.",
+        "Recheck cash before transferring scrap."
+      ],
+      "cases": [
+        {
+          "when": "Three pieces sell",
+          "then": "Pay nine and empty the till."
+        },
+        {
+          "when": "Four are offered",
+          "then": "Keep all four with the seller."
+        }
+      ],
+      "interrupts": [
+        "Cancel stale quotes when funds change."
+      ],
+      "tests": [
+        "Sell two and see three coins left.",
+        "Offer two more and transfer neither."
+      ]
+    }
   },
   {
     "id": "buyback",
@@ -11945,7 +12264,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How far back can a sale be reversed?",
+      "options": [
+        "Keep ten exact items for reliable recovery but consume storage.",
+        "Keep today's sales for clarity but lose yesterday's mistakes."
+      ],
+      "steps": [
+        "Start a smith's ten sale ledger.",
+        "Store each sold instance with its paid price.",
+        "Return that instance on repayment."
+      ],
+      "cases": [
+        {
+          "when": "A blade with two fire sells",
+          "then": "Preserve the enchantment."
+        },
+        {
+          "when": "An eleventh sale arrives",
+          "then": "Evict the oldest entry."
+        }
+      ],
+      "interrupts": [
+        "Keep the entry when the buyer's bag is full."
+      ],
+      "tests": [
+        "Repay seven for the blade and regain two fire.",
+        "Try buying the same entry twice and receive one blade."
+      ]
+    }
   },
   {
     "id": "bartering",
@@ -11974,7 +12322,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can full packs exchange goods?",
+      "options": [
+        "Swap atomically for safety but require capacity simulation.",
+        "Use a trade tray for visibility but require extra space."
+      ],
+      "steps": [
+        "Fill two packs with a final slot each holding two fish or two ropes.",
+        "Preview postexchange stacks.",
+        "Require both owners to accept the same offer."
+      ],
+      "cases": [
+        {
+          "when": "Both agree",
+          "then": "Exchange stacks together."
+        },
+        {
+          "when": "One revises quantity",
+          "then": "Clear both approvals."
+        }
+      ],
+      "interrupts": [
+        "Restore reserved goods on exit."
+      ],
+      "tests": [
+        "Swap full packs and count two fish and two ropes overall.",
+        "Cancel midway and verify original owners."
+      ]
+    }
   },
   {
     "id": "upkeep-cost",
@@ -12003,7 +12380,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When does the army consume supplies?",
+      "options": [
+        "Count at dawn for clarity but allow last minute dismissals.",
+        "Accrue hourly for precision but complicate forecasts."
+      ],
+      "steps": [
+        "Recruit eight soldiers with twelve rations.",
+        "Preview one ration per soldier.",
+        "Snapshot ranks at sunrise."
+      ],
+      "cases": [
+        {
+          "when": "All remain",
+          "then": "Deduct eight."
+        },
+        {
+          "when": "Four departed overnight",
+          "then": "Deduct four."
+        }
+      ],
+      "interrupts": [
+        "Mark unpaid soldiers hungry when stores empty."
+      ],
+      "tests": [
+        "Dismiss half before sunrise and retain eight rations.",
+        "Dismiss after sunrise and retain only four."
+      ]
+    }
   },
   {
     "id": "opportunity-cost",
@@ -12032,7 +12438,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can spring income fund both upgrades?",
+      "options": [
+        "Spend one shared purse for exclusivity but delay expansion.",
+        "Use a project slot for clarity but strand spare money."
+      ],
+      "steps": [
+        "Start with an empty purse and earn ten coins from the spring grain harvest.",
+        "Price canal and crew at ten each.",
+        "Delay both benefits until summer."
+      ],
+      "cases": [
+        {
+          "when": "Canal opens",
+          "then": "Increase next yield by four."
+        },
+        {
+          "when": "Crew signs",
+          "then": "Add two summer actions."
+        }
+      ],
+      "interrupts": [
+        "Cancel previews without reserving funds."
+      ],
+      "tests": [
+        "Buy the canal and see zero for recruitment.",
+        "Sign crew first and find no immediate canal money."
+      ]
+    }
   },
   {
     "id": "price-scaling",
@@ -12061,7 +12496,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should bulk permits be priced?",
+      "options": [
+        "Sum rising unit prices for fairness but complicate quotes.",
+        "Offer volume discounts for convenience but favor hoarding."
+      ],
+      "steps": [
+        "Start permits at four coins.",
+        "Add two per prior purchase.",
+        "Quote every unit before checkout."
+      ],
+      "cases": [
+        {
+          "when": "One permit sells",
+          "then": "Next costs six."
+        },
+        {
+          "when": "Three sell together",
+          "then": "Next costs ten."
+        }
+      ],
+      "interrupts": [
+        "Leave purchase count unchanged on failed payment."
+      ],
+      "tests": [
+        "Compare three singles with a batch and pay eighteen either way.",
+        "Offer seventeen for three and issue none."
+      ]
+    }
   },
   {
     "id": "interest",
@@ -12090,7 +12554,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which savings count toward interest?",
+      "options": [
+        "Pay whole tens for clarity but ignore small balances.",
+        "Carry fractions for fairness but complicate display."
+      ],
+      "steps": [
+        "Offer a round end savings account.",
+        "Read balance after purchases.",
+        "Credit one coin per complete ten once."
+      ],
+      "cases": [
+        {
+          "when": "Nine remain",
+          "then": "Pay nothing."
+        },
+        {
+          "when": "Twenty remain",
+          "then": "Pay two."
+        }
+      ],
+      "interrupts": [
+        "Mark settlement before advancing rounds."
+      ],
+      "tests": [
+        "Save ten and start next round with eleven.",
+        "Save nineteen and receive only one."
+      ]
+    }
   },
   {
     "id": "debt",
@@ -12119,7 +12612,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should the final installment work?",
+      "options": [
+        "Cap withholding at debt for fairness but vary take home pay.",
+        "Collect fixed bills for predictability but risk overdrafts."
+      ],
+      "steps": [
+        "Lend eight coins against ten due.",
+        "Withhold half each quest payout rounded down.",
+        "Limit collection to outstanding debt."
+      ],
+      "cases": [
+        {
+          "when": "A twelve coin quest pays",
+          "then": "Collect six and leave four due."
+        },
+        {
+          "when": "A second twelve pays",
+          "then": "Collect four and release eight."
+        }
+      ],
+      "interrupts": [
+        "Clear withholding on payoff."
+      ],
+      "tests": [
+        "Finish both quests and keep fourteen from rewards.",
+        "Complete a third and retain all twelve."
+      ]
+    }
   },
   {
     "id": "wallet-cap",
@@ -12148,7 +12670,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Where does excess quest money wait?",
+      "options": [
+        "Leave a claimable balance for safety but require revisits.",
+        "Send overflow to storage for convenience but weaken limits."
+      ],
+      "steps": [
+        "Cap the purse at twenty coins.",
+        "Preview a five coin quest against free space.",
+        "Transfer only the fitting amount on approval."
+      ],
+      "cases": [
+        {
+          "when": "The purse holds nineteen",
+          "then": "Show four deferred."
+        },
+        {
+          "when": "Space opens later",
+          "then": "Enable another claim."
+        }
+      ],
+      "interrupts": [
+        "Cancel preview to preserve the full award."
+      ],
+      "tests": [
+        "Claim at nineteen and leave four pending.",
+        "Claim again while full and keep all four pending."
+      ]
+    }
   },
   {
     "id": "trade-route",
@@ -12177,7 +12728,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Is the return cargo profitable?",
+      "options": [
+        "Sell both ways for higher yield but risk two loads.",
+        "Return empty for safety but waste capacity."
+      ],
+      "steps": [
+        "Buy two salt at three each on shore.",
+        "Sell inland at six each and buy two wool at two each.",
+        "Sell wool at five each and charge two per leg."
+      ],
+      "cases": [
+        {
+          "when": "Both loads arrive",
+          "then": "Net eight coins."
+        },
+        {
+          "when": "One wool is lost",
+          "then": "Net three."
+        }
+      ],
+      "interrupts": [
+        "Remove lost cargo before settlement."
+      ],
+      "tests": [
+        "Complete both sales and verify twenty two revenue against fourteen costs.",
+        "Lose both wool and see a two coin loss."
+      ]
+    }
   },
   {
     "id": "loot-table",
@@ -12206,7 +12786,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Should equipment compete with materials?",
+      "options": [
+        "Separate rolls for steady supplies but allow double drops.",
+        "Use one draw for scarcity but starve crafting."
+      ],
+      "steps": [
+        "Give wolves a half chance of hide.",
+        "Filter gear by wolf rank.",
+        "Choose one eligible weapon uniformly when available."
+      ],
+      "cases": [
+        {
+          "when": "Hide succeeds with gear present",
+          "then": "Drop both."
+        },
+        {
+          "when": "The gear list is empty",
+          "then": "Keep the hide result."
+        }
+      ],
+      "interrupts": [
+        "Skip empty gear draws safely."
+      ],
+      "tests": [
+        "Force hide on a rankless wolf and receive hide alone.",
+        "Offer two swords and never receive both."
+      ]
+    }
   },
   {
     "id": "drop-rate",
@@ -12235,7 +12844,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which kills can award the sword?",
+      "options": [
+        "Roll per captain for clear odds but permit droughts.",
+        "Use shuffled rewards for consistency but predictable cycles."
+      ],
+      "steps": [
+        "Mark captains with a one percent sword listing.",
+        "Draw one integer from one through 100 per captain.",
+        "Count eligible defeats separately."
+      ],
+      "cases": [
+        {
+          "when": "The roll is one",
+          "then": "Grant a sword."
+        },
+        {
+          "when": "A scout falls",
+          "then": "Skip the roll."
+        }
+      ],
+      "interrupts": [
+        "Ignore duplicate death events."
+      ],
+      "tests": [
+        "Force all hundred captain results and see one sword.",
+        "Add fifty scout kills and retain denominator 100."
+      ]
+    }
   },
   {
     "id": "rarity-tier",
@@ -12264,7 +12902,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can sharpening change rarity?",
+      "options": [
+        "Separate grade and level for clarity but add labels.",
+        "Promote at milestones for excitement but blur origins."
+      ],
+      "steps": [
+        "Tag common axes gray and legendary axes gold.",
+        "Print grade beside each icon.",
+        "Store sharpening level separately."
+      ],
+      "cases": [
+        {
+          "when": "A common axe gains a level",
+          "then": "Keep gray and common."
+        },
+        {
+          "when": "A legendary axe drops",
+          "then": "Show gold and legendary."
+        }
+      ],
+      "interrupts": [
+        "Restore labels when colors are disabled."
+      ],
+      "tests": [
+        "Sharpen common twice and retain its grade.",
+        "Compare equal level axes and see distinct rarity names."
+      ]
+    }
   },
   {
     "id": "pity-timer",
@@ -12293,7 +12960,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which misses advance the guarantee?",
+      "options": [
+        "Count eligible caches for clarity but exclude side loot.",
+        "Pool all chests for speed but encourage cheap farming."
+      ],
+      "steps": [
+        "Start a relic counter at zero.",
+        "Increment on eligible misses.",
+        "Force a relic after nine consecutive misses."
+      ],
+      "cases": [
+        {
+          "when": "The ninth cache misses",
+          "then": "Arm the next eligible cache."
+        },
+        {
+          "when": "Any eligible relic drops",
+          "then": "Reset to zero."
+        }
+      ],
+      "interrupts": [
+        "Save counter alongside rolled rewards."
+      ],
+      "tests": [
+        "Force ten bad rolls and receive a relic on ten.",
+        "Win on nine and miss on ten without a guarantee."
+      ]
+    }
   },
   {
     "id": "random-affix",
@@ -12322,7 +13018,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Where may speed bonuses appear?",
+      "options": [
+        "Filter by equipment family for control but shrink variety.",
+        "Balance by weight for nuance but complicate previews."
+      ],
+      "steps": [
+        "Give all gear a defense affix candidate.",
+        "Add speed only for boots gloves and light weapons.",
+        "Roll one candidate at pickup."
+      ],
+      "cases": [
+        {
+          "when": "A dagger draws speed",
+          "then": "Grant five percent faster attacks."
+        },
+        {
+          "when": "A heavy axe drops",
+          "then": "Offer defense alone."
+        }
+      ],
+      "interrupts": [
+        "Save rolled bonuses through trading."
+      ],
+      "tests": [
+        "Force the speed choice on eligible gloves and see five percent.",
+        "Generate fifty heavy axes and find zero speed rolls."
+      ]
+    }
   },
   {
     "id": "item-set-bonus",
@@ -12351,7 +13076,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Do duplicate pieces count toward protection?",
+      "options": [
+        "Count distinct designs for variety but devalue spare rings.",
+        "Count occupied slots for simplicity but allow duplicate shortcuts."
+      ],
+      "steps": [
+        "Define winter ring coat and boots.",
+        "Collect distinct equipped winter designs.",
+        "Grant ten frost resistance at three designs."
+      ],
+      "cases": [
+        {
+          "when": "Two rings and coat are worn",
+          "then": "Count two."
+        },
+        {
+          "when": "Replacing one ring with boots completes the trio",
+          "then": "Add ten."
+        }
+      ],
+      "interrupts": [
+        "Rebuild protection on unequip."
+      ],
+      "tests": [
+        "Equip the trio and see ten resistance.",
+        "Add another ring and see no second bonus."
+      ]
+    }
   },
   {
     "id": "unique-item",
@@ -12380,7 +13134,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should a special ring reveal gates?",
+      "options": [
+        "Bind detection to one named ring for identity but reserve a slot.",
+        "Teach detection on discovery for convenience but weaken gear choice."
+      ],
+      "steps": [
+        "Create the Compass Ring with a twelve meter pulse.",
+        "Scan buried gates while equipped.",
+        "Tag revealed markers with the ring source."
+      ],
+      "cases": [
+        {
+          "when": "A gate is nine meters away",
+          "then": "Show its marker."
+        },
+        {
+          "when": "The bearer leaves range",
+          "then": "Hide that gate."
+        }
+      ],
+      "interrupts": [
+        "Clear sourced markers on removal."
+      ],
+      "tests": [
+        "Equip the ring beside a buried gate and see its location.",
+        "Replace it with an ordinary compass and lose the marker."
+      ]
+    }
   },
   {
     "id": "item-level",
@@ -12409,7 +13192,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How tightly does level constrain armor?",
+      "options": [
+        "Use narrow bands for readable power but reduce surprises.",
+        "Use broad overlapping bands for variety but complicate ranking."
+      ],
+      "steps": [
+        "Print helmet level beside armor.",
+        "Set minimum armor to twice level.",
+        "Roll up to two above minimum."
+      ],
+      "cases": [
+        {
+          "when": "Level five drops",
+          "then": "Allow ten through twelve."
+        },
+        {
+          "when": "Level six drops",
+          "then": "Allow twelve through fourteen."
+        }
+      ],
+      "interrupts": [
+        "Validate saved rolls against their original level."
+      ],
+      "tests": [
+        "Force both endpoints at five and see ten and twelve.",
+        "Submit thirteen at five and flag the roll."
+      ]
+    }
   },
   {
     "id": "smart-loot",
@@ -12438,7 +13250,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When should loot read the class?",
+      "options": [
+        "Sample on opening for relevance but invite class swapping.",
+        "Freeze on acquisition for stability but risk obsolete drops."
+      ],
+      "steps": [
+        "Pack a sword and wand in a weighted cache.",
+        "Give usable weapons weight four and others one.",
+        "Read current class at first opening."
+      ],
+      "cases": [
+        {
+          "when": "A knight opens",
+          "then": "Sword occupies four of five tickets."
+        },
+        {
+          "when": "A mage opens",
+          "then": "Wand occupies four."
+        }
+      ],
+      "interrupts": [
+        "Save chosen reward before displaying it."
+      ],
+      "tests": [
+        "Switch to mage before opening and verify four wand tickets.",
+        "Switch after reveal and see no reroll."
+      ]
+    }
   },
   {
     "id": "treasure-chest",
@@ -12467,7 +13308,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can a cave chest be emptied in stages?",
+      "options": [
+        "Persist remaining contents for safety but store item records.",
+        "Require full collection for simplicity but block crowded bags."
+      ],
+      "steps": [
+        "Place a chest after the cave bridge.",
+        "Roll one gem and one tool on first opening.",
+        "Remove each only after transfer."
+      ],
+      "cases": [
+        {
+          "when": "The gem fits",
+          "then": "Leave the tool behind."
+        },
+        {
+          "when": "The last item transfers",
+          "then": "Mark the chest empty."
+        }
+      ],
+      "interrupts": [
+        "Restore unclaimed entries on load."
+      ],
+      "tests": [
+        "Save after taking the gem and reopen to find only the tool.",
+        "Open with full bags and lose neither item."
+      ]
+    }
   },
   {
     "id": "boss-key",
@@ -12496,7 +13366,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which lock accepts the guardian seal?",
+      "options": [
+        "Reserve a dedicated lock for clarity but add inventory rules.",
+        "Require seal plus keys for tension but risk backtracking."
+      ],
+      "steps": [
+        "Place a seal beyond three swinging platforms.",
+        "Track it apart from brass keys.",
+        "Check seal ownership at the chamber."
+      ],
+      "cases": [
+        {
+          "when": "The seal is present",
+          "then": "Unbar the chamber."
+        },
+        {
+          "when": "Only brass keys remain",
+          "then": "Display the seal outline."
+        }
+      ],
+      "interrupts": [
+        "Keep the seal through ordinary lock use."
+      ],
+      "tests": [
+        "Spend all brass then enter with the seal.",
+        "Bring ten brass alone and remain outside."
+      ]
+    }
   },
   {
     "id": "consumable",
@@ -12525,7 +13424,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When is a healing charge spent?",
+      "options": [
+        "Consume on healing for fairness but allow free cancels.",
+        "Reserve on sip for clarity but require refunds."
+      ],
+      "steps": [
+        "Give two flasks restoring twenty health each.",
+        "Channel drinking for one second.",
+        "Apply health and charge changes together."
+      ],
+      "cases": [
+        {
+          "when": "The drink completes while wounded",
+          "then": "Heal up to twenty and spend one."
+        },
+        {
+          "when": "The drinker is full",
+          "then": "Keep the flask."
+        }
+      ],
+      "interrupts": [
+        "Cancel the channel on stun."
+      ],
+      "tests": [
+        "Drink at thirty of sixty and see fifty with one flask.",
+        "Interrupt halfway and retain thirty and both flasks."
+      ]
+    }
   },
   {
     "id": "socketing",
@@ -12554,7 +13482,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which sockets accept fire gems?",
+      "options": [
+        "Require matching shapes for legibility but restrict builds.",
+        "Allow adapters for flexibility but add inventory clutter."
+      ],
+      "steps": [
+        "Cut one round socket into a sword.",
+        "Seat a round ruby worth three fire.",
+        "Derive fire damage from occupied sockets."
+      ],
+      "cases": [
+        {
+          "when": "The sword strikes",
+          "then": "Add three fire."
+        },
+        {
+          "when": "The ruby is extracted",
+          "then": "Return it to inventory and subtract three."
+        }
+      ],
+      "interrupts": [
+        "Block extraction into a full pack."
+      ],
+      "tests": [
+        "Socket a ruby and hit for three extra fire.",
+        "Remove it then swap swords twice and see zero fire."
+      ]
+    }
   },
   {
     "id": "item-identification",
@@ -12583,7 +13540,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Does appraisal reveal every matching ring?",
+      "options": [
+        "Track instances for mystery but repeat fees.",
+        "Reveal by family for convenience but spoil later finds."
+      ],
+      "steps": [
+        "Drop two identical looking rings.",
+        "Quote three coins at the scholar.",
+        "Bind payment and reveal to one selected ring."
+      ],
+      "cases": [
+        {
+          "when": "The first is appraised",
+          "then": "Show its ward bonus."
+        },
+        {
+          "when": "The second is inspected",
+          "then": "Keep its effect hidden."
+        }
+      ],
+      "interrupts": [
+        "Cancel if the selected ring leaves inventory."
+      ],
+      "tests": [
+        "Pay once and count one revealed effect.",
+        "Offer two coins for the other and keep it unknown."
+      ]
+    }
   },
   {
     "id": "cursed-item",
@@ -12612,7 +13598,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What must the wielder give up?",
+      "options": [
+        "Bind the weapon for commitment but restrict loadouts.",
+        "Drain health for tension but burden healers."
+      ],
+      "steps": [
+        "Offer a sword dealing twice normal damage.",
+        "Bind its hand slot on equip.",
+        "Require a temple ritual to release it."
+      ],
+      "cases": [
+        {
+          "when": "A loadout changes",
+          "then": "Keep the bound blade."
+        },
+        {
+          "when": "The ritual finishes",
+          "then": "Free the slot."
+        }
+      ],
+      "interrupts": [
+        "Interrupted rites leave binding intact."
+      ],
+      "tests": [
+        "Swap kits and strike for double damage.",
+        "Attempt to drop the blade before release and fail."
+      ]
+    }
   },
   {
     "id": "salvage",
@@ -12641,7 +13656,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How much metal survives dismantling?",
+      "options": [
+        "Quote fixed yields for planning but remove surprises.",
+        "Roll scrap for excitement but obscure value."
+      ],
+      "steps": [
+        "Stack three enchanted picks.",
+        "Preview two iron per pick and lost magic.",
+        "Confirm quantity before destruction."
+      ],
+      "cases": [
+        {
+          "when": "Two are selected",
+          "then": "Quote four iron."
+        },
+        {
+          "when": "Salvage completes",
+          "then": "Remove two picks and grant four."
+        }
+      ],
+      "interrupts": [
+        "Stop if scrap cannot fit."
+      ],
+      "tests": [
+        "Process all three and receive six iron.",
+        "Cancel preview and retain every enchantment."
+      ]
+    }
   },
   {
     "id": "crafting-recipe",
@@ -12670,7 +13714,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which herbs substitute in healing potions?",
+      "options": [
+        "Pool healing herbs for flexibility but reduce distinctions.",
+        "Require one species for clarity but constrain gathering."
+      ],
+      "steps": [
+        "List two healing leaves and one water.",
+        "Accept mint or balm toward leaves.",
+        "Consume exact totals together."
+      ],
+      "cases": [
+        {
+          "when": "Mint and balm meet water",
+          "then": "Brew one potion."
+        },
+        {
+          "when": "Water alone is offered",
+          "then": "Highlight two missing leaves."
+        }
+      ],
+      "interrupts": [
+        "Release ingredients on cancellation."
+      ],
+      "tests": [
+        "Mix one of each leaf with water and succeed.",
+        "Offer one mint twice from one slot and fail."
+      ]
+    }
   },
   {
     "id": "crafting-station",
@@ -12699,7 +13772,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When is casting available?",
+      "options": [
+        "Require nearby heat for immersion but interrupt work.",
+        "Check heat at start for convenience but permit cold finishes."
+      ],
+      "steps": [
+        "Place a lit forge beside a mold.",
+        "Reserve two iron and require the smith to stay within two meters of the lit forge for progress.",
+        "Cast a pick over four seconds."
+      ],
+      "cases": [
+        {
+          "when": "Heat persists",
+          "then": "Exchange iron for pick."
+        },
+        {
+          "when": "The smith walks away",
+          "then": "Pause casting."
+        }
+      ],
+      "interrupts": [
+        "Return reserved iron on extinguishing."
+      ],
+      "tests": [
+        "Sustain heat for four seconds and collect one pick.",
+        "Douse at three seconds and recover both iron."
+      ]
+    }
   },
   {
     "id": "crafting-queue",
@@ -12728,7 +13830,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Who owns queued supplies?",
+      "options": [
+        "Reserve per job for certainty but tie up materials.",
+        "Pay on start for flexibility but risk stalls."
+      ],
+      "steps": [
+        "Queue peg box and stool costing one three and two boards.",
+        "Separate reservations by job.",
+        "Run the oldest remaining job first."
+      ],
+      "cases": [
+        {
+          "when": "Box is canceled",
+          "then": "Return three boards."
+        },
+        {
+          "when": "Peg finishes after box was canceled",
+          "then": "Start stool."
+        }
+      ],
+      "interrupts": [
+        "Restore job order and holds after loading."
+      ],
+      "tests": [
+        "Queue all six boards then cancel box and count three free.",
+        "Try spending stool boards and see refusal."
+      ]
+    }
   },
   {
     "id": "resource-node",
@@ -12757,7 +13888,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How do miners recognize remaining ore?",
+      "options": [
+        "Expose veins for quick reading but require visual variants.",
+        "Show counts for precision but clutter rocks."
+      ],
+      "steps": [
+        "Scatter rocks with three copper each.",
+        "Claim one unit per valid pick strike.",
+        "Refresh exposed veins after deduction."
+      ],
+      "cases": [
+        {
+          "when": "One unit remains",
+          "then": "Show a thin vein."
+        },
+        {
+          "when": "The final strike lands",
+          "then": "Hide copper."
+        }
+      ],
+      "interrupts": [
+        "Serialize concurrent strikes against remaining stock."
+      ],
+      "tests": [
+        "Mine three times and collect three copper.",
+        "Strike the last unit simultaneously and award one total."
+      ]
+    }
   },
   {
     "id": "node-respawn",
@@ -12786,7 +13946,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which days count toward regrowth?",
+      "options": [
+        "Use world dawns for consistency but synchronize forests.",
+        "Use elapsed hours for staggered growth but complicate forecasts."
+      ],
+      "steps": [
+        "Chop a pine after dawn five.",
+        "Record its target dawn as eight.",
+        "Compare global dawn count on forest entry."
+      ],
+      "cases": [
+        {
+          "when": "Dawn seven arrives",
+          "then": "Show a stump."
+        },
+        {
+          "when": "Dawn eight arrives",
+          "then": "Restore mature pine."
+        }
+      ],
+      "interrupts": [
+        "Replace overdue stumps once on load."
+      ],
+      "tests": [
+        "Return on dawn nine and harvest mature wood.",
+        "Reload twice before dawn eight and keep the stump."
+      ]
+    }
   },
   {
     "id": "tool-tier",
@@ -12815,7 +14004,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Should weak picks wear on dense stone?",
+      "options": [
+        "Reject before contact for clear gating but lose experimentation.",
+        "Allow scratches for feedback but waste durability."
+      ],
+      "steps": [
+        "Label basalt grade three.",
+        "Read equipped pick grade before impact.",
+        "Spend one durability on successful mining."
+      ],
+      "cases": [
+        {
+          "when": "Grade three connects",
+          "then": "Yield one basalt."
+        },
+        {
+          "when": "Grade two attempts",
+          "then": "Show grade warning."
+        }
+      ],
+      "interrupts": [
+        "Cancel if the pick changes during windup."
+      ],
+      "tests": [
+        "Mine with grade four and lose one durability.",
+        "Use grade two and lose neither wear nor deposit."
+      ]
+    }
   },
   {
     "id": "refining",
@@ -12844,7 +14062,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What counts as usable metal?",
+      "options": [
+        "Smelt whole batches for clarity but leave remnants.",
+        "Pool fractional bars for efficiency but complicate recipes."
+      ],
+      "steps": [
+        "Feed eight chunks to a furnace.",
+        "Reserve three per bar.",
+        "Expose only finished bars to smiths."
+      ],
+      "cases": [
+        {
+          "when": "Three chunks finish",
+          "then": "Release one bar."
+        },
+        {
+          "when": "Two remain",
+          "then": "Idle the furnace."
+        }
+      ],
+      "interrupts": [
+        "Refund incomplete batches on shutdown."
+      ],
+      "tests": [
+        "Smelt eight for two bars and two chunks.",
+        "Offer two raw chunks to a bar recipe and fail."
+      ]
+    }
   },
   {
     "id": "blueprint",
@@ -12873,7 +14120,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Is a drawing useful before study?",
+      "options": [
+        "Require study for discovery but add interaction.",
+        "Unlock on pickup for speed but obscure learning."
+      ],
+      "steps": [
+        "Hide bridge plans in a survey hut.",
+        "Offer study at the map table.",
+        "Add bridge to learned designs once."
+      ],
+      "cases": [
+        {
+          "when": "Plans are collected",
+          "then": "Enable study."
+        },
+        {
+          "when": "Study completes",
+          "then": "Enable bridge placement."
+        }
+      ],
+      "interrupts": [
+        "Preserve unread plans on interruption."
+      ],
+      "tests": [
+        "Study and place a bridge across the stream.",
+        "Read another copy and receive no second unlock."
+      ]
+    }
   },
   {
     "id": "enchanting",
@@ -12902,7 +14178,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can elements coexist on one blade?",
+      "options": [
+        "Replace one slot for clarity but lose prior magic.",
+        "Stack elements for combinations but complicate damage."
+      ],
+      "steps": [
+        "Bring a burning blade to a smith.",
+        "Quote three dust for frost.",
+        "Replace the elemental effect on confirmation."
+      ],
+      "cases": [
+        {
+          "when": "Frost binds",
+          "then": "New hits chill targets."
+        },
+        {
+          "when": "Dust is insufficient",
+          "then": "Keep fire intact."
+        }
+      ],
+      "interrupts": [
+        "Rebuild attack effects on replacement."
+      ],
+      "tests": [
+        "Pay three and chill a fresh dummy.",
+        "Strike again and find no burn."
+      ]
+    }
   },
   {
     "id": "item-upgrade",
@@ -12931,7 +14236,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which properties survive sharpening?",
+      "options": [
+        "Upgrade in place for continuity but require stat recalculation.",
+        "Replace with a new sword for simplicity but risk lost sockets."
+      ],
+      "steps": [
+        "Fit a ruby to a ten damage sword.",
+        "Charge two steel for honing.",
+        "Raise base damage by three without touching sockets."
+      ],
+      "cases": [
+        {
+          "when": "Honing succeeds",
+          "then": "Display thirteen base damage."
+        },
+        {
+          "when": "The blade strikes",
+          "then": "Apply ruby fire separately."
+        }
+      ],
+      "interrupts": [
+        "Cancel honing before payment on unequip."
+      ],
+      "tests": [
+        "Hone and inspect thirteen damage and one gem.",
+        "Offer one steel and retain ten damage."
+      ]
+    }
   },
   {
     "id": "alchemy",
@@ -12960,7 +14294,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How do paired herbs reveal effects?",
+      "options": [
+        "Intersect traits for discovery but allow failures.",
+        "Use fixed pairs for control but increase recipe work."
+      ],
+      "steps": [
+        "Give sage glow and warmth.",
+        "Give moss glow and sleep.",
+        "Brew shared traits only."
+      ],
+      "cases": [
+        {
+          "when": "Sage meets moss",
+          "then": "Reveal glow alone."
+        },
+        {
+          "when": "Traits are disjoint",
+          "then": "Preview an inert mixture."
+        }
+      ],
+      "interrupts": [
+        "Sort ingredient identities before recording discoveries."
+      ],
+      "tests": [
+        "Brew in both orders and see identical glow.",
+        "Inspect the sage mixture and find no sleep."
+      ]
+    }
   },
   {
     "id": "cooking-system",
@@ -12989,7 +14352,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How long does stew stay hearty?",
+      "options": [
+        "Use a warm interval for clarity but create abrupt cooling.",
+        "Decay continuously for nuance but obscure portions."
+      ],
+      "steps": [
+        "Simmer beans and broth into two portions.",
+        "Stamp both with serving time.",
+        "Restore thirty stamina before five minutes then fifteen."
+      ],
+      "cases": [
+        {
+          "when": "A portion is served immediately",
+          "then": "Grant thirty."
+        },
+        {
+          "when": "Five minutes elapse",
+          "then": "Mark leftovers cool."
+        }
+      ],
+      "interrupts": [
+        "Keep timestamps across bag transfers."
+      ],
+      "tests": [
+        "Eat at minute one and six for thirty then fifteen.",
+        "Move cold stew to another bowl and retain fifteen."
+      ]
+    }
   },
   {
     "id": "fishing-minigame",
@@ -13018,7 +14410,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should diving fish strain the line?",
+      "options": [
+        "Reward releasing tension for skill but demand timing.",
+        "Automate slack for accessibility but reduce control."
+      ],
+      "steps": [
+        "Hook a trout at sixty tension for a two second dive followed by one second of calm.",
+        "Reeling adds twenty tension per diving second and holds tension steady in calm water.",
+        "Lose below forty five or at one hundred tension, otherwise land the trout only if reeling throughout calm and release it on failure."
+      ],
+      "cases": [
+        {
+          "when": "Reel for two diving seconds",
+          "then": "Lose the fish."
+        },
+        {
+          "when": "Release the reel",
+          "then": "Reduce tension ten per second."
+        }
+      ],
+      "interrupts": [
+        "Clear strain after escape."
+      ],
+      "tests": [
+        "Ease for one second then reel through the remaining dive and calm second to land at seventy.",
+        "Ease for two seconds to lose the fish to slack, then reel throughout a fresh dive and snap at one hundred."
+      ]
+    }
   },
   {
     "id": "foraging",
@@ -13047,7 +14468,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which patches reward a walking search?",
+      "options": [
+        "Cluster by habitat for learning but invite repeated routes.",
+        "Scatter uniformly for variety but weaken clues."
+      ],
+      "steps": [
+        "Place mushroom pairs beside shaded logs.",
+        "Put berry bushes on sunny bends.",
+        "Collect touched ripe plants on interaction."
+      ],
+      "cases": [
+        {
+          "when": "A mushroom is picked",
+          "then": "Leave its neighbor available."
+        },
+        {
+          "when": "A bush is stripped",
+          "then": "Mark it bare until dawn."
+        }
+      ],
+      "interrupts": [
+        "Save individual harvest times."
+      ],
+      "tests": [
+        "Pick both mushrooms and berries along one trail.",
+        "Revisit before dawn and find no duplicate mushrooms."
+      ]
+    }
   },
   {
     "id": "hunger-meter",
@@ -13076,7 +14526,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When should hunger slow recovery?",
+      "options": [
+        "Use a quarter threshold for clarity but cause abrupt weakness.",
+        "Scale continuously for nuance but complicate planning."
+      ],
+      "steps": [
+        "Start with 100 food.",
+        "Drain five per minute.",
+        "Recover ten stamina per second while fed."
+      ],
+      "cases": [
+        {
+          "when": "Food drops below 25",
+          "then": "Halve recovery."
+        },
+        {
+          "when": "A meal restores twenty food",
+          "then": "Reevaluate recovery immediately."
+        }
+      ],
+      "interrupts": [
+        "Clamp starvation at zero."
+      ],
+      "tests": [
+        "Eat at twenty and see recovery rise from five to ten.",
+        "Stay at exactly 25 and recover ten."
+      ]
+    }
   },
   {
     "id": "fatigue",
@@ -13105,7 +14584,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Does a nap erase exhaustion?",
+      "options": [
+        "Require full rest for planning but limit short stops.",
+        "Restore gradually for flexibility but blur readiness."
+      ],
+      "steps": [
+        "Mark fatigue after sixteen waking hours.",
+        "Raise climbing cost from four to eight stamina per ledge.",
+        "Slow traversal by one second per tired ledge."
+      ],
+      "cases": [
+        {
+          "when": "A two hour nap ends",
+          "then": "Reduce cost to six."
+        },
+        {
+          "when": "Eight uninterrupted hours of sleep pass",
+          "then": "Restore normal speed and cost."
+        }
+      ],
+      "interrupts": [
+        "Count only completed sleep hours."
+      ],
+      "tests": [
+        "Compare two rested climbs costing eight with tired climbs costing sixteen.",
+        "Wake after one hour and still pay eight per ledge."
+      ]
+    }
   },
   {
     "id": "exposure",
@@ -13134,7 +14642,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How much protection does shelter give?",
+      "options": [
+        "Block wind alone for tactical shelter but retain cold.",
+        "Stop cooling indoors for safety but simplify storms."
+      ],
+      "steps": [
+        "Start a traveler at sixty warmth.",
+        "Drain two per minute in open snow.",
+        "Add three for unblocked wind."
+      ],
+      "cases": [
+        {
+          "when": "A bare traveler shelters",
+          "then": "Lose only two per minute."
+        },
+        {
+          "when": "A coat supplies five insulation",
+          "then": "Cancel the combined loss."
+        }
+      ],
+      "interrupts": [
+        "Stop travel at zero until rewarmed."
+      ],
+      "tests": [
+        "Walk two windy minutes and retain fifty.",
+        "Stand behind cover for two and retain fifty six."
+      ]
+    }
   },
   {
     "id": "sanity-meter",
@@ -13163,7 +14700,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When should phantom activity begin?",
+      "options": [
+        "Use sustained fear for buildup but delay feedback.",
+        "Roll per room for surprise but risk repetition."
+      ],
+      "steps": [
+        "Start a haunted visit with sixty composure.",
+        "Drain one per second below the haunted arch.",
+        "Recover two per second in safety."
+      ],
+      "cases": [
+        {
+          "when": "Composure drops below thirty",
+          "then": "Start false footsteps and shadows."
+        },
+        {
+          "when": "Composure reaches forty again",
+          "then": "Fade both over two seconds."
+        }
+      ],
+      "interrupts": [
+        "Stop phantom cues on scene exit."
+      ],
+      "tests": [
+        "Stay haunted for forty seconds then recover for twelve and see silence.",
+        "Leave after twenty seconds and trigger no phantoms."
+      ]
+    }
   },
   {
     "id": "item-durability",
@@ -13192,7 +14758,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which axe contacts cause wear?",
+      "options": [
+        "Charge wood hits for fairness but need contact filtering.",
+        "Charge swings for simplicity but punish misses."
+      ],
+      "steps": [
+        "Issue an axe with five durability.",
+        "Tag valid timber impacts.",
+        "Spend one per swing contacting timber."
+      ],
+      "cases": [
+        {
+          "when": "The fifth hit lands",
+          "then": "Yield wood then break the axe."
+        },
+        {
+          "when": "A swing misses",
+          "then": "Preserve durability."
+        }
+      ],
+      "interrupts": [
+        "Ignore duplicate contacts during one arc."
+      ],
+      "tests": [
+        "Chop five logs and see a broken tool.",
+        "Swing through air five times and retain five."
+      ]
+    }
   },
   {
     "id": "food-spoilage",
@@ -13221,7 +14816,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should mixed meat stacks age?",
+      "options": [
+        "Track portions for fairness but use more records.",
+        "Use oldest age for simplicity but spoil fresh meat early."
+      ],
+      "steps": [
+        "Give meat twelve hours of shelf life.",
+        "Age chilled meat at half speed.",
+        "Store age per portion during merges."
+      ],
+      "cases": [
+        {
+          "when": "A warm portion reaches twelve hours",
+          "then": "Mark it spoiled."
+        },
+        {
+          "when": "A chilled portion reaches twelve real hours",
+          "then": "Show six hours of warm shelf life or twelve more chilled hours."
+        }
+      ],
+      "interrupts": [
+        "Resume ordinary aging on removal."
+      ],
+      "tests": [
+        "Merge fresh and ten hour meat then wait two warm hours and spoil one.",
+        "Split the stack and verify ages never reset."
+      ]
+    }
   },
   {
     "id": "encumbrance",
@@ -13250,7 +14874,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What happens at the pack limit?",
+      "options": [
+        "Disable sprint above capacity for clarity but cause sudden slowing.",
+        "Scale speed by mass for smoothness but obscure limits."
+      ],
+      "steps": [
+        "Set capacity to twenty kilograms.",
+        "Allow walking at three meters per second.",
+        "Enable six meter per second sprint within capacity."
+      ],
+      "cases": [
+        {
+          "when": "Cargo reaches 21 kilograms",
+          "then": "Drop to walking."
+        },
+        {
+          "when": "One kilogram is discarded",
+          "then": "Restore sprint eligibility."
+        }
+      ],
+      "interrupts": [
+        "Recompute mass after trades."
+      ],
+      "tests": [
+        "Drop from 21 to twenty and sprint again.",
+        "Attempt sprint at 20.1 and remain walking."
+      ]
+    }
   },
   {
     "id": "inventory-management",
@@ -13279,7 +14932,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can supplies crowd out travel papers?",
+      "options": [
+        "Reserve a document pouch for safety but sacrifice cargo space.",
+        "Share all slots for flexibility but risk blocked pickups."
+      ],
+      "steps": [
+        "Fit four general slots and one paper pouch.",
+        "Route passports to the pouch first.",
+        "Reject tools from document storage."
+      ],
+      "cases": [
+        {
+          "when": "General slots fill",
+          "then": "Allow passport collection."
+        },
+        {
+          "when": "The pouch fills too",
+          "then": "Offer document exchange."
+        }
+      ],
+      "interrupts": [
+        "Cancel swaps without dropping papers."
+      ],
+      "tests": [
+        "Pack four tools then collect one passport.",
+        "Try adding a fifth tool with empty pouch and fail."
+      ]
+    }
   },
   {
     "id": "resource-scarcity",
@@ -13308,7 +14990,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can an empty weapon still reach safety?",
+      "options": [
+        "Provide stealth detours for resilience but reduce pressure.",
+        "Allow melee for recovery but change combat pacing."
+      ],
+      "steps": [
+        "Start with three rounds before two ambushes.",
+        "Place one two round cache between them.",
+        "Open a crawlspace around the second patrol."
+      ],
+      "cases": [
+        {
+          "when": "The magazine empties",
+          "then": "Keep crawlspace access."
+        },
+        {
+          "when": "The cache opens",
+          "then": "Add two rounds once."
+        }
+      ],
+      "interrupts": [
+        "Preserve empty cache state across retreats."
+      ],
+      "tests": [
+        "Fire all three early and sneak past the second patrol.",
+        "Backtrack after looting and find no refill."
+      ]
+    }
   },
   {
     "id": "base-building",
@@ -13337,7 +15048,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What keeps an entrance clear on slopes?",
+      "options": [
+        "Reserve a doorway corridor for access but limit building.",
+        "Raise foundations freely for creativity but risk trapped entrances."
+      ],
+      "steps": [
+        "Level a four meter slab on a hillside.",
+        "Snap wall panels along edges.",
+        "Reserve a one meter approach and ramp at the door."
+      ],
+      "cases": [
+        {
+          "when": "A wall overlaps the approach",
+          "then": "Reject its preview."
+        },
+        {
+          "when": "A side wall aligns",
+          "then": "Attach it."
+        }
+      ],
+      "interrupts": [
+        "Recheck ramp clearance before committing the slab."
+      ],
+      "tests": [
+        "Build uphill and walk through the door.",
+        "Attempt to fill the reserved gap and leave it open."
+      ]
+    }
   },
   {
     "id": "structural-integrity",
@@ -13366,7 +15106,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which roof sections survive support loss?",
+      "options": [
+        "Trace beam paths for local collapse but spend search time.",
+        "Require direct pillars for cheap checks but limit spans."
+      ],
+      "steps": [
+        "Build three isolated roof bays.",
+        "Seat each beam on its own grounded pillar.",
+        "Trace each roof to ground after edits."
+      ],
+      "cases": [
+        {
+          "when": "The center pillar falls",
+          "then": "Drop its bay."
+        },
+        {
+          "when": "Outer paths remain",
+          "then": "Keep both outer roofs."
+        }
+      ],
+      "interrupts": [
+        "Finish all removals before checking paths."
+      ],
+      "tests": [
+        "Pull the center and count two standing bays.",
+        "Brace center to left first and see no collapse."
+      ]
+    }
   },
   {
     "id": "infection",
@@ -13395,7 +15164,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How does the spore curse worsen?",
+      "options": [
+        "Advance timed stages for anticipation but predictable danger.",
+        "Roll progression for suspense but uneven warning."
+      ],
+      "steps": [
+        "Apply stage one on a spore bite.",
+        "Advance every two minutes up to three.",
+        "Display stamina loss of five per stage."
+      ],
+      "cases": [
+        {
+          "when": "Two minutes pass",
+          "then": "Show stage two and ten loss."
+        },
+        {
+          "when": "A cleansing charm fires",
+          "then": "Restore stamina capacity and clear stages."
+        }
+      ],
+      "interrupts": [
+        "Cancel pending advances on cleansing."
+      ],
+      "tests": [
+        "Wait four minutes and see fifteen lost.",
+        "Cleanse at minute three and see no penalty at minute four."
+      ]
+    }
   },
   {
     "id": "injury-system",
@@ -13424,7 +15222,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can ordinary healing restore running?",
+      "options": [
+        "Track fractures separately for meaningful treatment but add supplies.",
+        "Tie injuries to health for simplicity but weaken splints."
+      ],
+      "steps": [
+        "Break a scout's leg on a trap.",
+        "Halve walking speed from four meters per second.",
+        "Reserve fracture removal for a splint."
+      ],
+      "cases": [
+        {
+          "when": "Food restores full health",
+          "then": "Keep speed at two."
+        },
+        {
+          "when": "A splint is applied",
+          "then": "Restore speed to four."
+        }
+      ],
+      "interrupts": [
+        "Interrupted treatment returns the splint."
+      ],
+      "tests": [
+        "Eat then splint and verify speed changes only on treatment.",
+        "Feed the injured scout twice without splinting and verify speed stays at two meters per second."
+      ]
+    }
   },
   {
     "id": "bottleneck",
@@ -13453,7 +15280,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which station limits finished output?",
+      "options": [
+        "Show queue growth for diagnosis but need history.",
+        "Show rated speeds for simplicity but miss downtime."
+      ],
+      "steps": [
+        "Feed six blanks per minute into a four per minute press.",
+        "Pack up to eight per minute.",
+        "Display waiting and completed counts per minute."
+      ],
+      "cases": [
+        {
+          "when": "One steady minute passes",
+          "then": "Two blanks accumulate."
+        },
+        {
+          "when": "Feed doubles",
+          "then": "Press output stays four."
+        }
+      ],
+      "interrupts": [
+        "Reset measurement on line restart."
+      ],
+      "tests": [
+        "Measure twelve incoming and four packed with eight added to backlog.",
+        "Upgrade only packing and see no gain."
+      ]
+    }
   },
   {
     "id": "logistics-network",
@@ -13482,7 +15338,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should carriers divide requests?",
+      "options": [
+        "Reserve crates for exclusivity but handle abandoned jobs.",
+        "Dispatch nearest freely for speed but risk duplicate trips."
+      ],
+      "steps": [
+        "Idle three robots beside a supply depot.",
+        "Publish one clinic crate request.",
+        "Claim request and crate together before departure and credit each request ID once on delivery."
+      ],
+      "cases": [
+        {
+          "when": "First robot claims",
+          "then": "Send it to clinic."
+        },
+        {
+          "when": "Other robots search",
+          "then": "Skip the held request."
+        }
+      ],
+      "interrupts": [
+        "Release the claim on breakdown before pickup."
+      ],
+      "tests": [
+        "Request one crate and observe one departure.",
+        "Replay completion and credit clinic only once."
+      ]
+    }
   },
   {
     "id": "power-grid",
@@ -13511,7 +15396,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which loads survive a shortage?",
+      "options": [
+        "Prioritize pumps for reliability but starve factories.",
+        "Share power evenly for fairness but stall critical pumps."
+      ],
+      "steps": [
+        "Connect a ten kilowatt generator to a six kilowatt pump.",
+        "Attach an eight kilowatt mill beyond a switch.",
+        "Allocate whole loads per connected section with the pump first."
+      ],
+      "cases": [
+        {
+          "when": "Pump and mill compete",
+          "then": "Run only the pump."
+        },
+        {
+          "when": "The mill line breaks",
+          "then": "Leave the isolated mill unpowered."
+        }
+      ],
+      "interrupts": [
+        "Discard old allocations before reconnecting."
+      ],
+      "tests": [
+        "Sever the pump branch and run the mill alone.",
+        "Cut generator output and power neither island."
+      ]
+    }
   },
   {
     "id": "worker-assignment",
@@ -13540,7 +15454,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Where is unfinished work stored?",
+      "options": [
+        "Keep progress on sites for handoffs but track partial structures.",
+        "Keep worker tasks intact for simplicity but restrict reassignment."
+      ],
+      "steps": [
+        "Assign a farmer to a ten plank bridge.",
+        "Store fitted planks on the bridge.",
+        "Offer carpenter takeover after four planks."
+      ],
+      "cases": [
+        {
+          "when": "Farmer returns to crops",
+          "then": "Retain four planks."
+        },
+        {
+          "when": "Carpenter accepts",
+          "then": "Request six more."
+        }
+      ],
+      "interrupts": [
+        "Release builder reservation on dismissal."
+      ],
+      "tests": [
+        "Switch workers and finish with ten total planks.",
+        "Leave the site vacant and see no automatic progress."
+      ]
+    }
   },
   {
     "id": "job-priority",
@@ -13569,7 +15512,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When can urgent work interrupt hauling?",
+      "options": [
+        "Unload safely before firefighting for cargo safety but delay response.",
+        "Drop loads immediately for speed but obstruct paths."
+      ],
+      "steps": [
+        "Assign two cleaners to haul refuse.",
+        "Place unloading bins two seconds away.",
+        "Rank fire above all cleaning tasks."
+      ],
+      "cases": [
+        {
+          "when": "Fire appears midhaul",
+          "then": "Divert to nearest bins."
+        },
+        {
+          "when": "First load clears",
+          "then": "Dispatch that worker to fire."
+        }
+      ],
+      "interrupts": [
+        "Cancel dispatch if flames disappear before unloading."
+      ],
+      "tests": [
+        "Ignite during hauling and see first response depart within two seconds.",
+        "Queue cleaning during fire and keep responders assigned."
+      ]
+    }
   },
   {
     "id": "storage-capacity",
@@ -13598,7 +15570,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Do incoming orders occupy floor space?",
+      "options": [
+        "Reserve slots at dispatch for certainty but block local deposits.",
+        "Count only arrivals for flexibility but risk overflow."
+      ],
+      "steps": [
+        "Fill eight of ten warehouse bays.",
+        "Offer two incoming loads of two crates.",
+        "Reserve free bays atomically on acceptance."
+      ],
+      "cases": [
+        {
+          "when": "First order locks",
+          "then": "Show zero available."
+        },
+        {
+          "when": "Second order arrives",
+          "then": "Redirect it to another warehouse."
+        }
+      ],
+      "interrupts": [
+        "Release bays when transport cancels."
+      ],
+      "tests": [
+        "Dispatch both together and verify just two crates are reserved at the first warehouse.",
+        "Try storing locally in a held bay and refuse."
+      ]
+    }
   },
   {
     "id": "stockpile",
@@ -13627,7 +15628,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What if a stockpile changes midtrip?",
+      "options": [
+        "Recheck filters for accuracy but cause detours.",
+        "Grandfather trips for efficiency but mix materials."
+      ],
+      "steps": [
+        "Mark two log bays by a sawmill.",
+        "Reserve quarry space for stone.",
+        "Route carriers to matching free bays."
+      ],
+      "cases": [
+        {
+          "when": "A timber filter closes",
+          "then": "Release its inbound reservations."
+        },
+        {
+          "when": "A backup log yard exists",
+          "then": "Redirect loaded workers."
+        }
+      ],
+      "interrupts": [
+        "Hold logs safely if no destination remains."
+      ],
+      "tests": [
+        "Remove timber permission during transit and see delivery at backup.",
+        "Close both yards and find no logs among stone."
+      ]
+    }
   },
   {
     "id": "maintenance",
@@ -13656,7 +15686,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How often should belts be serviced?",
+      "options": [
+        "Use idle gaps for efficiency but risk missed service.",
+        "Stop on schedule for safety but interrupt orders."
+      ],
+      "steps": [
+        "Rate belts for ten operating hours.",
+        "Request lubrication after eight hours.",
+        "Reset wear with one idle minute of service."
+      ],
+      "cases": [
+        {
+          "when": "Ten hours pass untreated",
+          "then": "Stop for thirty minutes of repairs."
+        },
+        {
+          "when": "Service completes early",
+          "then": "Resume with fresh wear."
+        }
+      ],
+      "interrupts": [
+        "Preserve wear across shutdowns."
+      ],
+      "tests": [
+        "Compare serviced and neglected belts for one versus thirty minutes stopped.",
+        "Idle overnight and add no running wear."
+      ]
+    }
   },
   {
     "id": "research-queue",
@@ -13685,7 +15744,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should missing studies enter the queue?",
+      "options": [
+        "Insert prerequisites for convenience but delay later projects.",
+        "Reject advanced requests for clarity but demand planning."
+      ],
+      "steps": [
+        "Make optics require glasswork.",
+        "Queue optics ahead of mapping.",
+        "Insert unfinished glasswork immediately before optics."
+      ],
+      "cases": [
+        {
+          "when": "Glasswork completes",
+          "then": "Begin optics."
+        },
+        {
+          "when": "Glasswork is canceled",
+          "then": "Block optics and proceed to mapping."
+        }
+      ],
+      "interrupts": [
+        "Reuse any existing prerequisite entry."
+      ],
+      "tests": [
+        "Request optics first and see glasswork lead.",
+        "Cancel glasswork and spend no research on optics."
+      ]
+    }
   },
   {
     "id": "zoning-city-building",
@@ -13714,7 +15802,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which lots may become homes?",
+      "options": [
+        "Require street and shop access for livability but limit sprawl.",
+        "Permit any residential plot for freedom but risk isolation."
+      ],
+      "steps": [
+        "Paint housing shops and industry on vacant lots.",
+        "Require homes beside streets within five walking tiles of shops.",
+        "Read current zoning before spawning."
+      ],
+      "cases": [
+        {
+          "when": "A qualifying home lot opens",
+          "then": "Build a house."
+        },
+        {
+          "when": "A factory lot opens",
+          "then": "Build a workshop."
+        }
+      ],
+      "interrupts": [
+        "Cancel pending permits on rezoning."
+      ],
+      "tests": [
+        "Repaint vacant industry as shops and spawn a store.",
+        "Mark housing six steps from commerce and leave vacant."
+      ]
+    }
   },
   {
     "id": "adjacency-bonus",
@@ -13743,7 +15860,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How close must flour suppliers be?",
+      "options": [
+        "Require a shared edge for clarity but restrict diagonals.",
+        "Use radius for flexibility but complicate overlap."
+      ],
+      "steps": [
+        "Bake four loaves per hour.",
+        "Inspect four cardinal neighbors for mills.",
+        "Add two loaves once when connected."
+      ],
+      "cases": [
+        {
+          "when": "A mill touches north",
+          "then": "Bake six hourly."
+        },
+        {
+          "when": "Another touches south",
+          "then": "Keep output at six."
+        }
+      ],
+      "interrupts": [
+        "Recount after demolition."
+      ],
+      "tests": [
+        "Build east of a mill and gain two loaves.",
+        "Move mill diagonally and return to four."
+      ]
+    }
   },
   {
     "id": "idle-progression",
@@ -13772,7 +15918,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What limits unattended weaving?",
+      "options": [
+        "Consume real wool for consistency but halt on shortage.",
+        "Generate passive cloth for simplicity but weaken supply chains."
+      ],
+      "steps": [
+        "Staff one loom with two bundles.",
+        "Spend one bundle per minute of weaving.",
+        "Run production ticks without input."
+      ],
+      "cases": [
+        {
+          "when": "One minute elapses",
+          "then": "Store one cloth."
+        },
+        {
+          "when": "Wool runs out",
+          "then": "Idle until restocked."
+        }
+      ],
+      "interrupts": [
+        "Pause weaving when staff leave."
+      ],
+      "tests": [
+        "Wait five minutes and collect two cloth.",
+        "Leave an unstaffed loom loaded and collect none."
+      ]
+    }
   },
   {
     "id": "offline-earnings",
@@ -13801,7 +15976,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How much ore can accumulate away?",
+      "options": [
+        "Cap by storage for consistency but lose excess time.",
+        "Use overflow mail for generosity but bypass warehouses."
+      ],
+      "steps": [
+        "Store seven of ten ore before exit.",
+        "Record departure and one ore per minute.",
+        "Settle complete minutes against remaining space on return."
+      ],
+      "cases": [
+        {
+          "when": "Five minutes elapsed",
+          "then": "Add three and report three."
+        },
+        {
+          "when": "Storage was full",
+          "then": "Report zero."
+        }
+      ],
+      "interrupts": [
+        "Save settlement time with the grant."
+      ],
+      "tests": [
+        "Return after five minutes and read ten stored.",
+        "Return after one minute to reach eight then reopen at the same timestamp and stay at eight with zero new ore."
+      ]
+    }
   },
   {
     "id": "needs-system",
@@ -13830,7 +16034,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which need interrupts a visit?",
+      "options": [
+        "Prioritize critical hunger for survival but delay friendships.",
+        "Balance all needs for variety but risk neglect."
+      ],
+      "steps": [
+        "Start food company and rest at sixty.",
+        "Drain each five per hour.",
+        "Rank meals first below twenty food."
+      ],
+      "cases": [
+        {
+          "when": "A visitor reaches fifteen food",
+          "then": "Leave for dinner."
+        },
+        {
+          "when": "The hall closes",
+          "then": "Seek a pantry snack."
+        }
+      ],
+      "interrupts": [
+        "Release unreachable meal bookings."
+      ],
+      "tests": [
+        "Wait nine hours with low company and see food chosen.",
+        "Close both food sources and report hunger without endless travel."
+      ]
+    }
   },
   {
     "id": "mood-system",
@@ -13859,7 +16092,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How strongly should morale affect rehearsal?",
+      "options": [
+        "Use discrete tempos for clarity but create sudden changes.",
+        "Scale continuously for nuance but complicate forecasts."
+      ],
+      "steps": [
+        "Set normal rehearsal at four bars per minute.",
+        "Halve output for unhappy musicians.",
+        "Override with six bars per minute for five minutes after applause."
+      ],
+      "cases": [
+        {
+          "when": "A performance succeeds",
+          "then": "Start the boost."
+        },
+        {
+          "when": "The boost expires",
+          "then": "Reapply current mood."
+        }
+      ],
+      "interrupts": [
+        "Replace overlapping applause timers."
+      ],
+      "tests": [
+        "Boost a content player then see four after five minutes.",
+        "Leave a musician unhappy without applause and hear only two."
+      ]
+    }
   },
   {
     "id": "agent-based-simulation",
@@ -13888,7 +16150,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Who reroutes when a bridge closes?",
+      "options": [
+        "Plan per citizen for detail but increase searches.",
+        "Redirect districts for speed but lose personal routines."
+      ],
+      "steps": [
+        "Give Ada and Lee separate homes and jobs.",
+        "Send Ada across east bridge at eight and Lee west at nine.",
+        "Store routes independently."
+      ],
+      "cases": [
+        {
+          "when": "East bridge shuts",
+          "then": "Replan Ada through west."
+        },
+        {
+          "when": "Lee departs",
+          "then": "Keep the original west route."
+        }
+      ],
+      "interrupts": [
+        "Wait at home if no path exists."
+      ],
+      "tests": [
+        "Close east before eight and inspect both west journeys.",
+        "Close west too and see no commuter cross water."
+      ]
+    }
   },
   {
     "id": "time-controls",
@@ -13917,7 +16208,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What can players do while paused?",
+      "options": [
+        "Queue orders for planning but defer feedback.",
+        "Freeze commands too for simplicity but limit planning."
+      ],
+      "steps": [
+        "Offer pause normal and triple speed.",
+        "Queue a six hour shed while paused.",
+        "Advance construction only with simulation hours."
+      ],
+      "cases": [
+        {
+          "when": "Time is paused",
+          "then": "Keep progress zero."
+        },
+        {
+          "when": "Triple speed resumes",
+          "then": "Finish in two ordinary clock hours."
+        }
+      ],
+      "interrupts": [
+        "Carry incomplete work through speed changes."
+      ],
+      "tests": [
+        "Run identical days at both speeds and finish one shed each.",
+        "Wait during pause and consume no construction hours."
+      ]
+    }
   },
   {
     "id": "crop-growth",
@@ -13946,7 +16266,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How many stages can watering earn?",
+      "options": [
+        "Advance once per watered dawn for clarity but cap effort.",
+        "Accumulate moisture for flexibility but require soil tracking."
+      ],
+      "steps": [
+        "Plant adjacent seedlings.",
+        "Flag each watered plot independently.",
+        "Advance seedling to bud then flower at dawn."
+      ],
+      "cases": [
+        {
+          "when": "A plot was watered",
+          "then": "Advance one stage."
+        },
+        {
+          "when": "A plot stayed dry",
+          "then": "Keep its current stage."
+        }
+      ],
+      "interrupts": [
+        "Clear water flags after dawn."
+      ],
+      "tests": [
+        "Water one neighbor twice across two days and see only it flower.",
+        "Water twice before one dawn and stop at bud."
+      ]
+    }
   },
   {
     "id": "seasons",
@@ -13975,7 +16324,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What happens to late autumn seedlings?",
+      "options": [
+        "Check season daily for risk but punish late sowing.",
+        "Grandfather plantings for certainty but blur winters."
+      ],
+      "steps": [
+        "Assign peas to spring corn to summer and squash to autumn.",
+        "Allow hardy kale under winter covers.",
+        "Revalidate sprouts at every dawn including season rollover."
+      ],
+      "cases": [
+        {
+          "when": "Winter starts",
+          "then": "Wilt exposed squash."
+        },
+        {
+          "when": "Covered kale is planted",
+          "then": "Allow growth."
+        }
+      ],
+      "interrupts": [
+        "Remove wilted plants from harvest orders."
+      ],
+      "tests": [
+        "Sow squash on autumn's last evening and see winter wilt.",
+        "Try uncovered kale in winter and reject planting."
+      ]
+    }
   },
   {
     "id": "animal-husbandry",
@@ -14004,7 +16382,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When is a nest replenished?",
+      "options": [
+        "Lay at dawn for routine but synchronize collection.",
+        "Lay after feeding for immediacy but invite repeated meals."
+      ],
+      "steps": [
+        "House two hens with separate nests.",
+        "Record each hen fed during the day.",
+        "Check empty nests at dawn."
+      ],
+      "cases": [
+        {
+          "when": "A fed hen has space",
+          "then": "Place one egg."
+        },
+        {
+          "when": "An egg remains",
+          "then": "Leave it unchanged."
+        }
+      ],
+      "interrupts": [
+        "Clear all feeding flags after the dawn check even for blocked nests."
+      ],
+      "tests": [
+        "Feed both and collect two after dawn.",
+        "Collect again before another dawn and receive none."
+      ]
+    }
   },
   {
     "id": "breeding-system",
@@ -14033,7 +16440,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should nursery space constrain pairing?",
+      "options": [
+        "Reserve before pairing for certainty but tie up beds.",
+        "Check at birth for flexibility but risk overcrowding."
+      ],
+      "steps": [
+        "Leave one nursery bed among four adult foxes.",
+        "Check compatible pairs before reserving.",
+        "Let breeders select a parental tracking trait to pass."
+      ],
+      "cases": [
+        {
+          "when": "One pair claims the bed",
+          "then": "Start incubation."
+        },
+        {
+          "when": "A rival pair requests it",
+          "then": "Decline the pairing."
+        }
+      ],
+      "interrupts": [
+        "Free the bed on cancellation."
+      ],
+      "tests": [
+        "Complete one pairing and see selected tracking inherited.",
+        "Submit both pairs simultaneously and accept only one."
+      ]
+    }
   },
   {
     "id": "genetic-inheritance",
@@ -14062,7 +16498,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which qualities are inherited independently?",
+      "options": [
+        "Sample each trait for variety but split preferred combinations.",
+        "Copy family bundles for consistency but reduce variation."
+      ],
+      "steps": [
+        "Give parents spotted coats and distinct ear shapes.",
+        "Draw coat and ears independently from either parent.",
+        "Inherit one parental talent separately."
+      ],
+      "cases": [
+        {
+          "when": "Mother supplies ears",
+          "then": "Use folded ears."
+        },
+        {
+          "when": "Father supplies talent",
+          "then": "Grant tracking."
+        }
+      ],
+      "interrupts": [
+        "Freeze rolls when birth is recorded."
+      ],
+      "tests": [
+        "Force maternal ears and paternal tracking together.",
+        "Breed two spotted parents repeatedly and never get stripes."
+      ]
+    }
   },
   {
     "id": "gift-giving",
@@ -14091,7 +16556,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How does a player learn favorite gifts?",
+      "options": [
+        "Reveal favorites through reactions for discovery but risk wasted gifts.",
+        "Publish preferences for planning but remove surprise."
+      ],
+      "steps": [
+        "Give a gardener one favorite iris.",
+        "Transfer flowers only on acceptance.",
+        "Add three friendship for favorites and one otherwise."
+      ],
+      "cases": [
+        {
+          "when": "An iris is accepted",
+          "then": "Record enthusiastic response and favorite."
+        },
+        {
+          "when": "A daisy is accepted",
+          "then": "Record ordinary thanks."
+        }
+      ],
+      "interrupts": [
+        "Cancel conversation without consuming pending gifts."
+      ],
+      "tests": [
+        "Give the last iris and see zero flowers plus three friendship.",
+        "Repeat from empty inventory and gain nothing."
+      ]
+    }
   },
   {
     "id": "romance-option",
@@ -14120,7 +16614,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When does friendship become courtship?",
+      "options": [
+        "Require explicit invitations for clarity but add dialogue.",
+        "Infer from dates for flow but risk unwanted romance."
+      ],
+      "steps": [
+        "Unlock an invitation at six friendship.",
+        "Keep friendly outings separate.",
+        "Enable a proposal after three accepted dates."
+      ],
+      "cases": [
+        {
+          "when": "The invitation is declined",
+          "then": "Retain friendship events."
+        },
+        {
+          "when": "A proposal is accepted",
+          "then": "Record marriage."
+        }
+      ],
+      "interrupts": [
+        "Close abandoned dialogue without changing relationship."
+      ],
+      "tests": [
+        "Accept three dates and a proposal to marry.",
+        "Decline courtship and still attend a friendly picnic."
+      ]
+    }
   },
   {
     "id": "rumor-system",
@@ -14149,7 +16672,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How far can gossip travel?",
+      "options": [
+        "Pass news at meetings for believable delays but miss isolated homes.",
+        "Broadcast nightly for coverage but erase social routes."
+      ],
+      "steps": [
+        "Tell one vendor about a rescued cart.",
+        "Record the event on that vendor.",
+        "Exchange known stories at well meetings."
+      ],
+      "cases": [
+        {
+          "when": "Vendor meets cook",
+          "then": "Cook learns the rescue."
+        },
+        {
+          "when": "Cook meets guard",
+          "then": "Guard can repeat it."
+        }
+      ],
+      "interrupts": [
+        "Deduplicate stories by incident."
+      ],
+      "tests": [
+        "Stage two meetings and hear the guard recount the rescue.",
+        "Keep a shepherd isolated and hear no rescue story."
+      ]
+    }
   },
   {
     "id": "ecosystem-simulation",
@@ -14178,7 +16730,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How quickly can grazing outrun regrowth?",
+      "options": [
+        "Model individual hunts for detail but increase simulation cost.",
+        "Use herd totals for speed but lose local depletion."
+      ],
+      "steps": [
+        "Start eight rabbits on twenty grass patches.",
+        "Let two wolves each remove one rabbit per season before grazing.",
+        "Consume one patch per survivor then regrow four after rain."
+      ],
+      "cases": [
+        {
+          "when": "Six rabbits graze",
+          "then": "End with eighteen patches."
+        },
+        {
+          "when": "Predators are removed",
+          "then": "Eight rabbits graze instead."
+        }
+      ],
+      "interrupts": [
+        "Cap restored grass at twenty."
+      ],
+      "tests": [
+        "Run two rainy seasons without wolves and see twelve patches.",
+        "Keep wolves both seasons and see eighteen remain."
+      ]
+    }
   },
   {
     "id": "population-dynamics",
@@ -14207,7 +16788,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What draws new households?",
+      "options": [
+        "Require jobs and homes for stability but slow expansion.",
+        "Admit by happiness for responsiveness but risk homelessness."
+      ],
+      "steps": [
+        "Start with four occupied houses and one open job.",
+        "Inspect vacancies weekly.",
+        "Admit one family per week after two weeks of available work."
+      ],
+      "cases": [
+        {
+          "when": "Housing fills",
+          "then": "Stop arrivals."
+        },
+        {
+          "when": "A house opens with steady work",
+          "then": "Assign one family and job."
+        }
+      ],
+      "interrupts": [
+        "Release both reservations if settlement fails."
+      ],
+      "tests": [
+        "Build a fifth home after two employed weeks and see five families.",
+        "After the fifth family takes the last job, open a sixth house and see it stay vacant for two weeks."
+      ]
+    }
   },
   {
     "id": "pet-care",
@@ -14236,7 +16846,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can meals replace play?",
+      "options": [
+        "Track daily care separately for variety but increase chores.",
+        "Use one happiness bar for simplicity but reward repetition."
+      ],
+      "steps": [
+        "Give a dog daily meal and exercise boxes.",
+        "Mark exercise after a ten minute walk.",
+        "Add one trust for shared play."
+      ],
+      "cases": [
+        {
+          "when": "The dog eats",
+          "then": "Mark food only."
+        },
+        {
+          "when": "Play begins",
+          "then": "Raise trust once that day."
+        }
+      ],
+      "interrupts": [
+        "Reset care boxes at sunrise."
+      ],
+      "tests": [
+        "Feed walk and play to satisfy both needs and gain trust.",
+        "Feed twice without walking and leave exercise open."
+      ]
+    }
   },
   {
     "id": "generational-play",
@@ -14265,7 +16904,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Who inherits an unassigned workshop?",
+      "options": [
+        "Prompt at retirement for agency but interrupt succession.",
+        "Choose oldest automatically for speed but limit choice."
+      ],
+      "steps": [
+        "Give an aging smith two adult children.",
+        "Allow heir selection in the family book.",
+        "Transfer workshop and three tools together."
+      ],
+      "cases": [
+        {
+          "when": "A named heir exists",
+          "then": "Switch control to that child."
+        },
+        {
+          "when": "No heir is named",
+          "then": "Offer both children before retiring."
+        }
+      ],
+      "interrupts": [
+        "Cancel selection to keep the parent active."
+      ],
+      "tests": [
+        "Retire as younger child and find all three tools.",
+        "Leave the book blank and verify selection remains available."
+      ]
+    }
   },
   {
     "id": "turn-based",
@@ -14294,7 +16962,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What carries between turns?",
+      "options": [
+        "Reset allowances for pace but lose saved moves.",
+        "Bank steps for planning but risk sudden rushes."
+      ],
+      "steps": [
+        "Place two squads on a bridge.",
+        "Give each unit four steps and one action at turn start.",
+        "Enable only the active squad."
+      ],
+      "cases": [
+        {
+          "when": "Red ends early",
+          "then": "Pass control to Blue."
+        },
+        {
+          "when": "Blue ends",
+          "then": "Refresh Red to four steps."
+        }
+      ],
+      "interrupts": [
+        "Discard unused actions on handoff."
+      ],
+      "tests": [
+        "Move Red once then rotate and count four new steps.",
+        "Try moving Blue during Red's turn and stay put."
+      ]
+    }
   },
   {
     "id": "simultaneous-turns",
@@ -14323,7 +17020,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How do simultaneous claims resolve?",
+      "options": [
+        "Use public initiative for certainty but favor fast units.",
+        "Cancel conflicts for fairness but invite blocking."
+      ],
+      "steps": [
+        "Face two scouts toward one empty hex.",
+        "Rank Owl above Fox publicly.",
+        "Lock both paths privately before resolution."
+      ],
+      "cases": [
+        {
+          "when": "Both claim center",
+          "then": "Move Owl and hold Fox."
+        },
+        {
+          "when": "Paths diverge",
+          "then": "Advance both together."
+        }
+      ],
+      "interrupts": [
+        "Release hidden orders on canceled rounds."
+      ],
+      "tests": [
+        "Submit Fox first and still see Owl occupy center.",
+        "Inspect Fox before both lock and see no destination."
+      ]
+    }
   },
   {
     "id": "initiative-order",
@@ -14352,7 +17078,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How are equal speeds ordered?",
+      "options": [
+        "Alternate ties for fairness but track rounds.",
+        "Use fixed identifiers for stability but favor one rival."
+      ],
+      "steps": [
+        "Set a runner to agility nine and two guards to six.",
+        "Sort by descending agility at round start.",
+        "Alternate guard precedence by round parity."
+      ],
+      "cases": [
+        {
+          "when": "Odd round begins",
+          "then": "Red guard precedes Blue."
+        },
+        {
+          "when": "Even round begins",
+          "then": "Blue precedes Red."
+        }
+      ],
+      "interrupts": [
+        "Skip defeated entries without reordering survivors."
+      ],
+      "tests": [
+        "Run two rounds and see runner first twice with reversed guards.",
+        "Raise Red to seven and stop alternating that pair."
+      ]
+    }
   },
   {
     "id": "build-order",
@@ -14381,7 +17136,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which opening purchase depends on harvest?",
+      "options": [
+        "Queue worker first for early labor but delay expansion.",
+        "Expand first for capacity but strain staffing."
+      ],
+      "steps": [
+        "Start with three wood and a camp.",
+        "Order a three wood worker before a five wood expansion.",
+        "Schedule five wood at minute two."
+      ],
+      "cases": [
+        {
+          "when": "Opening order runs",
+          "then": "Hire worker immediately."
+        },
+        {
+          "when": "Harvest arrives",
+          "then": "Fund expansion."
+        }
+      ],
+      "interrupts": [
+        "Hold unaffordable orders in place."
+      ],
+      "tests": [
+        "Deliver on time and begin expansion at minute two.",
+        "Delay harvest and see expansion stall while worker remains hired."
+      ]
+    }
   },
   {
     "id": "unit-counter",
@@ -14410,7 +17194,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which facing stops a cavalry charge?",
+      "options": [
+        "Extend frontal spear reach for tactical flanks but require facing checks.",
+        "Apply flat bonuses for simplicity but weaken maneuver."
+      ],
+      "steps": [
+        "Charge a ten health rider toward braced spears.",
+        "Deal ten at two tiles inside the front arc.",
+        "Let surviving riders deal ten to six health archers."
+      ],
+      "cases": [
+        {
+          "when": "Charge enters frontal reach",
+          "then": "Remove rider before contact."
+        },
+        {
+          "when": "Charge approaches behind",
+          "then": "Skip the brace strike."
+        }
+      ],
+      "interrupts": [
+        "Cancel brace when spears move."
+      ],
+      "tests": [
+        "Attack front then rear separately and lose only frontal rider.",
+        "Charge archers without spears and defeat them."
+      ]
+    }
   },
   {
     "id": "army-supply-limit",
@@ -14439,7 +17252,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When is army capacity reserved?",
+      "options": [
+        "Reserve on queue for certainty but tie up slots.",
+        "Charge on arrival for flexibility but risk stalled recruits."
+      ],
+      "steps": [
+        "Limit a camp to ten supply.",
+        "Charge one per foot soldier and two per rider.",
+        "Include queued troops in occupied supply."
+      ],
+      "cases": [
+        {
+          "when": "Nine slots are taken",
+          "then": "Disable cavalry recruitment."
+        },
+        {
+          "when": "One infantry leaves",
+          "then": "Enable a rider."
+        }
+      ],
+      "interrupts": [
+        "Refund reserved supply on cancellation."
+      ],
+      "tests": [
+        "Recruit four riders and two infantry to fill camp.",
+        "Queue a rider with one slot free and keep that slot available."
+      ]
+    }
   },
   {
     "id": "rally-point",
@@ -14468,7 +17310,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When does a recruit read its flag?",
+      "options": [
+        "Sample on graduation for responsiveness but redirect whole batches.",
+        "Capture at enrollment for certainty but ignore later orders."
+      ],
+      "steps": [
+        "Build east and west barracks.",
+        "Give each its own movable flag.",
+        "Read the producing building's destination at spawn."
+      ],
+      "cases": [
+        {
+          "when": "East flag moves midtraining",
+          "then": "Next eastern recruit uses its new location."
+        },
+        {
+          "when": "West finishes training",
+          "then": "Send recruit west as before."
+        }
+      ],
+      "interrupts": [
+        "Hold at barracks if route is blocked."
+      ],
+      "tests": [
+        "Move east flag twice and follow its last position.",
+        "Move it after spawn and keep existing march unchanged."
+      ]
+    }
   },
   {
     "id": "territory-control",
@@ -14497,7 +17368,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When does depot ownership pay?",
+      "options": [
+        "Score at round close for clarity but favor late captures.",
+        "Accrue continuously for precision but complicate turns."
+      ],
+      "steps": [
+        "Place three depots on a ridge.",
+        "Check occupants after final movement.",
+        "Pay two supply per uncontested friendly depot."
+      ],
+      "cases": [
+        {
+          "when": "Red holds two alone",
+          "then": "Credit four."
+        },
+        {
+          "when": "Blue joins one",
+          "then": "Withhold its payout."
+        }
+      ],
+      "interrupts": [
+        "Remove casualties before counting."
+      ],
+      "tests": [
+        "Hold all three and collect six.",
+        "Contest one before settlement and collect four."
+      ]
+    }
   },
   {
     "id": "zone-of-control",
@@ -14526,7 +17426,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Does a diagonal approach halt movement?",
+      "options": [
+        "Guard all neighbors for clear borders but close narrow gaps.",
+        "Guard cardinal tiles for escape lanes but allow corner slips."
+      ],
+      "steps": [
+        "Place a sentinel on a square grid.",
+        "Highlight eight surrounding squares.",
+        "End movement on entering the highlighted ring."
+      ],
+      "cases": [
+        {
+          "when": "A scout enters diagonally",
+          "then": "Cancel remaining steps."
+        },
+        {
+          "when": "A path skirts the ring",
+          "then": "Continue marching."
+        }
+      ],
+      "interrupts": [
+        "Remove highlights when the guard falls."
+      ],
+      "tests": [
+        "Order five steps through a corner and stop on entry.",
+        "Pass two squares away and complete all five."
+      ]
+    }
   },
   {
     "id": "terrain-modifier",
@@ -14555,7 +17484,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which terrain costs apply on entry?",
+      "options": [
+        "Charge per destination for clear previews but ignore mixed edges.",
+        "Average endpoints for smooth transitions but complicate routes."
+      ],
+      "steps": [
+        "Give infantry six movement points.",
+        "Price plains at one and marsh at two.",
+        "Reduce incoming damage by two in forest."
+      ],
+      "cases": [
+        {
+          "when": "Infantry enter marsh",
+          "then": "Spend two."
+        },
+        {
+          "when": "A forest defender takes five damage",
+          "then": "Apply three."
+        }
+      ],
+      "interrupts": [
+        "Clear cover upon forest exit."
+      ],
+      "tests": [
+        "Preview two marshes and spend four.",
+        "Leave marsh for plains and spend one."
+      ]
+    }
   },
   {
     "id": "high-ground-advantage",
@@ -14584,7 +17542,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What counts as shooting downhill?",
+      "options": [
+        "Compare endpoint heights for simplicity but ignore slopes.",
+        "Trace elevation throughout for detail but cost more."
+      ],
+      "steps": [
+        "Set archery range to four tiles.",
+        "Read shooter and target elevations.",
+        "Add one tile only against a lower target."
+      ],
+      "cases": [
+        {
+          "when": "A target stands five tiles downhill",
+          "then": "Allow shooting."
+        },
+        {
+          "when": "A target stands uphill",
+          "then": "Retain four tiles."
+        }
+      ],
+      "interrupts": [
+        "Recalculate after movement."
+      ],
+      "tests": [
+        "Shoot five tiles from a hill to the valley.",
+        "Aim five across a plateau and reject."
+      ]
+    }
   },
   {
     "id": "cover-bonus",
@@ -14613,7 +17600,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which direction does a barricade protect?",
+      "options": [
+        "Trace attack lines for precision but spend ray checks.",
+        "Grant adjacent protection for speed but cover exposed backs."
+      ],
+      "steps": [
+        "Set base accuracy to eighty percent.",
+        "Place a crate west of the defender.",
+        "Subtract thirty percentage points for an intervening crate or wall."
+      ],
+      "cases": [
+        {
+          "when": "Fire from west",
+          "then": "Show fifty percent."
+        },
+        {
+          "when": "Fire from east",
+          "then": "Show eighty."
+        }
+      ],
+      "interrupts": [
+        "Refresh on destruction."
+      ],
+      "tests": [
+        "Circle the target and see thirty points difference.",
+        "Stack two crates and subtract only once."
+      ]
+    }
   },
   {
     "id": "hit-chance",
@@ -14642,7 +17658,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which odds belong in the reticle?",
+      "options": [
+        "Display final odds for honesty but require live updates.",
+        "Show base odds for stability but hide penalties."
+      ],
+      "steps": [
+        "Start a rifle at ninety percent.",
+        "Subtract ten points per tile beyond three and twenty for cover.",
+        "Clamp to zero through 100 and hit on rolls below odds from zero through 99."
+      ],
+      "cases": [
+        {
+          "when": "Target stands five tiles behind cover",
+          "then": "Show fifty."
+        },
+        {
+          "when": "Roll equals fifty",
+          "then": "Miss."
+        }
+      ],
+      "interrupts": [
+        "Refresh preview before accepting a changed target."
+      ],
+      "tests": [
+        "Boost to 100 and hit on roll 99.",
+        "Reduce to zero and miss even on zero."
+      ]
+    }
   },
   {
     "id": "overwatch",
@@ -14671,7 +17716,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Who spends a waiting guard's shot?",
+      "options": [
+        "Trigger on first crossing for speed but expose decoys.",
+        "Ask before firing for control but interrupt movement."
+      ],
+      "steps": [
+        "Reserve one rifle round.",
+        "Mark a ninety degree cone six tiles long.",
+        "Watch hostile movement across its boundary."
+      ],
+      "cases": [
+        {
+          "when": "A foe enters",
+          "then": "Spend the shot immediately."
+        },
+        {
+          "when": "A second enters",
+          "then": "Hold fire."
+        }
+      ],
+      "interrupts": [
+        "Break simultaneous ties by movement order."
+      ],
+      "tests": [
+        "Send two foes together and count one reaction.",
+        "Move an ally first and retain the shot."
+      ]
+    }
   },
   {
     "id": "opportunity-attack",
@@ -14700,7 +17774,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which departures invite a free strike?",
+      "options": [
+        "React to voluntary exits for fairness but exempt shoves.",
+        "React to all exits for combinations but punish forced movement."
+      ],
+      "steps": [
+        "Give a duelist one reaction each round.",
+        "Track foes within one tile.",
+        "Check movement cause before leaving reach."
+      ],
+      "cases": [
+        {
+          "when": "A foe retreats",
+          "then": "Strike for three before departure."
+        },
+        {
+          "when": "A shove moves the foe",
+          "then": "Preserve reaction."
+        }
+      ],
+      "interrupts": [
+        "Cancel departure if the strike defeats its target."
+      ],
+      "tests": [
+        "Walk away and lose three health.",
+        "Slide away involuntarily and lose none."
+      ]
+    }
   },
   {
     "id": "diplomacy",
@@ -14729,7 +17832,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What happens when passage expires?",
+      "options": [
+        "Allow withdrawal for safety but require route checks.",
+        "Evacuate instantly for clarity but enable shortcuts."
+      ],
+      "steps": [
+        "Offer three turns of access for five grain.",
+        "Allow a rival to counter with a blockade threat.",
+        "Activate agreed terms on payment."
+      ],
+      "cases": [
+        {
+          "when": "Terms hold",
+          "then": "Permit transit."
+        },
+        {
+          "when": "The third turn ends",
+          "then": "Limit visitors to steps toward the border."
+        }
+      ],
+      "interrupts": [
+        "Cancel unsigned offers without charging grain."
+      ],
+      "tests": [
+        "Enter on turn three and leave on turn four.",
+        "Attempt deeper movement after expiry and refuse."
+      ]
+    }
   },
   {
     "id": "attrition",
@@ -14758,7 +17890,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How long can troops survive isolation?",
+      "options": [
+        "Allow one grace turn for recovery but soften raids.",
+        "Apply immediate losses for urgency but punish brief outages."
+      ],
+      "steps": [
+        "Start ten troops four road tiles from depot.",
+        "Require an intact route within five tiles.",
+        "Count consecutive disconnected turn ends."
+      ],
+      "cases": [
+        {
+          "when": "First outage ends",
+          "then": "Warn without loss."
+        },
+        {
+          "when": "Second or later outage ends",
+          "then": "Remove one troop."
+        }
+      ],
+      "interrupts": [
+        "Reset streak before losses on reconnection."
+      ],
+      "tests": [
+        "Cut for three turns and retain eight.",
+        "Reconnect before second check and retain ten."
+      ]
+    }
   },
   {
     "id": "tower-placement",
@@ -14787,7 +17948,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which bends can a tower cover?",
+      "options": [
+        "Preview blocked rays for accuracy but require frequent updates.",
+        "Show range alone for speed but hide blind spots."
+      ],
+      "steps": [
+        "Mark build pads beside a bend.",
+        "Give towers five tile reach.",
+        "Trace each path tile through intervening walls."
+      ],
+      "cases": [
+        {
+          "when": "A wall blocks the inner lane",
+          "then": "Dim those tiles."
+        },
+        {
+          "when": "An outer tile is clear and close",
+          "then": "Mark it targetable."
+        }
+      ],
+      "interrupts": [
+        "Cancel placement without spending funds."
+      ],
+      "tests": [
+        "Place and verify shots only on highlighted bend tiles.",
+        "Try building on the road and reject."
+      ]
+    }
   },
   {
     "id": "siege",
@@ -14816,7 +18006,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How can defenders break a siege?",
+      "options": [
+        "Require full encirclement for counterplay but prolong assaults.",
+        "Scale shortages by routes for gradual pressure but obscure surrender."
+      ],
+      "steps": [
+        "Stock a city with six grain.",
+        "Mark road and harbor supply links.",
+        "Deliver two grain if either route is open then consume two every turn and check for surrender."
+      ],
+      "cases": [
+        {
+          "when": "Both remain blocked for three turns",
+          "then": "Surrender at zero."
+        },
+        {
+          "when": "Harbor opens",
+          "then": "Deliver two before daily consumption."
+        }
+      ],
+      "interrupts": [
+        "Recheck blockades before settling supplies."
+      ],
+      "tests": [
+        "Seal both exits and win after three checks.",
+        "Open harbor at two grain and retain two."
+      ]
+    }
   },
   {
     "id": "match-three",
@@ -14845,7 +18064,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which gems belong to overlapping runs?",
+      "options": [
+        "Clear the union for fair scoring but require marking passes.",
+        "Clear by row first for simplicity but erase vertical rewards."
+      ],
+      "steps": [
+        "Arrange a five by five gem board.",
+        "Allow adjacent swaps creating straight runs of three or more.",
+        "Mark horizontal and vertical matches before clearing."
+      ],
+      "cases": [
+        {
+          "when": "Two triples intersect",
+          "then": "Remove five gems."
+        },
+        {
+          "when": "No run forms",
+          "then": "Reverse the swap."
+        }
+      ],
+      "interrupts": [
+        "Finish falling before scanning cascades."
+      ],
+      "tests": [
+        "Make a cross and score five distinct gems.",
+        "Make a diagonal triple and restore the board."
+      ]
+    }
   },
   {
     "id": "block-pushing",
@@ -14874,7 +18122,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How can a trapped crate be rescued?",
+      "options": [
+        "Offer single push undo for recovery but retain history.",
+        "Reset room for simplicity but erase progress."
+      ],
+      "steps": [
+        "Put a crate two squares west of a pad.",
+        "Leave its west approach clear.",
+        "Allow cardinal pushes into empty squares."
+      ],
+      "cases": [
+        {
+          "when": "A push reaches the pad",
+          "then": "Light the pad."
+        },
+        {
+          "when": "A wall blocks the destination",
+          "then": "Keep crate and player still."
+        }
+      ],
+      "interrupts": [
+        "Undo restores both positions after a corner trap."
+      ],
+      "tests": [
+        "Push twice east and light the target.",
+        "Push into a dead corner then undo and regain access."
+      ]
+    }
   },
   {
     "id": "pressure-plate",
@@ -14903,7 +18180,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can small weights combine?",
+      "options": [
+        "Sum supported mass for flexibility but track contacts.",
+        "Require one heavy block for clarity but limit solutions."
+      ],
+      "steps": [
+        "Mark a plate for ten kilograms.",
+        "Place two six kilogram cubes nearby.",
+        "Sum distinct resting bodies each tick."
+      ],
+      "cases": [
+        {
+          "when": "Both sit on the plate",
+          "then": "Open the gate."
+        },
+        {
+          "when": "One leaves",
+          "then": "Request closure."
+        }
+      ],
+      "interrupts": [
+        "Delay closing until the doorway clears."
+      ],
+      "tests": [
+        "Place both then lift one and observe closure.",
+        "Rest one cube on two sensors and count six."
+      ]
+    }
   },
   {
     "id": "sliding-puzzle",
@@ -14932,7 +18238,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How can every scramble stay solvable?",
+      "options": [
+        "Shuffle by legal slides for certainty but risk short solutions.",
+        "Sample verified permutations for variety but require validation."
+      ],
+      "steps": [
+        "Divide a picture into eight tiles and a blank.",
+        "Slide neighbors into the blank twenty times.",
+        "Record each tile moved."
+      ],
+      "cases": [
+        {
+          "when": "A neighboring tile is tapped",
+          "then": "Swap it with the blank."
+        },
+        {
+          "when": "The picture matches the original",
+          "then": "Unlock the frame."
+        }
+      ],
+      "interrupts": [
+        "Discard immediate reversal pairs when measuring difficulty."
+      ],
+      "tests": [
+        "Replay moves backward and restore all eight tiles.",
+        "Tap across a diagonal and preserve layout."
+      ]
+    }
   },
   {
     "id": "logic-grid",
@@ -14961,7 +18296,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Do the clues determine a single answer?",
+      "options": [
+        "Enumerate assignments for certainty but limit puzzle size.",
+        "Playtest deductions for insight but risk missed alternatives."
+      ],
+      "steps": [
+        "Give Ada and Ben separate rooms and times.",
+        "State Ada used the hall and the hall visitor arrived first.",
+        "Allow crossing out incompatible room and time links."
+      ],
+      "cases": [
+        {
+          "when": "Ada takes the hall",
+          "then": "Assign Ben the den."
+        },
+        {
+          "when": "The hall clue sets order",
+          "then": "Place Ada first."
+        }
+      ],
+      "interrupts": [
+        "Undo restores all dependent marks."
+      ],
+      "tests": [
+        "Solve both clues and count one assignment.",
+        "Remove the order clue and find two schedules."
+      ]
+    }
   },
   {
     "id": "sequence-puzzle",
@@ -14990,7 +18354,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How costly is a wrong final stone?",
+      "options": [
+        "Reset the sequence for tension but repeat early steps.",
+        "Keep matching prefixes for speed but ease guessing."
+      ],
+      "steps": [
+        "Arrange sun wave and leaf stones.",
+        "Require wave leaf sun.",
+        "Play a distinct rising chime per correct step."
+      ],
+      "cases": [
+        {
+          "when": "Wave then leaf sound",
+          "then": "Light two stones."
+        },
+        {
+          "when": "Sun follows",
+          "then": "Open the shrine."
+        }
+      ],
+      "interrupts": [
+        "Clear lights and progress on a mistake."
+      ],
+      "tests": [
+        "Play the required order and hear three rising notes.",
+        "Finish with wave and return to zero."
+      ]
+    }
   },
   {
     "id": "pattern-recognition",
@@ -15019,7 +18412,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which feature changes next?",
+      "options": [
+        "Alternate transformations for deduction but demand clear examples.",
+        "Repeat a fixed motif for accessibility but invite memorization."
+      ],
+      "steps": [
+        "Show a thin upward arrow.",
+        "Rotate clockwise a quarter turn then toggle border weight.",
+        "Repeat these two operations across five symbols."
+      ],
+      "cases": [
+        {
+          "when": "Thin right follows thin up",
+          "then": "Expect thick right next."
+        },
+        {
+          "when": "Thick down appears after rotation",
+          "then": "Expect thin down."
+        }
+      ],
+      "interrupts": [
+        "Reset phase when a new row starts."
+      ],
+      "tests": [
+        "Continue thin down with thin left on the rotation step.",
+        "Offer thick left at that step and reject the extra change."
+      ]
+    }
   },
   {
     "id": "cipher",
@@ -15048,7 +18470,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should readers learn the mural symbols?",
+      "options": [
+        "Provide a picture key for accessibility but reduce mystery.",
+        "Teach signs through rooms for discovery but require backtracking."
+      ],
+      "steps": [
+        "Draw a fictional chart pairing moon reed and bird signs with words.",
+        "Place a two sign mural reading bird then moon.",
+        "Offer matching illustrated word tiles."
+      ],
+      "cases": [
+        {
+          "when": "Bird is selected first",
+          "then": "Fill the first slot."
+        },
+        {
+          "when": "Moon follows",
+          "then": "Animate a bird at night."
+        }
+      ],
+      "interrupts": [
+        "Clear unfinished placements on reset."
+      ],
+      "tests": [
+        "Match both chart pictures and open the mural.",
+        "Remove moon from the chart and flag an incomplete puzzle."
+      ]
+    }
   },
   {
     "id": "light-beam-puzzle",
@@ -15077,7 +18528,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What ends a reflected beam trace?",
+      "options": [
+        "Track repeated directed hits for correctness but store paths.",
+        "Cap reflections for speed but truncate long paths."
+      ],
+      "steps": [
+        "Place two mirrors between lamp and sensor.",
+        "Rotate each by quarter turns.",
+        "Trace until wall sensor or repeated mirror direction."
+      ],
+      "cases": [
+        {
+          "when": "Light reaches the sensor",
+          "then": "Illuminate it."
+        },
+        {
+          "when": "A directed hit repeats",
+          "then": "Stop tracing that branch."
+        }
+      ],
+      "interrupts": [
+        "Clear previous illumination before retracing."
+      ],
+      "tests": [
+        "Align two bounces and activate the sensor.",
+        "Create a closed circuit and still rotate mirrors."
+      ]
+    }
   },
   {
     "id": "pipe-puzzle",
@@ -15106,7 +18586,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can a leaking line count as solved?",
+      "options": [
+        "Require sealed branches for rigor but increase difficulty.",
+        "Accept any outlet flow for accessibility but ignore leaks."
+      ],
+      "steps": [
+        "Connect inlet and drain with four rotating segments.",
+        "Flood matching ports from the inlet.",
+        "Mark every reached piece wet."
+      ],
+      "cases": [
+        {
+          "when": "Water reaches a sealed drain",
+          "then": "Unlock the pump."
+        },
+        {
+          "when": "A wet branch opens to air",
+          "then": "Show a leak and withhold completion."
+        }
+      ],
+      "interrupts": [
+        "Drain disconnected pieces after rotation."
+      ],
+      "tests": [
+        "Join four sealed segments and start pumping.",
+        "Expose one side outlet and keep the pump locked."
+      ]
+    }
   },
   {
     "id": "physics-puzzle",
@@ -15135,7 +18644,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What makes the balance stable enough?",
+      "options": [
+        "Require sustained equilibrium for reliability but delay success.",
+        "Check once for speed but allow accidental crossings."
+      ],
+      "steps": [
+        "Place two kilograms three meters left of pivot.",
+        "Move three kilograms along the right arm.",
+        "Compare mass times distance for one second."
+      ],
+      "cases": [
+        {
+          "when": "Right distance reaches two meters",
+          "then": "Release the latch after balance."
+        },
+        {
+          "when": "Distance reaches three meters",
+          "then": "Tip right."
+        }
+      ],
+      "interrupts": [
+        "Restart stability timing whenever weights move."
+      ],
+      "tests": [
+        "Repeat the two meter solution five times and unlock each time.",
+        "Pass through balance briefly and stay locked."
+      ]
+    }
   },
   {
     "id": "inventory-puzzle",
@@ -15164,7 +18702,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can keys be collected before seeing the lock?",
+      "options": [
+        "Allow early retrieval for freedom but track persistent items.",
+        "Gate retrieval by discovery for guidance but force backtracking."
+      ],
+      "steps": [
+        "Hide keys behind a narrow grate.",
+        "Place a bent hook in the pantry.",
+        "Accept the hook on the grate before lock discovery."
+      ],
+      "cases": [
+        {
+          "when": "Hook reaches keys",
+          "then": "Transfer keys to inventory."
+        },
+        {
+          "when": "Cellar door is inspected",
+          "then": "Offer carried keys."
+        }
+      ],
+      "interrupts": [
+        "Leave keys behind grate when bag is full."
+      ],
+      "tests": [
+        "Retrieve first then visit cellar and unlock it.",
+        "Use a spoon and leave keys in place."
+      ]
+    }
   },
   {
     "id": "hidden-object",
@@ -15193,7 +18760,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How much help should a target preview give?",
+      "options": [
+        "Show outlines for recognition but soften difficulty.",
+        "Show textual clues for mystery but increase reading."
+      ],
+      "steps": [
+        "Hide five utensils in a pantry picture.",
+        "Keep the smallest spoon twenty pixels wide at minimum size.",
+        "Offer a silhouette beside each name."
+      ],
+      "cases": [
+        {
+          "when": "A spoon is tapped",
+          "then": "Check it off."
+        },
+        {
+          "when": "A silhouette is requested",
+          "then": "Show shape without location."
+        }
+      ],
+      "interrupts": [
+        "Ignore taps on completed objects."
+      ],
+      "tests": [
+        "At minimum size verify the spoon bowl and handle remain visible.",
+        "Tap the spoon twice and count one find."
+      ]
+    }
   },
   {
     "id": "escape-room",
@@ -15222,7 +18818,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can either clue trail come first?",
+      "options": [
+        "Use independent trails for freedom but track two states.",
+        "Chain clues for pacing but risk stalls."
+      ],
+      "steps": [
+        "Hide a brass tooth in a desk.",
+        "Reveal a dial number under a painting.",
+        "Require tooth and correct number together at exit."
+      ],
+      "cases": [
+        {
+          "when": "Number is learned first",
+          "then": "Keep desk accessible."
+        },
+        {
+          "when": "Tooth is fitted with correct dial",
+          "then": "Open the door."
+        }
+      ],
+      "interrupts": [
+        "Retain the tooth after wrong dial attempts."
+      ],
+      "tests": [
+        "Solve painting then desk and leave.",
+        "Enter number alone and remain locked."
+      ]
+    }
   },
   {
     "id": "red-herring",
@@ -15251,7 +18876,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How can muddy boots mislead fairly?",
+      "options": [
+        "Supply a dated alibi for deduction but add reading.",
+        "Let a witness explain for speed but spoil discovery."
+      ],
+      "steps": [
+        "Show mud near a missing vase.",
+        "Give a guest muddy garden boots.",
+        "Place a timed garden photo beside the guest book."
+      ],
+      "cases": [
+        {
+          "when": "Boots are inspected",
+          "then": "Add a tentative lead."
+        },
+        {
+          "when": "The photo shows the guest away during theft",
+          "then": "Allow dismissing the lead."
+        }
+      ],
+      "interrupts": [
+        "Keep photo accessible after accusation."
+      ],
+      "tests": [
+        "Inspect photo first and rule out the guest.",
+        "Inspect boots alone and leave guilt unconfirmed."
+      ]
+    }
   },
   {
     "id": "aha-moment",
@@ -15280,7 +18934,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What makes two shadows read as one?",
+      "options": [
+        "Align at a marked viewpoint for discovery but demand positioning.",
+        "Autoalign after a delay for accessibility but spoil insight."
+      ],
+      "steps": [
+        "Cast two half key silhouettes.",
+        "Mark a viewing tile three steps back.",
+        "Align their projected edges from that tile."
+      ],
+      "cases": [
+        {
+          "when": "Player stands on the mark",
+          "then": "Show one key outline."
+        },
+        {
+          "when": "Key symbol is selected",
+          "then": "Release the lock."
+        }
+      ],
+      "interrupts": [
+        "Restore split silhouettes after viewpoint reset."
+      ],
+      "tests": [
+        "Ask a solver to explain alignment then solve a second split shape.",
+        "Stand one tile aside and see a gap."
+      ]
+    }
   },
   {
     "id": "hint-system",
@@ -15309,7 +18992,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How much should the first hint reveal?",
+      "options": [
+        "Start with location for discovery but require another request.",
+        "Show the action immediately for speed but spoil puzzles."
+      ],
+      "steps": [
+        "Track ninety seconds without puzzle progress.",
+        "Offer a hint for the earliest unfinished step.",
+        "Keep separate hint depth per step."
+      ],
+      "cases": [
+        {
+          "when": "First request arrives",
+          "then": "Point toward the mantel."
+        },
+        {
+          "when": "Second request follows",
+          "then": "Suggest turning the clock."
+        }
+      ],
+      "interrupts": [
+        "Reset idle time and depth on progress."
+      ],
+      "tests": [
+        "Solve the clock unaided then stall for ninety seconds and request a location hint for the next clue.",
+        "Wait only eighty seconds and see no unsolicited prompt."
+      ]
+    }
   },
   {
     "id": "undo-button",
@@ -15338,7 +19050,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What belongs in a push reversal?",
+      "options": [
+        "Snapshot linked state for exact recovery but spend memory.",
+        "Reverse movement alone for speed but risk stale switches."
+      ],
+      "steps": [
+        "Link one crate plate to two gates.",
+        "Save player crate plate and gates before each push.",
+        "Restore that record together on undo."
+      ],
+      "cases": [
+        {
+          "when": "Crate lands on plate",
+          "then": "Open both gates."
+        },
+        {
+          "when": "Undo is pressed",
+          "then": "Close both and restore the crate."
+        }
+      ],
+      "interrupts": [
+        "Clear undo history on room change."
+      ],
+      "tests": [
+        "Undo a successful push and inspect both closed gates.",
+        "Push against a wall and create no undo entry."
+      ]
+    }
   },
   {
     "id": "card-draw",
@@ -15367,7 +19108,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What if the draw pile runs short?",
+      "options": [
+        "Draw remaining cards for clarity but shrink hands.",
+        "Recycle discards for continuity but repeat cards."
+      ],
+      "steps": [
+        "Start a turn with three cards in deck.",
+        "Take up to two from the top.",
+        "Append them in deck order."
+      ],
+      "cases": [
+        {
+          "when": "Two cards remain",
+          "then": "Draw both."
+        },
+        {
+          "when": "Only one remains",
+          "then": "Take one and stop."
+        }
+      ],
+      "interrupts": [
+        "Mark opening draw complete before resuming play."
+      ],
+      "tests": [
+        "Start twice from three and receive two then one.",
+        "Open with no cards and create none."
+      ]
+    }
   },
   {
     "id": "hand-limit",
@@ -15396,7 +19166,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When must players trim their hand?",
+      "options": [
+        "Discard at turn end for combo freedom but delay handoff.",
+        "Enforce on draw for clarity but constrain combos."
+      ],
+      "steps": [
+        "Set hand limit to seven.",
+        "Count after end effects.",
+        "Prompt for the exact excess before passing."
+      ],
+      "cases": [
+        {
+          "when": "Nine remain",
+          "then": "Request two discards."
+        },
+        {
+          "when": "Seven remain",
+          "then": "Advance immediately."
+        }
+      ],
+      "interrupts": [
+        "Recount after any forced discard."
+      ],
+      "tests": [
+        "Finish with nine and pass after two removals.",
+        "Select a third excess discard and refuse."
+      ]
+    }
   },
   {
     "id": "mulligan",
@@ -15425,7 +19224,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can rejected copies return immediately?",
+      "options": [
+        "Set them aside for fresh choices but require spare cards.",
+        "Shuffle first for simplicity but risk identical hands."
+      ],
+      "steps": [
+        "Deal five from twenty distinct cards.",
+        "Allow one opening exchange.",
+        "Draw replacements before shuffling rejects back."
+      ],
+      "cases": [
+        {
+          "when": "Two are rejected",
+          "then": "Draw two from the remaining fifteen."
+        },
+        {
+          "when": "All are kept",
+          "then": "Close the offer."
+        }
+      ],
+      "interrupts": [
+        "Restore the original hand, deck order and exchange right if the swap aborts."
+      ],
+      "tests": [
+        "Replace five and find no original identities.",
+        "Request another exchange and retain the new hand."
+      ]
+    }
   },
   {
     "id": "discard-pile",
@@ -15454,7 +19282,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When are spent cards recycled?",
+      "options": [
+        "Recycle on demand for continuity but shorten review time.",
+        "Recycle at round end for predictable timing but risk shortages."
+      ],
+      "steps": [
+        "Place played cards face up in order.",
+        "Allow browsing without rearrangement.",
+        "Shuffle spent cards only when a draw needs more."
+      ],
+      "cases": [
+        {
+          "when": "A draw needs a card with an empty deck and three discards",
+          "then": "Make a three card deck."
+        },
+        {
+          "when": "Both piles empty",
+          "then": "End pending draws."
+        }
+      ],
+      "interrupts": [
+        "Close pile inspection when recycling starts."
+      ],
+      "tests": [
+        "Inspect three spent cards then draw all three.",
+        "Request a fourth and finish without looping."
+      ]
+    }
   },
   {
     "id": "mana-curve",
@@ -15483,7 +19340,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How many openers can pay for a play?",
+      "options": [
+        "Reserve cheap slots for reliability but lose finishers.",
+        "Allow top heavy decks for power but risk dead turns."
+      ],
+      "steps": [
+        "Build ten cards with six costing one and four costing five.",
+        "Start with one mana.",
+        "Enumerate hands of three without replacement."
+      ],
+      "cases": [
+        {
+          "when": "A hand contains a cheap card",
+          "then": "Count it playable."
+        },
+        {
+          "when": "All three cost five",
+          "then": "Record a dead opener."
+        }
+      ],
+      "interrupts": [
+        "Recompute after deck edits."
+      ],
+      "tests": [
+        "Count four dead hands among 120.",
+        "Replace two costly cards with cheap ones and find none."
+      ]
+    }
   },
   {
     "id": "card-drafting",
@@ -15512,7 +19398,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When should packs circulate?",
+      "options": [
+        "Wait for all picks for fairness but slow fast players.",
+        "Pass immediately for speed but pile up packs."
+      ],
+      "steps": [
+        "Seat four drafters with four cards per pack.",
+        "Lock one pick per seat.",
+        "Pass remaining cards clockwise together."
+      ],
+      "cases": [
+        {
+          "when": "Three seats lock",
+          "then": "Hold every pack."
+        },
+        {
+          "when": "Fourth locks",
+          "then": "Move each shortened pack once."
+        }
+      ],
+      "interrupts": [
+        "Resume with existing picks after reconnect."
+      ],
+      "tests": [
+        "Follow one pack through four seats and count four picks.",
+        "Attempt two selections before passing and keep one."
+      ]
+    }
   },
   {
     "id": "trick-taking",
@@ -15541,7 +19456,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What determines the winning card?",
+      "options": [
+        "Restrict victory to lead suit for clarity but weaken discards.",
+        "Include trump for reversals but add exceptions."
+      ],
+      "steps": [
+        "Deal three players cards ranked one through nine.",
+        "Let first card establish suit.",
+        "Require following suit whenever possible."
+      ],
+      "cases": [
+        {
+          "when": "A player holds that suit",
+          "then": "Disable other suits."
+        },
+        {
+          "when": "All three play",
+          "then": "Award highest leading card the trick."
+        }
+      ],
+      "interrupts": [
+        "Reject illegal plays before removing cards."
+      ],
+      "tests": [
+        "Lead leaf four against leaf seven and sun nine and award seven.",
+        "Hold leaf two and attempt sun nine without success."
+      ]
+    }
   },
   {
     "id": "trump-suit",
@@ -15570,7 +19514,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When does a low trump win?",
+      "options": [
+        "Declare before play for planning but reduce surprises.",
+        "Reveal after lead for drama but undermine opening choices."
+      ],
+      "steps": [
+        "Announce bells before dealing nine ranks.",
+        "Require following suit when able.",
+        "Rank trump above lead then compare ranks within suit."
+      ],
+      "cases": [
+        {
+          "when": "Lead nine faces bell one",
+          "then": "Bell one wins."
+        },
+        {
+          "when": "Bell four also appears",
+          "then": "Bell four wins."
+        }
+      ],
+      "interrupts": [
+        "Clear trump when the hand ends."
+      ],
+      "tests": [
+        "Play a legal low bell against the highest leaf and win.",
+        "Play off suit without trump and lose to lead."
+      ]
+    }
   },
   {
     "id": "set-collection",
@@ -15599,7 +19572,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can one flower join two pairs?",
+      "options": [
+        "Use disjoint pairs for simple scoring but leave odd cards.",
+        "Score every combination for big rewards but accelerate leads."
+      ],
+      "steps": [
+        "Group flower cards by species.",
+        "Divide each count by two rounding down.",
+        "Add one point per resulting pair."
+      ],
+      "cases": [
+        {
+          "when": "Three roses arrive",
+          "then": "Score one."
+        },
+        {
+          "when": "A fourth joins",
+          "then": "Score two."
+        }
+      ],
+      "interrupts": [
+        "Recount after trades."
+      ],
+      "tests": [
+        "Collect four roses and two lilies for three points.",
+        "Add one daisy and keep three."
+      ]
+    }
   },
   {
     "id": "worker-placement",
@@ -15628,7 +19630,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How long does a miner hold a site?",
+      "options": [
+        "Reserve through round end for competition but block rivals.",
+        "Free after production for access but weaken denial."
+      ],
+      "steps": [
+        "Place two mines between three workers.",
+        "Allow one worker per site.",
+        "Pay two ore upon placement."
+      ],
+      "cases": [
+        {
+          "when": "A worker claims north",
+          "then": "Mark north occupied."
+        },
+        {
+          "when": "Round closes",
+          "then": "Return all workers."
+        }
+      ],
+      "interrupts": [
+        "Cancel invalid drags without payment."
+      ],
+      "tests": [
+        "Mine north twice across rounds for four ore.",
+        "Try placing a second worker at north in the same round and yield nothing."
+      ]
+    }
   },
   {
     "id": "engine-building",
@@ -15657,7 +19688,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can presses spend the same fruit?",
+      "options": [
+        "Consume sequentially for certainty but favor earlier presses.",
+        "Split fruit equally for fairness but require fractions."
+      ],
+      "steps": [
+        "Start one orchard and two presses.",
+        "Grow one apple per orchard each round.",
+        "Spend one apple per press for two coins."
+      ],
+      "cases": [
+        {
+          "when": "First press runs",
+          "then": "Remove one apple."
+        },
+        {
+          "when": "Four coins accumulate",
+          "then": "Offer another orchard for four."
+        }
+      ],
+      "interrupts": [
+        "New orchards wait until next growth."
+      ],
+      "tests": [
+        "Buy after two rounds and press twice next round.",
+        "Activate both on one apple and collect only two."
+      ]
+    }
   },
   {
     "id": "area-majority",
@@ -15686,7 +19746,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Who scores a tied harbor?",
+      "options": [
+        "Award nobody on ties for tension but invite denial.",
+        "Split points for inclusivity but add fractions."
+      ],
+      "steps": [
+        "Anchor three red and two green ships.",
+        "Count each fleet at scoring.",
+        "Award four points only for a unique largest fleet."
+      ],
+      "cases": [
+        {
+          "when": "Red leads three against two",
+          "then": "Pay Red four."
+        },
+        {
+          "when": "Green adds a third",
+          "then": "Pay neither."
+        }
+      ],
+      "interrupts": [
+        "Exclude departed ships before comparison."
+      ],
+      "tests": [
+        "Add a fourth Green and award Green alone.",
+        "Tie first with a smaller third fleet and award nobody."
+      ]
+    }
   },
   {
     "id": "tile-placement",
@@ -15715,7 +19804,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How many edges must fit?",
+      "options": [
+        "Check all neighbors for continuity but limit placements.",
+        "Require one match for freedom but allow dead roads."
+      ],
+      "steps": [
+        "Leave a gap with roads north and east and grass west.",
+        "Rotate a candidate in quarter turns.",
+        "Compare road presence across every shared edge."
+      ],
+      "cases": [
+        {
+          "when": "All three agree",
+          "then": "Commit the tile."
+        },
+        {
+          "when": "West shows road",
+          "then": "Reject placement."
+        }
+      ],
+      "interrupts": [
+        "Return rejected tiles to hand."
+      ],
+      "tests": [
+        "Connect north and east with grass west and fill the gap.",
+        "Mismatch only east and leave gap empty."
+      ]
+    }
   },
   {
     "id": "auction",
@@ -15744,7 +19862,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How long are bid funds locked?",
+      "options": [
+        "Hold the lead for solvency but restrict spending.",
+        "Charge only at close for flexibility but risk defaults."
+      ],
+      "steps": [
+        "Auction one map to two ten coin buyers.",
+        "Accept strictly higher affordable bids.",
+        "Reserve the current high amount."
+      ],
+      "cases": [
+        {
+          "when": "Ana bids six",
+          "then": "Leave four available."
+        },
+        {
+          "when": "Bo bids seven",
+          "then": "Release Ana's six."
+        }
+      ],
+      "interrupts": [
+        "Refund holds if auction is canceled."
+      ],
+      "tests": [
+        "Close at seven and verify Bo owns the map with three coins left.",
+        "Match six exactly and leave Ana leading."
+      ]
+    }
   },
   {
     "id": "roll-and-move",
@@ -15773,7 +19920,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How does overshooting work?",
+      "options": [
+        "Stay put for suspense but lengthen endings.",
+        "Bounce back for movement but complicate counts."
+      ],
+      "steps": [
+        "Number spaces zero through twenty.",
+        "Roll one six sided die.",
+        "Move exactly the rolled distance if it fits."
+      ],
+      "cases": [
+        {
+          "when": "A runner at seventeen rolls three",
+          "then": "Finish the race."
+        },
+        {
+          "when": "A runner at ten rolls five",
+          "then": "Advance to fifteen."
+        }
+      ],
+      "interrupts": [
+        "Consume overshooting rolls without moving."
+      ],
+      "tests": [
+        "Roll two from eighteen and finish.",
+        "Roll three there and remain eighteen."
+      ]
+    }
   },
   {
     "id": "hidden-role",
@@ -15802,7 +19978,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How do players share one device privately?",
+      "options": [
+        "Use covered handoffs for secrecy but add taps.",
+        "Use separate screens for privacy but require devices."
+      ],
+      "steps": [
+        "Shuffle one saboteur among five role cards.",
+        "Show each only after its owner's confirmation.",
+        "Give saboteur a private bridge sabotage goal."
+      ],
+      "cases": [
+        {
+          "when": "Owner closes role",
+          "then": "Replace all details with handoff screen."
+        },
+        {
+          "when": "Next player confirms",
+          "then": "Reveal only their role."
+        }
+      ],
+      "interrupts": [
+        "Mask roles on focus loss."
+      ],
+      "tests": [
+        "Deal five and verify one sabotage objective.",
+        "Return from background during handoff and see no role."
+      ]
+    }
   },
   {
     "id": "bluffing",
@@ -15831,7 +20036,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What does a failed challenge cost?",
+      "options": [
+        "Penalize wrong calls for tension but deter cautious players.",
+        "Allow free calls for scrutiny but discourage bluffing."
+      ],
+      "steps": [
+        "Let a player claim a face down pair.",
+        "Delay two points until rivals pass or challenge.",
+        "Reveal challenged cards together."
+      ],
+      "cases": [
+        {
+          "when": "Ranks match",
+          "then": "Award two and deduct one from challenger."
+        },
+        {
+          "when": "Ranks differ",
+          "then": "Deduct one from claimant and deny reward."
+        }
+      ],
+      "interrupts": [
+        "Close challenges once scored."
+      ],
+      "tests": [
+        "Challenge matching eights and lose one.",
+        "Challenge eight and nine and deny both claim points."
+      ]
+    }
   },
   {
     "id": "victory-points",
@@ -15860,7 +20094,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Do shared tracks earn points twice?",
+      "options": [
+        "Score distinct segments for fairness but require ownership tracking.",
+        "Score each route separately for simplicity but favor overlap."
+      ],
+      "steps": [
+        "Prepare two completed routes of three segments sharing one.",
+        "Pay one per distinct completed segment.",
+        "Add two per distinct connected destination pair."
+      ],
+      "cases": [
+        {
+          "when": "Both routes connect",
+          "then": "Count five track points."
+        },
+        {
+          "when": "Two distinct pairs connect",
+          "then": "Add four more."
+        }
+      ],
+      "interrupts": [
+        "Exclude unfinished routes before merging tracks."
+      ],
+      "tests": [
+        "Finish both and total nine.",
+        "Submit a duplicate route record and keep nine."
+      ]
+    }
   },
   {
     "id": "kingmaking",
@@ -15889,7 +20152,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Can a distant third choose the champion?",
+      "options": [
+        "Block final gifts for independence but limit alliances.",
+        "Hide scores for suspense but reduce informed strategy."
+      ],
+      "steps": [
+        "Set scores to ten nine and three with one turn left.",
+        "Offer ordinary two point gifts before finale.",
+        "Disable direct transfers in final scoring."
+      ],
+      "cases": [
+        {
+          "when": "Third offers two to second",
+          "then": "Reject the gift."
+        },
+        {
+          "when": "Third offers two to first",
+          "then": "Reject that too."
+        }
+      ],
+      "interrupts": [
+        "Clear pending gifts when finale starts."
+      ],
+      "tests": [
+        "Try both recipients and see first win with ten.",
+        "Send two one round earlier and allow the ordinary gift."
+      ]
+    }
   },
   {
     "id": "note-chart",
@@ -15918,7 +20210,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should cues follow tempo changes?",
+      "options": [
+        "Map beats through tempo segments for accuracy but require markers.",
+        "Place by ear for flexibility but risk drift."
+      ],
+      "steps": [
+        "Chart four beats at 120 then four at sixty per minute.",
+        "Anchor beat one at song start.",
+        "Assign kick to left and snare to right using drum timestamps."
+      ],
+      "cases": [
+        {
+          "when": "Beat five starts",
+          "then": "Show its cue at two seconds."
+        },
+        {
+          "when": "Beat eight starts",
+          "then": "Show its cue at five seconds."
+        }
+      ],
+      "interrupts": [
+        "Rebuild timestamps after tempo edits."
+      ],
+      "tests": [
+        "Replay last four hits and align cues at two three four and five seconds.",
+        "Check beat six and reject a cue at 2.5 seconds."
+      ]
+    }
   },
   {
     "id": "timing-window",
@@ -15947,7 +20268,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How forgiving are beginner taps?",
+      "options": [
+        "Widen early allowance for anticipation but bias timing.",
+        "Use symmetric limits for clarity but punish eager taps."
+      ],
+      "steps": [
+        "Place a beginner note at 1000 milliseconds.",
+        "Accept up to 120 milliseconds early.",
+        "Close after eighty milliseconds late."
+      ],
+      "cases": [
+        {
+          "when": "A tap lands at 880 milliseconds",
+          "then": "Accept the early edge."
+        },
+        {
+          "when": "A tap lands at 1080 milliseconds",
+          "then": "Accept the late edge."
+        }
+      ],
+      "interrupts": [
+        "Consume only the first accepted tap."
+      ],
+      "tests": [
+        "Tap at 881 and 1079 in separate runs and hit.",
+        "Tap at 879 and 1081 and miss."
+      ]
+    }
   },
   {
     "id": "judgment-tier",
@@ -15976,7 +20326,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Who owns a timing boundary?",
+      "options": [
+        "Give exact edges to better grades for generosity but favor precision rounding.",
+        "Use strict edges for challenge but frustrate near hits."
+      ],
+      "steps": [
+        "Measure absolute error in milliseconds.",
+        "Grade through thirty perfect then through eighty good.",
+        "Assign one remaining miss otherwise."
+      ],
+      "cases": [
+        {
+          "when": "Error is thirty",
+          "then": "Award perfect."
+        },
+        {
+          "when": "Error is 31",
+          "then": "Award good."
+        }
+      ],
+      "interrupts": [
+        "Retire graded notes before timeout checks."
+      ],
+      "tests": [
+        "Compare early and late twenty and receive perfect twice.",
+        "Hit exactly eighty and receive only good."
+      ]
+    }
   },
   {
     "id": "hold-note",
@@ -16005,7 +20384,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What survives an early release?",
+      "options": [
+        "Credit completed portions for fairness but track segments.",
+        "Require entire hold for simplicity but punish slips."
+      ],
+      "steps": [
+        "Chart a four second hold with round head and square tail.",
+        "Pay one point on press and each completed interior second.",
+        "Pay one more for a correct release at four seconds."
+      ],
+      "cases": [
+        {
+          "when": "Press starts on time",
+          "then": "Light the ribbon."
+        },
+        {
+          "when": "Release follows the second tick",
+          "then": "Keep three points."
+        }
+      ],
+      "interrupts": [
+        "Cancel future ticks after release."
+      ],
+      "tests": [
+        "Hold through tail and earn five.",
+        "Release halfway and receive no tail point."
+      ]
+    }
   },
   {
     "id": "note-density",
@@ -16034,7 +20442,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How busy can the chorus become?",
+      "options": [
+        "Alternate bursts and rests for contrast but raise peak strain.",
+        "Spread inputs evenly for comfort but flatten accents."
+      ],
+      "steps": [
+        "Chart sixteen seconds normally at two taps per second.",
+        "Replace two separate two second measures with six taps per second.",
+        "Separate bursts by a quiet measure."
+      ],
+      "cases": [
+        {
+          "when": "A burst begins",
+          "then": "Present twelve taps across two seconds."
+        },
+        {
+          "when": "Regular measures resume",
+          "then": "Return to two per second."
+        }
+      ],
+      "interrupts": [
+        "Count simultaneous presses individually."
+      ],
+      "tests": [
+        "Measure peak six against average three per second.",
+        "Inspect transition and find no second above six."
+      ]
+    }
   },
   {
     "id": "syncopation",
@@ -16063,7 +20500,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Where should offbeat accents fall?",
+      "options": [
+        "Use alternating half beats for groove but challenge beginners.",
+        "Accent every subdivision for consistency but crowd the rhythm."
+      ],
+      "steps": [
+        "Play bass every 500 milliseconds.",
+        "Insert taps halfway after beats one and three.",
+        "Repeat over four beat bars."
+      ],
+      "cases": [
+        {
+          "when": "First bass sounds",
+          "then": "Place tap 250 milliseconds later."
+        },
+        {
+          "when": "Second bass sounds",
+          "then": "Leave the following gap empty."
+        }
+      ],
+      "interrupts": [
+        "Scale both layers together during practice."
+      ],
+      "tests": [
+        "At half speed hear the first tap 500 milliseconds after bass.",
+        "Inspect beat two and see no extra accent."
+      ]
+    }
   },
   {
     "id": "combo-counter",
@@ -16092,7 +20558,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How many streak steps does a chord give?",
+      "options": [
+        "Count complete chords for fairness but hide partial success.",
+        "Count keys individually for excitement but inflate dense sections."
+      ],
+      "steps": [
+        "Start with a streak of five.",
+        "Group three simultaneous notes.",
+        "Wait for the group window to close."
+      ],
+      "cases": [
+        {
+          "when": "All three land",
+          "then": "Advance to six."
+        },
+        {
+          "when": "One member misses",
+          "then": "Reset to zero."
+        }
+      ],
+      "interrupts": [
+        "Resolve each group identity once."
+      ],
+      "tests": [
+        "Complete two chords and see seven.",
+        "Miss two members together and emit one reset."
+      ]
+    }
   },
   {
     "id": "score-multiplier",
@@ -16121,7 +20616,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which hit earns double points?",
+      "options": [
+        "Double after qualification for clarity but delay payoff.",
+        "Include the threshold hit for excitement but complicate previews."
+      ],
+      "steps": [
+        "Value accurate taps at ten.",
+        "Read current streak before awarding.",
+        "Double when prior streak is at least twenty."
+      ],
+      "cases": [
+        {
+          "when": "The twentieth lands",
+          "then": "Award ten."
+        },
+        {
+          "when": "The next lands",
+          "then": "Award twenty."
+        }
+      ],
+      "interrupts": [
+        "Clear multiplier immediately on a miss."
+      ],
+      "tests": [
+        "Hit 21 in succession and total 220.",
+        "Miss after twenty and earn ten on return."
+      ]
+    }
   },
   {
     "id": "full-combo",
@@ -16150,7 +20674,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What qualifies for the clean song emblem?",
+      "options": [
+        "Require every head and tail for rigor but punish late slips.",
+        "Allow one recovery for accessibility but dilute distinction."
+      ],
+      "steps": [
+        "Chart twelve taps and one sustained note.",
+        "Track misses across all fourteen required judgments.",
+        "Evaluate after final release."
+      ],
+      "cases": [
+        {
+          "when": "All succeed",
+          "then": "Show the clean run emblem."
+        },
+        {
+          "when": "Any required judgment fails",
+          "then": "Withhold it."
+        }
+      ],
+      "interrupts": [
+        "Discard abandoned run records."
+      ],
+      "tests": [
+        "Complete all fourteen accurately and see the emblem.",
+        "Miss only the tail and see none."
+      ]
+    }
   },
   {
     "id": "life-gauge",
@@ -16179,7 +20732,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which result wins on a fatal last miss?",
+      "options": [
+        "Check depletion first for consistency but deny last second finishes.",
+        "Prefer completion for generosity but weaken danger."
+      ],
+      "steps": [
+        "Start at forty life capped at forty.",
+        "Drain ten per miss and restore two per hit.",
+        "Check zero before song completion."
+      ],
+      "cases": [
+        {
+          "when": "Four straight misses land",
+          "then": "End in failure."
+        },
+        {
+          "when": "A hit lands at thirty",
+          "then": "Raise to 32."
+        }
+      ],
+      "interrupts": [
+        "Lock terminal results against later callbacks."
+      ],
+      "tests": [
+        "Miss four opening taps and stop early.",
+        "Reach zero exactly on final tap and receive failure alone."
+      ]
+    }
   },
   {
     "id": "call-and-response",
@@ -16208,7 +20790,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When can an echo score?",
+      "options": [
+        "Separate demonstration and reply for clarity but increase waiting.",
+        "Overlap phrases for flow but obscure ownership."
+      ],
+      "steps": [
+        "Play two four beat measures alone.",
+        "Record drum lane and offset for each strike.",
+        "Open identical lanes for the next two measures."
+      ],
+      "cases": [
+        {
+          "when": "An echo matches lane and beat",
+          "then": "Award one point."
+        },
+        {
+          "when": "A demo tap arrives",
+          "then": "Ignore it."
+        }
+      ],
+      "interrupts": [
+        "Clear held inputs at the transition."
+      ],
+      "tests": [
+        "Copy six demonstrated hits and score six.",
+        "Press all six only during playback and score zero."
+      ]
+    }
   },
   {
     "id": "lap-system",
@@ -16237,7 +20848,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What proves a full circuit?",
+      "options": [
+        "Check ordered gates for fairness but require course markup.",
+        "Check distance alone for simplicity but permit shortcuts."
+      ],
+      "steps": [
+        "Set three laps with east then west checkpoints.",
+        "Arm finish only after both forward crossings.",
+        "Credit one lap at the next forward finish."
+      ],
+      "cases": [
+        {
+          "when": "A valid finish occurs",
+          "then": "Reset gate progress."
+        },
+        {
+          "when": "Lap three completes",
+          "then": "Stop race timing."
+        }
+      ],
+      "interrupts": [
+        "Ignore reverse finish crossings."
+      ],
+      "tests": [
+        "Drive three ordered circuits and finish.",
+        "Reverse over the line twice and earn no lap."
+      ]
+    }
   },
   {
     "id": "qualifying-round",
@@ -16266,7 +20906,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which lap decides grid order?",
+      "options": [
+        "Take fastest valid time for pace but reward risky retries.",
+        "Average valid laps for consistency but punish traffic."
+      ],
+      "steps": [
+        "Give each driver three runs.",
+        "Invalidate runs missing a gate.",
+        "Sort by lowest remaining time."
+      ],
+      "cases": [
+        {
+          "when": "A driver posts 62 then sixty seconds",
+          "then": "Keep sixty."
+        },
+        {
+          "when": "A 58 second cut follows",
+          "then": "Ignore it."
+        }
+      ],
+      "interrupts": [
+        "Place drivers without valid runs at rear."
+      ],
+      "tests": [
+        "Compare valid sixty against 61 and start sixty ahead.",
+        "Cut to 57 against valid 59 and remain behind."
+      ]
+    }
   },
   {
     "id": "salary-cap",
@@ -16295,7 +20964,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which commitments count against payroll?",
+      "options": [
+        "Include signed offers for certainty but tie up space.",
+        "Count active players only for flexibility but risk overspending."
+      ],
+      "steps": [
+        "Set annual cap to 100 credits.",
+        "Commit 92 to contracts.",
+        "Preview postdeal space before signing."
+      ],
+      "cases": [
+        {
+          "when": "A recruit asks eight",
+          "then": "Show zero remaining."
+        },
+        {
+          "when": "A recruit asks nine",
+          "then": "Disable acceptance."
+        }
+      ],
+      "interrupts": [
+        "Release incomplete offers on cancellation."
+      ],
+      "tests": [
+        "Sign for eight and see payroll 100.",
+        "Try nine and keep payroll 92."
+      ]
+    }
   },
   {
     "id": "player-scouting",
@@ -16324,7 +21022,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How quickly does scouting narrow uncertainty?",
+      "options": [
+        "Use unique matches for credibility but delay certainty.",
+        "Accept repeat reviews for convenience but overstate confidence."
+      ],
+      "steps": [
+        "List a youth midfielder between forty and eighty skill.",
+        "Record observed fixture identities.",
+        "Narrow both ends by five per new neutral report while width permits."
+      ],
+      "cases": [
+        {
+          "when": "First match is logged",
+          "then": "Show 45 through 75."
+        },
+        {
+          "when": "Second distinct match arrives",
+          "then": "Show fifty through seventy."
+        }
+      ],
+      "interrupts": [
+        "Ignore repeated fixture reports."
+      ],
+      "tests": [
+        "Observe three distinct matches and see 55 through 65.",
+        "Review match one twice and narrow only once."
+      ]
+    }
   },
   {
     "id": "season-mode",
@@ -16353,7 +21080,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should the last playoff place be decided?",
+      "options": [
+        "Use goal difference for speed but reward blowouts.",
+        "Play a decider for drama but extend the calendar."
+      ],
+      "steps": [
+        "Run six clubs through ten league games each.",
+        "Rank by points then goal difference then published seed.",
+        "Pair first against fourth and second against third."
+      ],
+      "cases": [
+        {
+          "when": "Fourth and fifth tie on points",
+          "then": "Advance better difference."
+        },
+        {
+          "when": "Semifinals end",
+          "then": "Send winners to final."
+        }
+      ],
+      "interrupts": [
+        "Delay seeding until postponed matches finish."
+      ],
+      "tests": [
+        "Tie on points at plus three and plus one and advance plus three.",
+        "Tie on both and select only earlier seed."
+      ]
+    }
   },
   {
     "id": "stalker-enemy",
@@ -16382,7 +21138,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Where must the immortal hunter stop?",
+      "options": [
+        "Respect refuge boundaries for reliable respite but invite camping.",
+        "Allow brief incursions for pressure but weaken safety."
+      ],
+      "steps": [
+        "Place one invulnerable hunter near a chapel.",
+        "Send it toward noises within twenty meters.",
+        "Exclude marked refuge floors from pursuit."
+      ],
+      "cases": [
+        {
+          "when": "The player slams a door",
+          "then": "Investigate its location."
+        },
+        {
+          "when": "The player enters chapel",
+          "then": "Stop at the threshold."
+        }
+      ],
+      "interrupts": [
+        "Forget stale noise after ten seconds."
+      ],
+      "tests": [
+        "Run inside during pursuit and see no crossing.",
+        "Strike the hunter repeatedly and observe no death."
+      ]
+    }
   },
   {
     "id": "jump-scare",
@@ -16411,7 +21196,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How often should the shutter surprise fire?",
+      "options": [
+        "Trigger once per save for impact but lose repeat scares.",
+        "Reset per visit for replay but become predictable."
+      ],
+      "steps": [
+        "Build a quiet twelve meter hallway.",
+        "Arm a shutter after eight meters.",
+        "Trigger on the next forward crossing of the ten meter line."
+      ],
+      "cases": [
+        {
+          "when": "A visitor crosses armed line",
+          "then": "Snap shutter open and mark spent."
+        },
+        {
+          "when": "A visitor walks back",
+          "then": "Keep shutter silent."
+        }
+      ],
+      "interrupts": [
+        "Save spent state before playback."
+      ],
+      "tests": [
+        "Walk the corridor and hear one snap.",
+        "Reload beyond the shutter then backtrack without another snap."
+      ]
+    }
   },
   {
     "id": "lane-defense",
@@ -16440,7 +21254,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which lane deserves a warning?",
+      "options": [
+        "Count incoming enemies per lane for accuracy but track transfers.",
+        "Flash all lanes for simplicity but hide threats."
+      ],
+      "steps": [
+        "Build three defended rows.",
+        "Queue attackers four seconds before entry.",
+        "Light rows with pending enemies."
+      ],
+      "cases": [
+        {
+          "when": "A raider changes lanes",
+          "then": "Move its warning count."
+        },
+        {
+          "when": "A row has no incoming units",
+          "then": "Extinguish its lamp."
+        }
+      ],
+      "interrupts": [
+        "Remove canceled spawns from counts."
+      ],
+      "tests": [
+        "Switch one raider from top to bottom and see bottom alone lit.",
+        "Move one of two and keep both lamps lit."
+      ]
+    }
   },
   {
     "id": "auto-battler",
@@ -16469,7 +21312,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How reliable is the opening target preview?",
+      "options": [
+        "Lock nearest targets for predictability but limit adaptation.",
+        "Reevaluate immediately for flexibility but risk preview drift."
+      ],
+      "steps": [
+        "Place two fighters opposite two staggered enemies.",
+        "Draw lines to nearest foe by tile distance.",
+        "Lock formation and first attacks on start."
+      ],
+      "cases": [
+        {
+          "when": "Front fighter swaps back",
+          "then": "Recompute both preview lines."
+        },
+        {
+          "when": "First strike finishes",
+          "then": "Resume autonomous targeting."
+        }
+      ],
+      "interrupts": [
+        "Reassign dead targets before attacking."
+      ],
+      "tests": [
+        "Swap ranks and verify opening strikes match refreshed lines.",
+        "Drag during combat and keep formation locked."
+      ]
+    }
   },
   {
     "id": "monster-collecting",
@@ -16498,7 +21370,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Where do spare captures live?",
+      "options": [
+        "Send extras to reserves for flexibility but add management.",
+        "Require release for scarcity but discard discoveries."
+      ],
+      "steps": [
+        "Limit active party to three.",
+        "Register species on first capture.",
+        "Give each captured creature a separate role slot."
+      ],
+      "cases": [
+        {
+          "when": "A duplicate joins",
+          "then": "Allow a defensive build alongside attacker."
+        },
+        {
+          "when": "Party fills",
+          "then": "Send later catches to reserve."
+        }
+      ],
+      "interrupts": [
+        "Reject capture before spending bait if reserve also fills."
+      ],
+      "tests": [
+        "Catch a fourth and see one reserve entry.",
+        "Catch duplicate and keep one species entry."
+      ]
+    }
   },
   {
     "id": "endless-runner",
@@ -16527,7 +21428,36 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How much clearance must consecutive hurdles leave?",
+      "options": [
+        "Validate reachable paths for fairness but reject layouts.",
+        "Use fixed gaps for speed but reduce variety."
+      ],
+      "steps": [
+        "Cap speed at ten meters per second.",
+        "Allow one second airborne plus half a second to recover.",
+        "Keep mandatory launch points at least fifteen meters apart across groups."
+      ],
+      "cases": [
+        {
+          "when": "A seam passes validation",
+          "then": "Append the group."
+        },
+        {
+          "when": "A collision occurs",
+          "then": "End the run."
+        }
+      ],
+      "interrupts": [
+        "Replace impossible joins with flat track."
+      ],
+      "tests": [
+        "Clear paired hurdles fifteen meters apart at top speed.",
+        "Reject a forced second launch at fourteen meters."
+      ]
+    }
   },
   {
     "id": "time-trial",
@@ -16556,6 +21486,35 @@
         "reviewed": "2026-12-18"
       }
     },
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which runs deserve records?",
+      "options": [
+        "Require all gates for fairness but penalize missed turns.",
+        "Add time penalties for continuity but allow shortcuts."
+      ],
+      "steps": [
+        "Place four ordered checkpoints on a sprint.",
+        "Start timing when leaving the pad.",
+        "Compare valid finish times against best."
+      ],
+      "cases": [
+        {
+          "when": "All gates register",
+          "then": "Save a faster time."
+        },
+        {
+          "when": "Gate three is skipped",
+          "then": "Mark finish invalid."
+        }
+      ],
+      "interrupts": [
+        "Restart clears gate progress and clock."
+      ],
+      "tests": [
+        "Beat sixty seconds with 58 through every gate and update record.",
+        "Cut to fifty without gate three and retain 58."
+      ]
+    }
   }
 ]

@@ -60,7 +60,7 @@ In [graph.json](data/graph.json), key a node by the existing term ID. The vocabu
 
 Add a reverse edge only if its direction has its own useful explanation. A neutral `related` ID in a term file does not create an edge. When a game illustrates a neighbor, keep its example on that neighbor. Never transfer a claim about a mechanic just because a path exists.
 
-Reuse a technique when the engine integration is shared. A technique has a `title` and an `engines` object with `unity`, `unreal` and `godot` entries. Each needs practical `advice` and a supporting HTTPS documentation `url`. Keep assumptions about components explicit. Prefer a missing technique to an invented engine feature.
+Reuse a technique when the engine integration is shared. A technique has a `title` and an `engines` object with `unity`, `unreal`, `godot`, `threejs`, `bevy` and `custom` entries. Each needs practical `advice` and a supporting HTTPS documentation `url`. Keep assumptions about components explicit. Prefer a missing technique to an invented engine feature.
 
 Test `python gamedev.py graph "player phrase" --json`, an exception and a path in both directions. Check an ambiguous phrase too. Run the checks below, open any new sources and update the graph's top-level `reviewed` date after reviewing the graph. The graph has one review date independent of term and game dates. Incomplete catalogs can still use search and plans. The published database should cover every term.
 

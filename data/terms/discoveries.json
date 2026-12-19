@@ -22,7 +22,36 @@
     "examples": [
       "battle-for-wesnoth"
     ],
-    "reviewed": "2026-12-17"
+    "reviewed": "2026-12-17",
+    "plan": {
+      "question": "Who can see a disappearing enemy?",
+      "options": [
+        "Share live sight across allies for coordination but track overlap.",
+        "Use individual sight for tension but complicate commands."
+      ],
+      "steps": [
+        "Give two scouts overlapping four tile vision.",
+        "Update old and new tile counts on movement.",
+        "Use positive team counts for targeting and map markers."
+      ],
+      "cases": [
+        {
+          "when": "One scout leaves",
+          "then": "Retain targets covered by the other."
+        },
+        {
+          "when": "Last observer falls",
+          "then": "Hide enemy immediately."
+        }
+      ],
+      "interrupts": [
+        "Clear selected outlines and pending locks on sight loss."
+      ],
+      "tests": [
+        "Move one observer away and still target a shared enemy.",
+        "Remove both and see no moving marker or target."
+      ]
+    }
   },
   {
     "id": "shroud",
@@ -46,7 +75,36 @@
     "examples": [
       "battle-for-wesnoth"
     ],
-    "reviewed": "2026-12-17"
+    "reviewed": "2026-12-17",
+    "plan": {
+      "question": "What survives a scouting trip?",
+      "options": [
+        "Remember terrain snapshots for secrecy but show stale roads.",
+        "Refresh known ground for convenience but reveal changes."
+      ],
+      "steps": [
+        "Start each side with blank tiles.",
+        "Reveal terrain within three steps.",
+        "Save discovered cells and last seen terrain per side."
+      ],
+      "cases": [
+        {
+          "when": "A scout withdraws",
+          "then": "Keep recorded ground."
+        },
+        {
+          "when": "A distant bridge collapses",
+          "then": "Retain its old appearance until revisited."
+        }
+      ],
+      "interrupts": [
+        "Reload only the owning side's discoveries."
+      ],
+      "tests": [
+        "Return to the bridge and see the collapse.",
+        "Explore as Red and keep Blue's remote map blank."
+      ]
+    }
   },
   {
     "id": "elimination-race",
@@ -68,7 +126,36 @@
     "examples": [
       "super-tux-kart"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which crossing eliminates the trailer?",
+      "options": [
+        "Use leader lap boundaries for pace but cut short close finishes.",
+        "Wait for all finishers for certainty but permit delays."
+      ],
+      "steps": [
+        "Start four cars on a loop.",
+        "Snapshot progress at each new leading lap.",
+        "Break distance ties by previous gate order."
+      ],
+      "cases": [
+        {
+          "when": "A boundary arrives",
+          "then": "Remove the last eligible car."
+        },
+        {
+          "when": "Only one remains",
+          "then": "Declare it winner."
+        }
+      ],
+      "interrupts": [
+        "Switch eliminated drivers to spectators immediately."
+      ],
+      "tests": [
+        "Cross three distinct boundaries and retain one car.",
+        "Cross the same boundary side by side and eliminate one."
+      ]
+    }
   },
   {
     "id": "grand-prix",
@@ -90,7 +177,36 @@
     "examples": [
       "super-tux-kart"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How are equal series totals settled?",
+      "options": [
+        "Prefer final race placing for drama but weight the finale.",
+        "Count wins for consistency but require deeper ties."
+      ],
+      "steps": [
+        "Run three races for three drivers.",
+        "Pay five three and one by finish.",
+        "Store points with each completed race identity."
+      ],
+      "cases": [
+        {
+          "when": "A new result arrives",
+          "then": "Add its points."
+        },
+        {
+          "when": "Totals tie after race three",
+          "then": "Rank better finale finish higher."
+        }
+      ],
+      "interrupts": [
+        "Ignore replayed result messages."
+      ],
+      "tests": [
+        "Finish first second third and total nine.",
+        "Give a rival second, third and first for nine points and rank that rival ahead on the final win."
+      ]
+    }
   },
   {
     "term": "Card upgrade",
@@ -112,7 +228,36 @@
       "vault-of-the-void",
       "across-the-obelisk"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which card copy receives the improvement?",
+      "options": [
+        "Attach a local discount for precision but track instances.",
+        "Upgrade the whole family for ease but amplify duplicates."
+      ],
+      "steps": [
+        "Deal two identical three mana sparks.",
+        "Preview one selected spark at two mana.",
+        "Store its discount against its owned identity."
+      ],
+      "cases": [
+        {
+          "when": "Player confirms",
+          "then": "Change only selected cost."
+        },
+        {
+          "when": "Player cancels",
+          "then": "Leave both prices unchanged."
+        }
+      ],
+      "interrupts": [
+        "Invalidate preview if selected card leaves deck."
+      ],
+      "tests": [
+        "Upgrade first spark and draw costs two and three.",
+        "Count deck after upgrade and find exactly two sparks."
+      ]
+    }
   },
   {
     "id": "local-co-op",
@@ -138,7 +283,36 @@
       "overcooked-2",
       "unrailed"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What happens when a controller drops?",
+      "options": [
+        "Reserve the character for continuity but occupy a slot.",
+        "Release instantly for substitution but lose ownership."
+      ],
+      "steps": [
+        "Offer two console team slots.",
+        "Join with an unused controller.",
+        "Bind movement to the corresponding hero."
+      ],
+      "cases": [
+        {
+          "when": "Second pad joins",
+          "then": "Activate hero two."
+        },
+        {
+          "when": "That pad disconnects",
+          "then": "Freeze hero two and reserve slot."
+        }
+      ],
+      "interrupts": [
+        "Rebind on reconnect or release on explicit leave."
+      ],
+      "tests": [
+        "Move each stick independently and observe its own hero.",
+        "Press join twice on one pad and retain one player."
+      ]
+    }
   },
   {
     "id": "split-screen",
@@ -162,7 +336,36 @@
     "examples": [
       "it-takes-two"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should two personal views share a screen?",
+      "options": [
+        "Split vertically for height but narrow peripheral vision.",
+        "Split horizontally for width but reduce vertical reach."
+      ],
+      "steps": [
+        "Divide a 1920 pixel display into two equal widths.",
+        "Follow one character per camera.",
+        "Clip prompts to the owning viewport."
+      ],
+      "cases": [
+        {
+          "when": "Hero two enters a shop",
+          "then": "Show shopping controls on right only."
+        },
+        {
+          "when": "Player two leaves",
+          "then": "Expand left camera to full width."
+        }
+      ],
+      "interrupts": [
+        "Discard unused camera and prompt bindings."
+      ],
+      "tests": [
+        "Separate heroes and see two independent 960 pixel views.",
+        "Rejoin after leaving and see exactly two cameras."
+      ]
+    }
   },
   {
     "id": "asymmetric-co-op",
@@ -188,7 +391,36 @@
       "deep-rock-galactic",
       "we-were-here"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Which partner knows the lock combination?",
+      "options": [
+        "Separate clue and controls for communication but require coordination.",
+        "Share hints for accessibility but reduce dependence."
+      ],
+      "steps": [
+        "Show the reader star moon sun.",
+        "Give only the operator matching buttons.",
+        "Advance one slot per correct press."
+      ],
+      "cases": [
+        {
+          "when": "Moon follows star",
+          "then": "Light two slots."
+        },
+        {
+          "when": "Sun completes sequence",
+          "then": "Release the door."
+        }
+      ],
+      "interrupts": [
+        "Reset progress on errors and restore roles on retry."
+      ],
+      "tests": [
+        "Relay all three and open the exit.",
+        "Press star sun and see zero lit slots."
+      ]
+    }
   },
   {
     "term": "Production chain",
@@ -211,7 +443,36 @@
       "shapez-2",
       "mindustry"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "When can a machine spend inputs?",
+      "options": [
+        "Reserve output first for safety but propagate stalls.",
+        "Allow floor overflow for speed but risk clutter."
+      ],
+      "steps": [
+        "Smelt two ore per plate.",
+        "Assemble three plates into one engine part.",
+        "Reserve one output slot per machine before spending inputs and feed plates singly into a three plate assembly tray."
+      ],
+      "cases": [
+        {
+          "when": "Six ore pass through",
+          "then": "Produce one part."
+        },
+        {
+          "when": "Part buffer fills",
+          "then": "Keep collecting plates in the tray but block assembly until unloading."
+        }
+      ],
+      "interrupts": [
+        "Refund unfinished reservations on dismantling."
+      ],
+      "tests": [
+        "Feed twelve ore and unload twice for two parts.",
+        "Block final output and preserve the next three plates."
+      ]
+    }
   },
   {
     "term": "Conveyor belt",
@@ -234,7 +495,36 @@
       "shapez-2",
       "mindustry"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How should belts handle a blocked junction?",
+      "options": [
+        "Advance leaders first for spacing but require ordering.",
+        "Stop the entire lane for simplicity but waste gaps."
+      ],
+      "steps": [
+        "Run boxes two meters per second.",
+        "Require one meter between centers.",
+        "Clamp followers behind updated leaders."
+      ],
+      "cases": [
+        {
+          "when": "A leader stops at meter five",
+          "then": "Hold next box at four."
+        },
+        {
+          "when": "Receiver accepts",
+          "then": "Transfer the leading box once."
+        }
+      ],
+      "interrupts": [
+        "Keep ownership upstream on rejection."
+      ],
+      "tests": [
+        "Release a queue and count each box once.",
+        "Advance a long tick into blockage and preserve one meter spacing."
+      ]
+    }
   },
   {
     "term": "Grid snapping",
@@ -253,7 +543,36 @@
     "examples": [
       "dyson-sphere-program"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Where is the snapping origin?",
+      "options": [
+        "Round locally for rotated grids but require transforms.",
+        "Round world positions for speed but restrict rotation."
+      ],
+      "steps": [
+        "Anchor two meter tiles at the workshop entrance.",
+        "Convert pointer to local meters.",
+        "Round to nearest tile with ties toward positive coordinates."
+      ],
+      "cases": [
+        {
+          "when": "Pointer reaches local three meters",
+          "then": "Preview center at four."
+        },
+        {
+          "when": "A two tile shed rotates",
+          "then": "Check both newly covered cells."
+        }
+      ],
+      "interrupts": [
+        "Cancel placement on occupied footprints."
+      ],
+      "tests": [
+        "Rotate grid and verify local 2.8 snaps to two.",
+        "Block only the rotated rear tile and refuse placement."
+      ]
+    }
   },
   {
     "term": "Tactical pause",
@@ -273,7 +592,36 @@
     "examples": [
       "ftl"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "What can change during tactical pause?",
+      "options": [
+        "Queue validated orders for planning but handle stale targets.",
+        "Allow inspection alone for simplicity but limit tactics."
+      ],
+      "steps": [
+        "Freeze a duel with a projectile in flight.",
+        "Keep selection and command input active.",
+        "Store one order per selected fighter."
+      ],
+      "cases": [
+        {
+          "when": "Player waits ten seconds",
+          "then": "Projectile stays fixed."
+        },
+        {
+          "when": "Play resumes",
+          "then": "Revalidate and dispatch legal orders once."
+        }
+      ],
+      "interrupts": [
+        "Discard commands for removed units."
+      ],
+      "tests": [
+        "Pause and queue movement then resume to see one departure.",
+        "Remove a target before resume and spend no attack."
+      ]
+    }
   },
   {
     "term": "Oxygen meter",
@@ -292,7 +640,36 @@
     "examples": [
       "subnautica"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "How much air remains on warning?",
+      "options": [
+        "Warn at fixed reserve for clarity but ignore distance.",
+        "Estimate return time for relevance but require route estimates."
+      ],
+      "steps": [
+        "Fill a sixty unit tank.",
+        "Spend two per submerged second.",
+        "Restore five per breathable second."
+      ],
+      "cases": [
+        {
+          "when": "Air reaches ten",
+          "then": "Flash the gauge."
+        },
+        {
+          "when": "Air reaches zero",
+          "then": "Start emergency ascent."
+        }
+      ],
+      "interrupts": [
+        "Stop drainage inside air pockets."
+      ],
+      "tests": [
+        "Dive 25 seconds and see ten remaining.",
+        "Refill for a minute and never exceed sixty."
+      ]
+    }
   },
   {
     "term": "Recipe discovery",
@@ -311,6 +688,35 @@
     "examples": [
       "raft"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "plan": {
+      "question": "Does learning require keeping the sample?",
+      "options": [
+        "Save recipe knowledge independently for permanence but track unlocks.",
+        "Require a reference item for immersion but occupy inventory."
+      ],
+      "steps": [
+        "Offer rope research at a table.",
+        "Study one vine for five seconds.",
+        "Add rope identity to learned recipes on completion."
+      ],
+      "cases": [
+        {
+          "when": "Study succeeds",
+          "then": "Refresh the craft list."
+        },
+        {
+          "when": "Vine is removed later",
+          "then": "Keep rope visible."
+        }
+      ],
+      "interrupts": [
+        "Cancel unfinished study on departure."
+      ],
+      "tests": [
+        "Finish then discard vines and still find rope.",
+        "Repeat study and see one listing."
+      ]
+    }
   }
 ]

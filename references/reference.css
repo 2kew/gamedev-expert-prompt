@@ -24,14 +24,12 @@ p{margin:9px 0}
 .panel>.flag,#library>.flag,#handoff>.flag{margin-top:0}
 #observed,#library,#handoff{margin-top:24px}
 #stage{background:#08080d;position:relative;overflow:hidden;border-radius:18px;outline:1px solid var(--line)}
-#stage canvas{width:100%;aspect-ratio:16/9;display:block}
-#frameLabel,#dropLabel{position:absolute;top:14px;left:14px;background:#100e19d9;padding:6px 12px;border-radius:8px;font-size:.85rem}
 #dropLabel{inset:0;display:grid;place-items:center;pointer-events:none;outline:2px dashed var(--mint);outline-offset:-12px;font-size:1.1rem}
 #timeline{margin:12px 0;gap:9px}
 #timeline input{flex:1;min-width:80px;accent-color:var(--mint)}
 #time{font-variant-numeric:tabular-nums}
 .actions,#suggest{gap:9px;margin-top:16px}
-button,input,textarea,select{font:inherit;color:inherit;border:1px solid #4b475f;border-radius:10px;min-height:44px;background:#242332;padding:10px 14px}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid #817b98;border-radius:10px;min-height:44px;background:#242332;padding:10px 14px}
 button,select{cursor:pointer}
 button{font-weight:600;font-size:.94rem}
 button:hover{border-color:var(--iris)}
@@ -53,5 +51,49 @@ dd{font-size:1.35rem;font-weight:600;margin:0;font-variant-numeric:tabular-nums}
 #sources small{display:block;color:var(--muted);margin:12px 0}
 #more{margin-top:18px}
 #handoff{margin-bottom:60px}
-@media(max-width:960px){.desk,#sources{grid-template-columns:1fr}nav{gap:14px}.top{margin-top:20px}}
+@media(max-width:1000px){.desk,#sources{grid-template-columns:1fr}nav{gap:14px}.top{margin-top:20px}}
 @media(max-width:600px){dl{grid-template-columns:1fr 1fr}.top>#export{display:none}header{gap:4px;padding:10px 0}nav{font-size:.86rem;gap:12px}.actions button{padding-inline:10px}article div button{margin:0}}
+
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:2;background:#111017;padding:10px}
+a,summary{display:inline-flex;align-items:center;min-height:44px}
+summary{display:list-item;cursor:pointer;color:var(--iris);padding:10px 0}
+details{margin:10px 0;border-top:1px solid var(--line)}
+button,input,select,textarea{max-width:100%;min-width:0}
+button:disabled{opacity:.6;cursor:default}
+dialog{border:1px solid var(--iris);border-radius:16px;background:var(--surface);max-width:94vw}
+dialog::backdrop{background:#08080dcc}
+dialog button,#handoff button{margin:4px 0}
+.picker{margin:0}
+#status,#frameLabel,#revision,#time,#range{font-variant-numeric:tabular-nums}
+#frameLabel,#revision{font-size:.9rem}
+#views{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;align-items:center;min-height:120px}
+#views:empty::before{content:'Drop a screenshot or video here';text-align:center;color:var(--muted)}
+#views canvas{display:block;max-height:54vh;max-width:100%;margin:auto;cursor:crosshair;touch-action:pan-y}
+#views figure{margin:0;min-width:0}
+figcaption{padding:8px 12px;font-weight:600;font-size:.86rem;color:var(--mint)}
+#timeline input[type=number]{width:7em;padding-inline:8px}
+#timeline input[type=range]{min-width:45%;padding:0}
+#crop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#crop input{display:block;width:100%;padding:6px}
+#crop button{grid-column:span 2}
+#cropError,#caution{color:#ffda98}
+#sequence,#results{margin-top:22px}
+progress{width:100%;accent-color:var(--mint)}
+#strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:8px;margin:14px 0}
+#strip button{padding:4px;display:grid;justify-items:center;font-variant-numeric:tabular-nums}
+#strip canvas{max-width:100%;max-height:90px}
+table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mint)}
+td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
+#hist{display:flex;gap:3px;height:60px;align-items:end;border-bottom:1px solid var(--muted)}
+#hist span{flex:1;background:var(--iris)}
+#handoff{overflow-wrap:anywhere}
+#snapshots button{margin-left:10px}
+@media(max-width:679px){
+  #views{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
+  #crop{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #timeline input[type=range]{flex-basis:100%}
+  table{font-size:.78rem}
+  td,th{padding-inline:2px}
+}

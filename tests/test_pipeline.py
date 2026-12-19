@@ -55,6 +55,21 @@ class PipelineTests(GraphCase):
                     locator="Motion chapter", observation=f"The fixture illustrates {term}.",
                     reviewed=self.today.isoformat())
 
+    def test_publisher_passages_are_separate_from_store_categories(self):
+        path = self.write_glossary()
+        prefix = "Steam snapshot 6acd6844, AppID 123, "
+        path.write_text(json.dumps([
+            dict(self.example("Foot IK"), locator=prefix + "Categories / Steam Cloud"),
+            dict(self.example("Input window"), locator=prefix + "About the game [0,5)"),
+            self.example("Hit pause"),
+        ]))
+        report = pipeline.queue(self.root, self.today)
+        glossary = report["glossary"]
+        self.assertEqual(glossary["advertised_feature_links"], 1)
+        self.assertEqual(glossary["publisher_passage_links"], 1)
+        self.assertEqual(glossary["other_links"], 1)
+        self.assertIn("Publisher passages: 1 of the above links", pipeline.dashboard(report))
+
     def test_original_glossary_evidence_is_live_and_independent_of_promotions(self):
         path = self.write_glossary()
         initial = pipeline.queue(self.root, self.today)

@@ -6,9 +6,9 @@ Open [the field guide](../index.html) locally or run `python pipeline.py status 
 
 ## Coverage of the expanded glossary
 
-All 5,441 glossary terms have a reviewed observation. The 26,099 observations cover 26,097 distinct term and game combinations and cite 6,257 source URLs after normalization. The 5,349 labels include editions, mods, demos, traditional games and game-specific research projects. Only 46 terms currently have more than one game label. A single source can document many games.
+All 10,919 glossary terms have a reviewed observation. The 120,935 observations cover 120,933 distinct term and game combinations and cite 41,356 source URLs after normalization. The 40,324 labels include editions, mods, demos, traditional games and game-specific research projects. 5,524 terms have more than one game label. A single source can document many games.
 
-The **Games** tab indexes the 467 games linked directly to mechanics. Search the **Glossary** for the wider collection. The 1,485 glossary terms that also have a mechanics record share one node in the atlas. Together with 99 additional mechanics, these records give 5,540 distinct concepts.
+The **Games** search tab in the field guide indexes the 5,579 games linked directly to mechanics. The separate [Games directory](../profiles/index.html) in the top navigation has 505 detailed profiles. Search the **Glossary** for the wider collection. The 6,963 glossary terms that also have a mechanics record share one node in the atlas. Together with 99 additional mechanics, these records give 11,018 distinct concepts.
 
 ## Coverage of the original glossary
 
@@ -24,7 +24,9 @@ The [specialist table](../vocabulary/specialists.md) adds editorial definitions 
 
 With separate records for both editions, the short names `Portal`, `The Last of Us`, `Last of Us` and `TLOU` now select the original games. Use `Portal 2` or `The Last of Us Part II` for the sequels.
 
-The [platform table](../vocabulary/platforms.md) covers another 13 terms. Across the glossary, `glossary.advertised_feature_links` counts 5,723 [Steam category records](storefront.md). An advertised feature may depend on edition or platform. A separate observation may cite the publisher's description of the same game. Both a direct link and an archived copy of a page can refer to the same evidence.
+The [platform table](../vocabulary/platforms.md) covers another 13 terms. Across the glossary, `glossary.advertised_feature_links` counts 89,603 [Steam category records](storefront.md). An advertised feature may depend on edition or platform. A separate observation may cite the publisher's description of the same game. Both a direct link and an archived copy of a page can refer to the same evidence.
+
+The [gameplay patterns](../vocabulary/patterns.md) add 5,478 terms. Each pairs two different games with the same design concept. The 10,956 observations count under `glossary.publisher_passage_links`. Separate Codex review compared the proposed examples with the pinned publisher descriptions and removed or narrowed unsupported claims. Some short descriptions establish only that a feature exists. Implementation steps, parameters and tests are proposals. The graph repeats these examples without adding to the glossary count. The [profile audit](profiles.md) can verify the source ranges offline.
 
 ## Reading a mechanic alongside the glossary
 

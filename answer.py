@@ -9,6 +9,9 @@ import intent
 import engines
 import gamedev
 import project
+import profiles
+import systems
+import kit
 import vocabulary
 
 
@@ -38,22 +41,76 @@ def _game_rows(rows, titles):
     return result
 
 
-def _evidence_title(query, rows, canonical=None):
-    """Use the same filler rule as LookupIndex.resolve, preferring the longest title."""
-    whole, runs, words = gamedev._joined(query), gamedev._runs(query), gamedev._stems(query)
-    titles = {e["game"] for row in rows for e in row.get("examples", [])}
-    if canonical:
-        titles.add(canonical)
-    matches = [title for title in titles if gamedev._joined(title) == whole or
-               (words and gamedev._joined(title) in runs and words <= gamedev._stems(title))]
-    return max(matches, key=lambda t: (len(gamedev._joined(t)), t == canonical, t), default=canonical)
-
-
-def _glossary_hits(query, rows, terms):
-    candidates = vocabulary.search_result(query, rows, terms, 3)["results"]
+def _glossary_hits(query, glossary):
+    candidates = glossary.search(query, 3)["results"]
     name = gamedev._joined(query)
     exact = [row for row in candidates if name in _names(row)]
     return candidates, exact
+
+
+def _profile_glossary(query, glossary, profile):
+    """Rank topics as usual, then scope the original observations before paging."""
+    if glossary is None:
+        return []
+    if title := glossary.title(query):
+        rows = glossary.by_game[gamedev._joined(title)]
+    else:
+        hits = glossary.search(query, 3)["results"]
+        rows = [glossary.records[glossary.positions[hit["term"]]]["row"] for hit in hits]
+    listing = f"https://store.steampowered.com/app/{profile['appid']}/"
+    title_key = gamedev._joined(profile["game"])
+    relevant = []
+    for row in rows:
+        examples = [e for e in row.get("examples", ()) if e["url"] == listing or (
+            not e["url"].startswith("https://store.steampowered.com/app/")
+            and gamedev._joined(e["game"]) == title_key)]
+        if examples:
+            scoped = dict(row, examples=examples, example_count=len(examples),
+                          example_offset=0, next_offset=None)
+            relevant.append(vocabulary.example_page(scoped, query))
+    return relevant
+
+
+def _requests_design(query):
+    """Distinguish a reference game in an implementation request from an explanation."""
+    return bool(re.search(
+        r"\b(?:(?:how (?:do|can|should|would|could) (?:i|we|you)|how to|and|then|please|help me) "
+        r"(?:design|build|make|add|implement|code|create|prototype|adapt|develop|recreate|simulate)|"
+        r"in (?:my|our) (?:game|project)|write (?:me )?(?:a |the )?(?:code|script|plan)|"
+        r"implementation plan|design brief|(?:show|give) me (?:the )?code)\b", query, re.I))
+
+
+def _design_query(query, games, profile):
+    """Keep reference titles such as Hollow Knight out of mechanic selection."""
+    if profile:
+        # A trailing request for code and its reference title add no actions.
+        query = re.sub(r"\s+and (?:give|show) me (?:the )?code[.!?]*$", "", query, flags=re.I)
+        for title in (profile["game"], *profile.get("aliases", ())):
+            match = re.search(r"\s+(?:like\s+)?(?:in|from)\s+" + re.escape(title) + r"[.!?]*$", query, re.I)
+            if match:
+                return query[:match.start()]
+    match = re.search(r"\s+like\s+(?:(?:in|from)\s+)?([^?!.;,]+)", query, re.I)
+    if not match:
+        return query
+    name = gamedev._joined(match[1])
+    names = [profile["game"], *profile.get("aliases", ())] if profile else ()
+    if name in map(gamedev._joined, names) or any(
+            name in map(gamedev._joined, gamedev._game_names(key, game)) for key, game in games.items()):
+        return query[:match.start()] + query[match.end():]
+    return query
+
+
+def _ambiguous_games(query, rows):
+    """Only ask about competing game mentions, never partial title search results."""
+    if not re.search(r"\b(?:what|why|how|explain|analy[sz]e|describe|compare|versus|vs|or)\b", query, re.I):
+        return []
+    titles = []
+    for _, row, hit in profiles._matches(query, rows):
+        if hit:
+            first, last, alias = hit
+            if first is not last or alias or not first[0].islower():
+                titles.append(row["game"])
+    return titles if len(titles) > 1 else []
 
 
 def _descriptive_match(words, row):
@@ -166,10 +223,87 @@ def _explain_design(design):
     return lines
 
 
-def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOCABULARY_DIR):
+def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOCABULARY_DIR,
+           index=None, glossary=None, profile_rows=None):
+    """Combine catalog lookup with scoped system designs, profiles and reusable rules."""
     if catalog is None:
         terms, games = gamedev.load(gamedev.DATA_DIR)
         catalog = terms, games, gamedev.load_graph(gamedev.DATA_DIR, terms)
+    terms, games, graph = catalog
+    index = index or gamedev.LookupIndex(terms, games)
+    if glossary is None:
+        try:
+            glossary = vocabulary.GlossaryIndex(vocabulary.load(folder), terms)
+        except gamedev.DataError:
+            pass  # The mechanics-only answer is still available.
+    profile_warning = False
+    if profile_rows is None and folder == vocabulary.VOCABULARY_DIR:
+        try:
+            profile_rows = profiles.load()
+        except (OSError, ValueError):
+            profile_warning = True
+    profile = profiles.identify(query, profile_rows) if profile_rows else None
+    designing = _requests_design(query)
+    ambiguous = (_ambiguous_games(query, profile_rows)
+                 if profile_rows and not profile and not designing else [])
+    goal = _design_query(query, games, profile) if designing else query
+    result = _answer(goal, engine, path, catalog, index, glossary,
+                     profile if not designing else None, ambiguous)
+    result["query"] = query
+    if result["brief"]:
+        result["brief"]["query"] = query
+    if profile_warning:
+        result["warnings"].append("Game profiles are unavailable. Check the installed data.")
+    if profile:
+        result["profile"] = profile
+    if ambiguous or result["status"] == "profile":
+        return result
+    intent_data = result.get("intent", {})
+    if (glossary is not None and not result["game"] and
+            not any(intent_data.get(k) for k in ("exclusions", "exceptions", "questions", "excluded_terms"))):
+        design = systems.design(goal, glossary.rows, terms, graph, games)
+        if design["specialized"] and design["compound"]:
+            design["query"] = query
+            result["architecture"] = design
+            # A complete system design can beat an incidental fuzzy match
+            # such as matching "add" and "rain" to ambient sound effects.
+            brief = result["brief"] or {}
+            constrained = (brief.get("excluded") or brief.get("conflicts") or
+                           (result["choices"] and re.search(r"\b(?:or|versus|vs)\b", goal, re.I)))
+            if (not constrained and not intent_data and (not result["reviewed"] or (
+                    not design["unknowns"] and not gamedev._mentioned_ids(goal, index._mentions)
+                    and not index._owners.get(gamedev._phrase_key(goal))))):
+                result.update(status=design["status"], choices=[], brief=None, reviewed=[], glossary=[])
+                result.pop("engine_guidance", None)
+            elif design["conflicts"] or design["questions"]:
+                result["status"] = "clarify"
+    if result["engine"] and not result["game"]:
+        rules = []
+        for entry in result["reviewed"] + result["glossary"]:
+            key = gamedev._joined(entry["term"])
+            hits = kit.find(entry.get("id", entry["term"]), limit=1)
+            if hits and gamedev._joined(hits[0]["id"]) == key and hits[0] not in rules:
+                rules.append(hits[0])
+        ids = [r["id"] for r in rules[:3]]
+        architecture = result.get("architecture", {})
+        parts = {p["id"] for p in architecture.get("mechanisms", ())}
+        if "scent" in parts and not architecture["conflicts"]:
+            ids.append("scent-trail")
+            if any(edge["source"] == "weather" and edge["target"] == "scent" and
+                   "shelter" in edge["rule"] for edge in architecture["interactions"]):
+                ids.append("rain-washout")
+            if "memory" in parts:
+                ids.append("scent-memory")
+            if {"bait", "decision"} <= parts:
+                ids.append("lure-selection")
+            if "investigation" in parts:
+                ids.append("investigation")
+        if ids:
+            result["implementations"] = [kit.show(key, result["engine"]) for key in dict.fromkeys(ids)]
+    return result
+
+
+def _answer(query, engine, path, catalog, index, glossary, profile=None, ambiguous=()):
     terms, games, graph = catalog
     if graph is None:
         raise ValueError("Missing graph.")
@@ -178,24 +312,33 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
         if engine and engine != scan["engine"]:
             raise ValueError("Engine override conflicts with the project markers.")
         engine = scan["engine"]
-    index = gamedev.LookupIndex(terms, games)
+    result = dict(query=query, status="unknown", game=None, reviewed=[], choices=[], glossary=[],
+                  candidates=[], brief=None, project=scan, engine=engine, warnings=[])
+    if ambiguous:
+        result.update(status="clarify", game_choices=ambiguous)
+        result["warnings"].append("Which game do you mean? " + " or ".join(ambiguous) + "?")
+        return result
     found = index.resolve(query)
     game_id = found["game"]
     by_id = {term["id"]: term for term in terms}
-    result = dict(query=query, status="unknown", game=None, reviewed=[], choices=[], glossary=[],
-                  candidates=[], brief=None, project=scan, engine=engine, warnings=[])
+    # Preserve direct game lookups, but a question can also resolve to a
+    # catalog game after filler words are discarded (for example, "What is ...?").
+    if profile and (not game_id or gamedev._joined(query) not in map(
+            gamedev._joined, gamedev._game_names(game_id, games[game_id]))):
+        result.update(status="profile", glossary=_profile_glossary(query, glossary, profile))
+        return result
     if game_id:
         result.update(status="game", game=games[game_id],
                       choices=[_option(t, games) for t in found["suggestions"]])
-        try:
-            rows = vocabulary.visible(vocabulary.load(folder), terms)
+        if glossary is not None:
+            rows = glossary.visible
             # Aliases can also be the name of a different edition or an earlier game.
             canonical = games[game_id]["title"]
-            title = _evidence_title(query, rows, canonical)
+            title = glossary.title(query, canonical)
             result["glossary"] = _game_rows(rows, [title])
             if gamedev._joined(title) != gamedev._joined(canonical):
                 result.update(status="glossary", game=None, choices=[])
-        except gamedev.DataError:
+        else:
             result["warnings"].append("Glossary lookup unavailable. Check the vocabulary files.")
         return _with_engine_warnings(result)
 
@@ -205,9 +348,9 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
     alternative = False
     excluded = []
     if found["status"] != "exact" and not gamedev._phrase_owners(query, terms):
-        try:
-            rows = vocabulary.load(folder)
-        except gamedev.DataError:
+        if glossary is not None:
+            rows = glossary.rows
+        else:
             result["warnings"].append("Candidate lookup unavailable. Check the vocabulary files.")
         design = intent.analyze(query, rows, terms)
         if design["matched"]:
@@ -221,13 +364,13 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
             positive = re.sub(r"\s+(?:with|and|but)$", "", positive.rstrip(" ,"))
             positive = re.sub(r"^(?:how (?:do|can) i |should i use |please )?"
                               r"(?:make |add |show me |give me )?(?:a |an |the )?", "", positive)
-            candidates, exact = _glossary_hits(query, rows, terms)
+            candidates, exact = _glossary_hits(query, glossary)
             # Exact title queries should enumerate the entire game, even above the
             # fuzzy suggestion limit. Preserve an identically named concept too.
-            if title := _evidence_title(query, rows):
+            if title := glossary.title(query):
                 exact.extend(r for r in _game_rows(rows, [title]) if r not in exact)
             if not exact and positive and positive != raw:
-                candidates, exact = _glossary_hits(positive, rows, terms)
+                candidates, exact = _glossary_hits(positive, glossary)
             if exact:
                 remaining = ""
             elif positive:
@@ -246,6 +389,10 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
                     for phrase in found["term"]["phrases"]), default=0)
         specific = [r for r in candidates if "definition" in r and
                     len(words & gamedev._stems(r["request"])) >= max(3, best + 1)]
+        if not specific and len(words) == 2 and best < 2:
+            # A two-word technical phrase beats a mechanic matching one word,
+            # even when the request reverses the order of that phrase.
+            specific = [row for row in candidates if _descriptive_match(words, row)]
         if len(specific) == 1:
             exact = specific
             remaining = ""
@@ -296,9 +443,9 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
     result["glossary"] = [row for row in hits if "definition" in row]
     if result["reviewed"]:
         if not rows:
-            try:
-                rows = vocabulary.load(folder)
-            except gamedev.DataError:
+            if glossary is not None:
+                rows = glossary.rows
+            else:
                 if not result["warnings"]:
                     result["warnings"].append("Glossary lookup unavailable. Check the vocabulary files.")
         selected_names = {gamedev._joined(n) for r in result["reviewed"]
@@ -315,6 +462,15 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
 
 def markdown(result):
     lines = ["# " + result["query"], *result["warnings"]]
+    if profile := result.get("profile"):
+        lines += ["", "## " + profile["game"], profile["decision"], profile["scope"]]
+        for fact in profile["facts"]:
+            lines += [f"- {fact['term']} — {fact['observation']}", f"  {fact['locator']} · <{fact['url']}>"]
+        lines += ["", *profile["analysis"]]
+        if profile["unknown"]:
+            lines += ["Unknown areas include " + ", ".join(profile["unknown"]) + "."]
+    if "architecture" in result:
+        lines += ["", systems.markdown(result["architecture"])]
     if "intent" in result:
         lines.extend(_explain_design(result["intent"]))
     if game := result["game"]:
@@ -371,6 +527,9 @@ def markdown(result):
                   ", ".join(advice["components"]), advice["approach"],
                   "Watch for — " + advice["pitfall"], "Performance — " + advice["performance"],
                   "Check — " + advice["check"], advice["url"]]
+    for rule in result.get("implementations", []):
+        lines += ["", "## " + rule["filename"], rule["integration"], "~~~" + rule["language"],
+                  rule["code"], "~~~", rule["tuning"]]
     if result["status"] == "unknown":
         lines.append("No close catalog match. Describe the trigger and the result you want to see or hear.")
     return "\n".join(lines)

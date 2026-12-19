@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="labs.css">
 </head>
 <body>
+<a href="#desk" class="skip">Skip to comparison</a>
 <header class="wrap">
   <a class="brand" href="../index.html">
     <svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#8662ef" d="M1 18h6v-6h6v6H7v6H1zM8 26h6v-6h6v6h-6v6H8z"/><path fill="#c4acff" d="M15 2h21v21h-7v-9l-7 7-6-6 7-7h-8z"/></svg>
@@ -15,20 +16,30 @@
   </a>
   <nav aria-label="Tools">
     <a href="../index.html">Field guide</a>
+    <a href="../profiles/index.html">Games</a>
     <a href="../playground/index.html">Motion Lab</a>
     <a href="index.html" aria-current="page">Visual Labs</a>
     <a href="../references/index.html">Reference finder <span aria-hidden="true">↗</span></a>
+    <a href="../designer/index.html">System designer</a>
   </nav>
   <button id="saved"><i data-icon="file"></i>Handoff <span id="count">0</span></button>
 </header>
 <main class="wrap">
   <p id="error">Visual Labs needs JavaScript. Keep the extracted files together and reload this page.</p>
-  <div id="desk" hidden>
-    <nav id="experiments" aria-label="Experiments"></nav>
+  <div id="desk" tabindex="-1" hidden>
+    <div class="browse">
+      <button id="browse" aria-haspopup="dialog"></button>
+      <button id="previous" aria-label="Previous experiment">←</button>
+      <button id="next" aria-label="Next experiment">→</button>
+      <nav id="experiments" aria-label="Core experiments"></nav>
+    </div>
+    <p id="missing" hidden></p>
+    <p id="quality" hidden></p>
     <section class="lead" aria-labelledby="question">
       <div>
         <p class="eyebrow">Visual Labs <span id="index"></span><span id="title"></span></p>
-        <h1 id="question"></h1>
+        <h1 id="question" tabindex="-1"></h1>
+        <p id="prompt"></p>
       </div>
       <button id="save" class="primary"><i data-icon="add"></i>Save to handoff</button>
     </section>
@@ -47,22 +58,47 @@
             </div>
             <span id="audioStatus" role="status"></span>
           </div>
+          <div id="recovery" hidden><span></span> <button id="retry">Retry renderer</button></div>
           <div class="views">
-            <button data-profile="A" aria-controls="controls" title="Edit profile A"><b>A</b><span></span><i data-icon="edit"></i></button>
-            <button data-profile="B" aria-controls="controls" title="Edit profile B"><b>B</b><span></span><i data-icon="edit"></i></button>
-            <canvas width="480" height="270" role="img" aria-label="Profile A" aria-describedby="input"></canvas>
-            <canvas width="480" height="270" role="img" aria-label="Profile B" aria-describedby="input"></canvas>
+            <button data-profile="A"><b>A</b><span></span></button>
+            <button data-profile="B"><b>B</b><span></span></button>
+            <canvas width="384" height="216" role="img" aria-label="Profile A" aria-describedby="input effects"></canvas>
+            <canvas width="384" height="216" role="img" aria-label="Profile B" aria-describedby="input effects"></canvas>
           </div>
           <div class="transport">
             <button id="play"></button>
             <button id="replay" aria-label="Replay from start" title="Replay from start"><i data-icon="replay"></i></button>
+            <button id="backStep" aria-label="Previous tick" title="Previous tick">−1</button>
+            <button id="step" aria-label="Next tick" title="Next tick">+1</button>
             <div class="timeline">
               <input type="range" id="time" min="0" step="0.001" aria-label="Elapsed time in seconds">
               <div id="ticks" aria-hidden="true"></div>
             </div>
             <span class="clock"><strong id="elapsed"></strong> / <span id="duration"></span></span>
           </div>
+          <div id="seekStatus" hidden>Seeking both sides… <button id="cancel">Cancel seek</button></div>
+          <div class="compact">
+            <span id="viewStatus"></span>
+            <button id="viewEdit">View edited side</button>
+            <label class="overlay" id="stackLabel"><input id="stack" type="checkbox">Stack views</label>
+            <select id="parameter" aria-label="Active parameter"></select>
+            <div class="segment" role="group" aria-label="Edit side">
+              <button data-edit="A">Edit A</button><button data-edit="B">Edit B</button>
+            </div>
+            <div class="adjust">
+              <button id="less" aria-label="Decrease value">−</button>
+              <input id="quick" type="number"><span id="quickUnit"></span>
+              <button id="more" aria-label="Increase value">+</button>
+            </div>
+          </div>
+          <p id="difference"></p>
+          <div class="options">
+            <label>Speed <select id="speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+            <label class="overlay"><input type="checkbox" id="loop" checked>Loop</label>
+            <label>Keep <select id="chosen"><option>A</option><option selected>B</option></select></label>
+          </div>
           <div id="markers" role="group" aria-label="Pause at an event"></div>
+          <p id="cadence"></p>
         </div>
         <section class="readings" aria-labelledby="measurements">
           <h2 id="measurements">Measurements</h2>
@@ -70,6 +106,18 @@
             <thead><tr><th scope="col">Metric</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Δ B − A</th></tr></thead>
             <tbody></tbody>
           </table>
+          <p id="effects"></p>
+          <details>
+            <summary>Measurement settings</summary>
+            <p id="lock"></p>
+            <div class="options">
+              <label>Grid <select id="grid"><option value="384">384 × 216</option><option value="256">256 × 144</option></select></label>
+              <label class="overlay"><input id="calibration" type="checkbox">Calibration</label>
+              <label>Lens <select id="lens"><option value="0">Scene</option><option value="32">32°</option><option value="44">44°</option></select></label>
+              <button id="resetCamera">Reset camera</button>
+            </div>
+            <p>Changing the grid, lighting or lens starts a fresh run for both sides. Existing captures stay unchanged.</p>
+          </details>
         </section>
       </section>
       <aside aria-label="Experiment settings">
@@ -80,18 +128,23 @@
               <button data-edit="A" aria-controls="controls">Edit A</button><button data-edit="B" aria-controls="controls">Edit B</button>
             </div>
           </div>
-          <p class="caption" id="presetLabel">Apply preset</p>
-          <div id="presets" role="group" aria-labelledby="presetLabel"></div>
-          <div id="controls"></div>
+          <details id="inspector" open>
+            <summary id="presetLabel">Presets and parameters</summary>
+            <div id="presets" role="group" aria-labelledby="presetLabel"></div>
+            <div id="controls"></div>
+          </details>
           <div class="actions">
             <button id="duplicate"><i data-icon="copy"></i>Copy A to B</button>
+            <button id="swap">Swap A/B</button>
             <button id="reset"><i data-icon="replay"></i><span></span></button>
           </div>
           <span class="sr" id="feedback" role="status"></span>
         </section>
         <section class="trial" aria-labelledby="try">
-          <h2 id="try"><i data-icon="trial"></i>Try this</h2>
-          <p id="prompt"></p>
+          <h2 id="try"><i data-icon="trial"></i>How it works</h2>
+          <p id="mechanism"></p>
+          <h3 class="caption">Limits</h3>
+          <p id="limits"></p>
           <h3 class="caption">In the field guide</h3>
           <div id="terms"></div>
         </section>
@@ -99,7 +152,7 @@
     </div>
   </div>
 </main>
-<dialog aria-labelledby="handoff">
+<dialog id="handoffDialog" aria-labelledby="handoff">
   <div class="row"><h2 id="handoff">Experiment handoff</h2><button id="close" aria-label="Close handoff"><i data-icon="close"></i></button></div>
   <p class="warning" hidden>Session only. Download your handoff before leaving.</p>
   <p id="summary" role="status"></p>
@@ -113,12 +166,41 @@
     <div class="actions">
       <button id="download"><i data-icon="download"></i>Download</button>
       <button id="copy" class="primary"><i data-icon="copy"></i>Copy</button>
+      <button id="send-design">Send to System designer</button>
     </div>
     <p id="notice" role="status"></p>
   </div>
 </dialog>
+<dialog id="picker" aria-labelledby="choose">
+  <div class="row"><h2 id="choose">Choose an experiment</h2><button id="dismiss" aria-label="Close picker"><i data-icon="close"></i></button></div>
+  <label>Find by name, term or effect
+    <input type="search" id="search" placeholder="Try “god rays” or “light-01”" autofocus>
+  </label>
+  <details open>
+    <summary>Filter by pack</summary>
+    <div id="packs" role="group" aria-label="Filter by pack"></div>
+  </details>
+  <p id="incomplete" hidden></p>
+  <div class="row">
+    <p id="matches" role="status"></p>
+    <button id="clear">Clear filters</button>
+  </div>
+  <nav aria-label="Results pages" class="row">
+    <button id="prevPage">Previous</button><span id="page"></span><button id="nextPage">Next</button>
+  </nav>
+  <div id="results"></div>
+</dialog>
 <script src="../web/catalog.js"></script>
 <script src="scenes.js"></script>
+<script src="stage.js"></script>
+<script src="light.js"></script>
+<script src="surface.js"></script>
+<script src="terrain.js"></script>
+<script src="dynamics.js"></script>
+<script src="motion.js"></script>
+<script src="image.js"></script>
 <script src="labs.js"></script>
+<script src="../profiles/catalog.js"></script>
+<script src="../web/handoff.js"></script>
 </body>
 </html>

@@ -9,6 +9,11 @@ import stat
 import sys
 from pathlib import Path
 
+try:
+    import tomllib
+except ImportError:  # Python 3.10
+    tomllib = None
+
 
 MAX_ENTRIES = 20_000
 MAX_DEPTH = 12
@@ -21,13 +26,15 @@ SKIP = {
     "bin", "binaries", "build", "builds", "cache", "coverage", "deriveddatacache",
     "dist", "export", "exports", "generated", "intermediate", "library", "logs",
     "node_modules", "obj", "packages", "saved", "temp", "thirdparty", "third_party",
-    "usersettings", "vendor", "__pycache__", "game-dev-translator",
+    "usersettings", "vendor", "__pycache__", "game-dev-translator", "target",
 }
 SENSITIVE = re.compile(
     r"secret|password|passwd|credential|token|private.?key|api.?key|keystore|"
     r"^(?:keys?|auth|env)(?:[._-]|$)", re.I
 )
-SCRIPTS = {".cs", ".gd", ".cpp", ".h", ".hpp"}
+SCRIPTS = {".cs", ".gd", ".cpp", ".h", ".hpp", ".c", ".cc", ".cxx", ".lua",
+           ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".rs"}
+MANIFESTS = {"package.json": "threejs", "Cargo.toml": "bevy"}
 SCENES = {".tscn", ".tres", ".prefab", ".unity", ".controller"}
 MEDIA = {".gdshader", ".shader", ".shadergraph", ".hlsl", ".mat", ".mixer", ".anim"}
 VERSION = {
@@ -49,6 +56,7 @@ SIGNALS = {
         "FPostProcessSettings", "UniversalRenderPipelineAsset", "HDRenderPipelineAsset",
         "UniversalAdditionalCameraData", "HDAdditionalCameraData", "LocalVolumetricFog",
         "DirectionalLight3D", "SpotLight3D", "USpotLightComponent", "ReflectionProbe",
+        "WebGLRenderer", "WebGPURenderer", "EffectComposer", "DirectionalLight", "DistanceFog",
     ),
     "audio": (
         "AudioStreamPlayer", "AudioStreamPlayer2D", "AudioStreamPlayer3D", "AudioServer",
@@ -56,6 +64,7 @@ SIGNALS = {
         "AudioSource", "AudioMixer", "AudioMixerGroup", "AudioMixerController", "PlayScheduled",
         "AudioComponent", "UAudioComponent", "USoundClass", "USoundCue", "USoundMix",
         "USoundSubmix", "UMetaSoundSource", "UQuartzClockHandle",
+        "PositionalAudio", "AudioListener", "AudioPlayer", "PlaybackSettings", "SpatialListener",
     ),
     "ai": (
         "NavMeshAgent", "NavMeshSurface", "SetDestination", "NavigationAgent2D",
@@ -67,6 +76,7 @@ SIGNALS = {
         "Camera", "Camera2D", "Camera3D", "SpringArm3D", "CinemachineBrain",
         "CinemachineVirtualCamera", "CinemachineCamera", "USpringArmComponent",
         "UCameraComponent", "APlayerCameraManager", "UCameraShakeBase",
+        "PerspectiveCamera", "OrthographicCamera", "OrbitControls",
     ),
     "networking": (
         "NetworkObject", "NetworkBehaviour", "NetworkVariable", "NetworkTransform",
@@ -74,35 +84,41 @@ SIGNALS = {
         "MultiplayerSynchronizer", "ENetMultiplayerPeer", "is_multiplayer_authority", "rpc",
         "GetLifetimeReplicatedProps", "DOREPLIFETIME", "HasAuthority", "bReplicates",
         "ReplicatedUsing", "NetMulticast", "NetDormancy",
+        "WebSocket", "RTCDataChannel",
     ),
     "vfx": (
         "ParticleSystem", "VisualEffect", "TrailRenderer", "GPUParticles3D", "GPUParticles2D",
         "CPUParticles3D", "CPUParticles2D", "ParticleProcessMaterial", "UNiagaraComponent",
         "UNiagaraSystem", "UNiagaraFunctionLibrary", "UParticleSystemComponent",
+        "PointsMaterial", "InstancedMesh",
     ),
     "materials": (
         "MaterialPropertyBlock", "ShaderGraph", "Shader", "sharedMaterial", "ShaderProperty",
         "StandardMaterial3D", "ShaderMaterial", "shader_type", "set_shader_parameter",
         "UMaterialInstanceDynamic", "UMaterialInterface", "CreateDynamicMaterialInstance",
         "SetScalarParameterValue", "SetVectorParameterValue",
+        "MeshStandardMaterial", "MeshPhysicalMaterial", "StandardMaterial", "MeshMaterial3d",
     ),
     "combat": (
         "Hitbox", "Hurtbox", "OnTriggerEnter", "OnTriggerEnter2D", "OverlapSphereNonAlloc",
         "Area2D", "Area3D", "area_entered", "body_entered", "RayCast2D", "RayCast3D",
         "ApplyDamage", "TakeDamage", "OnComponentBeginOverlap", "LineTraceSingleByChannel",
         "SweepMultiByChannel", "UAbilitySystemComponent",
+        "Raycaster", "MeshRayCast", "intersectObjects",
     ),
     "controller": (
         "CharacterController", "Rigidbody", "Rigidbody2D", "CharacterBody2D",
         "CharacterBody3D", "KinematicBody", "KinematicBody2D", "move_and_slide",
         "ACharacter", "UCharacterMovementComponent", "GetCharacterMovement",
         "PlayerController", "PlayerMovement",
+        "MovePlayer", "KinematicCharacterController", "PlayerInput",
     ),
     "animation": (
         "Animator", "AnimatorController", "AnimationTree", "AnimationPlayer",
         "UAnimInstance", "UAnimMontage", "PlayAnimMontage", "UAnimNotify",
         "AnimationNodeStateMachine", "AnimationClip", "BlendTree", "UBlendSpace",
         "OnAnimatorIK", "SkeletonModifier3D", "FAnimNode_TwoBoneIK",
+        "AnimationMixer", "AnimationAction", "AnimationGraph", "AnimationTransitions",
     ),
     "root-motion": (
         "applyRootMotion", "OnAnimatorMove", "deltaPosition", "root_motion_track",
@@ -188,7 +204,8 @@ def _candidates(root, warnings):
                     name = entry.name.lower()
                     if name.startswith(".") or name in SKIP or SENSITIVE.search(name):
                         continue
-                    if not name.isprintable() or name.endswith((".g.cs", ".generated.cs", ".generated.h", ".gen.cpp")):
+                    if not name.isprintable() or name.endswith((".g.cs", ".generated.cs", ".generated.h", ".gen.cpp",
+                                                               ".min.js", ".bundle.js", ".d.ts", ".generated.ts")):
                         continue
                     path = Path(entry.path)
                     try:
@@ -206,7 +223,7 @@ def _candidates(root, warnings):
                             children.append((path, depth + 1))
                     elif stat.S_ISREG(info.st_mode):
                         relative = path.relative_to(root).as_posix()
-                        if _marker(relative) or path.suffix.lower() in SCRIPTS | SCENES | MEDIA:
+                        if relative in MANIFESTS or _marker(relative) or path.suffix.lower() in SCRIPTS | SCENES | MEDIA:
                             yield relative
         except OSError:
             if folder == root:
@@ -240,7 +257,7 @@ def _guidance(kinds):
     steps = [
         "Trace the active player object's movement update and identify who writes velocity."
         if "controller" in kinds else
-        "Locate the active player controller in the editor or scene before choosing an integration point."
+        "Locate the active player controller in the scene or update loop before choosing an integration point."
     ]
     if kinds & {"root-motion", "animation"}:
         steps.append("Check whether the active clip moves the player. Avoid applying the same displacement or braking twice.")
@@ -270,6 +287,46 @@ def media_guidance(kinds):
     return steps
 
 
+def _dependency(relative, text, warnings):
+    """Inspect only the bounded manifest already read. Never resolve a dependency."""
+    try:
+        if relative == "package.json":
+            manifest = json.loads(text)
+            if isinstance(manifest, dict):
+                for section in ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies"):
+                    deps = manifest.get(section)
+                    if not isinstance(deps, dict) or not isinstance(deps.get("three"), str):
+                        continue
+                    spec = deps["three"].strip()
+                    if spec.lower().startswith("npm:") and spec[4:].partition("@")[0] != "three":
+                        continue
+                    if spec:
+                        return "threejs"
+        elif tomllib is None:
+            warnings.add("Automatic Bevy detection needs Python 3.11 or newer. Select bevy explicitly if appropriate.")
+        else:
+            manifest = tomllib.loads(text)
+            sections = [manifest, manifest.get("workspace")]
+            targets = manifest.get("target")
+            if isinstance(targets, dict):
+                sections.extend(targets.values())
+            for section in sections:
+                deps = section.get("dependencies") if isinstance(section, dict) else None
+                if not isinstance(deps, dict):
+                    continue
+                for name, spec in deps.items():
+                    if name == "bevy" and isinstance(spec, str) and spec.strip():
+                        return "bevy"
+                    if isinstance(spec, dict) and spec.get("package", name) == "bevy":
+                        if spec.get("workspace") is True or any(
+                            isinstance(spec.get(k), str) and spec[k].strip() for k in ("version", "git", "path")
+                        ):
+                            return "bevy"
+    except (ValueError, RecursionError, OverflowError):
+        warnings.add("Skipped an invalid or overly nested dependency manifest.")
+    return None
+
+
 def inspect_project(path: str | Path) -> dict:
     """Return JSON-ready static leads for one game root. Invalid roots raise ValueError."""
     root = _root(path)
@@ -277,16 +334,12 @@ def inspect_project(path: str | Path) -> dict:
 
     def priority(relative):
         suffix = Path(relative).suffix.lower()
-        return not _marker(relative), suffix in MEDIA, suffix in SCENES, relative
+        return relative not in MANIFESTS, not _marker(relative), suffix in MEDIA, suffix in SCENES, relative
 
     files = sorted(_candidates(root, warnings), key=priority)
     markers = [p for p in files if _marker(p)]
     engine = "unknown"
     version = None
-    if not markers:
-        warnings.add("No supported project marker found at this root. Verify the project folder and engine.")
-    elif len(markers) > 1:
-        warnings.add("Multiple project markers found. Confirm which project to inspect.")
     evidence = []
     scanned = 0
     remaining = MAX_BYTES
@@ -327,6 +380,13 @@ def inspect_project(path: str | Path) -> dict:
         except (OSError, UnicodeError):
             warnings.add("Skipped unreadable or non-UTF-8 files.")
             continue
+        if relative in MANIFESTS:
+            dependency = _dependency(relative, text, warnings)
+            if dependency:
+                markers.append(relative)
+                evidence.append({"kind": "engine", "path": relative, "line": 1, "detail": dependency})
+                engine = dependency if len(markers) == 1 else "unknown"
+            continue
         if marker:
             if engine == marker:
                 section = ""
@@ -358,7 +418,13 @@ def inspect_project(path: str | Path) -> dict:
                     item["term_id"] = detail
                 evidence.append(item)
 
-    if engine != "unknown" and version is None:
+    if not markers:
+        warnings.add("No supported project marker found at this root. Verify the project folder and engine.")
+    elif len(markers) > 1:
+        warnings.add("Multiple project markers found. Confirm which project to inspect.")
+    if engine in MANIFESTS.values():
+        warnings.add("A declared dependency may be inactive. Verify its resolved version and use in this game.")
+    elif engine != "unknown" and version is None:
         warnings.add("No recognized engine version. Verify it in the editor.")
     if engine == "godot" and version:
         warnings.add("The Godot feature version may differ from the installed editor version.")

@@ -90,7 +90,36 @@
     "examples": [
       "hades"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "How long does a run bonus persist?",
+      "options": [
+        "Scope bonuses to attempts for fresh starts but lose favorite builds.",
+        "Carry one perk for continuity but weaken resets."
+      ],
+      "steps": [
+        "Start each expedition with ten damage.",
+        "Store a chosen three damage charm in expedition state.",
+        "Derive current damage from base plus active charms."
+      ],
+      "cases": [
+        {
+          "when": "Charm is taken",
+          "then": "Deal thirteen."
+        },
+        {
+          "when": "Expedition ends",
+          "then": "Discard charm state."
+        }
+      ],
+      "interrupts": [
+        "Restore active charms once on midrun reload."
+      ],
+      "tests": [
+        "Start another expedition and deal ten.",
+        "Reload the first run and avoid stacking to sixteen."
+      ]
+    }
   },
   {
     "id": "horizontal-progression",
@@ -122,6 +151,35 @@
         "observation": "Leveling an individual class unlocks weapon and equipment sidegrades alongside cosmetic armor choices.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "What makes an unlock a sidegrade?",
+      "options": [
+        "Trade range for speed for distinct roles but demand varied arenas.",
+        "Swap damage types for simplicity but rely on resistances."
+      ],
+      "steps": [
+        "Offer a choice of two bows in one slot.",
+        "Let short bow fire twice per second to six meters.",
+        "Let long bow fire once per second to twelve at equal damage."
+      ],
+      "cases": [
+        {
+          "when": "Target stands four meters away",
+          "then": "Short bow leads sustained damage."
+        },
+        {
+          "when": "Target stands ten meters away",
+          "then": "Only long bow connects."
+        }
+      ],
+      "interrupts": [
+        "Remove previous bow effects on swap."
+      ],
+      "tests": [
+        "Test both distances and see opposite advantages.",
+        "Unlock long bow and retain short bow's original range."
+      ]
     }
   },
   {
@@ -144,7 +202,36 @@
     "examples": [
       "hades"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "How strongly should each level shorten fights?",
+      "options": [
+        "Add fixed damage for clarity but create hit thresholds.",
+        "Multiply damage for steady ratios but risk runaway growth."
+      ],
+      "steps": [
+        "Start at ten damage per strike.",
+        "Add five per level at hundred experience intervals.",
+        "Test against sixty health without armor."
+      ],
+      "cases": [
+        {
+          "when": "Level two begins",
+          "then": "Deal fifteen per strike."
+        },
+        {
+          "when": "Level three begins",
+          "then": "Deal twenty."
+        }
+      ],
+      "interrupts": [
+        "Rebuild stats from level after loading."
+      ],
+      "tests": [
+        "Count six then four then three strikes across levels.",
+        "Stop at 99 experience and still need six."
+      ]
+    }
   },
   {
     "id": "loadout",
@@ -166,7 +253,36 @@
     "examples": [
       "hollow-knight"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "When do selected perks take effect?",
+      "options": [
+        "Validate together for consistency but delay feedback.",
+        "Apply individually for immediacy but risk partial builds."
+      ],
+      "steps": [
+        "Provide two slots and five points.",
+        "Price armor at three, haste at two, fury at four and two distinct scouting perks at one each.",
+        "Preview total before locking combat."
+      ],
+      "cases": [
+        {
+          "when": "Armor and haste are chosen",
+          "then": "Apply both on confirmation."
+        },
+        {
+          "when": "Armor and fury are chosen",
+          "then": "Flag excess cost."
+        }
+      ],
+      "interrupts": [
+        "Retain previous valid kit on cancellation."
+      ],
+      "tests": [
+        "Enter combat with five points spent and both bonuses.",
+        "Choose haste and both scouting perks for four points and reject the third slot."
+      ]
+    }
   },
   {
     "id": "deckbuilding",
@@ -195,7 +311,36 @@
       "vault-of-the-void",
       "across-the-obelisk"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Where does a postfight card enter?",
+      "options": [
+        "Add to next battle deck for clean starts but delay use.",
+        "Put into discard for quick cycling but mix encounters."
+      ],
+      "steps": [
+        "Start with six cards and no shields.",
+        "Offer three rewards after victory.",
+        "Append the chosen card to the run deck and mark the reward resolved on selection or skip."
+      ],
+      "cases": [
+        {
+          "when": "Next fight begins",
+          "then": "Shuffle seven after a pick."
+        },
+        {
+          "when": "Reward is skipped",
+          "then": "Keep six."
+        }
+      ],
+      "interrupts": [
+        "Clear battle draw and discard piles before rebuilding."
+      ],
+      "tests": [
+        "Choose a shield then find one shield among seven.",
+        "Return to the reward screen and prevent a second pick."
+      ]
+    }
   },
   {
     "id": "synergy",
@@ -222,7 +367,36 @@
       "across-the-obelisk",
       "risk-of-rain-2"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Which effect triggers first on a shared hit?",
+      "options": [
+        "Mark before payout for reliability but require ordering.",
+        "Reward only prior marks for clarity but delay combos."
+      ],
+      "steps": [
+        "Equip Ember to tag critical hits.",
+        "Equip Bell to pay two energy on tagged hits.",
+        "Resolve marking before Bell reads the event."
+      ],
+      "cases": [
+        {
+          "when": "A critical lands with both",
+          "then": "Gain two energy."
+        },
+        {
+          "when": "A normal hit lands",
+          "then": "Gain none."
+        }
+      ],
+      "interrupts": [
+        "Remember paid hit identities through chained callbacks."
+      ],
+      "tests": [
+        "Land two distinct criticals and gain four.",
+        "Replay a paid event and retain the same energy."
+      ]
+    }
   },
   {
     "id": "route-selection",
@@ -246,7 +420,36 @@
       "slay-the-spire",
       "monster-train"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "How much danger should the map disclose?",
+      "options": [
+        "Show threats and rewards for agency but reduce surprise.",
+        "Show threat alone for mystery but obscure value."
+      ],
+      "steps": [
+        "Fork a trail into camp and fortress.",
+        "Preview camp healing five versus two guards guarding ten gold.",
+        "Connect both to the next town."
+      ],
+      "cases": [
+        {
+          "when": "Camp is chosen",
+          "then": "Recover five then travel onward."
+        },
+        {
+          "when": "Fortress is cleared",
+          "then": "Award ten gold."
+        }
+      ],
+      "interrupts": [
+        "Lock the sibling node on entry."
+      ],
+      "tests": [
+        "Take fortress and reach town with ten extra gold.",
+        "Choose camp and find no access to fortress loot."
+      ]
+    }
   },
   {
     "id": "procedural-generation",
@@ -272,7 +475,36 @@
       "ftl",
       "valheim"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "How can fresh maps remain finishable?",
+      "options": [
+        "Connect authored rooms for control but repeat shapes.",
+        "Carve freely for variety but complicate validation."
+      ],
+      "steps": [
+        "Choose six rooms using an attempt seed.",
+        "Join compatible exits and place key before vault.",
+        "Search reachable states including key ownership."
+      ],
+      "cases": [
+        {
+          "when": "Vault is reachable",
+          "then": "Start the generated expedition."
+        },
+        {
+          "when": "Three layouts fail",
+          "then": "Load a tested corridor."
+        }
+      ],
+      "interrupts": [
+        "Save the accepted layout for resume."
+      ],
+      "tests": [
+        "Replay a seed and reproduce all six rooms.",
+        "Put the key behind its own gate and reject that layout."
+      ]
+    }
   },
   {
     "id": "crafting",
@@ -297,7 +529,36 @@
       "terraria",
       "grounded"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "When should a tool recipe consume wood?",
+      "options": [
+        "Commit the exchange together for safety but require space checks.",
+        "Consume at start for anticipation but require refunds."
+      ],
+      "steps": [
+        "Teach a hammer recipe requiring two wood and one stone.",
+        "Check learned status and quantities.",
+        "Simulate resulting pack before committing."
+      ],
+      "cases": [
+        {
+          "when": "A hammer fits",
+          "then": "Trade inputs for one hammer."
+        },
+        {
+          "when": "Recipe remains unknown",
+          "then": "Show locked recipe."
+        }
+      ],
+      "interrupts": [
+        "Recheck quantities after concurrent trades."
+      ],
+      "tests": [
+        "Spend four wood and two stone on two hammers.",
+        "Block output capacity and retain every material."
+      ]
+    }
   },
   {
     "id": "resource-sink",
@@ -329,6 +590,35 @@
         "observation": "Unit upkeep is deducted from the side’s gold income each turn, reducing how much remains for recruiting.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How much surplus can optional services remove?",
+      "options": [
+        "Sell recurring decorations for freedom but depend on uptake.",
+        "Charge mandatory rent for reliability but punish saving."
+      ],
+      "steps": [
+        "Pay veteran crews sixty coins per voyage.",
+        "Offer a forty coin festival banner lasting one voyage.",
+        "Track earnings and banner spending separately."
+      ],
+      "cases": [
+        {
+          "when": "A crew buys",
+          "then": "Remove forty permanently."
+        },
+        {
+          "when": "A crew declines",
+          "then": "Retain the entire purse."
+        }
+      ],
+      "interrupts": [
+        "Expire decorations without cash refunds."
+      ],
+      "tests": [
+        "Buy on four of five voyages and retain 140 of 300.",
+        "Skip every offer and retain 300."
+      ]
     }
   },
   {
@@ -352,7 +642,36 @@
     "examples": [
       "factorio"
     ],
-    "reviewed": "2026-12-16"
+    "reviewed": "2026-12-16",
+    "plan": {
+      "question": "Which transfers count toward line speed?",
+      "options": [
+        "Count completed handoffs for accuracy but delay readings.",
+        "Count attempted sends for responsiveness but include stalls."
+      ],
+      "steps": [
+        "Feed five boxes per second into a three per second sorter.",
+        "Measure settled transfers over ten seconds.",
+        "Divide each stage count by ten."
+      ],
+      "cases": [
+        {
+          "when": "Sorter completes thirty",
+          "then": "Display three per second."
+        },
+        {
+          "when": "Input delivers fifty",
+          "then": "Show backlog rising by twenty."
+        }
+      ],
+      "interrupts": [
+        "Reset partial windows on line restart."
+      ],
+      "tests": [
+        "Run ten seconds and identify sorter as limiting stage.",
+        "Retry one blocked send repeatedly and add zero completions."
+      ]
+    }
   },
   {
     "id": "ping-system",
@@ -439,6 +758,35 @@
         "observation": "Co-op partners have a quick chat wheel alongside the built-in voice channel.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How often can teammates call for help?",
+      "options": [
+        "Send intent codes for localization but require matching catalogs.",
+        "Send fixed phrases for simplicity but ignore language."
+      ],
+      "steps": [
+        "Open a wheel with help regroup and defend.",
+        "Send chosen intent only to teammates.",
+        "Start a two second cooldown on dispatch."
+      ],
+      "cases": [
+        {
+          "when": "Help is selected",
+          "then": "Render each recipient's local phrase."
+        },
+        {
+          "when": "Cooldown expires",
+          "then": "Enable another call."
+        }
+      ],
+      "interrupts": [
+        "Close an abandoned wheel silently."
+      ],
+      "tests": [
+        "Send regroup across languages and see equivalent calls.",
+        "Repeat after one second and send nothing."
+      ]
     }
   },
   {
@@ -469,6 +817,35 @@
         "observation": "Recalling a surviving unit normally costs 20 gold. With ten villages, standard income before upkeep is 12 gold per turn, enough for that recall after two turns of saving from zero if upkeep is zero.",
         "reviewed": "2026-12-18"
       }
+    },
+    "plan": {
+      "question": "How many fights should a repair cost?",
+      "options": [
+        "Price against typical net earnings for predictability but leave outliers.",
+        "Scale by personal income for access but obscure prices."
+      ],
+      "steps": [
+        "Target one repair per three encounters.",
+        "Estimate twelve coins earned minus four supplies.",
+        "Set repair to 24 coins."
+      ],
+      "cases": [
+        {
+          "when": "Typical earnings hold",
+          "then": "Afford after three."
+        },
+        {
+          "when": "Net earnings reach twelve",
+          "then": "Afford after two."
+        }
+      ],
+      "interrupts": [
+        "Recompute estimates after reward changes."
+      ],
+      "tests": [
+        "Test six eight and twelve net for four three and two fights.",
+        "Finish two typical fights with sixteen and deny repair."
+      ]
     }
   }
 ]

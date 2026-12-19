@@ -12,6 +12,20 @@ import gamedev
 
 
 class CompositionTests(unittest.TestCase):
+    def test_storing_a_jump_input_disambiguates_early_press(self):
+        terms, games = gamedev.load(gamedev.DATA_DIR)
+        catalog = terms, games, gamedev.load_graph(gamedev.DATA_DIR, terms)
+        index = gamedev.LookupIndex(terms, games)
+        for text in ("Store my jump input a moment before landing", "Queue a jump just before I land"):
+            result = compose.compose(text, catalog=catalog, index=index)
+            self.assertEqual(result["status"], "proposal")
+            self.assertEqual(result["selected"], ["jump-buffering"])
+        for text in ("jump just before landing", "don't queue a jump before landing",
+                     "queue a jump or double jump before landing"):
+            result = compose.compose(text, catalog=catalog, index=index)
+            self.assertEqual(result["status"], "clarify")
+            self.assertFalse(result["selected"])
+
     def test_authored_requests_retain_their_mechanic_or_offer_it_as_a_choice(self):
         terms, games = gamedev.load(gamedev.DATA_DIR)
         catalog = (terms, games, gamedev.load_graph(gamedev.DATA_DIR, terms))

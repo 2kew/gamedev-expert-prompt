@@ -1,7 +1,6 @@
 """Exercise intent, catalog composition and rendering together."""
 import json
 import unittest
-from unittest.mock import patch
 
 import answer
 import gamedev
@@ -13,11 +12,13 @@ class DesignAnswerTests(unittest.TestCase):
     def setUpClass(cls):
         terms, games = gamedev.load(gamedev.DATA_DIR)
         cls.catalog = terms, games, gamedev.load_graph(gamedev.DATA_DIR, terms)
-        cls.rows = vocabulary.load()
+        cls.glossary = vocabulary.GlossaryIndex(vocabulary.load(), terms)
+        cls.index = gamedev.LookupIndex(terms, games)
+        cls.profiles = answer.profiles.load()
 
     def render(self, query, engine=None):
-        with patch.object(vocabulary, "load", return_value=self.rows):
-            result = answer.answer(query, engine, catalog=self.catalog)
+        result = answer.answer(query, engine, catalog=self.catalog, index=self.index,
+                               glossary=self.glossary, profile_rows=self.profiles)
         data = json.loads(json.dumps(result))
         self.assertEqual(data["query"], query)
         return data, answer.markdown(data)

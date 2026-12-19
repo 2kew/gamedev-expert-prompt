@@ -513,12 +513,29 @@ class VocabularyTests(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertIsNone(gamedev.find_plan(title, self.terms, self.games))
 
+    def test_scattered_words_do_not_decide_an_unrelated_request(self):
+        index = gamedev.LookupIndex(self.terms, self.games)
+        for query, unrelated in (
+                ("Inspect the car for worn brakes", "engine-braking"),
+                ("I want a castle that crumbles when a cannon hits a wall.", "glass-cannon")):
+            with self.subTest(query=query):
+                selected = index.resolve(query)["term"]
+                self.assertNotEqual(selected and selected["id"], unrelated)
+                plan = gamedev.find_plan(query, self.terms, self.games)
+                self.assertNotEqual(plan and plan[1]["id"], unrelated)
+
     def test_weak_overlap_does_not_promote_unrelated_plan(self):
         for query in ("slow down in mud", "slow down when swimming", "slide under things",
                       "lag when I shoot online", "land a plane", "save my progress",
-                      "grapple with the menu", "play a sound when I land", "wall jump"):
+                      "grapple with the menu", "play a sound when I land"):
             with self.subTest(query=query):
                 self.assertIsNone(gamedev.find_plan(query, self.terms, self.games))
+
+    def test_wall_jump_does_not_borrow_another_plan(self):
+        score, term = gamedev.find_plan("wall jump", self.terms, self.games)
+        self.assertEqual((score, term["id"]), (100.0, "wall-jump"))
+        without = [{k: v for k, v in t.items() if k != "plan"} if t is term else t for t in self.terms]
+        self.assertIsNone(gamedev.find_plan("wall jump", without, self.games))
 
     def test_hook_swing_finds_the_traversal_choice(self):
         _, term = gamedev.find_plan("grapple hook swing", self.terms, self.games)
@@ -536,12 +553,13 @@ class VocabularyTests(unittest.TestCase):
                          "jump-buffering", "deceleration"}.issubset(term["related"]))
 
     def test_game_lookup_returns_linked_terms(self):
+        index = gamedev.LookupIndex(self.terms, self.games)
         for key, game in self.games.items():
             with self.subTest(title=game["title"]):
                 expected = {t["id"] for t in self.terms if key in t["examples"]}
                 self.assertTrue(expected, "Every example game needs a linked term")
                 for name in [game["title"], key, *game.get("aliases", [])]:
-                    matches = gamedev.search(name, self.terms, self.games, len(self.terms))
+                    matches = index.search(name, len(self.terms))
                     self.assertEqual({t["id"] for _, t in matches}, expected, name)
 
     def test_title_fragment_does_not_pick_a_game_mechanic(self):
