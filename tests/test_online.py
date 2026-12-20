@@ -184,8 +184,10 @@ class GatewayTests(unittest.TestCase):
                     self.assertFalse(out.isError, out.content)
                     self.assertIn("check.mjs", out.structuredContent["bundle"]["files"])
                     guided = await session.call_tool("answer", {
-                        "query": "better reflections and lighting", "guide": True})
+                        "query": "better reflections and lighting", "guide": True, "discover": True})
                     self.assertFalse(guided.isError, guided.content[0])
+                    self.assertTrue(guided.structuredContent["discovery"]["decisions"])
+                    self.assertNotIn("local_profile", guided.structuredContent)
                     self.assertEqual(json.loads(guided.content[0].text), guided.structuredContent)
                     self.assertEqual([block.type for block in guided.content], ["text", "image", "image"])
                     for key, block in zip(("reflections", "bounce"), guided.content[1:]):
@@ -226,7 +228,9 @@ class GatewayTests(unittest.TestCase):
         def send(**options):
             return self.call("/v1/tools/answer", json.dumps(
                 dict(query="better reflections and lighting", **options)).encode())
-        first = send(guide=True)
+        first = send(guide=True, discover=True)
+        self.assertTrue(first["discovery"]["decisions"])
+        self.assertNotIn("local_profile", first)
         self.assertNotIn("inline_images", first)
         self.assertEqual(first["guidance"]["recommended"], ["reflections", "bounce"])
         follow = send(pick=["occlusion"], images=True)
@@ -235,7 +239,8 @@ class GatewayTests(unittest.TestCase):
         self.assertEqual(base64.b64decode(follow["inline_images"][0]["data"]),
                          (ROOT / "assets/comparisons/occlusion.jpg").read_bytes())
         self.assertNotIn("implementations", follow)
-        for invalid in (dict(pick=["../private"]), dict(pick=["buffer"]), dict(images=1),
+        for invalid in (dict(discover=1), dict(discover=True, project="."), dict(discover=True, memory={}),
+                        dict(pick=["../private"]), dict(pick=["buffer"]), dict(images=1),
                         dict(pick=["2", "shafts"]), dict(guide=True, engine="godot", bundle=True)):
             with self.assertRaises(HTTPError) as caught:
                 send(**invalid)

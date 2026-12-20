@@ -1,5 +1,7 @@
 # Connect an agent
 
+For project decisions, use `answer` with `guide: true` and `discover: true`. Teach one interaction and one test from `discovery`. Keep settings, memory, local captures and traces on the developer’s machine. See the [project workflow](studio.md).
+
 For a connected online agent, use the [online gateway](online.md) through MCP or JSON. Send only the short gameplay description to `vocabulary` for naming. Use `answer` with the full constraints, an engine and `bundle: true` for a proposed implementation with runnable tests. Resolve open questions before using any source. The server can forward vocabulary questions to Codex. Use `offline: true` to keep a lookup on the translator host.
 
 For one game, run `python install.py "../My Game"` from the translator checkout and start a new agent session in your game folder. The [installer](install.md) adds the instructions to `AGENTS.md`. The [field guide](guide.md) works offline. For another client or a shared installation, use the options below.

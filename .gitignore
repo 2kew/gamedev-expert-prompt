@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 /dist/
 /.local/
+/.gamedev/
 /.venv-agent/
 /data/.proposals.lock
 *.proposal.tmp

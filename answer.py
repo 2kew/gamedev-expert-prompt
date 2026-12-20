@@ -9,11 +9,13 @@ import intent
 import engines
 import gamedev
 import project
+import recipes
 import profiles
 import systems
 import kit
 import lessons
 import inline_guide
+import studio
 import vocabulary
 
 
@@ -289,7 +291,7 @@ def _implementation_ids(result):
 
 
 def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOCABULARY_DIR,
-           index=None, glossary=None, profile_rows=None, guide=False, pick=(), images=True):
+           index=None, glossary=None, profile_rows=None, guide=False, pick=(), images=True, discover=False):
     """Combine catalog lookup with scoped system designs, profiles and reusable rules."""
     if catalog is None:
         terms, games = gamedev.load(gamedev.DATA_DIR)
@@ -312,6 +314,8 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
     ambiguous = (_ambiguous_games(query, profile_rows)
                  if profile_rows and not profile and not designing else [])
     goal = _design_query(query, games, profile) if designing else query
+    if not (profile or ambiguous):
+        goal = recipes.normalize_constraints(goal)
     # The bare name is also a catalog game. Only disambiguate it in the
     # explicit feature-exploration interface, leaving game lookups unchanged.
     if (guide or pick) and goal.strip().casefold() == "reflections":
@@ -338,8 +342,10 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
             if pick:
                 raise ValueError("Choose a feature before selecting an effect.")
             return result
+    # A resolved mechanic still needs project checks even if a game shares its name.
+    resolved_mechanic = result["status"] == "proposal" and result["reviewed"]
     if (ambiguous or result["status"] == "profile" or result["game"]
-            or (not designing and glossary is not None and glossary.title(goal))):
+            or (not resolved_mechanic and not designing and glossary is not None and glossary.title(goal))):
         if pick:
             raise ValueError("Choose a feature before selecting an effect.")
         return result
@@ -390,8 +396,17 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
         lesson["terms"] = [term for term in lesson["terms"] if term not in blocked]
         if lesson["terms"]:
             result["lesson"] = lesson
-    inline_guide.enrich(goal, result, glossary.rows if glossary is not None else [],
-                        terms, games, pick=pick, images=images)
+    rows = glossary.rows if glossary is not None else []
+    blocked, preferred = set(), set()
+    if path:
+        result["local_profile"] = studio.local_profile(path, result["project"])
+        blocked, preferred = studio.memory_rules(result["local_profile"])
+    inline_guide.enrich(goal, result, rows, terms, games, pick=pick, images=images,
+                        blocked=studio.unavailable(blocked, graph), preferred=preferred)
+    if blocked:
+        studio.reconcile(result, blocked, _implementation_ids(result))
+    if path or discover:
+        result["discovery"] = studio.discover(result, catalog, rows)
     if guide or pick:
         if "guidance" in result:
             # This is an exploration turn. It cannot authorize a build or resolve
@@ -400,6 +415,9 @@ def answer(query, engine=None, path=None, *, catalog=None, folder=vocabulary.VOC
                         warnings=result["warnings"], engine=result["engine"])
             if result.get("project"):
                 turn["project"] = result["project"]
+            for key in ("local_profile", "discovery", "project_conflicts"):
+                if key in result:
+                    turn[key] = result[key]
             return turn
         return result
     if result["engine"]:
@@ -585,10 +603,12 @@ def _answer(query, engine, path, catalog, index, glossary, profile=None, ambiguo
 
 def markdown(result):
     lines = ["# " + result["query"], *result["warnings"]]
+    extra = studio.markdown(result) if "discovery" in result else []
     if guidance := result.get("guidance"):
         lines += ["", inline_guide.markdown(guidance)]
         if result["status"] == "guide":
-            return "\n".join(lines)
+            return "\n".join(lines + extra)
+    lines += extra
     if lesson := result.get("lesson"):
         lines += ["", f"## [See {lesson['title']}]({lesson['path']})",
                   lesson["why"], lesson["try"], "Terms to explore — " + ", ".join(lesson["terms"])]
@@ -672,12 +692,13 @@ def main():
     parser.add_argument("--project", metavar="PATH", help="Inspect a trusted local game without running it")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--guide", action="store_true", help="Show the decision and comparisons before implementation")
+    parser.add_argument("--discover", action="store_true", help="Include interactions, design recipes and a proposed comparison")
     parser.add_argument("--pick", action="append", default=[], help="Focus on a choice number or ID. Repeat for several.")
     parser.add_argument("--text-only", action="store_true", help="Omit illustrations and game image links")
     args = parser.parse_args()
     try:
         result = answer(args.query, args.engine, args.project, guide=args.guide,
-                        pick=args.pick, images=not args.text_only)
+                        pick=args.pick, images=not args.text_only, discover=args.discover)
         print(json.dumps(result, indent=2) if args.json else markdown(result))
     except (gamedev.DataError, ValueError, OSError) as exc:
         parser.exit(1, f"Cannot build an answer: {exc}\n")

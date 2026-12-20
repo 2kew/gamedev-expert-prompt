@@ -122,8 +122,8 @@ def _selection(guidance, pick):
     return chosen
 
 
-def enrich(query, result, rows, terms, games, *, pick=(), images=True):
-    guidance = teaching.guide(query, result, rows, terms, games)
+def enrich(query, result, rows, terms, games, *, pick=(), images=True, blocked=(), preferred=()):
+    guidance = teaching.guide(query, result, rows, terms, games, blocked=blocked)
     if not guidance:
         if pick:
             raise ValueError("There are no selectable options for this request.")
@@ -137,7 +137,11 @@ def enrich(query, result, rows, terms, games, *, pick=(), images=True):
     numbers = {c["id"]: i for i, c in enumerate(guidance["choices"], 1)}
     if pick:
         selected = _selection(guidance, pick)
-        guidance = teaching.guide(query, result, rows, terms, games, selected=selected)
+        guidance = teaching.guide(query, result, rows, terms, games, selected=selected, blocked=blocked)
+    elif preferred:
+        matches = [c["id"] for c in guidance["choices"] if c["id"] in preferred]
+        if matches:
+            guidance["recommended"] = matches
     choices = guidance["choices"]
     fog_set = {c["id"] for c in choices} == {"distance", "height", "local", "shafts"}
     visual = images and not re.search(

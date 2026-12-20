@@ -1,5 +1,7 @@
 # Teach a game concept in chat
 
+For project decisions, use `answer` with `guide: true` and `discover: true`. Teach one interaction and one test from `discovery`. Keep settings, memory, local captures and traces on the developer’s machine. See the [project workflow](studio.md).
+
 Use the developer’s own situation to explain any concept. If you have authorized access, check the relevant code, scene and platform settings locally. Start with what changes for the player. Keep exclusions in force, even when a search result suggests adding something the developer ruled out.
 
 Look up the desired behavior in the [vocabulary](https://raw.githubusercontent.com/2kew/gamedev-expert-prompt/master/vocabulary/README.md). Would its suggested test actually catch the problem? If the answer is no, try another phrase or compare the nearest terms. If nothing fits, explain the behavior directly and say which parts are uncertain.

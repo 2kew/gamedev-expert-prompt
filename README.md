@@ -24,6 +24,17 @@ For example, hide on the left, then replay and hide on the right. A guard who re
 
 If the agent can’t open links, paste [the instructions](llms.txt) or point it to a local copy. Add “no web” to work offline or “text only” for a diagram or timeline in plain text.
 
+### Make the advice specific to your game
+
+Ask your agent to **check my project, explain one hidden interaction and show how we could test it**. For example, a dodge may protect the player during a strike while leaving their own swing uninterrupted. Test an input halfway through the swing, then on the first free tick.
+
+```sh
+python -B answer.py "AAA lighting and reflections in my kitchen" --guide --project "../My Game"
+python -B answer.py "Dodge roll" --guide --discover
+```
+
+The [project workflow](docs/studio.md) connects local settings and optional [shared decisions](docs/game-memory.md) with [12 sourced design recipes](docs/recipes.md). Agents can compare [combat and frame measurements](docs/diagnostics.md) or, with explicit permission, [capture two views of a trusted Godot scene](docs/game-preview.md). The [paired benchmark](docs/agent-benchmark.md) measures how much the guidance helps.
+
 ### Optional connected lookup
 
 For interactive lookup and code generation, connect through [authenticated MCP or plain HTTP](docs/online.md). A coding agent needs the operator’s URL and token. It can use its own model and work without a repository checkout. The server can optionally use Codex to name a behavior from a description.

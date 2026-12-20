@@ -20,6 +20,9 @@ MANIFEST = ".translator-install.json"
 # List public files individually except for the validated, public evidence directory.
 FILES = """
 .gitignore LICENSE README.md CONTRIBUTING.md PROMPT.md llms.txt assets/icon.svg
+studio.py game_memory.py project_facts.py recipes.py diagnostics.py game_preview.py game_preview.gd
+agent_benchmark.py research/agent-tasks.json research/agent-pilot.json
+docs/studio.md docs/game-memory.md docs/project-facts.md docs/recipes.md docs/diagnostics.md docs/game-preview.md docs/agent-benchmark.md
 gamedev.py answer.py compose.py project.py vocabulary.py semantic.py translator_mcp.py online.py local_host.py lessons.py teaching.py inline_guide.py
 atlas.py research/atlas.json research/arcade.py research/storefront.py engines.py intent.py
 designer/index.html designer/designer.js designer/designer.css designer/examples.js designer/model.js

@@ -14,6 +14,13 @@ import project
 
 
 class ProjectTests(unittest.TestCase):
+    def test_parent_step_does_not_hide_an_unsafe_directory(self):
+        original = project._plain_directory
+        def check(folder):
+            return folder.name != "redirect" and original(folder)
+        with patch.object(project, "_plain_directory", side_effect=check), self.assertRaises(ValueError):
+            project.inspect_project(self.root / "redirect" / "..")
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

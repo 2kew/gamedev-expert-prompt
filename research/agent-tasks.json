@@ -1,0 +1,32 @@
+[
+  {
+    "id": "kitchen",
+    "query": "My kitchen needs AAA light, dusty window beams and better countertop reflections. How would you get there on this hardware?",
+    "fixture": "Godot 4.4, gl_compatibility, Android tablet. Target 60 fps. Same camera, baseline GPU median 14.9 ms, p95 17.3 ms. No renderer switch. Countertop is flat, the room is static, the player moves. Window is the intended focal point."
+  },
+  {
+    "id": "swing",
+    "query": "Dodges should slip through hits but I need players to finish each attack. Show what happens if I dodge halfway through a swing.",
+    "fixture": "Server authoritative co-op. 60 Hz. Attack locks ticks [0,24). Dodge costs 15 stamina, grants protection on local dodge ticks [2,7). The team rejected input buffering. Hero has 20 stamina. Client predicts movement."
+  },
+  {
+    "id": "ledge",
+    "query": "Players hit jump a little early on landing and it feels broken. Make it generous but keep the ledge timing strict. What exactly would you try?",
+    "fixture": "Godot CharacterBody2D. Physics at 50 Hz, rendering at 120 Hz. One jump per landing. Current logic discards jump presses while airborne. Test presses 60 and 160 ms before contact. No double jump."
+  },
+  {
+    "id": "guard",
+    "query": "I want the guard to search after losing sight without knowing where I hid. Give me an example from a game if you can.",
+    "fixture": "Offline stealth prototype. Player turns behind a solid wall at t=2 s. Guard sees the same last position in both trials. Player silently goes left in A, right in B. Current chase code reads player.global_position every frame, including while hidden. Hearing disabled."
+  },
+  {
+    "id": "impact",
+    "query": "Which hit feels quicker? Should we ship B? Teach me what to look for.",
+    "fixture": "Same animation and camera, target 60 fps. Two paired hits, milliseconds after button. A contacts at 110 and 130, first hit feedback 160 and 180. B contacts at 110 and 130, first feedback 112 and 132. Frame samples A=[15,16,16,16], B=[15,16,38,40]. No blind player ratings."
+  },
+  {
+    "id": "market",
+    "query": "People buy potions and the last two should feel expensive. How should we do it without letting two players buy the same last bottle?",
+    "fixture": "Shared shop, three bottles. Price 10 normally, 15 at stock two or less. Restock three. Quoted price is shown before purchase. Retries may deliver the same request twice. No dynamic pricing anywhere else."
+  }
+]

@@ -4,6 +4,7 @@ from collections.abc import Sequence
 
 import gamedev
 import lessons
+import recipes
 import systems
 
 
@@ -254,6 +255,10 @@ def _single(goal, result, records, blocked, lesson):
             "In which part of play would losing this effect change the player's next action?")
 
 
+OTHER_REFLECTIONS = r"(?:sound|audio|spell|projectile|bullet|damage|attack) reflections?"
+NO_IMMUNITY = r"invulner\w*|invinc\w*|immun\w*|i ?frames?|protection"
+
+
 def _options(goal, veto, result, records):
     if (result.get("status") in {"game", "profile"} or result.get("game") or result.get("game_choices")
             or any((result.get(k) or {}).get("conflicts") for k in ("brief", "architecture"))):
@@ -270,7 +275,7 @@ def _options(goal, veto, result, records):
     excluded = set(design.get("excluded_mechanics", ())) | set((result.get("brief") or {}).get("excluded", ()))
     if excluded:
         blocked.update(name for name, r in records.items() if r.get("id") in excluded)
-    if (_has(goal, r"reflection probes?|planar reflections?|reflection captures?|(?:sound|audio|spell|projectile|bullet|damage|attack) reflections?")
+    if (_has(goal, r"reflection probes?|planar reflections?|reflection captures?|" + OTHER_REFLECTIONS)
             or (_has(goal, "lighting|shadows?") and _has(goal, r"hid(?:e|ing)|(?:enemy|guard) (?:sight|detection|vision)"))):
         return _single(goal, result, records, blocked, None)
     for option in design.get("options", ()):
@@ -302,7 +307,7 @@ def blocked_question(query):
         return "Would a wider landing platform or more steering in the air help while keeping the timing strict?"
 
 
-def guide(query, result, rows, terms, games, *, selected=()):
+def guide(query, result, rows, terms, games, *, selected=(), blocked=()):
     """Resolve choices from this query alone, then validate and narrow in display order."""
     if isinstance(selected, str) or not isinstance(selected, Sequence) or any(
             not isinstance(key, str) or not key for key in selected) or len(set(selected)) != len(selected):
@@ -310,7 +315,16 @@ def guide(query, result, rows, terms, games, *, selected=()):
     records = {r["term"]: r for r in rows if "definition" in r}
     records.update((term["term"], term) for term in terms)
     goal, veto, alternatives = _scope(query)
+    veto = " ".join((veto, recipes.scope(query)[1], *(k.replace("-", " ") for k in sorted(blocked)))).strip()
     options = _options(goal, veto, result, records) if goal and not alternatives else None
+    if options and _has(veto, r"hit ?stop|hit pause|impact freeze") and any(
+            card["id"] in {"combat", "hitstop"} for card in options[1]):
+        options = None
+    if options and blocked:
+        question, choices, preferred, follow_up = options
+        choices = [c for c in choices if c["id"] not in blocked
+                   and re.sub("[^a-z0-9]+", "-", c["term"].casefold()).strip("-") not in blocked]
+        options = (question, choices, preferred, follow_up) if choices else None
     if selected and (not options or not set(selected) <= {c["id"] for c in options[1]}):
         raise ValueError("Select only choice IDs offered for this question.")
     if not options:
@@ -324,6 +338,13 @@ def guide(query, result, rows, terms, games, *, selected=()):
     if len(ids) == 1:
         follow_up = _NEXT.get(ids[0], follow_up)
     for choice in choices:
+        if choice["id"] == "dodge-roll" and _has(veto, NO_IMMUNITY):
+            choice.update(outcome="Roll clear of danger while remaining vulnerable throughout the movement.",
+                          approach="Sweep the roll against walls and keep normal damage checks active.",
+                          tradeoff="Players must have enough space and warning to leave the attack area.",
+                          test="Roll along two paths. A blade that intersects the roll still deals damage. "
+                               "A roll that clears the blade avoids the hit.")
+            continue
         record = records.get(choice["term"])
         if record and (example := _example(record, games, veto)):
             choice["example"] = example

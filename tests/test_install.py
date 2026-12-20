@@ -36,6 +36,8 @@ class InstallTests(unittest.TestCase):
         run(install.ROOT / "install.py", self.game)
         self.assertEqual((self.tool / ".gdignore").read_bytes(), b"")
         for name in ("local_host.py", "lessons.py", "inline_guide.py", "teaching.py", "docs/inline.md",
+                     "studio.py", "game_memory.py", "project_facts.py", "recipes.py", "diagnostics.py",
+                     "game_preview.gd", "game_preview.py", "agent_benchmark.py", "research/agent-tasks.json",
                      *install.inline_guide.ASSETS, install.inline_guide.PAIR_INDEX, *set(local_host.ROUTES.values()),
                      "skills/gamedev-translator/SKILL.md", "project.py", "compose.py", "LICENSE",
                      "vocabulary/patterns.md", "vocabulary/cues.json", "data/terms/design-patterns-36.json",

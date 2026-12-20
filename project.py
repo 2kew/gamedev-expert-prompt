@@ -164,7 +164,21 @@ def _plain_directory(folder):
 
 def _root(path):
     try:
-        root = Path(os.path.abspath(path))
+        supplied = Path(path)
+        start = Path(os.path.abspath(supplied.anchor or "."))
+        if start.drive.startswith("\\\\"):
+            raise ValueError("Choose a local project directory.")
+        parts = supplied.parts[1:] if supplied.anchor else supplied.parts
+        root = start
+        for part in parts:
+            if part == "..":
+                if not _plain_directory(root):
+                    raise ValueError("Choose a project directory without symlinks or reparse points.")
+                root = root.parent
+            else:
+                if Path(part).drive:
+                    raise ValueError("Choose a local project directory.")
+                root /= part
         if os.name == "nt" and root.drive.startswith("\\\\"):
             raise ValueError("Choose a local project directory.")
         if not _plain_directory(root):

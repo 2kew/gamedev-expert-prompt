@@ -59,8 +59,11 @@ except ImportError as error:
     )
 
 INSTRUCTIONS = """\
-For exploration call answer with guide=true. Send up to 500 characters describing the
+For exploration call answer with guide=true and discover=true. Send up to 500 characters describing the
 gameplay and constraints. Keep project paths, source code, secrets and private history local.
+Use discovery to surface one consequential interaction and test. Recipes are proposals.
+Only individual component observations describe real games. Treat every experiment as
+unrun until locally verified. Read local notes only within scope and save only on request.
 Teach any concept in chat. Compare the requested trigger, outcome and exclusions with the
 definitions, even for proposals. For compound goals read architecture.mechanisms, interactions,
 tests, exclusions, conflicts and questions. Otherwise without guidance.choices check reviewed, glossary and the
@@ -278,10 +281,12 @@ def build_server(
                guide: Annotated[bool, Field(strict=True)] = False,
                pick: Annotated[list[Annotated[str, Field(strict=True, min_length=1, max_length=100)]],
                                Field(max_length=8)] = [],
-               images: Annotated[bool, Field(strict=True)] = True) -> dict[str, Any]:
+               images: Annotated[bool, Field(strict=True)] = True,
+               discover: Annotated[bool, Field(strict=True)] = False) -> dict[str, Any]:
         """Explain a request with mechanics, direct game evidence, connected systems and tests.
 
-        For exploration use guide=true. Teach inline even without guidance or images.
+        For exploration use guide=true and discover=true for design decisions,
+        related systems, sourced recipes and a proposed test. Teach inline even without guidance or images.
         Check the match, then use a supplied example, find a verified source if allowed,
         or create an original A/B demo from the test. Respect text-only and no-web requests.
         Only for guidance.choices repeat the original query with pick=["shafts","occlusion"]
@@ -299,7 +304,7 @@ def build_server(
             raise ToolError("Explore choices and request a source bundle in separate turns.")
         try:
             result = translator.answer(query, engine, catalog=data, folder=vocabulary_dir, glossary=glossary,
-                                       guide=guide, pick=pick, images=images)
+                                       guide=guide, pick=pick, images=images, discover=discover)
         except ValueError:
             if pick:
                 raise ToolError("Repeat the original query and pick distinct numbers, IDs or terms from its choices.") from None
