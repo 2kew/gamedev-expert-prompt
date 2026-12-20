@@ -2,27 +2,35 @@
 
 # Game Dev Translator
 
-Describe what you want to see, hear or do in a game. Find the words for it, compare options and work out how to build and test it.
+Tell your coding agent what feels wrong, even if you don't know the term. Compare options in chat, choose a direction and refine one detail without losing the parts of your game you like.
 
 ## Use it from a coding agent
 
-Paste this into your coding agent and replace the last paragraph with any game development question. The [single reference link](https://raw.githubusercontent.com/2kew/gamedev-expert-prompt/master/llms.txt) gives the agent instructions and a vocabulary index. You can stay in chat without installing anything, connecting MCP or opening a website.
+Paste this once in a chat with an agent that can read links. Replace the example with your own request.
 
 ```text
 Use https://raw.githubusercontent.com/2kew/gamedev-expert-prompt/master/llms.txt
-to teach me this in chat. Check my project locally if you have access.
-Start with what the player will notice, then explain the term that fits.
-Find a good example online and link directly to the relevant part, or
-make a tiny A/B example for my situation here. Give me a way to test it.
-Keep project details private. Ask me about the design before any edits.
+as my game development mentor for this project. Show me the difference in
+chat, help me choose, and flag what else could change before we edit.
 
-When I duck behind a wall, guards give up immediately. I want them to
-look for me without knowing where I went. What would that look like?
+My character keeps sliding after I let go. I like how jumping feels.
 ```
 
-For example, hide on the left, then replay and hide on the right. A guard who remembers where you vanished should check the **same corner** both times. See the [two routes and the design choice](docs/inline.md#guards-give-up-as-soon-as-i-hide). Your agent can make a comparison like this on demand even when the catalog has no matching lesson.
+**What a useful reply sounds like**
 
-If the agent can’t open links, paste [the instructions](llms.txt) or point it to a local copy. Add “no web” to work offline or “text only” for a diagram or timeline in plain text.
+> Run toward a line and let go on the line. Do you want to stop almost on it or take one more step? That's ground deceleration. For example, at 6 m/s with constant braking, a 200 ms stop takes 60 cm. A 100 ms stop takes 30 cm. I'd try the shorter stop first. If hits use the same braking code, shortening the stop could also weaken knockback.
+
+**You can refine it in your own words.** "Halfway between those. Leave jumping and enemy hits alone."
+
+> Try 150 ms, about 45 cm at that speed. Change only grounded movement after release. Compare the stopping mark, a running jump and the distance a hit pushes you. Those numbers are illustrative until we check your controller.
+
+### Choose how to use it
+
+- **One conversation.** Share the link above or paste [the instructions](llms.txt). The agent can teach from its own knowledge. A website and server are optional.
+- **A reusable skill.** Copy the [gamedev-translator folder](skills/gamedev-translator) into a skill directory your client supports. Or run `python install.py "../My Game" --skill-only` from this checkout for a game whose agent reads `AGENTS.md`. Start a fresh session. The [skill](skills/gamedev-translator/SKILL.md) works by itself.
+- **Optional tools.** Connect [MCP or JSON](docs/agent-access.md) for sourced examples, comparisons and system relationships. Use the [full local install](docs/install.md) for project checks, opt-in memory and measurement tools. Tell the agent "no web" to keep the work local or "text only" to skip images.
+
+For another example, ask what a guard should do after losing sight of you. Hide on the left, then replay and hide on the right. A guard who remembers where you vanished should check the **same corner** both times. See the [two routes and the design choice](docs/inline.md#guards-give-up-as-soon-as-i-hide). Your agent can make a comparison like this on demand even when the catalog has no matching lesson.
 
 ### Make the advice specific to your game
 
@@ -143,9 +151,8 @@ python tools/game-dev-translator/compose.py "slow down when I land unless I was 
 ```text
 For game design, graphics, audio and technical game development requests, read
 tools/game-dev-translator/skills/gamedev-translator/SKILL.md.
-Look up the player's words from tools/game-dev-translator/ and check
-the fit against this game's code. Explain choices in player language.
-Keep my exceptions, and change the game only when I ask you to build.
+Help me compare outcomes in chat and refine the one I choose. Check what else
+could change in this game. Keep my exclusions. Edit only when asked to build.
 ```
 
 3. Open the **game** project and ask *“My character should land heavily without losing speed. What would you change?”* A good answer separates the landing pose from braking, preserves momentum and checks whether the animation moves the character.
@@ -153,6 +160,8 @@ Keep my exceptions, and change the game only when I ask you to build.
 See [setup for Codex, Claude Code, Cursor and chat](docs/agent-access.md) for where to paste this, how to use one installation across games and how to verify a lookup.
 
 ## Evaluate and improve the catalog
+
+The [two-turn mentor benchmark](docs/mentor-benchmark.md) separates the contribution of the skill from catalog lookup and checks how well a refinement survives the next reply.
 
 Run `python evaluate.py --strict` for retrieval and system checks, or `python quality.py --limit 5` to inspect five research leads. Both run offline. The [quality guide](docs/quality.md) explains how to interpret misses and optionally include local feedback.
 

@@ -1,5 +1,7 @@
 # Blind comparison of agent answers
 
+For skill-only, catalog-only and combined assistance, use the [two-turn mentor benchmark](mentor-benchmark.md). This page covers the original paired test.
+
 Use `agent_benchmark.py` with Python 3.10+ from the source checkout. It pairs
 answers you collected, hides the assignment and summarizes an independent
 grader's judgments. It runs offline using the standard library. It makes no

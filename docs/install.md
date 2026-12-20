@@ -1,5 +1,18 @@
 # Install Game Dev Translator in a game
 
+## Mentor only
+
+For a portable setup, copy the [skill folder](../skills/gamedev-translator) into your client's supported skills directory. The instructions work alone, with no Python dependency. For a project that reads `AGENTS.md`, you can instead use Python 3.10 or newer from the full checkout.
+
+```sh
+python install.py "../My Game" --skill-only --dry-run
+python install.py "../My Game" --skill-only
+```
+
+This adds a managed instruction block and copies the skill, its display metadata, license, checksum manifest and Godot ignore marker under `tools/game-dev-translator/`. Start a new session. To add the optional catalog, labs and scripts later, omit `--skill-only`. Using the flag on a full installation refreshes only the mentor files and instructions and leaves the other tools in place.
+
+## Full local tools
+
 Use Python 3.10 or newer. From the extracted translator folder or repository, point the installer at an **existing game root**. For example, if the translator and game folders sit side by side, run
 
 ```sh
@@ -16,7 +29,7 @@ Start with a clean translator folder. If another tool left compiled Python cache
 
 Open the game folder in a new agent session. Ask *“I want my character to land heavily but keep running at full speed. Which mechanics should I compare? Leave the code alone.”* Look for a distinction between a visible landing pose and a change to velocity.
 
-To check the installed data yourself, run this from the **game root**.
+To check a full installation yourself, run this from the **game root**.
 
 ```sh
 python tools/game-dev-translator/gamedev.py graph landing-recovery

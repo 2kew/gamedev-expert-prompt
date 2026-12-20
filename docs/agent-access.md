@@ -1,6 +1,6 @@
 # Connect an agent
 
-For project decisions, use `answer` with `guide: true` and `discover: true`. Teach one interaction and one test from `discovery`. Keep settings, memory, local captures and traces on the developer’s machine. See the [project workflow](studio.md).
+Start with the [standalone mentor](../skills/gamedev-translator/SKILL.md) if you only need conversational guidance. When connected tools can help a project decision, use `answer` with `guide: true` and `discover: true`. Teach one interaction and one test from `discovery`. Keep settings, memory, local captures and traces on the developer’s machine. See the [project workflow](studio.md).
 
 For a connected online agent, use the [online gateway](online.md) through MCP or JSON. Send only the short gameplay description to `vocabulary` for naming. Use `answer` with the full constraints, an engine and `bundle: true` for a proposed implementation with runnable tests. Resolve open questions before using any source. The server can forward vocabulary questions to Codex. Use `offline: true` to keep a lookup on the translator host.
 
@@ -77,9 +77,8 @@ Append this block to your existing project instructions. Keep the rest of that f
 ```text
 For game design, graphics, audio and technical game development requests, read
 tools/game-dev-translator/skills/gamedev-translator/SKILL.md.
-Look up the player's words from tools/game-dev-translator/ and check
-the fit against this game's code. Explain choices in player language.
-Keep my exceptions, and change the game only when I ask you to build.
+Help me compare outcomes in chat and refine the one I choose. Check what else
+could change in this game. Keep my exclusions. Edit only when asked to build.
 ```
 
 | Agent | Where to put the block in your game |

@@ -67,9 +67,42 @@ class InstallTests(unittest.TestCase):
 
             updated = install.instructions(page(install.LEGACY_BLOCK))
             self.assertEqual(updated, page(install.BLOCK))
+            self.assertEqual(install.instructions(page(install.LOOKUP_BLOCK)), updated)
             self.assertEqual(install.instructions(updated), updated)
             with self.assertRaises(ValueError):
                 install.instructions(page(install.LEGACY_BLOCK.replace(b"gameplay", b"sports")))
+
+    def test_project_skill_is_standalone_and_upgrades_in_place(self):
+        self.agents.write_bytes(b"Keep my instructions.\r\n")
+        with mock.patch.object(install, "evidence_files", side_effect=AssertionError):
+            self.invoke("--skill-only", "--dry-run")
+            self.assertFalse(self.tool.exists())
+            self.invoke("--skill-only")
+            self.assertEqual(install.plan(self.game, skill_only=True), {})
+        self.assertEqual({p.relative_to(self.tool).as_posix() for p in self.tool.rglob("*")
+                          if p.is_file()}, {*install.SKILL_FILES, ".gdignore", install.MANIFEST})
+        original = self.agents.read_bytes()
+        self.assertTrue(original.startswith(b"Keep my instructions.\r\n"))
+        self.assertEqual(original.count(b"SKILL.md"), 1)
+        self.assertIn(install.DEST / "answer.py", install.plan(self.game))
+        (self.tool / "skills/gamedev-translator/SKILL.md").write_bytes(b"custom")
+        self.assertIn("Preserving local changes", self.invoke("--skill-only", code=1))
+        self.assertEqual(original, self.agents.read_bytes())
+
+    def test_refresh_skill_preserves_full_manifest_and_other_files(self):
+        source = self.fixture()
+        for name in install.SKILL_FILES:
+            (source / name).parent.mkdir(exist_ok=True, parents=True)
+            (source / name).write_bytes(b"old")
+        with mock.patch.object(install, "FILES", [*install.FILES, *install.SKILL_FILES]):
+            self.invoke()
+            (source / install.SKILL_FILES[1]).write_bytes(b"new")
+            (source / "README.md").write_bytes(b"second")
+            self.invoke("--skill-only")
+            self.assertEqual((self.tool / "README.md").read_bytes(), b"first")
+            self.assertEqual((self.tool / install.SKILL_FILES[1]).read_bytes(), b"new")
+            self.invoke()
+            self.assertEqual((self.tool / "README.md").read_bytes(), b"second")
 
     def fixture(self):
         source = self.base / "translator"

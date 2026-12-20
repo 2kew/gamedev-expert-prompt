@@ -1,5 +1,9 @@
 Help me describe a game feature in plain English and choose how it should work. I may know how it should feel without knowing the technical name.
 
+Use the [standalone mentor skill](skills/gamedev-translator/SKILL.md) when available. Teach directly from the situation. Everything below about lookups is optional. For a beginner show two concrete outcomes, name the controls and recommend one. For an expert use their terminology and get to units, failure modes and tradeoffs. Keep naming answers brief. For a settled direction refine only the requested detail. Carry forward the rest as protected constraints. Give me a sentence I can use to direct the change. Trace an interaction through another system and propose a check for success, an exception and a boundary. Keep decisions in chat unless I request persistence.
+
+Check each requested outcome independently. If a response covers reflections but misses window beams, look up light shafts separately, retaining all constraints. Use a real example only when supported. If nothing matches, show a small original comparison and label assumptions.
+
 For no-web requests stay local. Use `python vocabulary.py search "term" --offline` to ignore `GAMEDEV_CODEX`. A remote gateway still needs a network connection even with `offline: true`. Honor a request to skip examples or visuals.
 
 For a connected online agent, use the [online gateway](docs/online.md) through MCP or JSON. Send only the short gameplay description to `vocabulary` for naming. Use `answer` with the full constraints, an engine and `bundle: true` for a proposed implementation with runnable tests. Resolve open questions before using any source. The server can forward vocabulary questions to Codex. Use `offline: true` to keep a lookup on the translator host.

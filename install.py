@@ -22,6 +22,7 @@ FILES = """
 .gitignore LICENSE README.md CONTRIBUTING.md PROMPT.md llms.txt assets/icon.svg
 studio.py game_memory.py project_facts.py recipes.py diagnostics.py game_preview.py game_preview.gd
 agent_benchmark.py research/agent-tasks.json research/agent-pilot.json
+mentor_benchmark.py research/mentor-tasks.json docs/mentor-benchmark.md
 docs/studio.md docs/game-memory.md docs/project-facts.md docs/recipes.md docs/diagnostics.md docs/game-preview.md docs/agent-benchmark.md
 gamedev.py answer.py compose.py project.py vocabulary.py semantic.py translator_mcp.py online.py local_host.py lessons.py teaching.py inline_guide.py
 atlas.py research/atlas.json research/arcade.py research/storefront.py engines.py intent.py
@@ -63,7 +64,15 @@ Look up the player's words from tools/game-dev-translator/ and check
 the fit against this game's code. Explain choices in player language.
 Keep my exceptions, and change the game only when I ask you to build.
 <!-- game-dev-translator:end -->"""
-BLOCK = LEGACY_BLOCK.replace(b"game design and gameplay", b"game design, graphics, audio and technical game development")
+LOOKUP_BLOCK = LEGACY_BLOCK.replace(b"game design and gameplay", b"game design, graphics, audio and technical game development")
+BLOCK = b"""<!-- game-dev-translator:start -->
+For game design, gameplay, graphics, audio and technical game development, read
+tools/game-dev-translator/skills/gamedev-translator/SKILL.md.
+Help me compare outcomes in chat and refine the one I choose. Check what else
+could change in this game. Keep my exclusions. Edit only when asked to build.
+<!-- game-dev-translator:end -->"""
+SKILL_FILES = ("LICENSE", "skills/gamedev-translator/SKILL.md",
+               "skills/gamedev-translator/agents/openai.yaml")
 
 
 def checked(path):
@@ -109,9 +118,10 @@ def instructions(old):
             if BLOCK in text:
                 return old
             for newline in (b"\n", b"\r\n"):
-                legacy = LEGACY_BLOCK.replace(b"\n", newline)
-                if legacy in old:
-                    return old.replace(legacy, BLOCK.replace(b"\n", newline))
+                for block in (LEGACY_BLOCK, LOOKUP_BLOCK):
+                    legacy = block.replace(b"\n", newline)
+                    if legacy in old:
+                        return old.replace(legacy, BLOCK.replace(b"\n", newline))
         raise ValueError("Check the edited or duplicate translator block in AGENTS.md")
     newline = b"\r\n" if b"\r\n" in old else b"\n"
     gap = b"" if not old else newline if old.endswith(b"\n") else newline * 2
@@ -169,7 +179,7 @@ def evidence_files():
     return [path.relative_to(ROOT).as_posix() for path in paths]
 
 
-def plan(game):
+def plan(game, *, skill_only=False):
     directory(game)
     target = game / DEST
     manifest = read(game, DEST / MANIFEST)
@@ -187,8 +197,10 @@ def plan(game):
         prior = record["translator_v1"]
 
     changes = {}
-    hashes = {}
-    for name in (".gdignore", *FILES, *OPTIONAL, *evidence_files()):
+    # A skill refresh must preserve the full install's ownership and local edits.
+    hashes = prior.copy() if skill_only else {}
+    sources = SKILL_FILES if skill_only else (*FILES, *OPTIONAL, *evidence_files())
+    for name in (".gdignore", *sources):
         data = b"" if name == ".gdignore" else read(ROOT, name)
         if data is None:
             if name in OPTIONAL:
@@ -205,7 +217,7 @@ def plan(game):
         changes[DEST / name] = (current, data)
     # Withdraw only unchanged files we installed. Use directory entries, never
     # prior manifest keys, as paths. Keep backups outside the *.json lookup.
-    if checked(target / "vocabulary") is not None:
+    if not skill_only and checked(target / "vocabulary") is not None:
         for path in vocabulary.evidence_paths(target / "vocabulary"):
             name = path.relative_to(target).as_posix()
             if name in hashes or name not in prior:
@@ -258,12 +270,14 @@ def write(game, name, old, new):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", help="existing game root")
+    parser.add_argument("--skill-only", action="store_true",
+                        help="install just the chat mentor and project instructions, leaving any existing tools in place")
     parser.add_argument("--dry-run", action="store_true", help="preview without writing")
     args = parser.parse_args(argv)
     try:
         local(args.project)
         game = Path(args.project).expanduser().absolute()
-        changes = plan(game)
+        changes = plan(game, skill_only=args.skill_only)
         for name, (old, new) in changes.items():
             if args.dry_run:
                 print("Create" if old is None else "Retire" if new is None else "Update", name)
@@ -273,7 +287,7 @@ def main(argv=None):
             print(f"Dry run for {game}. {len(changes)} file(s) would change.")
         else:
             print(f"Game Dev Translator ready in {game / DEST}. {len(changes)} file(s) changed.")
-            print("Start a new agent session in your game, or open tools/game-dev-translator/index.html.")
+            print("Start a new agent session in your game. Try asking how to improve the feel of movement.")
     except (OSError, ValueError, RuntimeError, gamedev.DataError) as exc:
         print(f"Install stopped: {exc}", file=sys.stderr)
         return 1

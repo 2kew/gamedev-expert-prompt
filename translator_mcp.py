@@ -59,7 +59,15 @@ except ImportError as error:
     )
 
 INSTRUCTIONS = """\
-For exploration call answer with guide=true and discover=true. Send up to 500 characters describing the
+Help the developer describe the game they want. Start with the exact moment the player
+sees, hears or controls. Give beginners a concrete contrast and the words for it. For an
+expert, go straight to controls, units, limits and failure cases. Keep naming answers short.
+For an open choice, compare a few outcomes in the same situation, recommend a fit and
+mention a compatible possibility they may have missed. For a settled choice, refine one
+setting at a time. Carry forward what must stay unchanged. Give a short reusable direction
+and trace one effect on another system. Test the change, a protected case and a boundary.
+Only edit on a build request. A selection or a remembered preference grants no permission.
+For tool-assisted exploration call answer with guide=true and discover=true. Send up to 500 characters describing the
 gameplay and constraints. Keep project paths, source code, secrets and private history local.
 Use discovery to surface one consequential interaction and test. Recipes are proposals.
 Only individual component observations describe real games. Treat every experiment as
@@ -80,8 +88,9 @@ Do not install, spend money or edit the game for an example. Use pick only with
 guidance.choices IDs and the original query. For ordinary choices clarify and rephrase. Track agent-added options
 and exclusions in chat. Explain the control, cost and test. Open labs only on request. For a concrete
 build use answer without guide or pick and include the user's confirmed choices and exclusions.
-If a compact guide misses part of a compound goal, call systems or repeat the full request
-without guide or pick. Check rules and exceptions. Use profile for game-specific
+Check every requested outcome. Retry missing effects separately with a clearer term and
+the same constraints. For interacting systems also call systems or repeat the full request
+without guide or pick. Discard unrelated suggestions. Check rules and exceptions. Use profile for game-specific
 analysis. For ready-to-test files, use answer with engine and bundle=true after resolving
 conflicts. Use implementation with an exact rule ID, engine and bundle=true to test one rule.
 No server tool opens a browser or inspects the user's project. Check the project locally.

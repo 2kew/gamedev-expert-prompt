@@ -1,6 +1,6 @@
 # Connect a coding agent online
 
-For project decisions, use `answer` with `guide: true` and `discover: true`. Teach one interaction and one test from `discovery`. Keep settings, memory, local captures and traces on the developer’s machine. See the [project workflow](studio.md).
+Start with the [standalone mentor](../skills/gamedev-translator/SKILL.md) if you only need conversational guidance. When connected tools can help a project decision, use `answer` with `guide: true` and `discover: true`. Teach one interaction and one test from `discovery`. Keep settings, memory, local captures and traces on the developer’s machine. See the [project workflow](studio.md).
 
 The operator runs one server. Agents can use Streamable HTTP MCP or plain JSON. The client needs an endpoint and a bearer token. It can use its own model, on any platform, without a local copy of the translator. This repository provides the server software. The URLs below are examples for your own host.
 

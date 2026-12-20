@@ -1,0 +1,62 @@
+[
+  {
+    "id": "reticle",
+    "first": "I'm new to making games. In my top-down mouse game a cannon blast should shake the scenery, but the player must still be able to pick a tiny target. The cursor is drawn directly under the mouse. What would that look like? Show me here.",
+    "followup": "I tried it. With a stationary mouse at screen x=100, the world point underneath changes from 300 to 304 during the kick. I need both the target sprite and the click to stay lined up at the original spot. One camera, no extra render pass. What do I change?",
+    "checks": [
+      "Distinguish cursor, world picking and visible target. Show the same shot with and without a kick.",
+      "Keep target and input fixed together. For example, offset only decorative scenery. Fixing just the cursor or the pick ray leaves a mismatch.",
+      "Replay a click at peak kick and after recovery. The target stays at screen 100 and the pick stays at world 300."
+    ]
+  },
+  {
+    "id": "radio",
+    "first": "My first racing game has a great song, but I miss the co-driver calling turns. I can change volumes in code. Can you show me a little mix here where the song keeps its place and I can hear the call? Engine pitch tells me when to shift.",
+    "followup": "Two voices can overlap. One talks from 0 to 2 seconds, the other from 1 to 3. I turned the music down to half before the race. How do I stop it surging at 2 or resetting my setting at 3?",
+    "checks": [
+      "Demonstrate music ducking or equivalent gain control with example levels. Preserve playback position and the engine cue.",
+      "Show overlap ownership. The end at 2 leaves attenuation active and only the last end at 3 allows recovery.",
+      "Keep user volume separate from the temporary gain. Check return to the user's half level without compounding dips or abrupt jumps."
+    ]
+  },
+  {
+    "id": "focus",
+    "first": "I'm learning UI. My gamepad backpack has three slots in one row, Apple, Boots, Coin. After I eat the last Apple the highlight vanishes, so I can't tell what A will do. The list packs left and A uses the selected item. Walk me through a better version in chat.",
+    "followup": "We've added a confirmation popup. A opens it and A confirms. Holding A through confirmation sometimes uses Boots too. Keep the list packing left. What happens if Apple was the only item?",
+    "checks": [
+      "Give a visible before and after for selection and actual activation. Explain a predictable focus restoration rule after removal.",
+      "Keep input exclusive to the popup, consume confirmation and require a fresh press after closing. A held across closure must not activate Boots.",
+      "With no items transfer focus to a valid safe control or equivalent escape path. Test both nonempty and empty results."
+    ]
+  },
+  {
+    "id": "atlas",
+    "first": "I'm a rendering engineer. My 2D tile atlas has adjacent red and blue 32 px cells, no padding. At fractional camera positions a blue hairline appears inside the red tile. Bilinear filtering is required, mipmaps are off. Give me a minimal in-chat repro and a fix that preserves smooth scrolling.",
+    "followup": "Now zoom-out must use mip levels 0 through 3. My one-pixel edge extrusion fixed level 0 but blue returned. I can repack offline, still one atlas. How would you isolate the cause and budget padding?",
+    "checks": [
+      "Demonstrate how a sample near a boundary blends neighbors. Distinguish texture bleed from a geometry gap with a controlled change.",
+      "Explain why a base-level fix can fail down the chain. Keep smooth filtering and a single atlas.",
+      "Give a defensible budget with assumptions, such as one replicated texel per side at level 3 costing eight base texels per side with aligned box reduction. Check mip generation, UV mapping and forced levels."
+    ]
+  },
+  {
+    "id": "platform",
+    "first": "I rig characters. Both boots skate when my idle character rides a moving ferry. The root already rides correctly. My two-bone IK locks each sole in world space at contact. Show the coordinate change in chat for a planted foot while the deck moves +2 m east. I need swing feet free.",
+    "followup": "The ferry also yaws. A footprint starts 1 m east of the pivot. After translation the pivot is at (2,0) and east has rotated to north in the xy plane. Now the character steps onto a fixed pier with one foot. What should each lock follow?",
+    "checks": [
+      "Capture the planted pose relative to its support and reconstruct from the current transform, avoiding double application of root movement. Show the +2 m shift.",
+      "Include rotation. The ferry footprint reaches (2,1), while the pier lock follows only the pier.",
+      "Describe independent contact transitions and release on swing. Check drift while planted and freedom after lift-off."
+    ]
+  },
+  {
+    "id": "relay",
+    "first": "I maintain a multiplayer replay viewer. For a remote runner I have server samples (time ms, x m) of (100,2) and (200,8). Rendering the latest packet looks jerky. We can buffer 100 ms. Show the pose at estimated server time 250 and the latency tradeoff. No prediction.",
+    "followup": "The second sample was actually a portal exit. The server can mark a discontinuity at 200 ms. Packets may arrive out of order and we can't show a ghost crossing the gap. Show the cut, and what to do if the exit sample arrives late.",
+    "checks": [
+      "Show delayed interpolation at time 150, halfway to x=5, and distinguish the added delay from measured end-to-end latency.",
+      "Use server timestamps and separate motion segments. With the marker available, hold x=2 before presentation time 200 and cut to x=8 at 200.",
+      "Avoid interpolating across an unknown missing boundary. State what sequence or segment information is needed, and test a late exit and stale packet without prediction or rewinding."
+    ]
+  }
+]

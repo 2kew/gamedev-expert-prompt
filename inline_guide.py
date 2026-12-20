@@ -124,6 +124,24 @@ def _selection(guidance, pick):
 
 def enrich(query, result, rows, terms, games, *, pick=(), images=True, blocked=(), preferred=()):
     guidance = teaching.guide(query, result, rows, terms, games, blocked=blocked)
+    # A generic word such as "responsive" can resolve to an unrelated mechanic.
+    # Do not carry that tentative plan into a ground-control decision or its graph.
+    motion_ids = {c["id"] for c in (guidance or {}).get("choices", [])} & {"acceleration", "deceleration"}
+    goal, _, alternatives = teaching._scope(query)
+    if (not result.get("architecture") and not result.get("game") and not result.get("profile")
+            and not result.get("game_choices") and not alternatives
+            and not (result.get("brief") or {}).get("conflicts")
+            and (motion_ids or (not guidance and teaching._ground_motion(goal, "")))):
+        if not motion_ids or not set((result.get("brief") or {}).get("selected", ())) <= motion_ids:
+            result.update(status="clarify", choices=[], reviewed=[], glossary=[], candidates=[], brief=None)
+            result.pop("engine_guidance", None)
+        if (result.get("lesson") or {}).get("id") == "movement":
+            result.pop("lesson")
+        if not motion_ids:
+            result["warnings"].append("Keep the protected movement settings. Is the delay on input, or when reversing direction?")
+            if pick:
+                raise ValueError("There are no selectable options for this request.")
+            return
     if not guidance:
         if pick:
             raise ValueError("There are no selectable options for this request.")
@@ -182,6 +200,8 @@ def markdown(guidance):
     focus = len(choices) == 1 or guidance.get("selected")
     for row in choices:
         lines.append(f"- **{row['number']} · {row['term']}** — {row['outcome']}")
+        if "comparison" in row:
+            lines.append(f"   - {row['comparison']}")
         if focus:
             lines += [f"   - Approach — {row['approach']}", f"   - Tradeoff — {row['tradeoff']}",
                       f"   - Check — {row['test']}"]

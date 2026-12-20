@@ -61,6 +61,79 @@ class GuidedAnswerTests(unittest.TestCase):
         self.assertTrue(all(e["game"] == "Reflections" for row in result["glossary"] for e in row["examples"]))
         self.assertIn("controller", str(result["glossary"]).lower())
 
+    def test_kitchen_beam_and_counter_have_separate_comparisons(self):
+        query = ("I want my kitchen to look more AAA. I want beams of sunlight through the window "
+                 "and reflections on the counter, but keep the room readable.")
+        guide = self.lookup(query, discover=True)["guidance"]
+        self.assertEqual([r["choices"] for r in guide["image_order"]], [["reflections"], ["shafts"]])
+        self.assertIn("counter", guide["choices"][0]["test"])
+        self.assertIn("silhouette", self.lookup(query, pick=["shafts"])["guidance"]["choices"][0]["test"])
+        lights = self.lookup("better lighting without beams of sunlight")["guidance"]
+        self.assertNotIn("shafts", [c["id"] for c in lights["choices"]])
+        for beam in ("sunlight streaming through the window", "beams at the window", "sunlight beams"):
+            q = f"My kitchen feels flat. I want {beam} and reflections on my countertop."
+            self.assertEqual(self.lookup(q)["guidance"]["recommended"], ["reflections", "shafts"])
+        q = "Add kitchen beams of sunlight and reflections without SSR"
+        self.assertEqual([c["id"] for c in self.lookup(q)["guidance"]["choices"]], ["reflection-probe", "shafts"])
+        self.assertNotIn("reflection-probe", str(self.lookup(q + " or probes").get("guidance")))
+
+    def test_movement_comparison_then_protected_stop(self):
+        query = "My character movement feels wrong. Make it more responsive without changing jumping."
+        result = self.lookup(query, discover=True)
+        self.assertEqual([c["id"] for c in result["guidance"]["choices"]], ["acceleration", "deceleration"])
+        self.assertIn("60 cm", answer.markdown(result))
+        stop = self.lookup(query, pick=["2"], discover=True, images=False)
+        self.assertEqual(stop["guidance"]["selected"], ["deceleration"])
+        self.assertIn("knockback", stop["discovery"]["experiment"]["check"])
+        self.assertNotIn("implementations", stop)
+        self.assertNotIn("image_order", stop["guidance"])
+        self.assertIn("30 cm", answer.markdown(stop))
+        self.assertIn("coast", stop["guidance"]["follow_up"])
+        self.assertIn("short tap", self.lookup(query, pick=["1"])["guidance"]["follow_up"])
+        self.assertNotIn("60 cm", answer.markdown(self.lookup("My camera movement should be more responsive")))
+
+    def test_readme_release_and_numeric_refinement(self):
+        q = "My character keeps sliding after I let go. I like how jumping feels."
+        first = self.lookup(q, discover=True)
+        self.assertEqual(first["guidance"]["recommended"], ["deceleration"])
+        self.assertNotIn("Jump arc", str(first))
+        q = "Stop in 150 ms after ground input release, leave air control and external impulses unchanged."
+        for speed, distance in [("", 45), (" They run at 10 m/s.", 75), (" They run at 6.5 m/s.", 48.75),
+                                (" Leave projectile speed at 10 m/s unchanged.", 45)]:
+            result = self.lookup(q + speed)
+            self.assertIn(f"{distance} cm", answer.markdown(result))
+        for speed, cm in [("10", "75"), ("6.5", "48.75")]:
+            at_speed = self.lookup(f"Stop in 150 ms at {speed} m/s after ground input release.")
+            self.assertIn(f"{cm} cm", answer.markdown(at_speed))
+        for q in ("My movement feels sluggish in the air", "My player slides when hit by a sword",
+                  "My player slides too far when hit by a sword",
+                  "My player slides when I land on slopes", "My character needs to stop faster in midair"):
+            self.assertNotIn("constant braking", answer.markdown(self.lookup(q)))
+
+    def test_responsive_movement_filters_unrelated_hits_and_protected_settings(self):
+        base = "Make my movement more responsive"
+        self.assertNotIn("webcam", str(self.lookup(base, discover=True)).lower())
+        for restriction, denied in [("keep acceleration unchanged", "acceleration"),
+                                    ("leave braking alone", "deceleration"),
+                                    ("without changing release distance", "deceleration")]:
+            q = f"{base}, {restriction}"
+            self.assertNotIn(denied, [c["id"] for c in self.lookup(q)["guidance"]["choices"]])
+            with self.assertRaises(ValueError):
+                self.lookup(q, pick=[denied])
+        both = self.lookup(base + " without changing acceleration or braking", discover=True)
+        self.assertEqual(both["status"], "clarify")
+        self.assertNotIn("webcam", str(both).lower())
+        self.assertIn("reversing", answer.markdown(both))
+        for clause in ("leave acceleration, braking and jumping alone",
+                       "keep braking, jumping, and acceleration unchanged"):
+            q = base + ", " + clause
+            protected = self.lookup(q, discover=True)
+            self.assertEqual(protected["status"], "clarify")
+            self.assertNotIn("guidance", protected)
+            for pick in ("acceleration", "deceleration", "1"):
+                with self.assertRaises(ValueError):
+                    self.lookup(q, pick=[pick])
+
     def test_technique_veto_applies_to_the_lesson_and_fallback(self):
         for query in ("contact shadows without ambient occlusion", "reflections without SSR or reflection probes"):
             self.assertNotIn("lesson", self.lookup(query))

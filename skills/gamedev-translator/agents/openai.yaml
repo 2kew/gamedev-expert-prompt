@@ -1,4 +1,4 @@
 interface:
   display_name: "Game Dev Translator"
-  short_description: "Turn game ideas into terms and testable choices"
-  default_prompt: "Use $gamedev-translator to help me describe why my jumps feel unfair and choose a fix."
+  short_description: "Turn a vague game idea into a direction you can test"
+  default_prompt: "Use $gamedev-translator to show me two ways to make my forest feel watchful while keeping the path bright."

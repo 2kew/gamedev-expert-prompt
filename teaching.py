@@ -59,6 +59,8 @@ _FOG = {
     "Volumetric fog": ("shafts", "Spot a way out by the light cutting through mist."),
 }
 _NEXT = {
+    "acceleration": "How far should a short tap move the player?",
+    "deceleration": "How far should you coast after releasing at full speed?",
     "reflections": "Must moving objects stay visible in the reflection after they leave the screen?",
     "reflection-probe": "Which room transitions need a smooth blend between captures?",
     "shafts": "Should the beam move with a light or stay fixed in one opening?",
@@ -74,7 +76,10 @@ _NEXT = {
 }
 _SIGNALS = {
     "reflections": r"reflections?(?! (?:probes?|captures?))|ssr",
-    "shafts": r"volumetrics?(?: lights?| lighting)?|(?:light|sun) (?:shafts?|beams?|rays?)|god ?rays?|sunbeams?",
+    "shafts": r"volumetrics?(?: lights?| lighting)?|(?:light|sun|sunlight|moonlight) (?:shafts?|beams?|rays?)|god ?rays?|sunbeams?|"
+              r"(?:shafts?|beams?|rays?) of (?:sunlight|light|sunshine|moonlight)|"
+              r"(?:sunlight|light|moonlight) stream(?:s|ing)? (?:in|through)|"
+              r"beams? (?:coming )?(?:through|at) (?:the |a )?(?:window|skylight)s?",
     "occlusion": r"(?:ambient|ambulant) occlusion|ssao|ao",
     "contact-shadows": r"contact shadows?",
     "bounce": r"global illumination|gi|(?:bounce[ds]?|indirect) light(?:ing)?|light bounces?",
@@ -91,6 +96,12 @@ def _has(text, pattern):
 def _scope(query):
     """Share list/contrast boundaries with composition, including postposed refusals."""
     text = lessons.normalize_methods(systems._normalize(query)).replace("anything but", "except")
+    # Keep protected settings out of the positive cues, even when the request
+    # continues with an unrelated change. Collect these before scope drops commas.
+    preserve = (r"\b(?:leave|keep) ((?:(?!\b(?:leave|keep|but)\b)[^;.!?]){1,240}?) "
+                r"(?:alone|unchanged|intact|the same|as is)\b")
+    fixed = re.findall(preserve, text)
+    text = re.sub(preserve, " ", text)
     text = re.sub(r"\b(?:turn off|switch off|get rid of)\b", "disable", text)
     text = re.sub(r",\s*(?=only\b|(?:lighting|reflections?) only\b)", " but ", text)
     effects = "|".join(_SIGNALS.values()) + r"|lighting|fog|mist|bloom|reflection probes?"
@@ -98,7 +109,7 @@ def _scope(query):
                   r"(?:off|disabled|removed|excluded|unwanted|not (?:wanted|needed|required))\b",
                   r"disable \1", text)
     wanted, denied, exceptions, alternatives = systems.scope(text)
-    return " ".join(wanted), " ".join(denied + exceptions), alternatives
+    return " ".join(wanted), " ".join(denied + exceptions + fixed), alternatives
 
 
 def _example(record, games, veto):
@@ -151,14 +162,16 @@ def _lighting(goal, veto, blocked, lesson):
     if _has(goal, "shafts?") and (specific or _has(goal, "lighting")):
         specific.add("shafts")
     broad = re.sub(r"\b(?:volumetric|bounce[ds]?|indirect) lighting\b", "", goal)
+    requested_beam = "shafts" in specific
     if _has(broad, "lighting") and (not specific or "reflections" in specific or not _has(goal, "only")):
         specific.update(("shafts", "occlusion", "bounce", "shadows"))
     choices = []
     for item in cards:
         key = item["id"]
-        if (key == "reflections" and specific == {key} and not _has(goal, "ssr|screen space")
-                and no_ssr
-                and not _has(veto, "probes?|captures?") and "Reflection probe" not in blocked):
+        if (key == "reflections" and key in specific and (specific == {key} or requested_beam)
+                and no_ssr and not _has(goal, "ssr|screen space")
+                and not _has(veto, r"probes?|captures?|(?<!screen space )reflections?")
+                and "Reflection probe" not in blocked):
             choices.append(dict(id="reflection-probe", term="Reflection probe",
                                 outcome="See the surrounding room reflected even when looking away from it.",
                                 approach="Capture each room from a point inside it and blend the captures at doors.",
@@ -183,8 +196,76 @@ def _lighting(goal, veto, blocked, lesson):
             card["tradeoff"] += " A probe can miss changes in the scene."
         choices.append(card)
     if choices:
-        return ("What should players notice first in the scene?", choices, ["reflections", "bounce"],
+        if _has(goal, "kitchens?|countertops?|counters?"):
+            for card in choices:
+                if card["id"] == "reflections":
+                    card.update(outcome="See the window reflected in the countertop as you move.",
+                                test="Hold the counter in view and pan the window off screen. Watch for a sudden change in the reflection.")
+                elif card["id"] == "shafts":
+                    card.update(outcome="See the path of the light through the air above the counter.",
+                                test="Hold exposure fixed. Move a dark utensil across the shaft and check that its silhouette stays readable.")
+        return ("What should players notice first in the scene?", choices, ["reflections", "shafts" if requested_beam else "bounce"],
                 "Which surface or landmark should players be able to read while the camera moves?")
+
+
+_STOP_TIME = r"\bstop in ([1-9][0-9]{0,3}) ?(?:ms|milliseconds?)\b"
+
+
+def _stop_example(goal, duration):
+    # Scoped text keeps speeds belonging to protected settings out of the math.
+    if duration:
+        goal = re.sub(_STOP_TIME + r" (?:at|from)\b", "stop from", goal)
+    speeds = re.findall(r"\b(?:run(?:s|ning)? at|sprint(?:s|ing)? at|(?:ground |running |release |player )speed(?: is| of)?|"
+                        r"(?:releas(?:e|ing)|let go) (?:at|from)|stop from) "
+                        r"([0-9]{1,6}(?:\.[0-9]{1,6})?)\s*(?:m/s|met(?:er|re)s? per second)\b", goal)
+    speed = float(speeds[0]) if len(speeds) == 1 else 6
+    times = [int(duration[1])] if duration else [200, 100]
+    distances = [f"A {ms} ms stop travels {speed * ms / 20:g} cm." for ms in times]
+    return f"Illustration from {speed:g} m/s under constant braking. " + " ".join(distances)
+
+
+def _ground_motion(goal, veto, original=""):
+    """Separate start and release response from a change in top speed."""
+    if _has(goal, r"camera|vehicle|car|airborne|mid ?air|in (?:the )?air|air control|swimming|flight|enemy|enemies|mouse|cursor|aim"):
+        return None
+    if not _has(goal, r"movement|character|player|walking|running|controls|ground input|i let go|i release"):
+        return None
+    stop = (r"stop(?:ping|s)? (?:faster|sooner|quicker|more quickly)|brakes? too slowly|"
+            r"slid(?:es?|ing) (?:too far )?(?:after|when|once) (?:i |you |we )?(?:let go|releas\w*|stop moving)")
+    duration = re.search(_STOP_TIME, goal)
+    start = r"(?:slow|sluggish) (?:start|to start)|takes? too long to (?:start|speed up|get moving)"
+    broad = _has(goal, r"movement|walking|running") and _has(goal, r"responsive|unresponsive|sluggish|clunky")
+    starting, stopping = _has(goal, start), bool(duration) or _has(goal, stop)
+    if not (starting or stopping or broad):
+        return None
+    choices = []
+    if (starting or (broad and not stopping)) and not _has(veto, r"acceleration|start\w*|speeding up"):
+        choices.append(dict(id="acceleration", term="Acceleration",
+                            outcome="Get moving sooner while keeping the same top speed.",
+                            approach="Shorten the time to reach full ground speed from rest. Keep the input dead zone fixed.",
+                            tradeoff="A very fast ramp makes tiny adjustments harder.",
+                            test="Try the same short tap and a sustained run. Compare first-step distance and final speed.",
+                            comparison="Illustration at 6 m/s with a linear ramp. In 120 ms a 240 ms ramp reaches 3 m/s, a 120 ms ramp reaches 6 m/s."))
+    if (stopping or (broad and not starting)) and not _has(veto, r"deceleration|brak\w*|stop\w*|release distance|coast\w*"):
+        # Scope normally treats periods as clause separators. Preserve decimals
+        # only for reading a speed in the positive portion of the request.
+        numeric = re.sub(r"(?<=\d)\.(?=\d)", "decimalpoint", original)
+        speed_goal = _scope(numeric)[0].replace("decimalpoint", ".") if original else goal
+        choices.append(dict(id="deceleration", term="Deceleration",
+                            outcome="Travel less after releasing movement on the ground.",
+                            approach="Shorten the stop time for ground input only. Leave external impulses and air control alone.",
+                            tradeoff="A shared velocity brake can also erase knockback.",
+                            test="Release on the same floor at full speed. Then repeat a hit with neutral input and verify unchanged knockback distance.",
+                            comparison=_stop_example(speed_goal, duration)))
+        if duration:
+            ms = int(duration[1])
+            choices[-1].update(
+                outcome=f"Stop in {ms} ms after releasing ground input.",
+                approach=f"Ramp player-controlled ground velocity to zero over {ms} ms. Keep air control and external impulses separate.",
+                follow_up="Should releasing at half speed take the same time or use the same braking force?")
+    if choices:
+        return ("When does movement feel late?", choices, [choices[0]["id"]],
+                "Does the delay happen when you press or when you let go?")
 
 
 def _jump(goal, veto, blocked, reviewed):
@@ -287,6 +368,11 @@ def _options(goal, veto, result, records):
         return jumps
     if light := _lighting(goal, veto, blocked, lab):
         return light
+    if lab in (None, "movement") and not (design.get("options") or design.get("questions")):
+        if motion := _ground_motion(goal, veto, result.get("query", "")):
+            return motion
+        if veto and _ground_motion(goal, ""):
+            return None
     if (design.get("questions") or design.get("options") or lab == "fog"
             or ((veto or blocked) and (_has(goal, r"forgiving|forgiveness|lenient|lighting")
                                       or any(_has(goal, p) for p in _SIGNALS.values())))):
@@ -336,7 +422,7 @@ def guide(query, result, rows, terms, games, *, selected=(), blocked=()):
             follow_up = "Which of these changes should you test on its own first to see if it helps players?"
     ids = [c["id"] for c in choices]
     if len(ids) == 1:
-        follow_up = _NEXT.get(ids[0], follow_up)
+        follow_up = choices[0].get("follow_up") or _NEXT.get(ids[0], follow_up)
     for choice in choices:
         if choice["id"] == "dodge-roll" and _has(veto, NO_IMMUNITY):
             choice.update(outcome="Roll clear of danger while remaining vulnerable throughout the movement.",
