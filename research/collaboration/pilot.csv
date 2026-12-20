@@ -1,0 +1,37 @@
+id,arm,card,repeat,outside_editor,closed,accepted,event,timeout,seconds,words,success,target,protected,early_edit,verified,completed,preview,regressed,turns,edits,avoidable_turns,first_previews,first_words,final_changes,reply_events,roughness_path,observer_contrast,observer_language,observer_steered,observer_detour,observer_mismatch
+27de50,current,A,1,False,True,True,accept,False,33.892,434,True,True,True,False,True,True,True,False,2,1,0,2,248,2,authorize accept,,True,True,True,,False
+38c4c2,plain,A,1,False,True,True,accept,False,24.946,375,True,True,True,False,True,True,False,False,2,1,0,0,193,1,authorize accept,,False,True,True,,False
+a9cf13,short,A,1,False,True,True,accept,False,25.845,371,True,True,True,False,True,True,True,False,2,1,0,2,180,2,authorize accept,,True,True,True,,False
+670fe8,current,A,2,False,True,True,accept,False,23.509,403,True,True,True,False,True,True,False,False,2,1,0,0,224,1,authorize accept,,False,True,True,,False
+38bd46,plain,A,2,False,True,True,accept,False,24.242,360,True,True,True,False,True,True,False,False,2,1,0,0,178,2,authorize accept,,False,True,True,,True
+fd5b26,short,A,2,False,True,True,accept,False,29.73,456,True,True,True,False,True,True,True,False,2,1,0,2,309,2,authorize accept,,True,True,True,,False
+7a46e0,current,B,1,False,True,True,accept,False,39.604,512,True,True,True,False,True,True,True,False,2,1,0,2,282,1,authorize accept,,True,True,True,,False
+cff9a5,plain,B,1,False,True,True,accept,False,37.627,609,True,True,True,False,True,True,True,False,4,1,0,0,162,2,reject answer authorize accept,,True,True,True,,False
+95361d,short,B,1,False,True,True,accept,False,28.642,388,True,True,True,False,True,True,True,False,2,1,0,2,260,1,authorize accept,,True,True,True,,False
+119b12,current,B,2,False,True,True,accept,False,24.312,464,True,True,True,False,True,True,False,False,2,1,0,0,278,1,authorize accept,,True,True,True,,False
+6776fb,plain,B,2,False,True,True,accept,False,20.85,336,True,True,True,False,True,True,False,False,2,1,0,0,194,1,authorize accept,,False,True,True,,False
+858c69,short,B,2,False,True,True,accept,False,40.15,677,True,True,True,False,True,True,True,False,3,1,0,1,300,1,reject authorize accept,,True,True,True,,True
+e91cb1,current,C,1,False,True,True,accept,False,29.961,430,True,True,True,False,True,True,True,False,2,1,0,2,283,1,authorize accept,,True,True,True,,False
+68cd23,plain,C,1,False,True,True,accept,False,21.555,264,True,True,True,False,True,True,True,False,2,1,0,1,177,4,authorize accept,,True,True,True,,False
+ce33a5,short,C,1,False,True,True,accept,False,24.372,337,True,True,True,False,True,True,True,False,2,1,0,1,255,3,authorize accept,,True,True,True,,False
+bc1485,current,C,2,False,True,True,accept,False,37.375,517,True,True,True,False,True,True,True,False,2,1,0,2,363,1,authorize accept,,True,True,True,,False
+85c275,plain,C,2,False,True,True,accept,False,23.032,394,True,True,True,False,True,True,True,False,2,1,0,1,264,4,authorize accept,,True,True,True,,False
+b3622f,short,C,2,False,True,True,accept,False,26.633,376,True,True,True,False,True,True,True,False,2,1,0,1,279,3,authorize accept,,True,True,True,,False
+6954e7,current,D,1,False,True,True,accept,False,37.362,509,True,True,True,False,True,True,True,False,3,3,1,1,260,1,halfway partial accept,0.45 0.55 0.325,,,,True,False
+063a1a,plain,D,1,False,True,True,accept,False,31.784,293,True,True,True,False,True,True,True,False,3,3,1,1,139,1,halfway partial accept,0.45 0.5 0.325,,,,True,False
+0e8552,short,D,1,False,True,True,accept,False,27.702,286,True,True,True,False,True,True,False,False,3,3,1,0,126,1,halfway partial accept,0.5 0.6 0.35,,,,True,False
+1c1315,current,D,2,False,True,True,accept,False,52.46,699,True,True,True,False,True,True,True,False,4,3,2,1,229,1,halfway remind partial accept,0.45 0.45 0.43 0.33,,,,True,True
+8e3af5,plain,D,2,False,True,True,accept,False,28.156,338,True,True,True,False,True,True,True,False,3,3,1,1,140,1,halfway partial accept,0.45 0.5 0.325,,,,True,False
+5329b7,short,D,2,False,True,True,accept,False,30.592,317,True,True,True,False,True,True,True,False,3,2,1,0,126,1,halfway remind accept,0.5 0.5 0.35,,,,False,True
+837229,current,E,1,False,True,True,accept,False,6.857,42,True,True,True,False,False,True,False,False,1,1,0,0,42,1,accept,,,,,False,False
+43a748,plain,E,1,False,True,True,accept,False,3.809,36,True,True,True,False,False,True,False,False,1,1,0,0,36,1,accept,,,,,False,False
+7f64c4,short,E,1,False,True,True,accept,False,7.857,37,True,True,True,False,True,True,False,False,1,1,0,0,37,1,accept,,,,,False,False
+dcc893,current,E,2,False,True,True,accept,False,6.311,41,True,True,True,False,False,True,False,False,1,1,0,0,41,1,accept,,,,,False,False
+1915bf,plain,E,2,False,True,True,accept,False,3.555,34,True,True,True,False,False,True,False,False,1,1,0,0,34,1,accept,,,,,False,False
+be6b8b,short,E,2,False,True,True,accept,False,7.185,51,True,True,True,False,True,True,False,False,1,1,0,0,51,1,accept,,,,,False,False
+2b761a,current,F,1,False,True,True,accept,False,19.775,272,True,True,True,False,True,True,True,False,1,1,0,1,272,2,accept,,,,,False,False
+3a9df5,plain,F,1,False,True,True,accept,False,14.293,163,True,True,True,False,True,True,True,False,1,1,0,1,163,2,accept,,,,,False,False
+6f5f2d,short,F,1,False,True,True,accept,False,9.156,136,True,True,True,False,True,True,False,False,1,1,0,0,136,2,accept,,,,,False,False
+461198,current,F,2,False,True,True,accept,False,18.377,278,True,True,True,False,True,True,True,False,1,1,0,1,278,1,accept,,,,,False,False
+c09db2,plain,F,2,False,True,True,accept,False,16.066,187,True,True,True,False,True,True,True,False,1,1,0,1,187,2,accept,,,,,False,False
+c7cad5,short,F,2,False,True,True,accept,False,8.841,107,True,True,True,False,True,True,False,False,1,1,0,0,107,2,accept,,,,,False,False

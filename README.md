@@ -162,6 +162,7 @@ See [setup for Codex, Claude Code, Cursor and chat](docs/agent-access.md) for wh
 ## Evaluate and improve the catalog
 
 The [two-turn mentor benchmark](docs/mentor-benchmark.md) separates the contribution of the skill from catalog lookup and checks how well a refinement survives the next reply.
+The [kitchen collaboration pilot](docs/collaboration.md) tests whether an agent follows a developer's changing direction, protects gameplay and makes a precise edit without extra turns.
 
 Run `python evaluate.py --strict` for retrieval and system checks, or `python quality.py --limit 5` to inspect five research leads. Both run offline. The [quality guide](docs/quality.md) explains how to interpret misses and optionally include local feedback.
 
