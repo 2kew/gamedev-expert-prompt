@@ -1,0 +1,14 @@
+A new value. The original must leave the game exactly as it was:
+  static readonly Dial<float> Hitstop = Takes.Dial("hitstop_ms", 0f, 0f, 250f);   then read Hitstop.Value
+A value the game already has, in OnEnable (not Awake, so it survives a script reload):
+  Takes.Bind("move_speed", () => mover.speed, v => mover.speed = v, 0f, 20f);
+Bind only values the game does not write during play, on objects it does not swap for others. Otherwise use a dial.
+Optional, also in OnEnable, so every take is judged on the same situation:
+  Takes.Moment(() => arena.Restart());
+bool, Color and string choices work too: Takes.Dial("hit_sound", "tick", "tick", "thud", "clang").
+While the panel has the keyboard Takes.Busy is true. Where a script polls keys, or UI Toolkit reacts to clicks through the panel, write: if (Takes.Busy) return;
+If your scripts are in an .asmdef, add "Takes" to its "references". Scripts without one need nothing.
+Keys: ] next, [ previous, \ panel, Backspace replay. To change them or the corner, in OnEnable: Takes.Setup(TakesCorner.BottomLeft, next: KeyCode.F5);
+Check: press Play. The overlay sits top right, and the status command names the game and lists the dials.
+Development build: start it with -takes "<project folder>". Release builds keep only the originals.
+Remove: take these calls out, drop "Takes" from any .asmdef, delete Assets/Takes and Assets/Takes.meta, then run clean.

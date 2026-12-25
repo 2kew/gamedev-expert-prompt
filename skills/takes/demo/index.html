@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Root Cause</title>
+<link rel="icon" href="data:,">
+<!-- The Takes demo. Three ways to open it:
+     with your agent:  node skills/takes/takes.mjs serve --game skills/takes   then http://127.0.0.1:4747/demo/
+     without one:      any static server, with two prepared rounds
+     as one file:      node skills/takes/demo/build.mjs root-cause.html -->
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0E4A47;overscroll-behavior:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+  #label{position:fixed;left:16px;top:16px;background:#F4E9CF;color:#1C2321;border:2px solid #1C2321;padding:9px 12px 9px;font:13px/1.35 Georgia,"Times New Roman",serif;max-width:196px;pointer-events:none}
+  #label,#how{font-variant-numeric:lining-nums}
+  #label b{display:block;font-size:22px;line-height:1.05;letter-spacing:-.3px}
+  #label i{display:block;margin-top:2px}
+  #label span{display:block;border-top:1px solid #1C2321;margin-top:7px;padding-top:6px;font-weight:bold}
+  #how{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#F4E9CF;color:#1C2321;border:2px solid #1C2321;padding:8px 14px;font:bold 15px/1.3 Georgia,serif;pointer-events:none;white-space:nowrap}
+  #sound{position:fixed;left:16px;bottom:16px;background:#F4E9CF;color:#1C2321;border:2px solid #1C2321;padding:8px 12px;font:bold 13px Georgia,serif;cursor:pointer;min-height:36px}
+  #sound:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  @media (max-width:620px){#label{left:10px;top:10px;padding:6px 9px;max-width:128px}#label b{font-size:17px}#label i{display:none}#label span{margin-top:4px;padding-top:4px;font-size:12px}#sound{left:10px;bottom:10px}#how{bottom:62px;font-size:14px}}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0" aria-label="Root Cause. A gardener with a spade and a row of angry turnips."></canvas>
+<div id="label"><b>Root Cause</b><i>The turnips are out.</i><span>Picked <em id="count" style="font-style:normal">0</em></span></div>
+<div id="how"></div>
+<button id="sound" type="button">Sound on</button>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>

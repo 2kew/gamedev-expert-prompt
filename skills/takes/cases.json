@@ -1,0 +1,918 @@
+{
+  "about": "Worked cases for the rules in PROTOCOL.md. mix lists only parts that are kept or pinned. Every other part follows take. Compare numbers within 0.0001. values is what the game uses. answer, when present, is what a reply sent at that moment carries.",
+  "dials": {
+    "hitstop_ms": {
+      "type": "number",
+      "original": 0,
+      "min": 0,
+      "max": 250
+    },
+    "windup_ms": {
+      "type": "number",
+      "original": 120,
+      "min": 20,
+      "max": 400
+    },
+    "trail": {
+      "type": "boolean",
+      "original": false
+    },
+    "sound": {
+      "type": "choice",
+      "original": "tick",
+      "choices": [
+        "tick",
+        "thud",
+        "clang"
+      ]
+    },
+    "tint": {
+      "type": "color",
+      "original": "#ffffff"
+    },
+    "speed": {
+      "type": "number",
+      "original": 5
+    }
+  },
+  "rounds": {
+    "plain": {
+      "version": 1,
+      "id": "r1",
+      "parts": [
+        {
+          "id": "freeze",
+          "name": "Freeze on hit",
+          "dials": [
+            "hitstop_ms"
+          ]
+        },
+        {
+          "id": "swing",
+          "name": "Swing",
+          "dials": [
+            "windup_ms",
+            "trail"
+          ]
+        },
+        {
+          "id": "sound",
+          "name": "Hit sound",
+          "dials": [
+            "sound",
+            "tint"
+          ]
+        }
+      ],
+      "takes": [
+        {
+          "id": "heavy",
+          "name": "Heavy",
+          "set": {
+            "hitstop_ms": 130,
+            "windup_ms": 210,
+            "sound": "thud"
+          }
+        },
+        {
+          "id": "quick",
+          "name": "Quick",
+          "set": {
+            "windup_ms": 40,
+            "trail": true,
+            "tint": "#ffc53d"
+          }
+        }
+      ]
+    },
+    "based": {
+      "version": 1,
+      "id": "r2",
+      "from": "r1",
+      "base": {
+        "hitstop_ms": 90,
+        "trail": true,
+        "speed": 7
+      },
+      "parts": [
+        {
+          "id": "freeze",
+          "name": "Freeze on hit",
+          "dials": [
+            "hitstop_ms"
+          ]
+        },
+        {
+          "id": "swing",
+          "name": "Swing",
+          "dials": [
+            "windup_ms",
+            "trail"
+          ]
+        },
+        {
+          "id": "sound",
+          "name": "Hit sound",
+          "dials": [
+            "sound",
+            "tint"
+          ]
+        }
+      ],
+      "takes": [
+        {
+          "id": "heavy",
+          "name": "Heavy",
+          "set": {
+            "hitstop_ms": 130,
+            "windup_ms": 210,
+            "sound": "thud"
+          }
+        },
+        {
+          "id": "quick",
+          "name": "Quick",
+          "set": {
+            "windup_ms": 40,
+            "trail": true,
+            "tint": "#ffc53d"
+          }
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "original changes nothing",
+      "round": "plain",
+      "take": "original",
+      "mix": {},
+      "amount": {},
+      "values": {
+        "hitstop_ms": 0,
+        "windup_ms": 120,
+        "trail": false,
+        "sound": "tick",
+        "tint": "#ffffff",
+        "speed": 5
+      }
+    },
+    {
+      "name": "a take leaves unset dials original",
+      "round": "plain",
+      "take": "heavy",
+      "mix": {},
+      "amount": {},
+      "values": {
+        "hitstop_ms": 130,
+        "windup_ms": 210,
+        "trail": false,
+        "sound": "thud",
+        "tint": "#ffffff",
+        "speed": 5
+      }
+    },
+    {
+      "name": "a second take",
+      "round": "plain",
+      "take": "quick",
+      "mix": {},
+      "amount": {},
+      "values": {
+        "hitstop_ms": 0,
+        "windup_ms": 40,
+        "trail": true,
+        "sound": "tick",
+        "tint": "#ffc53d",
+        "speed": 5
+      }
+    },
+    {
+      "name": "a kept part survives a switch",
+      "round": "plain",
+      "take": "quick",
+      "mix": {
+        "freeze": "heavy"
+      },
+      "amount": {},
+      "values": {
+        "hitstop_ms": 130,
+        "windup_ms": 40,
+        "trail": true,
+        "sound": "tick",
+        "tint": "#ffc53d",
+        "speed": 5
+      }
+    },
+    {
+      "name": "original sets kept parts aside, an answer brings them back",
+      "round": "plain",
+      "take": "original",
+      "mix": {
+        "freeze": "heavy"
+      },
+      "amount": {},
+      "values": {
+        "hitstop_ms": 0,
+        "windup_ms": 120,
+        "trail": false,
+        "sound": "tick",
+        "tint": "#ffffff",
+        "speed": 5
+      },
+      "answer": {
+        "hitstop_ms": 130,
+        "windup_ms": 120,
+        "trail": false,
+        "sound": "tick",
+        "tint": "#ffffff",
+        "speed": 5
+      }
+    },
+    {
+      "name": "a part kept at original",
+      "round": "plain",
+      "take": "heavy",
+      "mix": {
+        "swing": "original"
+      },
+      "amount": {},
+      "values": {
+        "hitstop_ms": 130,
+        "windup_ms": 120,
+        "trail": false,
+        "sound": "thud",
+        "tint": "#ffffff",
+        "speed": 5
+      }
+    },
+    {
+      "name": "less",
+      "round": "plain",
+      "take": "heavy",
+      "mix": {
+        "freeze": "heavy"
+      },
+      "amount": {
+        "freeze": 0.7
+      },
+      "values": {
+        "hitstop_ms": 91,
+        "windup_ms": 210,
+        "trail": false,
+        "sound": "thud",
+        "tint": "#ffffff",
+        "speed": 5
+      }
+    },
+    {
+      "name": "more is held at the maximum",
+      "round": "plain",
+      "take": "heavy",
+      "mix": {
+        "freeze": "heavy"
+      },
+      "amount": {
+        "freeze": 1.8
+      },
+      "values": {
+        "hitstop_ms": 234,
+        "windup_ms": 210,
+        "trail": false,
+        "sound": "thud",
+        "tint": "#ffffff",
+        "speed": 5
+      }
+    },
+    {
+      "name": "more moves away from the original and is held at the minimum",
+      "round": "plain",
+      "take": "quick",
+      "mix": {
+        "swing": "quick"
+      },
+      "amount": {
+        "swing": 1.8
+      },
+      "values": {
+        "hitstop_ms": 0,
+        "windup_ms": 20,
+        "trail": true,
+        "sound": "tick",
+        "tint": "#ffc53d",
+        "speed": 5
+      }
+    },
+    {
+      "name": "less only moves numbers",
+      "round": "plain",
+      "take": "quick",
+      "mix": {
+        "swing": "quick",
+        "sound": "quick"
+      },
+      "amount": {
+        "swing": 0.4,
+        "sound": 0.4
+      },
+      "values": {
+        "hitstop_ms": 0,
+        "windup_ms": 88,
+        "trail": true,
+        "sound": "tick",
+        "tint": "#ffc53d",
+        "speed": 5
+      }
+    },
+    {
+      "name": "yours is the base",
+      "round": "based",
+      "take": "yours",
+      "mix": {},
+      "amount": {},
+      "values": {
+        "hitstop_ms": 90,
+        "windup_ms": 120,
+        "trail": true,
+        "sound": "tick",
+        "tint": "#ffffff",
+        "speed": 7
+      }
+    },
+    {
+      "name": "a take falls back to the base",
+      "round": "based",
+      "take": "quick",
+      "mix": {},
+      "amount": {},
+      "values": {
+        "hitstop_ms": 90,
+        "windup_ms": 40,
+        "trail": true,
+        "sound": "tick",
+        "tint": "#ffc53d",
+        "speed": 7
+      }
+    },
+    {
+      "name": "a take overrides the base",
+      "round": "based",
+      "take": "heavy",
+      "mix": {},
+      "amount": {},
+      "values": {
+        "hitstop_ms": 130,
+        "windup_ms": 210,
+        "trail": true,
+        "sound": "thud",
+        "tint": "#ffffff",
+        "speed": 7
+      }
+    },
+    {
+      "name": "original ignores the base",
+      "round": "based",
+      "take": "original",
+      "mix": {},
+      "amount": {},
+      "values": {
+        "hitstop_ms": 0,
+        "windup_ms": 120,
+        "trail": false,
+        "sound": "tick",
+        "tint": "#ffffff",
+        "speed": 5
+      }
+    },
+    {
+      "name": "original sets a kept yours aside, an answer brings it back",
+      "round": "based",
+      "take": "original",
+      "mix": {
+        "freeze": "yours"
+      },
+      "amount": {},
+      "values": {
+        "hitstop_ms": 0,
+        "windup_ms": 120,
+        "trail": false,
+        "sound": "tick",
+        "tint": "#ffffff",
+        "speed": 5
+      },
+      "answer": {
+        "hitstop_ms": 90,
+        "windup_ms": 120,
+        "trail": false,
+        "sound": "tick",
+        "tint": "#ffffff",
+        "speed": 5
+      }
+    },
+    {
+      "name": "less of yours measures from the original",
+      "round": "based",
+      "take": "yours",
+      "mix": {
+        "freeze": "yours"
+      },
+      "amount": {
+        "freeze": 0.4
+      },
+      "values": {
+        "hitstop_ms": 36,
+        "windup_ms": 120,
+        "trail": true,
+        "sound": "tick",
+        "tint": "#ffffff",
+        "speed": 7
+      }
+    }
+  ],
+  "refused": [
+    {
+      "name": "a value above the maximum",
+      "round": {
+        "version": 1,
+        "id": "r1",
+        "parts": [
+          {
+            "id": "freeze",
+            "name": "Freeze on hit",
+            "dials": [
+              "hitstop_ms"
+            ]
+          },
+          {
+            "id": "swing",
+            "name": "Swing",
+            "dials": [
+              "windup_ms",
+              "trail"
+            ]
+          },
+          {
+            "id": "sound",
+            "name": "Hit sound",
+            "dials": [
+              "sound",
+              "tint"
+            ]
+          }
+        ],
+        "takes": [
+          {
+            "id": "a",
+            "name": "A",
+            "set": {
+              "hitstop_ms": 400
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "an unknown dial",
+      "round": {
+        "version": 1,
+        "id": "r1",
+        "parts": [
+          {
+            "id": "x",
+            "name": "X",
+            "dials": [
+              "nope"
+            ]
+          }
+        ],
+        "takes": [
+          {
+            "id": "a",
+            "name": "A",
+            "set": {
+              "nope": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "the wrong type",
+      "round": {
+        "version": 1,
+        "id": "r1",
+        "parts": [
+          {
+            "id": "freeze",
+            "name": "Freeze on hit",
+            "dials": [
+              "hitstop_ms"
+            ]
+          },
+          {
+            "id": "swing",
+            "name": "Swing",
+            "dials": [
+              "windup_ms",
+              "trail"
+            ]
+          },
+          {
+            "id": "sound",
+            "name": "Hit sound",
+            "dials": [
+              "sound",
+              "tint"
+            ]
+          }
+        ],
+        "takes": [
+          {
+            "id": "a",
+            "name": "A",
+            "set": {
+              "hitstop_ms": "130"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a boolean where a number belongs",
+      "round": {
+        "version": 1,
+        "id": "r1",
+        "parts": [
+          {
+            "id": "freeze",
+            "name": "Freeze on hit",
+            "dials": [
+              "hitstop_ms"
+            ]
+          },
+          {
+            "id": "swing",
+            "name": "Swing",
+            "dials": [
+              "windup_ms",
+              "trail"
+            ]
+          },
+          {
+            "id": "sound",
+            "name": "Hit sound",
+            "dials": [
+              "sound",
+              "tint"
+            ]
+          }
+        ],
+        "takes": [
+          {
+            "id": "a",
+            "name": "A",
+            "set": {
+              "hitstop_ms": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "an unknown choice",
+      "round": {
+        "version": 1,
+        "id": "r1",
+        "parts": [
+          {
+            "id": "freeze",
+            "name": "Freeze on hit",
+            "dials": [
+              "hitstop_ms"
+            ]
+          },
+          {
+            "id": "swing",
+            "name": "Swing",
+            "dials": [
+              "windup_ms",
+              "trail"
+            ]
+          },
+          {
+            "id": "sound",
+            "name": "Hit sound",
+            "dials": [
+              "sound",
+              "tint"
+            ]
+          }
+        ],
+        "takes": [
+          {
+            "id": "a",
+            "name": "A",
+            "set": {
+              "sound": "boom"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a dial owned by two parts",
+      "round": {
+        "version": 1,
+        "id": "r1",
+        "parts": [
+          {
+            "id": "freeze",
+            "name": "Freeze on hit",
+            "dials": [
+              "hitstop_ms"
+            ]
+          },
+          {
+            "id": "swing",
+            "name": "Swing",
+            "dials": [
+              "windup_ms",
+              "trail",
+              "hitstop_ms"
+            ]
+          },
+          {
+            "id": "sound",
+            "name": "Hit sound",
+            "dials": [
+              "sound",
+              "tint"
+            ]
+          }
+        ],
+        "takes": [
+          {
+            "id": "heavy",
+            "name": "Heavy",
+            "set": {
+              "hitstop_ms": 130,
+              "windup_ms": 210,
+              "sound": "thud"
+            }
+          },
+          {
+            "id": "quick",
+            "name": "Quick",
+            "set": {
+              "windup_ms": 40,
+              "trail": true,
+              "tint": "#ffc53d"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a take sets a dial no part owns",
+      "round": {
+        "version": 1,
+        "id": "r1",
+        "parts": [
+          {
+            "id": "freeze",
+            "name": "Freeze on hit",
+            "dials": [
+              "hitstop_ms"
+            ]
+          },
+          {
+            "id": "swing",
+            "name": "Swing",
+            "dials": [
+              "windup_ms",
+              "trail"
+            ]
+          },
+          {
+            "id": "sound",
+            "name": "Hit sound",
+            "dials": [
+              "sound",
+              "tint"
+            ]
+          }
+        ],
+        "takes": [
+          {
+            "id": "a",
+            "name": "A",
+            "set": {
+              "speed": 9
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a reserved take id",
+      "round": {
+        "version": 1,
+        "id": "r1",
+        "parts": [
+          {
+            "id": "freeze",
+            "name": "Freeze on hit",
+            "dials": [
+              "hitstop_ms"
+            ]
+          },
+          {
+            "id": "swing",
+            "name": "Swing",
+            "dials": [
+              "windup_ms",
+              "trail"
+            ]
+          },
+          {
+            "id": "sound",
+            "name": "Hit sound",
+            "dials": [
+              "sound",
+              "tint"
+            ]
+          }
+        ],
+        "takes": [
+          {
+            "id": "yours",
+            "name": "A",
+            "set": {
+              "hitstop_ms": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a base value out of range",
+      "round": {
+        "version": 1,
+        "id": "r1",
+        "parts": [
+          {
+            "id": "freeze",
+            "name": "Freeze on hit",
+            "dials": [
+              "hitstop_ms"
+            ]
+          },
+          {
+            "id": "swing",
+            "name": "Swing",
+            "dials": [
+              "windup_ms",
+              "trail"
+            ]
+          },
+          {
+            "id": "sound",
+            "name": "Hit sound",
+            "dials": [
+              "sound",
+              "tint"
+            ]
+          }
+        ],
+        "takes": [
+          {
+            "id": "heavy",
+            "name": "Heavy",
+            "set": {
+              "hitstop_ms": 130,
+              "windup_ms": 210,
+              "sound": "thud"
+            }
+          },
+          {
+            "id": "quick",
+            "name": "Quick",
+            "set": {
+              "windup_ms": 40,
+              "trail": true,
+              "tint": "#ffc53d"
+            }
+          }
+        ],
+        "base": {
+          "windup_ms": 5
+        }
+      }
+    },
+    {
+      "name": "start names a missing take",
+      "round": {
+        "version": 1,
+        "id": "r1",
+        "parts": [
+          {
+            "id": "freeze",
+            "name": "Freeze on hit",
+            "dials": [
+              "hitstop_ms"
+            ]
+          },
+          {
+            "id": "swing",
+            "name": "Swing",
+            "dials": [
+              "windup_ms",
+              "trail"
+            ]
+          },
+          {
+            "id": "sound",
+            "name": "Hit sound",
+            "dials": [
+              "sound",
+              "tint"
+            ]
+          }
+        ],
+        "takes": [
+          {
+            "id": "heavy",
+            "name": "Heavy",
+            "set": {
+              "hitstop_ms": 130,
+              "windup_ms": 210,
+              "sound": "thud"
+            }
+          },
+          {
+            "id": "quick",
+            "name": "Quick",
+            "set": {
+              "windup_ms": 40,
+              "trail": true,
+              "tint": "#ffc53d"
+            }
+          }
+        ],
+        "start": "ghost"
+      }
+    },
+    {
+      "name": "a newer protocol version",
+      "round": {
+        "version": 2,
+        "id": "r1",
+        "parts": [
+          {
+            "id": "freeze",
+            "name": "Freeze on hit",
+            "dials": [
+              "hitstop_ms"
+            ]
+          },
+          {
+            "id": "swing",
+            "name": "Swing",
+            "dials": [
+              "windup_ms",
+              "trail"
+            ]
+          },
+          {
+            "id": "sound",
+            "name": "Hit sound",
+            "dials": [
+              "sound",
+              "tint"
+            ]
+          }
+        ],
+        "takes": [
+          {
+            "id": "heavy",
+            "name": "Heavy",
+            "set": {
+              "hitstop_ms": 130,
+              "windup_ms": 210,
+              "sound": "thud"
+            }
+          },
+          {
+            "id": "quick",
+            "name": "Quick",
+            "set": {
+              "windup_ms": 40,
+              "trail": true,
+              "tint": "#ffc53d"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+1. Add this to project.godot, under [autoload] (create the section if it is missing):
+     Takes="*res://addons/takes/takes.gd"
+2. Register dials in _ready and read them where they are used:
+     Takes.dial("hitstop_ms", 0.0, 0.0, 250.0)              # name, original, min, max
+     Takes.dial("hit_sound", "tick", ["tick", "thud"])      # a bool or a Color works too
+     var ms: float = Takes.value("hitstop_ms")
+     Takes.bind("move_speed", self, "speed", 0.0, 20.0)     # or an existing property, also "offset:x"
+   Bind only properties the game does not write during play. Otherwise use a dial.
+   An original written as 0 instead of 0.0 rounds every value to whole numbers.
+     Takes.moment(func() -> void: arena.restart())          # optional restart point
+   The overlay pauses the game while its panel is open. If a script reads keys with Input, skip that while Takes.busy.
+     Takes.config({"dock": "bl", "keys": {"next": KEY_N}})  # optional: tr tl br bl, and next previous panel replay
+3. Check: run the game, then "takes.mjs status" lists the dials. Errors appear in the Godot output.
+Remove: delete the Takes lines, the autoload line and addons/takes, then run "takes.mjs clean".

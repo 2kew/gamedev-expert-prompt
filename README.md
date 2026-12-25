@@ -4,6 +4,29 @@
 
 Tell your coding agent what feels wrong, even if you don't know the term. Compare options in chat, choose a direction and refine one detail without losing the parts of your game you like.
 
+## Try options inside your own game
+
+Tell your agent *"my sword hits feel weak"*. It puts two to four playable versions into your running game. Press `]` to switch between them mid-fight. Keep the knockback from one and the freeze from another, turn one down a bit, then type *"love the freeze, lose the camera shake"* without leaving the game. The agent gets the exact values you were playing and answers with new versions. When you like one, it becomes ordinary code and everything else is removed.
+
+![Three versions of a sword hit in a running game, with the parts you can keep](assets/takes.png)
+
+Paste this in a coding agent that has your game open. It needs Node 18 or newer.
+
+```text
+Clone https://github.com/2kew/gamedev-expert-prompt outside my game and follow
+skills/takes/SKILL.md in it. Let me play the options in my own game.
+
+My sword hits feel weak.
+```
+
+This is called [Takes](skills/takes/SKILL.md). To keep it, copy the `skills/takes` folder into your agent's skill directory. It is best for questions of taste, such as feel, timing, camera, light and sound. Bugs and settled numbers don't need it.
+
+| Your game | Status |
+| --- | --- |
+| Browser | Tested in Chrome with plain JavaScript games. Not yet tried with a real Three.js or Phaser project |
+| Godot 4.3 and newer | Tested on 4.3 and 4.8 for Windows |
+| Unity 6 | **Not yet run inside the Unity Editor.** The code compiles and its logic is tested outside it |
+
 ## Use it from a coding agent
 
 Paste this once in a chat with an agent that can read links. Replace the example with your own request.

@@ -1,0 +1,14 @@
+1. Load it before the game:  import { takes } from './takes.js';
+   With plain script tags: <script type="module" src="takes.js"></script> above the game's script, and add defer to the game's own <script src> (or type="module"), because it has to run second. Then use the global takes.
+2. Register dials where the game starts and read them where they are used:
+     const feel = takes.dials({ hitstop_ms: { value: 0, min: 0, max: 250 }, hit_sound: { value: 'tick', choices: ['tick', 'thud'] }, trail: false, tint: '#ffcc00' });
+     freeze(feel.hitstop_ms);                                      // value is what the game does today
+     takes.bind('speed', player, 'speed', { min: 0, max: 20 });    // or an existing property, also 'position.x' or a three.js color. Call it again wherever the object is recreated
+     takes.moment(() => arena.restart());                          // optional restart point
+     takes.pause(on => { paused = on; });                          // optional, called while the panel has the keyboard
+     if (takes.busy) return;                                       // before you read a gamepad or other polled input
+3. Serve: node takes.mjs serve --game .   and open http://127.0.0.1:4747. With your own dev server on localhost, run both.
+   If the page has a Content-Security-Policy, add http://127.0.0.1:4747 to its connect-src, and takes to a trusted-types list if it has one.
+Check: open the game, then "takes.mjs status" lists the dials. Errors appear in the browser console.
+It is off on any address that is not local. An app packaged to run from localhost counts as local.
+Remove: delete the takes lines, the script tag and takes.js, then run "takes.mjs clean".
